@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "Branch": {
+      "attributes": [
+        "branch_id",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "branch_id"
+      ]
+    },
+    "Person": {
+      "attributes": [
+        "person_id",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "person_id"
+      ]
+    },
+    "Movie": {
+      "attributes": [
+        "title",
+        "format"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "title",
+        "format"
+      ]
+    },
+    "Rental": {
+      "attributes": [
+        "rent_date",
+        "return_date"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "rent_date"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Enrolled_At",
+      "entities": [
+        "Person",
+        "Branch"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Rents",
+      "entities": [
+        "Person",
+        "Movie",
+        "Branch",
+        "Rental"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Stocked_At",
+      "entities": [
+        "Movie",
+        "Branch"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

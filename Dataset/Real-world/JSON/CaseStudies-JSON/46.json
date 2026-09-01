@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "Development": {
+      "attributes": [
+        "name",
+        "location",
+        "year_opened",
+        "stories"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Unit": {
+      "attributes": [
+        "bedrooms",
+        "bathrooms",
+        "has_kitchen",
+        "has_living_room",
+        "sqft"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "bedrooms",
+        "sqft"
+      ]
+    },
+    "Household": {
+      "attributes": [
+        "household_id"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "household_id"
+      ]
+    },
+    "Person": {
+      "attributes": [
+        "name",
+        "dob",
+        "sex",
+        "is_head"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "name",
+        "dob"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Has_Unit",
+      "entities": [
+        "Development",
+        "Unit"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Member_Of",
+      "entities": [
+        "Person",
+        "Household"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Occupies",
+      "entities": [
+        "Household",
+        "Unit"
+      ],
+      "attributes": [
+        "move_in",
+        "move_out"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

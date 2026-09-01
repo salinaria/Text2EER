@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "driver_id",
+        "name",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "driver_id"
+      ]
+    },
+    "Car": {
+      "attributes": [
+        "license",
+        "year",
+        "model"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "license"
+      ]
+    },
+    "Accident": {
+      "attributes": [
+        "report_number",
+        "date",
+        "location"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "report_number"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Owns",
+      "entities": [
+        "Person",
+        "Car"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Participated",
+      "entities": [
+        "Person",
+        "Car",
+        "Accident"
+      ],
+      "attributes": [
+        "damage_amount"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

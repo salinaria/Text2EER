@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "Location": {
+      "attributes": [
+        "name",
+        "address",
+        "office_phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Vehicle": {
+      "attributes": [
+        "serial_number",
+        "model_number"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "serial_number"
+      ]
+    },
+    "Car": {
+      "attributes": [
+        "passenger_capacity"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "serial_number"
+      ]
+    },
+    "Moving_Truck": {
+      "attributes": [
+        "cargo_capacity"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "serial_number"
+      ]
+    },
+    "Boat": {
+      "attributes": [
+        "motor_size"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "serial_number"
+      ]
+    },
+    "Employee": {
+      "attributes": [
+        "ID",
+        "name",
+        "address",
+        "phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ID"
+      ]
+    },
+    "Office_Staff": {
+      "attributes": [
+        "salary"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "ID"
+      ]
+    },
+    "Driver": {
+      "attributes": [
+        "hourly_pay_rate"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "ID"
+      ]
+    },
+    "Customer": {
+      "attributes": [
+        "ID",
+        "name",
+        "address",
+        "phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ID"
+      ]
+    },
+    "Rental": {
+      "attributes": [
+        "start_datetime",
+        "end_datetime"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "start_datetime"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Based_At",
+      "entities": [
+        "Vehicle",
+        "Location"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "IsA_Car",
+      "entities": [
+        "Vehicle",
+        "Car"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "IsA_Truck",
+      "entities": [
+        "Vehicle",
+        "Moving_Truck"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "IsA_Boat",
+      "entities": [
+        "Vehicle",
+        "Boat"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Works_At",
+      "entities": [
+        "Employee",
+        "Location"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Manages",
+      "entities": [
+        "Office_Staff",
+        "Location"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Rents",
+      "entities": [
+        "Customer",
+        "Vehicle",
+        "Rental"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Driven_By",
+      "entities": [
+        "Rental",
+        "Driver"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

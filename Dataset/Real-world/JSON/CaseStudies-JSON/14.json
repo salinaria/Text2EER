@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Team": {
+      "attributes": [
+        "name",
+        "city",
+        "coach"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Player": {
+      "attributes": [
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Game": {
+      "attributes": [
+        "game_id",
+        "date",
+        "score"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "game_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Has_Player",
+      "entities": [
+        "Team",
+        "Player"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Captain_Of",
+      "entities": [
+        "Player",
+        "Team"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Plays",
+      "entities": [
+        "Team",
+        "Team",
+        "Game"
+      ],
+      "attributes": [
+        "home_or_away"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

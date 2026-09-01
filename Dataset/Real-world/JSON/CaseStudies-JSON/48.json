@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "State": {
+      "attributes": [
+        "Name",
+        "Region"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Name"
+      ]
+    },
+    "Congressperson": {
+      "attributes": [
+        "Name",
+        "District",
+        "StartDate",
+        "Party"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Name",
+        "District"
+      ]
+    },
+    "Bill": {
+      "attributes": [
+        "BillName",
+        "DateOfVote",
+        "PassedOrFailed"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "BillName",
+        "DateOfVote"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Represents_State",
+      "entities": [
+        "Congressperson",
+        "State"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Sponsors",
+      "entities": [
+        "Congressperson",
+        "Bill"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Votes_On",
+      "entities": [
+        "Congressperson",
+        "Bill"
+      ],
+      "attributes": [
+        "vote"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

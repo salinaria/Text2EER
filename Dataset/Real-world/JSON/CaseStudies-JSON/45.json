@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Plant": {
+      "attributes": [
+        "city"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "city"
+      ]
+    },
+    "Product": {
+      "attributes": [
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Part": {
+      "attributes": [
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Supplier": {
+      "attributes": [
+        "name",
+        "city"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Produces",
+      "entities": [
+        "Plant",
+        "Product"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Requires",
+      "entities": [
+        "Product",
+        "Part"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Supplies",
+      "entities": [
+        "Supplier",
+        "Part"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

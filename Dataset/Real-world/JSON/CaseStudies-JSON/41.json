@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "Hotel": {
+      "attributes": [
+        "name",
+        "street_number",
+        "street_name",
+        "city",
+        "state",
+        "postal_code",
+        "url",
+        "phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name",
+        "street_number",
+        "street_name",
+        "city"
+      ]
+    },
+    "Room": {
+      "attributes": [
+        "identifier",
+        "floor",
+        "beds",
+        "smoking"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "identifier"
+      ]
+    },
+    "Guest": {
+      "attributes": [
+        "first_name",
+        "middle_name",
+        "last_name",
+        "street_address",
+        "email",
+        "home_phone",
+        "work_phone",
+        "cell_phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "first_name",
+        "last_name",
+        "street_address"
+      ]
+    },
+    "Reservation": {
+      "attributes": [
+        "arrival",
+        "departure",
+        "pref_smoking",
+        "pref_beds",
+        "pref_floor"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "arrival",
+        "departure"
+      ]
+    },
+    "Credit_Card": {
+      "attributes": [
+        "number",
+        "expiration"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "number"
+      ]
+    },
+    "Stay": {
+      "attributes": [
+        "start_day",
+        "end_day"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "start_day",
+        "end_day"
+      ]
+    },
+    "Invoice": {
+      "attributes": [
+        "balance"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "balance"
+      ]
+    },
+    "Line_Item": {
+      "attributes": [
+        "description",
+        "amount"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "description",
+        "amount"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Has_Room",
+      "entities": [
+        "Hotel",
+        "Room"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Makes_Reservation",
+      "entities": [
+        "Guest",
+        "Reservation",
+        "Hotel"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Secured_By",
+      "entities": [
+        "Reservation",
+        "Credit_Card"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Stayed",
+      "entities": [
+        "Guest",
+        "Stay",
+        "Room",
+        "Hotel"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Invoice",
+      "entities": [
+        "Stay",
+        "Invoice"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Line",
+      "entities": [
+        "Invoice",
+        "Line_Item"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

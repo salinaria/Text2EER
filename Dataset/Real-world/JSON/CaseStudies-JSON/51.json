@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Team": {
+      "attributes": [
+        "ID",
+        "name",
+        "main_stadium",
+        "city"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ID"
+      ]
+    },
+    "Player": {
+      "attributes": [
+        "number",
+        "name",
+        "DoB",
+        "start_year",
+        "shirt_number"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "number"
+      ]
+    },
+    "Match": {
+      "attributes": [
+        "date",
+        "host_score",
+        "guest_score"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "date"
+      ]
+    },
+    "Referee": {
+      "attributes": [
+        "ID",
+        "name",
+        "DoB",
+        "years_experience"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ID"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Belongs_To",
+      "entities": [
+        "Player",
+        "Team"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Host",
+      "entities": [
+        "Match",
+        "Team"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Guest",
+      "entities": [
+        "Match",
+        "Team"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Participates",
+      "entities": [
+        "Player",
+        "Match"
+      ],
+      "attributes": [
+        "goals",
+        "yellow",
+        "red"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Substitutes",
+      "entities": [
+        "Player",
+        "Player",
+        "Match"
+      ],
+      "attributes": [
+        "time"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Referees",
+      "entities": [
+        "Referee",
+        "Match"
+      ],
+      "attributes": [
+        "is_main"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

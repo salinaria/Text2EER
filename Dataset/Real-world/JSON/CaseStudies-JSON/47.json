@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "Country": {
+      "attributes": [
+        "name",
+        "head_of_state"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "City": {
+      "attributes": [
+        "name",
+        "population"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Consulate": {
+      "attributes": [
+        "name",
+        "street_address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "In",
+      "entities": [
+        "City",
+        "Country"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Location",
+      "entities": [
+        "Consulate",
+        "City"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Represents",
+      "entities": [
+        "Consulate",
+        "Country"
+      ],
+      "attributes": [
+        "consul_name"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "Player": {
+      "attributes": [
+        "player_id",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "player_id"
+      ]
+    },
+    "Match": {
+      "attributes": [
+        "match_id",
+        "date",
+        "opponent",
+        "score"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "match_id"
+      ]
+    },
+    "Team": {
+      "attributes": [
+        "team_name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "team_name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Plays_In",
+      "entities": [
+        "Player",
+        "Match"
+      ],
+      "attributes": [
+        "score_contribution"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Belongs_To",
+      "entities": [
+        "Player",
+        "Team"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Book": {
+      "attributes": [
+        "ISBN",
+        "title",
+        "genre"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ISBN"
+      ]
+    },
+    "Transaction": {
+      "attributes": [
+        "date",
+        "quantity"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "date"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Daily_Sales",
+      "entities": [
+        "Book",
+        "Transaction"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    }
+  ]
+}

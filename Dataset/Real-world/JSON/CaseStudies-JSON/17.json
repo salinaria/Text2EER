@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customer_id",
+        "name",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "customer_id"
+      ]
+    },
+    "Vehicle": {
+      "attributes": [
+        "vin",
+        "make",
+        "model",
+        "year"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "vin"
+      ]
+    },
+    "Policy": {
+      "attributes": [
+        "policy_number"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "policy_number"
+      ]
+    },
+    "Driver": {
+      "attributes": [
+        "driver_id",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "driver_id"
+      ]
+    },
+    "Accident": {
+      "attributes": [
+        "accident_id",
+        "date",
+        "location"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "accident_id"
+      ]
+    },
+    "Agent": {
+      "attributes": [
+        "agent_id",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "agent_id"
+      ]
+    },
+    "Payment": {
+      "attributes": [
+        "payment_id",
+        "amount",
+        "date"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "payment_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Owns",
+      "entities": [
+        "Customer",
+        "Vehicle"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Covers",
+      "entities": [
+        "Policy",
+        "Vehicle"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Covers_Driver",
+      "entities": [
+        "Policy",
+        "Driver"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Involves_Vehicle",
+      "entities": [
+        "Accident",
+        "Vehicle"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Involves_Driver",
+      "entities": [
+        "Accident",
+        "Driver"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Written_By",
+      "entities": [
+        "Policy",
+        "Agent"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Payment",
+      "entities": [
+        "Policy",
+        "Payment"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

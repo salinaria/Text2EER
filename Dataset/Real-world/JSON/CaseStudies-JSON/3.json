@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "student_id",
+        "name",
+        "program"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "student_id"
+      ]
+    },
+    "Course": {
+      "attributes": [
+        "number",
+        "title",
+        "credits",
+        "syllabus"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "number"
+      ]
+    },
+    "Course_Offering": {
+      "attributes": [
+        "year",
+        "semester",
+        "section_number",
+        "timings",
+        "classroom"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "section_number",
+        "year",
+        "semester"
+      ]
+    },
+    "Instructor": {
+      "attributes": [
+        "id",
+        "name",
+        "department",
+        "title"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Prerequisite",
+      "entities": [
+        "Course",
+        "Course"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Offers",
+      "entities": [
+        "Course",
+        "Course_Offering"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Teaches",
+      "entities": [
+        "Instructor",
+        "Course_Offering"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Enrolls",
+      "entities": [
+        "Student",
+        "Course_Offering"
+      ],
+      "attributes": [
+        "grade"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "name",
+        "ssn",
+        "address",
+        "salary",
+        "sex",
+        "birth_date"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Department": {
+      "attributes": [
+        "name",
+        "number",
+        "locations"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Project": {
+      "attributes": [
+        "name",
+        "number",
+        "location"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "number"
+      ]
+    },
+    "Dependent": {
+      "attributes": [
+        "name",
+        "birth_date",
+        "relationship"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Works_For",
+      "entities": [
+        "Employee",
+        "Department"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Manages",
+      "entities": [
+        "Employee",
+        "Department"
+      ],
+      "attributes": [
+        "start_date"
+      ],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Controls",
+      "entities": [
+        "Department",
+        "Project"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Works_On",
+      "entities": [
+        "Employee",
+        "Project"
+      ],
+      "attributes": [
+        "hours"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Supervises",
+      "entities": [
+        "Employee",
+        "Employee"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Dependent",
+      "entities": [
+        "Employee",
+        "Dependent"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    }
+  ]
+}

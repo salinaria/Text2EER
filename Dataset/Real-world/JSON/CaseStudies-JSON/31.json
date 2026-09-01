@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "PAX_info": {
+      "attributes": [
+        "Passenger_id",
+        "SRL_no",
+        "PAX_name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Passenger_id"
+      ]
+    },
+    "Train": {
+      "attributes": [
+        "Train_id",
+        "Train_name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Train_id"
+      ]
+    },
+    "Ticket": {
+      "attributes": [
+        "Ticket_id",
+        "Fare"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Ticket_id"
+      ]
+    },
+    "Station": {
+      "attributes": [
+        "Station_id",
+        "Station_name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Station_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Books",
+      "entities": [
+        "PAX_info",
+        "Ticket"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "For_Train",
+      "entities": [
+        "Ticket",
+        "Train"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "From_To",
+      "entities": [
+        "Ticket",
+        "Station",
+        "Station"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

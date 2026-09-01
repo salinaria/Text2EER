@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "Artist": {
+      "attributes": [
+        "name",
+        "birthplace",
+        "age",
+        "style"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Artwork": {
+      "attributes": [
+        "title",
+        "year",
+        "type",
+        "price"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "title"
+      ]
+    },
+    "Group": {
+      "attributes": [
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Customer": {
+      "attributes": [
+        "name",
+        "address",
+        "amount_spent"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Created_By",
+      "entities": [
+        "Artwork",
+        "Artist"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "In_Group",
+      "entities": [
+        "Artwork",
+        "Group"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Likes_Artist",
+      "entities": [
+        "Customer",
+        "Artist"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Likes_Group",
+      "entities": [
+        "Customer",
+        "Group"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

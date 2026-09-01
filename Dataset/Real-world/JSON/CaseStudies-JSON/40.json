@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "SSN",
+        "name",
+        "address",
+        "phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "SSN"
+      ]
+    },
+    "Account": {
+      "attributes": [
+        "number",
+        "type",
+        "balance"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "number"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Owns",
+      "entities": [
+        "Customer",
+        "Account"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

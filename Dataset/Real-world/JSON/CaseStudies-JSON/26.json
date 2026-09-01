@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "ID",
+        "Username",
+        "Password",
+        "Role",
+        "Email"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ID"
+      ]
+    },
+    "Course": {
+      "attributes": [
+        "CourseID",
+        "Title",
+        "Description"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "CourseID"
+      ]
+    },
+    "Module": {
+      "attributes": [
+        "ModuleID",
+        "Title",
+        "Description"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ModuleID"
+      ]
+    },
+    "Assignment": {
+      "attributes": [
+        "AssignmentID",
+        "Title",
+        "DueDate"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "AssignmentID"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Teaches",
+      "entities": [
+        "User",
+        "Course"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Enrolls",
+      "entities": [
+        "User",
+        "Course"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Module",
+      "entities": [
+        "Course",
+        "Module"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Has_Assignment",
+      "entities": [
+        "Module",
+        "Assignment"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

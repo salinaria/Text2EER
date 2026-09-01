@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "P_ID",
+        "Name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "P_ID"
+      ]
+    },
+    "Doctor": {
+      "attributes": [
+        "D_ID",
+        "Name",
+        "Specialization"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "D_ID"
+      ]
+    },
+    "Room": {
+      "attributes": [
+        "R_ID",
+        "Type",
+        "Status"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "R_ID"
+      ]
+    },
+    "Nurse": {
+      "attributes": [
+        "N_ID",
+        "Name",
+        "Department"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "N_ID"
+      ]
+    },
+    "Test_Report": {
+      "attributes": [
+        "Report_ID",
+        "Result",
+        "Date"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Report_ID"
+      ]
+    },
+    "Receptionist": {
+      "attributes": [
+        "Rec_ID",
+        "Name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Rec_ID"
+      ]
+    },
+    "Bill": {
+      "attributes": [
+        "Bill_ID",
+        "Amount"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Bill_ID"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Treats",
+      "entities": [
+        "Doctor",
+        "Patient"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Assigned_Room",
+      "entities": [
+        "Patient",
+        "Room"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Assists",
+      "entities": [
+        "Nurse",
+        "Doctor"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Report",
+      "entities": [
+        "Patient",
+        "Test_Report"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Schedules",
+      "entities": [
+        "Receptionist",
+        "Patient"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Bill",
+      "entities": [
+        "Patient",
+        "Bill"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

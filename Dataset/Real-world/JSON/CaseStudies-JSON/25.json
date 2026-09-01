@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "Company": {
+      "attributes": [
+        "CompanyID",
+        "Name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "CompanyID"
+      ]
+    },
+    "Project": {
+      "attributes": [
+        "ProjectID",
+        "Name",
+        "StartDate",
+        "EndDate"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ProjectID"
+      ]
+    },
+    "Project_Member": {
+      "attributes": [
+        "MemberID",
+        "Name",
+        "Role"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "MemberID"
+      ]
+    },
+    "Task": {
+      "attributes": [
+        "TaskID",
+        "Title",
+        "Status"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "TaskID"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Owns_Project",
+      "entities": [
+        "Company",
+        "Project"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Assigned_To",
+      "entities": [
+        "Project_Member",
+        "Project"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Task",
+      "entities": [
+        "Project",
+        "Task"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Works_On_Task",
+      "entities": [
+        "Project_Member",
+        "Task"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

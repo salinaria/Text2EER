@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "Guest": {
+      "attributes": [
+        "GuestID",
+        "Name",
+        "Contact"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "GuestID"
+      ]
+    },
+    "Room": {
+      "attributes": [
+        "RoomID",
+        "Type",
+        "Status"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "RoomID"
+      ]
+    },
+    "Booking": {
+      "attributes": [
+        "BookingID",
+        "CheckIn",
+        "CheckOut"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "BookingID"
+      ]
+    },
+    "Staff": {
+      "attributes": [
+        "StaffID",
+        "Name",
+        "Role"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "StaffID"
+      ]
+    },
+    "Service": {
+      "attributes": [
+        "ServiceID",
+        "Name",
+        "Cost"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ServiceID"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Makes_Booking",
+      "entities": [
+        "Guest",
+        "Booking"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Books_Room",
+      "entities": [
+        "Booking",
+        "Room"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Provides_Service",
+      "entities": [
+        "Staff",
+        "Service"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Uses_Service",
+      "entities": [
+        "Guest",
+        "Service"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

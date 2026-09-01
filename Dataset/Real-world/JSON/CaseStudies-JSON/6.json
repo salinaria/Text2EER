@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "Exam": {
+      "attributes": [
+        "name",
+        "department",
+        "c_number",
+        "s_number",
+        "enrollment",
+        "time"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name",
+        "department",
+        "c_number",
+        "s_number"
+      ]
+    },
+    "Course": {
+      "attributes": [
+        "name",
+        "department",
+        "c_number"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name",
+        "department",
+        "c_number"
+      ]
+    },
+    "Section": {
+      "attributes": [
+        "s_number",
+        "enrollment"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "s_number"
+      ]
+    },
+    "Room": {
+      "attributes": [
+        "r_number",
+        "capacity",
+        "building"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "r_number",
+        "building"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Has_Section",
+      "entities": [
+        "Course",
+        "Section"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Scheduled_In",
+      "entities": [
+        "Section",
+        "Room"
+      ],
+      "attributes": [
+        "time"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Exam_For",
+      "entities": [
+        "Exam",
+        "Section"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

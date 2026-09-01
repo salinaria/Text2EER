@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "Book": {
+      "attributes": [
+        "ISBN",
+        "title",
+        "genre"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ISBN"
+      ]
+    },
+    "Electronic_Book": {
+      "attributes": [
+        "file_size"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "ISBN"
+      ]
+    },
+    "Physical_Book": {
+      "attributes": [
+        "weight"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "ISBN"
+      ]
+    },
+    "Platform": {
+      "attributes": [
+        "company",
+        "webpage"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "webpage"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "IsA_Electronic",
+      "entities": [
+        "Book",
+        "Electronic_Book"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "IsA_Physical",
+      "entities": [
+        "Book",
+        "Physical_Book"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Used_On",
+      "entities": [
+        "Electronic_Book",
+        "Platform"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    }
+  ]
+}

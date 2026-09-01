@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "Bank": {
+      "attributes": [
+        "name",
+        "code",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "code"
+      ]
+    },
+    "Branch": {
+      "attributes": [
+        "branch_no",
+        "branch_name",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "branch_no"
+      ]
+    },
+    "Customer": {
+      "attributes": [
+        "name",
+        "cust_id",
+        "phone",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "cust_id"
+      ]
+    },
+    "Account": {
+      "attributes": [
+        "account_no",
+        "acc_type",
+        "balance"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "account_no"
+      ]
+    },
+    "Loan": {
+      "attributes": [
+        "loan_id",
+        "loan_type",
+        "amount"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "loan_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Has_Branch",
+      "entities": [
+        "Bank",
+        "Branch"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Has_Account",
+      "entities": [
+        "Customer",
+        "Account"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Avails_Loan",
+      "entities": [
+        "Customer",
+        "Loan"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Account_At",
+      "entities": [
+        "Account",
+        "Branch"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Loan_At",
+      "entities": [
+        "Loan",
+        "Branch"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

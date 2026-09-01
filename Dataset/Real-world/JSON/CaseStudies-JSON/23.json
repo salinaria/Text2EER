@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Product": {
+      "attributes": [
+        "P_ID",
+        "Name",
+        "Price",
+        "Description"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "P_ID"
+      ]
+    },
+    "Pro_Category": {
+      "attributes": [
+        "Category_ID",
+        "Name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Category_ID"
+      ]
+    },
+    "Order": {
+      "attributes": [
+        "Order_No",
+        "Order_Amount",
+        "Order_Date"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "Order_No"
+      ]
+    },
+    "User": {
+      "attributes": [
+        "User_ID",
+        "Name",
+        "Email"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "User_ID"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "In_Category",
+      "entities": [
+        "Product",
+        "Pro_Category"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Places",
+      "entities": [
+        "User",
+        "Order"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Contains",
+      "entities": [
+        "Order",
+        "Product"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

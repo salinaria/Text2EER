@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "Supplier": {
+      "attributes": [
+        "supplier_id",
+        "name",
+        "address",
+        "contact_person",
+        "phone_number"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "supplier_id"
+      ]
+    },
+    "Product": {
+      "attributes": [
+        "product_id",
+        "name",
+        "description",
+        "unit_price",
+        "quantity_available"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "product_id"
+      ]
+    },
+    "Order": {
+      "attributes": [
+        "order_id",
+        "order_date",
+        "status"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "order_id"
+      ]
+    },
+    "Shipment": {
+      "attributes": [
+        "shipment_id",
+        "ship_date",
+        "status"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "shipment_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Supplies",
+      "entities": [
+        "Supplier",
+        "Product"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Order_Product",
+      "entities": [
+        "Order",
+        "Product"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Shipment",
+      "entities": [
+        "Order",
+        "Shipment"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    }
+  ]
+}

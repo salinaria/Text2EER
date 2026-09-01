@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "Airplane": {
+      "attributes": [
+        "registration_number"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "registration_number"
+      ]
+    },
+    "Plane_Model": {
+      "attributes": [
+        "model_number",
+        "capacity",
+        "weight"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "model_number"
+      ]
+    },
+    "Technician": {
+      "attributes": [
+        "ssn",
+        "name",
+        "address",
+        "phone",
+        "salary"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Traffic_Controller": {
+      "attributes": [
+        "ssn",
+        "exam_date"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Employee": {
+      "attributes": [
+        "ssn",
+        "union_membership_number"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Test": {
+      "attributes": [
+        "faa_test_number",
+        "name",
+        "max_score"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "faa_test_number"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Of_Model",
+      "entities": [
+        "Airplane",
+        "Plane_Model"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Expert_On",
+      "entities": [
+        "Technician",
+        "Plane_Model"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Test_Event",
+      "entities": [
+        "Airplane",
+        "Technician",
+        "Test"
+      ],
+      "attributes": [
+        "date",
+        "hours",
+        "score"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

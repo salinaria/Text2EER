@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Professor": {
+      "attributes": [
+        "ssn",
+        "name",
+        "age",
+        "rank",
+        "specialty"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Course": {
+      "attributes": [
+        "courseid",
+        "name",
+        "credits"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "courseid"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Teaches",
+      "entities": [
+        "Professor",
+        "Course"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

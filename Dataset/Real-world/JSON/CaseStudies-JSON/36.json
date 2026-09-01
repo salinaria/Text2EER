@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "Book": {
+      "attributes": [
+        "ISBN",
+        "title",
+        "genre"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ISBN"
+      ]
+    },
+    "Author": {
+      "attributes": [
+        "SSN",
+        "name",
+        "phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "SSN"
+      ]
+    },
+    "Bookstore": {
+      "attributes": [
+        "store_id",
+        "address",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "store_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Cites",
+      "entities": [
+        "Book",
+        "Book"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Wrote",
+      "entities": [
+        "Author",
+        "Book"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Sells",
+      "entities": [
+        "Bookstore",
+        "Book"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

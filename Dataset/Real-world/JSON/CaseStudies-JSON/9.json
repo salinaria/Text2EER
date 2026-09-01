@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "ssn",
+        "salary",
+        "phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Department": {
+      "attributes": [
+        "dno",
+        "dname",
+        "budget"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "dno"
+      ]
+    },
+    "Child": {
+      "attributes": [
+        "name",
+        "age"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Works_In",
+      "entities": [
+        "Employee",
+        "Department"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Manages",
+      "entities": [
+        "Employee",
+        "Department"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Has_Child",
+      "entities": [
+        "Employee",
+        "Child"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    }
+  ]
+}

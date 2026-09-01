@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "customer_id",
+        "name",
+        "email",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "customer_id"
+      ]
+    },
+    "Book": {
+      "attributes": [
+        "book_id",
+        "title",
+        "isbn",
+        "price",
+        "genre"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "book_id"
+      ]
+    },
+    "Publisher": {
+      "attributes": [
+        "publisher_id",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "publisher_id"
+      ]
+    },
+    "Author": {
+      "attributes": [
+        "author_id",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "author_id"
+      ]
+    },
+    "Order": {
+      "attributes": [
+        "order_id",
+        "order_date",
+        "total"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "order_id"
+      ]
+    },
+    "Manager": {
+      "attributes": [
+        "manager_id",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "manager_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Publishes",
+      "entities": [
+        "Publisher",
+        "Book"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Writes",
+      "entities": [
+        "Author",
+        "Book"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Places",
+      "entities": [
+        "Customer",
+        "Order"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Contains",
+      "entities": [
+        "Order",
+        "Book"
+      ],
+      "attributes": [
+        "quantity"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Orders_From",
+      "entities": [
+        "Manager",
+        "Publisher"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

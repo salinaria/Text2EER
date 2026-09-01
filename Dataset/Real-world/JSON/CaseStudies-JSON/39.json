@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "NetID",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "NetID"
+      ]
+    },
+    "Student": {
+      "attributes": [
+        "status"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "NetID"
+      ]
+    },
+    "Professor": {
+      "attributes": [
+        "rank"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "NetID"
+      ]
+    },
+    "Staff": {
+      "attributes": [
+        "title"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "NetID"
+      ]
+    },
+    "Department": {
+      "attributes": [
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Location": {
+      "attributes": [
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "address"
+      ]
+    },
+    "Stadium": {
+      "attributes": [
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Tennis_Court": {
+      "attributes": [
+        "court_number"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "court_number"
+      ]
+    },
+    "Time_Slot": {
+      "attributes": [
+        "date",
+        "hour"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "date",
+        "hour"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Student_Of",
+      "entities": [
+        "Student",
+        "Department"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Affiliated_With",
+      "entities": [
+        "Professor",
+        "Department"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Resides_In",
+      "entities": [
+        "Department",
+        "Location"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "At_Location",
+      "entities": [
+        "Stadium",
+        "Location"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Contains_Court",
+      "entities": [
+        "Stadium",
+        "Tennis_Court"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Reserves",
+      "entities": [
+        "User",
+        "Tennis_Court",
+        "Time_Slot"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "UserID",
+        "Username",
+        "Password",
+        "Email"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "UserID"
+      ]
+    },
+    "Post": {
+      "attributes": [
+        "PostID",
+        "Content",
+        "Timestamp"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "PostID"
+      ]
+    },
+    "Comment": {
+      "attributes": [
+        "CommentID",
+        "Content",
+        "Timestamp"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "CommentID"
+      ]
+    },
+    "Friendship": {
+      "attributes": [
+        "FriendshipID"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "FriendshipID"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Creates_Post",
+      "entities": [
+        "User",
+        "Post"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Comments_On",
+      "entities": [
+        "User",
+        "Post",
+        "Comment"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Friends_With",
+      "entities": [
+        "User",
+        "User"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

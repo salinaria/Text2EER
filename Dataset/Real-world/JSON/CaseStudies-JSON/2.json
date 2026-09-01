@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "SSN",
+        "name",
+        "insurance"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "SSN"
+      ]
+    },
+    "Physician": {
+      "attributes": [
+        "name",
+        "specialization"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Test": {
+      "attributes": [
+        "test_name",
+        "date",
+        "time"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "test_name",
+        "date"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Doctor_Patient",
+      "entities": [
+        "Physician",
+        "Patient"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Test_Log",
+      "entities": [
+        "Patient",
+        "Test"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Patient_History",
+      "entities": [
+        "Patient",
+        "Test"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

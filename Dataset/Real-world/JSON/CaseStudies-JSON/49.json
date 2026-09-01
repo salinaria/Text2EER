@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "Work_Of_Art": {
+      "attributes": [
+        "item_code",
+        "title",
+        "type",
+        "height",
+        "width",
+        "weight",
+        "location"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "item_code"
+      ]
+    },
+    "Artist": {
+      "attributes": [
+        "artist_id",
+        "name",
+        "date_of_birth",
+        "date_of_death"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "artist_id"
+      ]
+    },
+    "Traveling_Show": {
+      "attributes": [
+        "show_id",
+        "city",
+        "start_date",
+        "end_date"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "show_id"
+      ]
+    },
+    "Gallery": {
+      "attributes": [
+        "gallery_id",
+        "name",
+        "city"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "gallery_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Created_By",
+      "entities": [
+        "Work_Of_Art",
+        "Artist"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "In_Show",
+      "entities": [
+        "Work_Of_Art",
+        "Traveling_Show"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Loaned_To",
+      "entities": [
+        "Work_Of_Art",
+        "Gallery"
+      ],
+      "attributes": [
+        "loan_date",
+        "return_date"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

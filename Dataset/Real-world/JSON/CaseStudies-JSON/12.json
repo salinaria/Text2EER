@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "Patient": {
+      "attributes": [
+        "ssn",
+        "name",
+        "age",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Doctor": {
+      "attributes": [
+        "ssn",
+        "name",
+        "specialty",
+        "experience_years"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Pharmacy": {
+      "attributes": [
+        "name",
+        "address",
+        "phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name",
+        "address"
+      ]
+    },
+    "Pharmaceutical_Company": {
+      "attributes": [
+        "name",
+        "phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Drug": {
+      "attributes": [
+        "trade_name",
+        "formula"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "trade_name"
+      ]
+    },
+    "Employee": {
+      "attributes": [
+        "ssn",
+        "name",
+        "address",
+        "phone",
+        "salary"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Prescribes",
+      "entities": [
+        "Doctor",
+        "Patient",
+        "Drug"
+      ],
+      "attributes": [
+        "date",
+        "quantity"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Makes",
+      "entities": [
+        "Pharmaceutical_Company",
+        "Drug"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Sells",
+      "entities": [
+        "Pharmacy",
+        "Drug"
+      ],
+      "attributes": [
+        "price"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Contract",
+      "entities": [
+        "Pharmacy",
+        "Pharmaceutical_Company"
+      ],
+      "attributes": [
+        "start_date",
+        "end_date",
+        "text"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Works_For",
+      "entities": [
+        "Employee",
+        "Pharmacy"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Supervises",
+      "entities": [
+        "Employee",
+        "Employee"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

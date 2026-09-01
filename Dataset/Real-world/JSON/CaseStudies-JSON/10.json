@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "Musician": {
+      "attributes": [
+        "ssn",
+        "name",
+        "address",
+        "phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Instrument": {
+      "attributes": [
+        "instrument_id",
+        "name",
+        "musical_key"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "instrument_id"
+      ]
+    },
+    "Album": {
+      "attributes": [
+        "album_id",
+        "title",
+        "copyright_date",
+        "format"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "album_id"
+      ]
+    },
+    "Song": {
+      "attributes": [
+        "title",
+        "author"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "title"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Plays",
+      "entities": [
+        "Musician",
+        "Instrument"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Performs",
+      "entities": [
+        "Musician",
+        "Song"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Appears_On",
+      "entities": [
+        "Song",
+        "Album"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Produces",
+      "entities": [
+        "Musician",
+        "Album"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    }
+  ]
+}

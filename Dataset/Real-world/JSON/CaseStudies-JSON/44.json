@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "Staff": {
+      "attributes": [
+        "SSN",
+        "name",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "SSN"
+      ]
+    },
+    "Doctor": {
+      "attributes": [
+        "SSN"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "SSN"
+      ]
+    },
+    "Nurse": {
+      "attributes": [
+        "SSN"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "SSN"
+      ]
+    },
+    "Patient": {
+      "attributes": [
+        "name",
+        "address",
+        "insurance"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name",
+        "address"
+      ]
+    },
+    "Ward": {
+      "attributes": [
+        "ward_id"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ward_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "IsA_Doctor",
+      "entities": [
+        "Staff",
+        "Doctor"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "IsA_Nurse",
+      "entities": [
+        "Staff",
+        "Nurse"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Assigned_Ward",
+      "entities": [
+        "Patient",
+        "Ward"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Nurse_Ward",
+      "entities": [
+        "Nurse",
+        "Ward"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Doctor_Patient",
+      "entities": [
+        "Doctor",
+        "Patient"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Client": {
+      "attributes": [
+        "name",
+        "email",
+        "phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name",
+        "email"
+      ]
+    },
+    "Room": {
+      "attributes": [
+        "room_number",
+        "floor",
+        "max_occupants"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "room_number"
+      ]
+    },
+    "Payment_Method": {
+      "attributes": [
+        "alias"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "alias"
+      ]
+    },
+    "Credit_Card": {
+      "attributes": [
+        "type",
+        "card_number",
+        "holder_name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "card_number"
+      ]
+    },
+    "Bank_Account": {
+      "attributes": [
+        "bank_name",
+        "account_number",
+        "routing_number"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "account_number"
+      ]
+    },
+    "Booking": {
+      "attributes": [
+        "start_date",
+        "end_date",
+        "price"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "start_date",
+        "room_number"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Owns",
+      "entities": [
+        "Client",
+        "Payment_Method"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Booked",
+      "entities": [
+        "Client",
+        "Booking"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Booked_For",
+      "entities": [
+        "Booking",
+        "Room"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Booked_With",
+      "entities": [
+        "Booking",
+        "Payment_Method"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Occupies",
+      "entities": [
+        "Client",
+        "Booking"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

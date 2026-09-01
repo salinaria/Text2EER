@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "Book": {
+      "attributes": [
+        "title",
+        "year",
+        "edition",
+        "ISBN"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ISBN"
+      ]
+    },
+    "Journal": {
+      "attributes": [
+        "title",
+        "year",
+        "volume",
+        "number"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "title",
+        "volume",
+        "number"
+      ]
+    },
+    "Article": {
+      "attributes": [
+        "title",
+        "category"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "title"
+      ]
+    },
+    "Author": {
+      "attributes": [
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Publisher": {
+      "attributes": [
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Published_By_Book",
+      "entities": [
+        "Book",
+        "Publisher"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Published_By_Journal",
+      "entities": [
+        "Journal",
+        "Publisher"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Wrote_Book",
+      "entities": [
+        "Author",
+        "Book"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Wrote_Article",
+      "entities": [
+        "Author",
+        "Article"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Contains",
+      "entities": [
+        "Journal",
+        "Article"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    }
+  ]
+}

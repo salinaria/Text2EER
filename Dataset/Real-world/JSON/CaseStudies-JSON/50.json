@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "Person": {
+      "attributes": [
+        "personnel_id",
+        "first_name",
+        "last_name",
+        "dob",
+        "nationality",
+        "phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "personnel_id"
+      ]
+    },
+    "Player": {
+      "attributes": [
+        "personnel_id"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "personnel_id"
+      ]
+    },
+    "Coach": {
+      "attributes": [
+        "personnel_id"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "personnel_id"
+      ]
+    },
+    "Manager": {
+      "attributes": [
+        "personnel_id"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "personnel_id"
+      ]
+    },
+    "Referee": {
+      "attributes": [
+        "personnel_id"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "personnel_id"
+      ]
+    },
+    "Team": {
+      "attributes": [
+        "name",
+        "city",
+        "stadium_address",
+        "division"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Game": {
+      "attributes": [
+        "date",
+        "time",
+        "home_score",
+        "visit_score"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "date",
+        "time"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Manages",
+      "entities": [
+        "Manager",
+        "Team"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Coaches",
+      "entities": [
+        "Coach",
+        "Team"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Plays_For",
+      "entities": [
+        "Player",
+        "Team"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Home_Team",
+      "entities": [
+        "Game",
+        "Team"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Visiting_Team",
+      "entities": [
+        "Game",
+        "Team"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Player_Stats",
+      "entities": [
+        "Player",
+        "Game"
+      ],
+      "attributes": [
+        "minutes",
+        "goals",
+        "assists",
+        "fouls",
+        "yellow",
+        "red"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Officiates",
+      "entities": [
+        "Referee",
+        "Game"
+      ],
+      "attributes": [
+        "red_cards",
+        "yellow_cards"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

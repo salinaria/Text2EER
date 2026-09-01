@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "Book": {
+      "attributes": [
+        "title",
+        "price",
+        "category",
+        "edition"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "title"
+      ]
+    },
+    "Publisher": {
+      "attributes": [
+        "publisher_id",
+        "year",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "publisher_id"
+      ]
+    },
+    "Reader": {
+      "attributes": [
+        "user_id",
+        "email",
+        "first_name",
+        "last_name",
+        "phone",
+        "address"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "user_id"
+      ]
+    },
+    "Staff": {
+      "attributes": [
+        "staff_id",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "staff_id"
+      ]
+    },
+    "Report": {
+      "attributes": [
+        "registration_no"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "registration_no"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Published_By",
+      "entities": [
+        "Book",
+        "Publisher"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Tracks",
+      "entities": [
+        "Staff",
+        "Reader"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Issues",
+      "entities": [
+        "Reader",
+        "Book"
+      ],
+      "attributes": [
+        "issue_date",
+        "return_date",
+        "due_date"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Generates",
+      "entities": [
+        "Staff",
+        "Report"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

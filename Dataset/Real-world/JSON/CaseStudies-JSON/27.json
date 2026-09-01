@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "Employee": {
+      "attributes": [
+        "EmployeeID",
+        "Name",
+        "Position",
+        "Hire_Date"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "EmployeeID"
+      ]
+    },
+    "Department": {
+      "attributes": [
+        "DepartmentID",
+        "Name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "DepartmentID"
+      ]
+    },
+    "Attendance": {
+      "attributes": [
+        "AttendanceID",
+        "Date",
+        "Status"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "AttendanceID"
+      ]
+    },
+    "Payroll": {
+      "attributes": [
+        "PayrollID",
+        "Amount",
+        "PayDate"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "PayrollID"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Belongs_To",
+      "entities": [
+        "Employee",
+        "Department"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Manages",
+      "entities": [
+        "Employee",
+        "Department"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Has_Attendance",
+      "entities": [
+        "Employee",
+        "Attendance"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Payroll",
+      "entities": [
+        "Employee",
+        "Payroll"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

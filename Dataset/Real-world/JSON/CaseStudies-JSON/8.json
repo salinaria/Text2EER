@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "Professor": {
+      "attributes": [
+        "ssn",
+        "name",
+        "age",
+        "rank",
+        "research_specialty"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Project": {
+      "attributes": [
+        "project_number",
+        "sponsor_name",
+        "start_date",
+        "end_date",
+        "budget"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "project_number"
+      ]
+    },
+    "Graduate_Student": {
+      "attributes": [
+        "ssn",
+        "name",
+        "age",
+        "degree_program"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ssn"
+      ]
+    },
+    "Department": {
+      "attributes": [
+        "dept_number",
+        "dept_name",
+        "main_office"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "dept_number"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Manages",
+      "entities": [
+        "Professor",
+        "Project"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Works_On_Prof",
+      "entities": [
+        "Professor",
+        "Project"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Works_On_Student",
+      "entities": [
+        "Graduate_Student",
+        "Project"
+      ],
+      "attributes": [
+        "percent_time"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Supervises",
+      "entities": [
+        "Professor",
+        "Graduate_Student"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Advises",
+      "entities": [
+        "Professor",
+        "Graduate_Student"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Chairs",
+      "entities": [
+        "Professor",
+        "Department"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Belongs_To_Prof",
+      "entities": [
+        "Professor",
+        "Department"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Belongs_To_Student",
+      "entities": [
+        "Graduate_Student",
+        "Department"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Majors_In",
+      "entities": [
+        "Graduate_Student",
+        "Department"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

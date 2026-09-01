@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "Student": {
+      "attributes": [
+        "sid",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "sid"
+      ]
+    },
+    "Course": {
+      "attributes": [
+        "cid",
+        "title"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "cid"
+      ]
+    },
+    "Course_Offering": {
+      "attributes": [
+        "year",
+        "semester",
+        "section"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "cid",
+        "year",
+        "semester",
+        "section"
+      ]
+    },
+    "Exam": {
+      "attributes": [
+        "exam_name"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "exam_name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Takes_Exam",
+      "entities": [
+        "Student",
+        "Course_Offering",
+        "Exam"
+      ],
+      "attributes": [
+        "marks"
+      ],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

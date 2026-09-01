@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "Hotel": {
+      "attributes": [
+        "hotel_id",
+        "name",
+        "address",
+        "phones",
+        "features"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "hotel_id"
+      ]
+    },
+    "Room_Type": {
+      "attributes": [
+        "name",
+        "size_sqm",
+        "capacity",
+        "features"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Room": {
+      "attributes": [
+        "room_number",
+        "floor"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "room_number"
+      ]
+    },
+    "Guest": {
+      "attributes": [
+        "guest_id",
+        "id_type",
+        "id_number",
+        "address",
+        "home_phone",
+        "mobile_phone"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "guest_id"
+      ]
+    },
+    "Guest_Category": {
+      "attributes": [
+        "name",
+        "discount"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Season": {
+      "attributes": [
+        "name",
+        "start_date",
+        "end_date"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "name"
+      ]
+    },
+    "Reservation": {
+      "attributes": [
+        "check_in",
+        "check_out"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "check_in",
+        "check_out"
+      ]
+    },
+    "Service": {
+      "attributes": [
+        "service_id",
+        "name",
+        "price"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "service_id"
+      ]
+    },
+    "Bill": {
+      "attributes": [
+        "bill_id",
+        "amount",
+        "date"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "bill_id"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Offers_Type",
+      "entities": [
+        "Hotel",
+        "Room_Type"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Has_Room",
+      "entities": [
+        "Hotel",
+        "Room"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Of_Type",
+      "entities": [
+        "Room",
+        "Room_Type"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Has_Season",
+      "entities": [
+        "Hotel",
+        "Season"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Belongs_Category",
+      "entities": [
+        "Guest",
+        "Guest_Category"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Makes_Reservation",
+      "entities": [
+        "Guest",
+        "Reservation",
+        "Room_Type",
+        "Hotel"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Occupies",
+      "entities": [
+        "Guest",
+        "Room"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Occupant_Name",
+      "entities": [
+        "Room",
+        "Guest"
+      ],
+      "attributes": [
+        "occupant_name"
+      ],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Charges_Service",
+      "entities": [
+        "Guest",
+        "Service",
+        "Bill"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Bill",
+      "entities": [
+        "Guest",
+        "Bill"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

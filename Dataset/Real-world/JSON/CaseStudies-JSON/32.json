@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "CustomerID",
+        "Name",
+        "Address",
+        "Contact",
+        "Username",
+        "Password"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "CustomerID"
+      ]
+    },
+    "Account": {
+      "attributes": [
+        "AccountID",
+        "Type",
+        "Balance"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "AccountID"
+      ]
+    },
+    "Transaction": {
+      "attributes": [
+        "TransactionID",
+        "Type",
+        "Amount",
+        "Timestamp"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "TransactionID"
+      ]
+    },
+    "Beneficiary": {
+      "attributes": [
+        "BeneficiaryID",
+        "Name",
+        "AccountNumber",
+        "BankDetails"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "BeneficiaryID"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Owns_Account",
+      "entities": [
+        "Customer",
+        "Account"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Adds_Beneficiary",
+      "entities": [
+        "Customer",
+        "Beneficiary"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Has_Transaction",
+      "entities": [
+        "Account",
+        "Transaction"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    }
+  ]
+}

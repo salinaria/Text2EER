@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "Customer": {
+      "attributes": [
+        "name",
+        "address",
+        "age"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name",
+        "address"
+      ]
+    },
+    "Car": {
+      "attributes": [
+        "make",
+        "year"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "make",
+        "year"
+      ]
+    },
+    "Accident": {
+      "attributes": [
+        "date",
+        "place"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "date",
+        "place"
+      ]
+    },
+    "Neighborhood": {
+      "attributes": [
+        "name",
+        "insurance_rate"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Owns",
+      "entities": [
+        "Customer",
+        "Car"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Involved_In",
+      "entities": [
+        "Car",
+        "Accident"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Lives_In",
+      "entities": [
+        "Customer",
+        "Neighborhood"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    }
+  ]
+}

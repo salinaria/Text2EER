@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "Airport": {
+      "attributes": [
+        "code",
+        "name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "code"
+      ]
+    },
+    "Flight": {
+      "attributes": [
+        "code",
+        "departure_date",
+        "departure_time",
+        "arrival_date",
+        "arrival_time"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "code",
+        "departure_date"
+      ]
+    },
+    "Pricing_Plan": {
+      "attributes": [
+        "plan_id",
+        "conditions"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "plan_id"
+      ]
+    },
+    "Passenger": {
+      "attributes": [
+        "name",
+        "telephone",
+        "seat_type_preference"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "name",
+        "telephone"
+      ]
+    },
+    "Reservation": {
+      "attributes": [
+        "seat"
+      ],
+      "weak": true,
+      "primary_keys": [
+        "seat"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Departs_From",
+      "entities": [
+        "Flight",
+        "Airport"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Arrives_At",
+      "entities": [
+        "Flight",
+        "Airport"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Has_Plan",
+      "entities": [
+        "Flight",
+        "Pricing_Plan"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "Makes",
+      "entities": [
+        "Passenger",
+        "Reservation"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "For_Flight",
+      "entities": [
+        "Reservation",
+        "Flight"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}

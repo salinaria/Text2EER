@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "User": {
+      "attributes": [
+        "UserID",
+        "Username",
+        "Password",
+        "Email"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "UserID"
+      ]
+    },
+    "Role": {
+      "attributes": [
+        "RoleID",
+        "RoleName"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "RoleID"
+      ]
+    },
+    "Content": {
+      "attributes": [
+        "ContentID",
+        "Title",
+        "Body"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "ContentID"
+      ]
+    },
+    "Category": {
+      "attributes": [
+        "CategoryID",
+        "Name"
+      ],
+      "weak": false,
+      "primary_keys": [
+        "CategoryID"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "name": "Has_Role",
+      "entities": [
+        "User",
+        "Role"
+      ],
+      "attributes": [],
+      "cardinality": [
+        "N",
+        "1"
+      ],
+      "weak": false
+    },
+    {
+      "name": "Creates",
+      "entities": [
+        "User",
+        "Content"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    },
+    {
+      "name": "In_Category",
+      "entities": [
+        "Content",
+        "Category"
+      ],
+      "attributes": [],
+      "cardinality": [],
+      "weak": false
+    }
+  ]
+}
