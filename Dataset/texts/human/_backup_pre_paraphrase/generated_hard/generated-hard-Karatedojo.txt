@@ -1,0 +1,5 @@
+So, the main thing is keeping track of everyone in the dojo and what they’re doing. Let’s start with students: each has a unique ID, name, birthdate, when they joined, and their address split into street, city, state, and zip. We also need to know which belt they’re on—like white, blue, brown—and that’s linked to their record. Instructors have their own ID, name, rank, and how long they’ve been teaching. They’re tied to a specific dojo, so we track which instructor is at which location.  
+
+Classes are another key part—each has a unique ID, day, time, and how many spots are open. But classes happen in dojos, so we link them there. Students attend classes, which means we need to track who shows up on which date. Oh, and we also need to note if they were present or not. That’s the attendance record, which is kind of a separate thing but tied to both the class and the student.  
+
+Techniques are part of belts too—each belt requires certain moves, so we list those with names, descriptions, and stances. Instructors teach classes, so we need to know who’s leading what. And every student has one belt, and every belt is held by one student. Got it?

@@ -1,0 +1,13 @@
+I run a small real estate training and licensing shop, and over the years I've gotten used to keeping mental notes on the people who walk through our doors, the classes we offer, and the house deals that close.
+
+First, there are the folks we call students. Each student gets tracked by their social security number, which we use as the one-of-a-kind tag to tell them apart. We jot down their email, phone, and the day they started with us. There's also a little yes/no note on whether they want us to recruit them for work later. We always write their first and last name in separate blanks, and their address gets split into street, city, state, and zip.
+
+Then we have trainees and agents. Both of these folks are identified not by social security but by their professional license number, which is their unique tag. For trainees we keep email and phone, and same for agents, plus agents have a flag about whether they're cleared to mentor others. Everyone, students included, has a start or hire day and the split name and address bits.
+
+Our classes come in two flavors: licensing classes and training classes. Each class gets a numeric code we assign, and that code is the unique way we refer to it.
+
+When it comes to house sales, we have a dependent little slip for each transaction, tagged with an MLS number that is unique. On that slip we note the date of the sale and how much money changed hands. That slip always hangs off some property or agent we already know.
+
+Now, how people connect to classes: a trainee goes and sits in many training classes, and any one training class seats many trainees. A student signs up for many licensing classes, and each licensing class fills with many students. An agent takes on many trainees as a mentor, but a trainee only ever has one mentor. Also an agent is responsible for guiding many trainees in their development, and again each trainee links back to just one agent for that role.
+
+We make sure every unique tag is filled in and never duplicated, and all the name and address pieces live right there in the person's file.

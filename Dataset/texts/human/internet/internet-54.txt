@@ -1,0 +1,9 @@
+I’ve been thinking about how to keep track of everything at the university—like who works where, what projects they’re part of, and who depends on them. Every person who works here has a set of details stored somewhere. For example, there’s a list of everyone who helps run the place, and each entry includes their gender, where they live, when they were born, and when they started working. These details are all connected to a unique code that’s specific to each person, like a special number that’s never repeated.  
+
+Then there are the groups they belong to, like the math department or the library. Each group has its own number, along with a name and where it’s located. Some people are in charge of these groups, and their roles are tied to the same code that identifies them as employees.  
+
+There’s also a way to note people who rely on employees, like a spouse or child. These entries don’t have their own unique code—they’re always linked to someone else’s. They have a name, gender, and a note about how they’re related to the employee. It’s like a backup list that’s only valid if the main person is already in the system.  
+
+Projects are another part of this. Each one has a code, a name, and a location. Employees might spend time on these projects, and the system tracks how many hours they contribute. There’s also a way to see which projects are managed by which departments, and how employees are connected to them through their work.  
+
+Everything is linked in a way that makes sense. If you look up a department, you can see who works there and what they’re doing. If you check an employee’s record, you can find their details, their team, the projects they’re involved in, and even the people who depend on them. It’s all organized so that no piece of information is lost, and everything connects back to the right person or group.

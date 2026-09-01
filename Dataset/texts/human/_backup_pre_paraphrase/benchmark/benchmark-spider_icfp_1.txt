@@ -1,0 +1,13 @@
+So, we’re building this system to track academic research, right? Like, keeping tabs on where researchers work, what papers they’ve written, and how they’re connected. Let me walk you through what I’m thinking.
+
+First, there’s this list of institutions—places like universities or research centers. Each one has a unique ID, like a number or code, plus their name and which country they’re in. That way, we don’t mix up "MIT" in the US with some other "MIT" somewhere else. The ID is the main thing we use to tell them apart.
+
+Then we’ve got the authors—the people who actually write the papers. Each author has their own ID, their last name, and their first name. Pretty straightforward. We need to know who wrote what, so these IDs help link everything together.
+
+Speaking of papers, we’ve got a list of those too. Every paper has an ID and a title. The ID’s important because titles can repeat or be similar, but the ID is always unique. Makes it easier to track citations and stuff.
+
+Now, here’s where it gets interesting. There’s this thing called authorship that connects authors to papers and institutions. Think of it like a record that says, "This author wrote this paper while at this institution, and here’s the order they’re listed in." So each authorship record has the author’s ID, the institution’s ID, the paper’s ID, and the order they’re listed (like first author, second, etc.). The catch is, the author’s ID is the main identifier here—so each author can only have one authorship record per paper. But an author can have multiple authorship records if they wrote multiple papers, right? Or if they collaborated with different institutions.
+
+Wait, but each authorship is linked to one paper—so a paper can have multiple authorships because it might have multiple authors. And each authorship is also linked to one institution, but an institution can have lots of authorships since they host many researchers. Yeah, that makes sense. So if you look at an institution, you can see all the papers their researchers have published. And if you look at a paper, you can see all the authors who contributed to it, along with which institution they were with when they wrote it.
+
+The main thing is, everything ties back to those unique IDs. We’re not storing names or titles in the authorship record directly—we’re just linking to the IDs from the other lists. Keeps it clean and avoids duplication. Like, if an author’s name changes, we only update it in one place instead of everywhere.

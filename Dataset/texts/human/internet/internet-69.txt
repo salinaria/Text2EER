@@ -1,0 +1,11 @@
+I run a high-end boutique, and keeping everything straight is a real job. Let me walk you through how it actually works, because the way our world is set up matters more than you'd think.
+
+There's the company, and the company has a name. That's just who we are. From that one company, a whole catalog of items comes into being. I decide what we carry, and each item gets a name and a price tag. One company brings many items into the world — that's just how it goes.
+
+Then there are the customers. Each one has a name, an address, and a contact number so we can reach them when something comes up. Customers browse through what we offer and end up ordering from us. It's not a simple one-to-one thing — many different customers order many different items. People have their tastes, and they come back for more.
+
+When a customer is ready to buy, they gather items into a shopping cart. That cart holds many items as they're deciding what they want. Once they're done, the cart becomes a purchase order — one cart leads to exactly one order, and that order gets a number so we can track it. That purchase order contains many items, all the things they actually decided to buy.
+
+Customers also keep credit cards on file. A customer can have many cards, and across all our customers, there are many cards in the system.
+
+When an order is placed, our e-commerce platform processes it. The system handles many orders, and each order goes through the system — it's a many-to-many relationship. Once everything is processed, a shipment goes out. Each customer is tied to exactly one shipment, and that shipment carries their order. But here's the thing — many shipments forward orders to many e-commerce instances. The whole thing connects back on itself, and that's just how a real business runs.

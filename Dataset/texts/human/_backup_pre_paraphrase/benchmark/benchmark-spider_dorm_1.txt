@@ -1,0 +1,13 @@
+Last semester, the school called me at 8 PM asking why three students in the same dorm hadn’t gotten their meal plans activated. Turns out nobody here knew which kids lived where, or which rooms had AC units, or even who their advisors were. So now I’m trying to build something simple—a way to keep track of all this without drowning in spreadsheets.
+
+Basically, I need records for every student: their ID number, first and last name, how old they are, whether they’re male or female, what they’re majoring in, who their advisor is, and the code for the city they’re from. Each student gets one unique ID that we never change. That’s the main thing.
+
+Then there’s the dorms themselves. Every building gets a number and a name—like “Maple Hall” or “Oak Ridge.” I need to know how many students each one can hold, and if it’s for guys only or girls only or mixed. Some places are old and creaky, others are new and fancy. Can’t mix that up.
+
+Oh, and the amenities! Dorm rooms aren’t all the same. One might have a microwave, another a mini-fridge, some have private bathrooms. I need a list of what’s available across all the dorms. Each amenity gets its own ID and name—“microwave,” “gym access,” that kind of thing. Then there’s a way to say which dorm has which amenity. Every dorm can have many amenities, and each amenity can be in many dorms. Like, if the gym is in three buildings, that’s fine.
+
+The biggest part is tracking who actually lives where. Each student picks a dorm and a room number. One student per room, mostly. But if the dorm is full, maybe two people share. This “lives in” thing connects the student records to the dorm records. The system should let me look up a student and see their dorm and room, or look at a dorm and see everyone living there. 
+
+Wait, and when I look at a dorm’s info, I also want to know what amenities it has. So if someone asks, “Does Maple Hall have WiFi?” I shouldn’t have to call three people. The system should show me straight away. Same with finding all students in a certain city code, or all students whose advisor is Professor Smith. 
+
+I think that’s it. Not too fancy, just keeping everything linked so nothing gets lost. The main thing is knowing where each student lives and what each dorm offers. No more midnight panic calls!

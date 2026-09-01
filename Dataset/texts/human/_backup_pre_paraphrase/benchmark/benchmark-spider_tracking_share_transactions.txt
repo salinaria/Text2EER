@@ -1,0 +1,13 @@
+So we've got investors, right? Each one gets an ID — investor_id — and then there's this Investor_details field that basically holds whatever else we need to know about them. Name, contact stuff, maybe tax info? Not totally sure but that's the main bucket.
+
+Lots are... okay, each lot has its own lot_id. And every lot belongs to one investor — that's the investor_id on the lot record linking back. So you can look up which investor owns a given lot. Then there's lot_details for whatever specifics about that parcel. Size, location, zoning, whatever.
+
+Transaction types — we have a reference list for those. transaction_type_code is the short code, like "BUY" or "SELL" or "XFER" or whatever codes we end up using. And transaction_type_description spells it out in words. That's basically a lookup table.
+
+Now transactions themselves... each one gets a transaction_id. It ties to an investor — so investor_id again — and a transaction_type_code from that reference list. Date, amount, share_count... and then other_details for anything else that doesn't fit. Fees, notes, reference numbers, whatever.
+
+Sales and purchases are... hmm. They're separate things but both link back to a transaction. So a sales_transaction_id points to a transaction, and then sales_details captures whatever's specific to the sale side. Same idea with purchases — purchase_transaction_id links to a transaction, purchase_details for the purchase-specific stuff. I think they're both one-to-one with transactions? Or maybe one transaction could have multiple sales records? The main thing is they reference a transaction.
+
+Oh — and transactions can involve multiple lots. That's the Transactions_Lots thing. It's just pairs: transaction_id and lot_id. So one transaction might touch three lots, and each of those lots shows up as a row in that linking... list. Each row points to one transaction and one lot. Simple.
+
+Basically investors own lots. Transactions happen for investors, have a type, can be sales or purchases (with extra details on each side), and each transaction can involve a bunch of lots. That's... that's the core of it I think.

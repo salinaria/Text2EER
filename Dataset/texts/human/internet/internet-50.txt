@@ -1,0 +1,11 @@
+Here’s how I’d tell you this at the coffee shop:
+
+---
+
+You know how the university keeps track of all the important stuff? Well, they need a system to manage everything from the professors teaching classes to the students taking them. Let me break it down for you.
+
+First, there’s the info about the professors. They track things like how long they’ve been teaching, their salary, and which department they work in. For students, it’s their GPA and the department they’re signed up for. And then there are the courses themselves—each one has a rating that reflects how students think about it, whether it’s easy, hard, or somewhere in between.
+
+Now, it’s not just about having this info. It’s also about how all these things connect. Professors can be advisors to students, right? So the system needs to keep track of which professor is guiding which student. Then there’s teaching—professors are assigned to courses, so there’s a record of who’s teaching what. On the other side, students can also help out with courses by becoming teaching assistants. That role needs to be logged too. And finally, there’s the basic fact that students enroll in courses. The system should know which students are signed up for which classes.
+
+When you put all this together, it starts to paint a picture. The university can use this data to figure out how much teaching each professor is doing, how students are doing academically, how advising is spread out, and which courses are popular. It’s all about getting a clear picture so they can make better decisions—whether it’s planning classes, hiring new staff, or figuring out support systems for students and teachers.

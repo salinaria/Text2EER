@@ -1,0 +1,13 @@
+Okay, so we’re building this system to track how disciplinary stuff plays out — like when a student’s in trouble, meetings happen, and outcomes or appeals follow. Here’s how it all ties together.  
+
+Each student has a unique ID, plus their name, major, and email — straightforward. Then there’s the meeting itself: a specific date, time, and location, all tied to one student (so one student can be in multiple meetings, but each meeting only has one student involved).  
+
+At that meeting, they’ll reference one or more violations — like what rule was broken, with a short description and how serious it was. Each meeting is led by just one staff member (say, a dean or advisor), who’s got their own ID, name, and title.  
+
+Also, one or more witnesses can attend any given meeting — we’ll note their name and role (like “classmate” or “ RA”).  
+
+After the meeting, there’s one outcome: what happened as a result — maybe a warning, suspension, etc. — along with when it was issued and a deadline for appealing. That outcome can lead to one appeal, if the student chooses to challenge it. The appeal needs a date filed, a reason, and its current status (pending, upheld, dismissed).  
+
+Finally, every appeal gets reviewed by exactly one staff member — again, just their ID, name, and title.  
+
+So yeah: students show up to meetings, which cover multiple violations, have a staff lead, include witnesses, and end in one outcome — which might then turn into an appeal, reviewed by staff. Simple enough!

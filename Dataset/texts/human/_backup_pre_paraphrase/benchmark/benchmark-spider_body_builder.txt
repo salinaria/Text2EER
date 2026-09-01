@@ -1,0 +1,7 @@
+I think we’re in for a solid overview here. The setup needs two main parts—big ideas for managing people and their performance, plus a clear nod to how data will flow between them. It seems the goal is to keep things simple while making sure each team knows what’s connected. 
+
+The key is linking bodies to the individuals who run them, especially when tracking metrics like snatch or clean jerk. I’m guessing the system will need to reference each person’s ID to match up their stats with their records. 
+
+Notably, it feels like we should keep matters straightforward, even if some details slip in naturally. Just make sure everyone understands how these pieces tie together, because clarity is the name of the game here. 
+
+The main thing is to stay consistent and avoid getting too technical too fast.

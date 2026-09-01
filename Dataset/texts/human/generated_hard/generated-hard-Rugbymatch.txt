@@ -1,0 +1,11 @@
+I've been thinking about how we could track everything that happens in our rugby matches. So, here's what I'm imagining we need to keep tabs on.
+
+First off, each match needs its own unique tag so we can tell them apart. We'll also need to know when the game took place, where it was played, and how many people showed up to watch. Then there are the teams themselves. Each team has its own identifier, a name, and where they're based. The players on these teams are also important. Each player gets a unique ID, and we need both their first and last names. We should also note their playing position and when they were born.
+
+Now, the referees who oversee the matches are a crucial part of the story. They have their own unique identifiers, their names, and how many years they've been refereeing. Every match is watched over by one referee. And matches always involve two teams facing off against each other.
+
+During the matches, a bunch of events happen that we need to record. There are tries, which are scored by players. Each try gets its own ID, and we note when it happened and how many points it was worth. Then there are penalties, which are committed by players. We'll note the time, and why the penalty happened. And finally, there are cards—those disciplinary actions taken against players. Each card gets an ID, we note what type it is, when it was given, and why.
+
+On top of all that, matches can have sponsors. These sponsors have their own identifiers, names, and the type of industry they're in. And it's not a one-to-one thing—a match can have many sponsors, and a sponsor can be linked to many matches.
+
+Oh, and one more thing. Those events like tries, penalties, and cards can't exist on their own—they only happen during a match and involve a player. So we have to make sure we tie each event to the match it happened in and the player involved.

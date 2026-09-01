@@ -1,0 +1,15 @@
+Last spring I tried to pull together a simple report for the county commissioners — just wanted to show which party held what seat in each district going back ten years. Sounds easy, right? It wasn't. I had sticky notes on my wall, three different spreadsheets that didn't talk to each other, and a headache that lasted two days. Never again.
+
+So here's what I need the computer to remember.
+
+Every county gets its own ID number — that's the main thing, the one thing that never changes. Along with that I need the county name, obviously, plus how many people live there and the zip code. Mostly the zip code helps when we're mailing stuff. Not totally sure but I think some counties share zip codes? Anyway, each county has one ID, one name, one population number, one zip.
+
+Parties are a whole other mess. Each party gets its own ID too. Then I need the year, the party name — like Democrat, Republican, whatever — and then all the big offices: Governor, Lieutenant Governor, Comptroller, Attorney General, US Senate. Basically who held what seat that year. One row per party per year, I guess. The ID keeps them straight.
+
+Elections... ugh. Each election gets an ID. Then I need to know which counties are represented — sometimes it's just one, sometimes a few. The district number. The delegate's name. Which party they belong to. When they were first elected. And what committee they sit on. That's a lot. But the election ID is the anchor.
+
+The main thing is linking them up. Each election connects to one county — well, the Counties_Represented field handles that, but basically an election sits inside a county. Or counties. One county can have tons of elections over the years. Makes sense.
+
+Same with parties. An election belongs to one party. That party can have tons of elections. One party, many elections. I think that's right.
+
+I just want to type a county name and see every election, every delegate, every party, going back as far as we have records. Without sticky notes.

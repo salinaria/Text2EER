@@ -1,0 +1,11 @@
+I remember when we started works on this new friend-finding app for students. It was a challenge because we needed to capture who is who and who is friends with whom. The initial step involved creating a skeleton for our data – the kind of thing you might do on paper if you were designing a simple contact list.
+
+We knew we had to include Highschoolers, and each Highschooler needed a unique way to be identified. So, instead of a volume number, we came up with a student ID similar to those unique library card numbers, but for our app. Each Highschooler also needed a name and their grade, basic details that would help make them stand out in the system.
+
+Next came Friends. We realized we needed to keep track of who is friends with whom, but not in a way that duplicated information. If a student listed another as a friend, we would record that in a Friend record. It would link to the student's ID using a friend ID. This way, we avoided having to store a full copy of each friend's details over and over again.
+
+Then there was Likes, a system to show which students had the same interests. This was set up similarly, with each Like containing a student ID and the ID of someone they liked. This system was useful for suggesting potential friends based on shared interests.
+
+We also needed to make sure our data was organized and didn't fall apart. This means that if we deleted a student from the system, we also had to check and delete any associated Friends or Likes records. It was about maintaining a clean, reliable set of information, so users could trust the system to give accurate results when they searched for friends or shared interests.
+
+Overall, managing this data was a balancing act. We had to create a system that was simple enough for everyone to use yet robust enough to handle the complexities of student relationships. It was all about making sure that, whether you were looking for a friend or checking who liked the same things, the system could handle it efficiently and accurately.

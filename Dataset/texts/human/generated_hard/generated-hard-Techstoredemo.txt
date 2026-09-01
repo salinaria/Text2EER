@@ -1,0 +1,13 @@
+Let me tell you how our system works, like explaining a recipe or a daily routine.  
+
+We start with people who buy things. Each has a unique number (like a secret code) to identify them. Their name is made of two parts—first and last—and they have an address. This person can place multiple orders, like how you might order pizza multiple times. Each order has its own unique number, a date it was placed, where it’s shipped, and the total cost.  
+
+Now, each order isn’t just a single item. It’s like a shopping basket with multiple things inside. For example, if I order a coffee and a book, those are separate items in one order. Each item has a quantity (like two coffees) and a price per item. These items are linked to the product they came from, so the system knows which coffee or book we’re talking about.  
+
+Products themselves have details. They have a unique number, a name, a description (like “steaming hot” for coffee), a price, and who made them. These products are grouped into categories, like “drinks” or “books.” A category can have many products, but each product only belongs to one category.  
+
+Some products come from multiple suppliers. Imagine a coffee bean that’s sold by two different companies. The system tracks that. And every product has a warranty, like a guarantee that it’ll work for a certain time. The warranty has its own unique number, start and end dates, and terms.  
+
+If something goes wrong, a customer can claim the warranty. This creates a connection between the customer, the product, and the warranty. It’s like saying, “I bought this coffee, and now I’m asking for a refund because it’s broken.”  
+
+Finally, the system keeps track of all these links to make sure everything works smoothly, like a map connecting different parts of a city.

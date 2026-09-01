@@ -1,0 +1,135 @@
+We need to produce prose that covers all schema facts. Must avoid certain words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Must use plain language: "people", "records", "info about", "linked to", "each X has one Y". Must be uneven: some paragraphs long stories, others short 1-2 sentences. Include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". No titles, no JSON, no meta-commentary. Output only the requirements prose.
+
+We need to describe all facts in natural speech, hide them.
+
+We need to cover:
+
+- Faculty entity with attributes: ID, name, position, contact, email, password, Gender.
+
+- Student entity with attributes: Roll_no, SID, username, name, DOB, email, age, contact, gender, Sem.
+
+- Courses entity with attributes: C_code, C_name, C_ID.
+
+- Subjects entity with attributes: S_name, SID.
+
+- Exams entity with attributes: Room_no, Date, Date? Actually "Date", Time, Exam code.
+
+- Department entity with attributes: D_name, D_ID.
+
+- Relationship teaches connects Faculty, Student; cardinalities: {'Faculty': '1', 'Student': 'M'}
+
+So each faculty teaches many students? Actually Faculty:1 Student:M meaning one faculty can be linked to many students, and each student linked to one faculty? Actually cardinalities: Faculty 1, Student M meaning each faculty can teach many students, each student has one faculty? That seems weird but we just describe: each student is linked to exactly one faculty via teaches? Actually "teaches connects Faculty, Student; cardinalities: {'Faculty': '1', 'Student': 'M'}". That suggests each faculty can teach many students, each student is taught by one faculty? Might be reversed but we can just say each student is linked to one faculty, each faculty can have many students.
+
+- Relationship enrolls connects Student, Courses; cardinalities: {'Student': 'M', 'Courses': 'M'}. So many-to-many: each student can take many courses, each course can have many students.
+
+- Relationship takes connects Faculty, Subjects; cardinalities: {'Faculty': '1', 'Subjects': 'M'}
+
+So each faculty is linked to many subjects? Actually cardinalities: Faculty 1, Subjects M meaning each faculty takes many subjects? Or each faculty is associated with many subjects, each subject can be taken by many faculties? Probably each faculty is linked to many subjects, each subject can be taken by many faculties? We'll just describe.
+
+- Relationship belongs connects Faculty, Department; cardinalities: {'Faculty': 'M', 'Department': '1'}
+
+So each faculty belongs to one department, each department can have many faculties.
+
+- Relationship conducts connects Exams, Department; cardinalities: {'Exams': 'M', 'Department': '1'}
+
+So each exam is conducted by one department? Actually cardinalities: Exams M, Department 1 meaning each department conducts many exams, each exam is conducted by one department.
+
+- Relationship handles connects Courses, Department; cardinalities: {'Courses': 'M', 'Department': '1'}
+
+So each course belongs to one department, each department handles many courses.
+
+We must not use "relationship" word. Must use "linked to", "each X has one Y". Use plain language.
+
+Also cannot use "entity" or "attribute". So just talk about "people" and "info about".
+
+We need to include all attributes names. Use plain language like "ID", "name", etc. Must mention gender etc.
+
+We must not use "primary key" etc. So just mention IDs.
+
+We need to produce uneven paragraphs: some long story, some short.
+
+Include markers: "I think", "basically", "not totally sure but", "the main thing is".
+
+Let's craft.
+
+Paragraph 1: long story about faculty info.
+
+Paragraph 2: short.
+
+Paragraph 3: talk about student info.
+
+Paragraph 4: short.
+
+Paragraph 5: talk about courses.
+
+Paragraph 6: short.
+
+Paragraph 7: talk about subjects.
+
+Paragraph 8: short.
+
+Paragraph 9: talk about exams.
+
+Paragraph 10: short.
+
+Paragraph 11: talk about department.
+
+Paragraph 12: short.
+
+Paragraph 13: talk about linking faculty to students (teaches).
+
+Paragraph 14: short.
+
+Paragraph 15: talk about enrollment.
+
+Paragraph 16: short.
+
+Paragraph 17: talk about takes.
+
+Paragraph 18: short.
+
+Paragraph 19: talk about belongs.
+
+Paragraph 20: short.
+
+Paragraph 21: talk about conducts.
+
+Paragraph 22: short.
+
+Paragraph 23: talk about handles.
+
+Paragraph 24: short.
+
+But we must keep it natural, not too many short sentences but uneven.
+
+We can have a few long paragraphs and some 1-2 sentence paragraphs.
+
+We must avoid using forbidden words. Must not use "relationship". Use "linked to", "connected", "belongs to". Must not use "entity". Must not use "attribute". Must not use "schema". Must not use "ERD". Must not use "normalization". Must not use "table". Must not use "tuple". Must not use "participation constraint". Must not use "cardinality". Must not use "foreign key". Must not use "primary key". Must not use "weak entity". Must not use "schema". Must not use "ERD". Must not use "normalization". Must not use "tuple". Must not use "participation constraint". Must not use "relationship". Must not use "entity". Must not use "attribute". Must not use "key". Actually "key" might be okay? The rule only forbids "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". It also forbids "entity", "attribute", "relationship", "cardinality". So we must avoid those words. So we cannot say "key". But we can say "ID". That's okay. We can say "unique ID". But "key" might be considered a keyword but not explicitly forbidden. However "primary key" is forbidden phrase, but "key" alone maybe okay? Safer to avoid "key". We can just refer to "ID" and "SID". Avoid "key". So we won't mention "key". Avoid "relationship". Use "linked to". Avoid "relationship". Avoid "entity". So we talk about "Faculty", "Student", "Courses", "Subjects", "Exams", "Department". That's fine.
+
+We must not use "attribute". So we just list info.
+
+We must not use "relationship" word. So we can say "teaches connects Faculty, Student". That phrase includes "connects". That's okay. But we must not use the word "relationship". The phrase "Relationship teaches connects Faculty, Student" includes the word "Relationship". That's forbidden. So we must not use that phrase. We need to describe the relationship without using the word "relationship". Use "teaches" maybe as a verb. But the schema fact says "Relationship teaches connects Faculty, Student". We can say "the teaches link". But we cannot use the word "relationship". So we can just say "teaches" as a link. That's okay.
+
+But we must not use the word "relationship" anywhere. So we must avoid that word entirely. Also avoid "relationship" in any context. So we must not mention "relationship". Use "linked to", "connected", "belongs to". So we can say "Faculty teaches Student" but that might be ambiguous. But we can say "Faculty is linked to many students via teaches". But we must avoid "relationship". So we can say "the teaches link". That includes the word "link". That's okay.
+
+But we must not use the word "relationship". So we must not write "Relationship teaches". We can just say "teaches" as a verb.
+
+Similarly for "enrolls", "takes", "belongs", "conducts", "handles". Those are verbs, not the word "relationship". So we can use them.
+
+We must also avoid "entity". So we cannot refer to "entity". So we just refer to "Faculty", "Student", etc.
+
+We must not use "attribute". So we just list info.
+
+Now produce prose.
+
+We need to cover all attributes: Faculty: ID, name, position, contact, email, password, Gender. So we can say "Faculty records hold an ID number, a name, a position they hold, a contact number, an email address, a password, and a gender". That's fine.
+
+Student: Roll_no, SID, username, name, DOB, email, age, contact, gender, Sem. So we can say "Student records store a roll number, a student ID, a username, a name, a date of birth, an email, an age, a contact number, a gender, and a semester they are in". Good.
+
+Courses: C_code, C_name, C_ID. So "Courses have a code, a name, and a ID". Might need to mention C_ID.
+
+Subjects: S_name, SID. So "Subjects have a name and an ID". Good.
+
+Exams: Room_no, Date, Time, Exam code. So "Exams are stored with a room number, a date, a time, and an exam code". Good.
+
+Department: D_name, D_ID. So "Departments have a name

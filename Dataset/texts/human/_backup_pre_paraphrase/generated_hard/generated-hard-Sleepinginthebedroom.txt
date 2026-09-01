@@ -1,0 +1,7 @@
+So, um, the main thing is we need to keep track of people and their bedrooms, right. Each person has like a unique id number, a name, their age, and then an address — street, city, zip, you know. And each person owns exactly one bedroom, just one, and that bedroom is owned by that one person. The bedroom has a room number, a size, and like a yes/no if it's the master one.
+
+Now, that bedroom contains one bed. The bed has its own id, a size, and what material it's made from. Um, a bed has several pillows — each pillow has an id, what filling's inside, how firm it is; they kind of belong to the bed, only exist with it. Same with blankets, covered by several blankets, each with id, material, thickness, also tied to the bed.
+
+Then the bedroom can have a few nightstands, each with an id, number of drawers, material — fine.
+
+When it comes to sleep, we have a sleep record with an id and start and end times. A person sleeps in one bed for that sleep, so one person, one sleep, one bed together. And that sleep can have several dreams — each dream has an id, a description, and if it was lucid — those only come from the sleep. I think that's basically it.

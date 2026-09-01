@@ -1,0 +1,14 @@
+Hey Alex,
+
+Hope you’re doing well. I’ve been going through the latest version of our finance module and wanted to run a few things by you. Basically, we’re keeping a simple “accounts” list where each person has a unique customer ID and a name. That ID is the one thing that identifies them in the system – it’s how we keep everything together. Then we have two separate lists for their bank products. One list is for savings with the same customer ID and a balance field. The other list is for checking – again the same ID and a balance.
+
+The idea is that each savings entryPROJECT is tied back to one account only, but an account can own many savings entries. Same with checking: there can be multiple checking entries for a single account, but each checking is linked to just one account. The main thing is we’re not duplicating the name or ID in those lists; we’re just referencing the original account row.
+
+I’m not totally sure how you’re handling the foreign‐key look‑ups you setMonth to the accounts, but that’s what we need so you can pull in the customer name whenever you need to display a balance. If anything feels off, let me know – maybe we need a tighter validation rule to keep the IDs in sync.
+
+Oh, and a quick tangent: I was thinking about the new “budget alerts” feature we talked about last quarter. We need to add an extra flag for high‑balance accounts so the system can warn the users before they hit maintenance fees. I’ll email that separately once I get a chance to detail the thresholds.
+
+Let me know what you think about the account link logic. If we can hash out the details this week, we’ll be ready for the next sprint.
+
+Catch you later,  
+Jordan

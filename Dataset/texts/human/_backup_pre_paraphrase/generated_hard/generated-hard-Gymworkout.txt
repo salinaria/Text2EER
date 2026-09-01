@@ -1,0 +1,5 @@
+Hey [Name], just wanted to quickly run through the database structure for the fitness app. Members have unique IDs, names (split into first and last), and join dates. Each member can follow multiple workout routines, but each routine is tied to one member. Routines have names, descriptions, and include several exercises. Exercises have names, muscle groups, and descriptions, and they’re linked to specific equipment.  
+
+Trainers have IDs, names, and specialties, and they work with multiple members. Workout sessions (which can’t exist without a routine) track dates and durations, and each session includes exercises and sets. Sets record reps and weight but depend on the session they’re part of.  
+
+The main thing is everything’s connected—members to routines, exercises to equipment, sessions to routines. Let me know if any part feels unclear! Cheers, [Your Name]

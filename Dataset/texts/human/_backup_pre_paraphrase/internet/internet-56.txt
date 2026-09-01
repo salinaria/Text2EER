@@ -1,0 +1,20 @@
+I مستقل to a small clinic in my town, I’ve seen enough patients to know that you can’t just put a single “patient” into the computer and hope everything works. When a family needs the back‑up after a mis‑ thrilling injury at the gym, it turns out that all the paperwork has to be in one place. My boss said, “If you get the records right, the paperwork will be a breeze.” That’s why I’m putting this down.  
+
+We keep a bunch of records for each person who looks at us. For every patient, I’m storing an MR No, a name, gender, age and a little note or two about any quirks or allergies. Each of those pieces of info is separate, but all tied back to that MR No. 
+When a new patient walks in, I create a registration record: date of visit, the poly they’re going to, what insurance or assurance they have, and their age. I link that to the patient’s MR No so the whole visit’s history is glued to the right person.
+
+Drs. get their own set of info. Each doctor has an Employee ID, a names field, gender, age and the specialty they’ve trained in. I store that separately. Then when a doctor examines a patient, I note that link: the patient and the doctor are “checked” together. I call that the check for the day.  
+
+Doctor’s notes go in a separate medical record: MR No, date, a reference code for the test or procedure, a short diagnosis and the drugs they prescribe. Those are all tied back to the patient by MR No. In practice, when a patient gets a new registration, I also create a new spot for the medical record so the record can be filled in later.  
+
+There’s an administration side that tracks letters. Each letter gets a Letter No, an endorsement flag and who put it in. The admin records are linked to the medical records as a recap; that way it’s clear who wrote what in the notes.  
+
+I also had an odd idea to track the health office. The health office files receive a report, so for every letter in the admin list, I can “report” it to the health office. That gives us a clear line: the admin sends a report to the health office.  
+
+We have a reception counter that records when people show up and where they are being taken. The reception record keeps a bit of metadata about who’s come in以后.  
+
+All these bits are simple to think about: patient info, doctor info, each thing linked together by the MR No or other reference. I think that’s enough to keep the clinic running.-window.  
+
+The main thing is that everything pulls together when I look for an MR No. The patient, the doctor, the registration, the medical record, the admin letter, and the health office report all line up asจับ.  
+
+I’m not totally sure but this should cover what we need. If anything is missing, we’ll just add another link wherever we need it. The point is that every piece of data ties back to the right patient or doctor, so nothing falls through the cracks.

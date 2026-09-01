@@ -1,0 +1,7 @@
+Hey, got a sec to peek at our marathon tracking idea? I'm not a database person so I'll just describe what we need in plain words.
+
+We've got runners, each with a unique runnerid, plus their name, birth date, gender, city and country. Each runner signs up through a registration record that has its own regid, a registration date and a fee. A runner can have many of those, but each registration belongs to just one runner. Every registration is for exactly one marathon, and that marathon has a marathonid, name, date and location. Marathons can be backed by several sponsors and a sponsor can back several marathons; sponsors have a sponsorid, name and contact person.
+
+Now races are a bit tied to a marathon, they don't stand alone. Each race has a raceid, distance, start time, end time and placement. A marathon includes many races, and each race is part of one marathon. A runner can take part in many races, and each race is linked to one runner. Runners also raise money for a charity at a marathon, each effort tied to one charity (charityid, name, description) and one marathon, with many runners doing that. Every runner follows one training plan, which has a plan_id, description and duration in weeks, and each plan is for one runner.
+
+That covers the lot. Cheers, Alex

@@ -1,0 +1,13 @@
+I still remember the first time we tried to schedule finals without a proper system—half the students showed up in the wrong classroom, and one of our graders accidentally graded papers from last semester. That’s when we sat down and figured out how to keep track of everything without losing our minds.
+
+Each exam has a subject—like Organic Chemistry or Modern History—and the class it belongs to, say “Year 3, Section B.” That part matters because you can’t just throw a biology test at a physics group and expect things to go smoothly. We needed to make sure every test was tied to the right group of kids, so no one got confused on the day of the exam.
+
+The students? Each one’s got a roll number—like their personal ID in the system—and their full name. You can’t just say “Sarah from the front row.” There are three Sarahs. Only the roll number tells you which one actually took the test.
+
+Our staff members? They all have names and a unique number—no one shares it. That way, when Professor Lin grades the calculus exam, we know it’s her work, not someone else’s. And she doesn’t just grade randomly—she’s linked to the students she teaches. If she’s teaching Year 3 Bio, then those kids show up under her list, and only hers. No mix-ups.
+
+Then there’s the admin side—people who can make changes to the exams. They log in with a username and password, and whenever they update a test date or switch classrooms, it’s tracked. That change doesn’t just vanish; it’s tied to who made it, so if something goes wrong, we can trace it back.
+
+And here’s the thing—we don’t just throw exams at students and call it done. Each test has to show up on the right student’s list, and each staff member is connected to the students they’re responsible for. So if Mr. Patel is teaching the morning section, his students only see his exam. No one else’s.
+
+It all hangs together like a web of little connections—every name, number, subject, and change has its place. We don’t just store data. We keep the whole school day running smoothly, one exam at a time.

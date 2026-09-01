@@ -1,0 +1,7 @@
+Hang on—we need to track who’s applying for what jobs. Say Jane walks in and hands me her resume. I jot down her name, email, phone, and that messy apartment address on 5th Street. Done. Every candidate like Jane gets an ID so we don’t mix people up.
+
+Next, when a job opens, I need to see what skills the role actually needs. A programmer gig might require Python and React. So I’ll keep a list: skill name, quick description, and boom, I can tag the job. If Joe the developer applies, I can click “Python” and “React” and see he’s got both. No guessing.
+
+Then there’s the paperwork—applications. Each one ties a person to a job, the date they applied, and whether it’s pending or rejected. Once an applicant looks promising, we schedule interviews. Every interview has a date, start and end time, the room number, and notes on how they did. Oh, and each interview throws in a bunch of questions—like “Explain REST APIs”—and we score their answers on the spot.
+
+Bunch of moving parts, but really it’s just people, jobs, skills, and interviews all lined up so I know who’s qualified, who’s coming in, and who’s a fit. Keeps my desk from exploding with sticky notes.

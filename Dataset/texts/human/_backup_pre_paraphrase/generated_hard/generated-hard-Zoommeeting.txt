@@ -1,0 +1,20 @@
+Hey,
+
+Following up on the meeting platform project. Here's what we need the data side to look like.
+
+Every person in the system is a User, with a userid that's unique, plus their name and email. Each User hosts exactly one Meeting, and that Meeting is also unique with its own meetingid, a starttime, endtime, and a topic. So basically every meeting has one host and one meetingid.
+
+People show up to meetings as Participants. Each Participant has their own participantid, a jointime, a leavetime, and a role. The main thing is that a Participant record only exists when someone actually joins a meeting — they don't float around on their own. Each meeting can have many Participants, but each Participant shows up in just one Meeting. Also, every User is also a Participant, so the same person is both.
+
+When Participants chat during a meeting, each Chat has a chatid, a timestamp, and the message. The Chat only exists as part of a Participant's activity, and each Participant sends many Chats.
+
+Meetings also get recorded. Each Recording has a recordingid, starttime, endtime, and filelocation, and each Meeting has exactly one Recording.
+
+Meetings can contain BreakoutRooms, with a roomid, name, and creationtime. One Meeting can have many BreakoutRooms.
+
+And Meetings can include Polls, with a pollid, a question, and a response_type. Each Meeting can have many Polls.
+
+Let me know if anything's unclear.
+
+Thanks,
+Alex

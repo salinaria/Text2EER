@@ -1,0 +1,13 @@
+When someone wants to get into real estate, they first become a Student. Each Student has a social security number that we use as their unique ID—think of it like their official badge in our system. They also give us their email, phone number, and home address broken down into street, city, state, and zip code. We note when they started classes and whether they’re open to being recruited by agents. Their full name is split into first and last name fields because that’s just how we roll.  
+
+Once they finish their training, they graduate to become a Trainee. Trainees get a professional license number as their main ID—the same kind of license number Agents use. They keep the same contact details and address format as Students, but they don’t have a start date or a recruitment flag. Their composite name (first and last) is still important for official records.  
+
+Agents are basically the pros who’ve been in the game longer. They also have a license number as their ID, along with the same contact info and address setup as Trainees and Students. But Agents have an extra boolean field called *allowedToMentor*—if it’s checked, they can guide Trainees through their career. I think this helps us track who’s ready for that responsibility.  
+
+Now, the courses. There’s *LicensingCourse*, which everyone has to take to get their initial license. It’s tracked by a simple course number. Then there’s *TrainingCourse* for ongoing education after they’re licensed. Both use course numbers as their unique IDs, but they’re separate because the content and timing are different.  
+
+Sales are a bit different. Each sale has an MLS number (like a property listing ID), the date it happened, and the sale value. These are weak entities, meaning they can’t exist on their own—we always tie them to someone (probably an Agent or Trainee in a transaction). The main thing is, we need to track every sale with its own record, linked to the right people.  
+
+The connections between people and courses matter a lot. Students *pass* LicensingCourses—imagine a Student taking the course, then passing it. Each Student can pass multiple courses over time, and each course can be passed by many Students. Trainees do something similar with TrainingCourses: they take and pass them, with the same one-to-many setup.  
+
+Agents have two big roles here. First, they *mentor* Trainees—one

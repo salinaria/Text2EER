@@ -1,0 +1,17 @@
+Hey there!
+
+Quick one — we need a database for tracking personal reading setups. Here's what I'm picturing:
+
+We've got people (each with a unique personid, their name, and bedtime). Some people are readers specifically, so we track those separately with a readerid, whether they need glasses, and their full address broken into street, city, and zip code.
+
+Then there are the books — each has a bookid, title, author, and publication year. People read books, and one person can read many books.
+
+For the physical setup, each person has one bed (with bedid, size, and material), and they sleep in exactly one bed. That bed can have multiple pillows — each pillow has its own material and firmness level. We also track lighting (type and brightness), and each person uses one lighting setup.
+
+On the snacking side, people can drink various beverages (tracked by type and temperature) and eat multiple snacks (with name and calorie count). We also want to note which snacks pair well with which books.
+
+The main thing is making sure all the connections are clear — who reads what, who sleeps where, what goes with what. Let me know if you need any clarification on the relationships.
+
+Thanks!
+
+Alex

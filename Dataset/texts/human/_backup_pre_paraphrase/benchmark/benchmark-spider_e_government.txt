@@ -1,0 +1,5 @@
+I’m just trying to walk through what we need to store, and I think the simplest way is to think of a few different kinds of records we’ll keep. Basically, we’ll have address records, each one with a unique identifier called address_id that’s used everywhere else to point back to that address. Those records hold the line 1 number and building, the town or city, the zip or postcode, the state/province/county, and the country.  
+
+Then there are service records, each tagged with a service_id that’s the unique ID for that record, and they capture the service type code, the service name, and the service description.  
+
+Next up, we have form records. Each form has its own form_id as the unique identifier, plus fields for the form type code, form number, form name, and form description. There’s also a service_id on each form that links it to a specific service. I think the important bit is that many forms can be linked to a single service, but that service can only be pointed to by several

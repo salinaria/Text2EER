@@ -1,0 +1,15 @@
+Okay, so like, we need to figure out what data we actually need for this whole thing. I mean, I’m not totally sure where to start, but I think we need to track people. Like, their last names and how old they are. Yeah, that makes sense. But then, for students, it’s a bit more. They’re people too, right? So they’d have the same info, but maybe also where they live? Like, their city and state? I think that’s right. But wait, what about their birthplace? Should that be a separate thing? Maybe. I guess we’d need to know where they were born too. 
+
+Now, students take courses, obviously. So each student is enrolled in some courses. But how do we track that? Maybe we just link them, like each student has a list of courses they’re in. And courses have names, like "Intro to Math" or something, and a description, and how many credits they’re worth. That seems straightforward. But then, courses also meet at specific times, right? Like a day of the week and an hour. So we need to know when and where they happen. The room number and building, I guess. Like, "Room 205 in the Science Building." 
+
+Professors are another thing. They’re people too, so last name and age. But they also have other details, like if they’re tenured or not, and their title, like "Professor of Physics" or whatever. And some professors teach courses. So we need to link them to the courses they teach. But then, for grad students, they have a professor they’re advised by. That’s a specific connection. So each grad student is linked to one professor for guidance. 
+
+Wait, but what about people who aren’t students or professors? Like, maybe staff or something? The schema doesn’t mention that, so maybe we don’t need to. But I’m not sure. Maybe we should assume everyone is either a student, professor, or just a regular person. 
+
+Also, students live in cities. So each student is connected to a city they reside in. And where they were born is another city. So we need to track two cities for a person? That might be redundant, but maybe it’s necessary. 
+
+I think the main thing is that all these connections exist. Like, students are linked to courses, professors, cities, and their birthplaces. Professors teach courses and are linked to grad students. Courses have times and rooms. But I’m not 100% sure if I got all the details right. Maybe I missed something? Like, the time aspect—days and hours. That’s important for scheduling. And rooms with numbers and buildings. 
+
+Another thing is that a person can be a professor, but not all people are. So we need to note that some people have the role of professor. And grad students are a type of student, but they have that advice relationship. 
+
+I think that’s all, but I might have to go over it again. It’s a lot to juggle, but I don’t want to make it sound too perfect. The developer might ask questions, and we’ll figure it out as we go. Just need to make sure all the info is there without getting too technical.

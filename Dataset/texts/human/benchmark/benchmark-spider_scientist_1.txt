@@ -1,0 +1,11 @@
+So, picture this: we’ve got a bunch of scientists walking around the lab, each with their own Social Security Number—kind of like a personal ID tag—that’s how we tell them apart. You’ll also see their names on the badge, but the SSN’s the one we really rely on when things get official. They’re not just wandering aimlessly though—they’re always tied to something: a project. Not all at once, though—each scientist can only be working on one project at a time, like picking a single puzzle to focus on, even if they’ve worked on others in the past.
+
+Now, projects themselves have their own IDs—these aren’t just random letters or numbers; they’re unique codes, like project fingerprints. Each one’s got a name everyone can say out loud (“Project Starlight,” say), and somewhere in the system, there’s a number tracking how many hours total are expected to get done under it.
+
+Here’s where it gets a little tangled: when a scientist starts helping out on a project, we don’t just scribble their name on a clipboard. There’s this whole little “assignment” layer we log—like a bridge between them. That bridge has two pieces of info: the scientist’s SSN, and the project’s code. And because we only want one active assignment per scientist at a time, the SSN becomes the main handle for that whole bridge record. So if you look up a scientist, you’ll see exactly which project they’re tied to right now.
+
+But here’s the cool part: a project can have more than one of those bridges attached to it. Think of it like a group mural—everyone contributing, but each person’s contribution is logged separately. That’s why each bridge points to one project (no split loyalties), but a project can hold many bridges.
+
+Likewise, each bridge points back to one scientist, but over time, that same scientist might end up on several different bridges—maybe they helped out on Project Starlight last year, and now they’re on Project Horizon. So while they’re only doing one thing now, their history shows they’ve worn multiple hats.
+
+It’s all about keeping track of who’s doing what, when, and how much time it’s supposed to take—without letting anyone get lost in the shuffle.

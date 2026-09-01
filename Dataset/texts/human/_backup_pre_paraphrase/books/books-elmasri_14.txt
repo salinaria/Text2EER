@@ -1,0 +1,21 @@
+Hey, hope you're doing well. I was thinking about that new system we need to build and I wanted to jot down some of the details before I forget. It's basically just about keeping track of everyone on campus and the various things they do.
+
+The main thing is we need a central way to keep info about people. We'll use their SSN to keep everyone unique, and for each person, we'll need their birth date and sex. For their names, I need the first, middle initial, and last name, and then their full address too—you know, the street number, street name, apartment number, city, state, and zip. 
+
+Now, not everyone is the same. Some people are faculty and some are students. The faculty folks need info about their rank, their office, a phone number, and what they're making. The students just need to show their class level. Then there are the grad students, who are a bit more complex since we need to track the specific college, the degree they're going for, and the year they finish. 
+
+Actually, speaking of grad students, my nephew just started his master's and is already stressed out about his thesis. It's a lot!
+
+Anyway, some of our faculty also act as instructor-researchers, which is a different category. These researchers are the ones teaching specific sections of courses or working on grants. So, for a section, we need the section number, the year, and the quarter. But then there's also a "current section" which is just a specific type of section we use for the stuff students are actually in right now.
+
+We also have departments and colleges to manage. A department has a name, a phone number, and an office, and the name is how we'll find it. Each college has its own name, a dean, and an office. Also, a college is what departments belong to, so each department is linked to just one college. Each course belongs to a department, too. We'll need to track the course ID, the name, and a description. 
+
+Now, for the connections, it gets a little messy. Each student is majoring or minoring in a department, and they can only have one major or minor per department. Each faculty member can belong to several departments, but for the leadership side, we need one faculty member to chair one department. 
+
+For the teaching side, we have students registered for current sections, and then we also need to keep a transcript which links students to every section they've ever taken. For the faculty/researcher side, one instructor is responsible for many sections, and then there's the grant side. A grant has a number, a title, an agency, and a start date. One faculty member might be the main person on a grant, but a grant can actually have many researchers working on it, and those researchers can also be on many different grants. We also have these research committees where a bunch of faculty and grad students work together. And finally, some faculty members act as advisors for a group of grad students.
+
+I know that's a lot of info to throw at you at once! Let me know if it makes sense or if you want to grab coffee and chat about it.
+
+Best,
+
+Manager

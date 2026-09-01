@@ -1,0 +1,16 @@
+Hey there,
+
+Hope you're doing well! So I've been thinking about this airport database project we talked about, and I wanted to run some ideas by you for how we're storing all this info. Basically, we need to keep track of airports and the companies that operate out of them, plus all the flight details that connect everything together.
+
+For the airports, each one needs its own unique identifier - we can't have duplicates running around. Then we store the city and country where it's located, plus those airport codes (IATA and ICAO - you know the ones I mean). And of course we need the official name of each airport. The id is what we'll use to tell them all apart.
+
+On the company side, each operating company also gets a unique id, and we capture their name and what type of company they are. We should probably also grab info about what they mainly do, where they're incorporated, and their group equity shareholding details. Again, that id is the key piece that keeps everything straight.
+
+Now for the flights - this is where it gets interesting. Each flight needs its own id, plus the flight number (you know, like UA123 or whatever), the date it's scheduled, who the pilot is, and we should track things like velocity and altitude too. Here's the thing - each flight is linked to one specific airport and one specific company. Like, a flight belongs to one airline but that airline might have dozens of flights going to different airports. Actually, speaking of flying, did I tell you my cousin just got his pilot license? Kid's only 19, makes me feel like I haven't done much with my life!
+
+So to recap the main connections: we've got multiple flights pointing back to one company, and multiple flights going to one airport. Each flight record connects to both pieces of info. Not totally sure about the exact technical setup you'll need for that, but the main thing is making sure we can easily look up all flights for a given company or all flights going to/from a particular airport.
+
+Let me know if this makes sense or if you need me to explain anything else. I'm probably forgetting something obvious but that's why I'm emailing you!
+
+Cheers,
+[Your name]

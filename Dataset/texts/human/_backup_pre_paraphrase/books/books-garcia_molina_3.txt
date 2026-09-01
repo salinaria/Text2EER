@@ -1,0 +1,14 @@
+Hey Alex,
+
+I’ve been noodling over how we want to organize the film data for the new catalog, and honestly it’s a bit of a mash‑up in my head. The main thing is we have a big bucket for movies where each entry is identified by its title and the year it came out – that combo should be unique, you know, so we don’t get two “Star Wars” from 1977 floating around. For each movie we’ll also keep the running time and a label that says whether it’s a live‑action picture, an animated piece, a mystery, whatever.
+
+Now, within that big bucket there are a couple of specialized groups. One of them is basically the cartoons corner – all the animated shorts, series episodes, the works. Those are just a subset of the movies, but they have a special link called “Voices” that ties a cartoon to the voice actors involved. Think of it as a little connector that says “this cartoon is voiced by these folks”. It’s not a huge deal, just something to pull up who’s talking in which cartoon.
+
+The other subset is the murder‑mysteries. These are also movies, but they have that extra piece of info we need – the weapon used in the story. So whenever we log a mystery, we tack on a field for the weapon (could be a knife, a poison, a candlestick, you get the idea). It’s the only extra bit that sets them apart from the regular movies.
+
+I’m not totally sure how deep we want to go with the voice‑actor links – maybe just a list of names, maybe a separate record for each actor that we can point to from the cartoon. I think that should cover the basics: a master list of titles, years, lengths, and type; a cartoon subset with a voices connector; and a mystery subset with a weapon field. If anything feels off, just shout.
+
+Side note: I was trying out that new coffee place down the block yesterday, and they actually have a secret menu item called “the midnight blend”. If you ever need a caffeine boost while digging through film data, give it a try.
+
+Catch you later,
+Sam

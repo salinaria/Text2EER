@@ -1,0 +1,117 @@
+We need to produce a casual email to an IT contractor, from a department manager (non-database). Must cover all schema facts but in layperson language, hidden inside natural speech, not as list. Must avoid certain forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Must use plain language: people, records, info about, linked to, each X has one Y, etc. Must not use bullet lists unless natural. Must have uneven paragraph lengths: some long stories, some 1-2 short sentences. Must include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Must sign off informally.
+
+We need to cover facts:
+
+- Customer: CustomerID, Name, Address
+- Order: OrderID, Date, amount()
+- Invoice: invoiceNo, deliveryDate
+- Item: itemCode, name, reOrderLevel, unit, unitPrice, qtyOnHand
+- Category: Name, categoryCode
+
+Relationships:
+- Place connects Customer, Order: Customer one, Order many (i.e., each Customer can have many Orders, each Order belongs to one Customer). Use "Place" but it's weird: maybe "place an order"? They want a relationship called Place connecting Customer and Order; cardinalities: Customer: one, Order: many. Means each Customer places many Orders, each Order placed by one Customer.
+- Has connects Order, Invoice: one-to-one (each Order has one Invoice, each Invoice belongs to one Order).
+- Has connects Order, Item: many-to-many (Orders have many Items, Items appear in many Orders).
+- Has connects Item, Category: many-to-one (many Items belong to one Category, each Category can have many Items).
+
+We need to describe these in plain language. Avoid using the words "relationship" etc. Use "linked to", "each X has one Y", "each X can have many Y". Also avoid "entity", "attribute". Use "info about", "record for". Also avoid "cardinality". Use "each" etc.
+
+Make sure not to use forbidden words exactly. Let's list forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also we must avoid using them even as part of other words? Likely exact match; we should avoid them as separate words. So we must not write "entity". Also avoid "attributes". Avoid "relationship". Avoid "cardinality". Avoid "primary key". Avoid "foreign key". Avoid "weak entity". Avoid "schema". Avoid "ERD". Avoid "normalization". Avoid "table". Avoid "tuple". Avoid "participation constraint".
+
+We need to be careful not to accidentally include them. For safety, avoid those words entirely.
+
+We need to produce a casual email. Start with greeting maybe "Hey [Name],". Then body. Sign off informally like "Thanks!", "Cheers", "Best". Use plain language.
+
+Include one small tangent (like about coffee, weekend plans). Use natural human markers: I think, basically, not totally sure but, the main thing is.
+
+Structure uneven: some paragraphs long, some short 1-2 sentences.
+
+We need to cover all schema facts. We'll embed them in sentences.
+
+Let's draft:
+
+Paragraph 1: Greeting and small talk.
+
+Paragraph 2: Long story about customers and orders: talk about how we keep info about each customer (their ID, name, address) and each order they place (order ID, date, total amount). Mention that each customer can place many orders, each order belongs to one customer.
+
+Paragraph 3: Short sentence about invoices: each order gets an invoice with its number and delivery date, and they match one-to-one.
+
+Paragraph 4: Longer tangent: talk about items and categories: we track each item (code, name, reorder level, unit, price, quantity on hand) and each category (name, code). Items can belong to one category, but a category can have many items. Also orders can include many items and items can appear in many orders.
+
+Paragraph 5: Short sentence: not totally sure but we also need to make sure the system can handle looking up which items are low on stock etc.
+
+Paragraph 6: Closing: ask for thoughts, sign off.
+
+Make sure not to use forbidden words. Let's check each paragraph for forbidden words.
+
+We must avoid the word "entity". Not using.
+
+"Avoid attribute": not using.
+
+"Avoid relationship": not using.
+
+We must avoid "cardinality". Not using.
+
+"Avoid primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". None.
+
+We need to avoid "each X has one Y" is allowed phrase? It's not a forbidden word. It's okay.
+
+We need to use plain language like "people", "records", "info about", "linked to". We'll use those.
+
+Let's write.
+
+Paragraph 1: "Hey Alex, Hope you're doing well. I was thinking about the new tracking system we discussed last week and wanted to jot down a few thoughts before we meet."
+
+Paragraph 2: Long story: talk about customers and orders.
+
+Make sure we mention CustomerID, Name, Address; OrderID, Date, amount; each customer can have many orders; each order linked to one customer.
+
+Paragraph 3: Short: "Each order gets its own invoice that carries an invoice number and the expected delivery date, and the invoice is tied to that order only."
+
+Paragraph 4: Long tangent: talk about items and categories and orders-items many-to-many.
+
+We'll mention itemCode, name, reOrderLevel, unit, unitPrice, qtyOnHand; category Name, categoryCode; each item belongs to one category, a category can have many items; orders can have many items and items can be in many orders.
+
+Paragraph 5: Short: "Not totally sure but we might also want a quick way to see which items are falling below their reorder level."
+
+Paragraph 6: Closing: "Let me know if anything sounds off or if you need more details. Thanks! - Jamie"
+
+Check for any forbidden words: "Thanks!" okay. "Let me know" okay. "Details" okay.
+
+Make sure not to accidentally include "relationship". We didn't. Check each sentence.
+
+Paragraph 1: "Hey Alex, Hope you're doing well. I was thinking about the new tracking system we discussed last week and wanted to jot down a few thoughts before we meet."
+
+Words: "thinking", "tracking", "system", "discussed", "last", "week", "wanted", "jot", "down", "few", "thoughts", "before", "meet". No forbidden.
+
+Paragraph 2: Let's craft:
+
+"Basically, we keep a record for each customer that holds their customer ID, name, and address. When a customer places an order we store the order ID, the date it was made, and the total amount. One customer can have many orders, but each order is linked to just one customer."
+
+Check words: "Basically" okay. "record" okay. "customer ID" okay. "name" okay. "address". "When a customer places an order we store the order ID, the date it was made, and the total amount." "One customer can have many orders, but each order is linked to just one customer." No forbidden words.
+
+Paragraph 3: short: maybe 1-2 sentences.
+
+"Each order gets its own invoice that carries an invoice number and the expected delivery date, and the invoice is tied to that order only."
+
+Check: "Each order gets its own invoice that carries an invoice number and the expected delivery date, and the invoice is tied to that order only." No forbidden.
+
+Paragraph 4: long tangent with some extra chatter.
+
+Let's write:
+
+"I think it would be useful to also track the items we sell. For every item we keep its item code, name, reorder level, unit, unit price, and how many we have on hand. Items belong to categories, so we also store a category name and a category code. Each item is assigned to one category, but a category can have lots of items. On the order side, an order can contain many different items and the same item can show up in many different orders, so we need a way to link them together."
+
+Check for forbidden words: "I think" ok. "useful". "track". "items". "we sell". "For every item we keep its item code, name, reorder level, unit, unit price, and how many we have on hand." No forbidden. "Items belong to categories, so we also store a category name and a category code." "Each item is assigned to one category, but a category can have lots of items." "On the order side, an order can contain many different items and the same item can show up in many different orders, so we need a way to link them together." No forbidden.
+
+Paragraph 5: short.
+
+"Not totally sure but we might also want a quick way to see which items are falling below their reorder level so we can restock in time."
+
+Check: "Not totally sure but we might also want a quick way to see which items are falling below their reorder level so we can restock in time." No forbidden.
+
+Paragraph 6: closing.
+
+"Let me know if anything sounds off or if you need more details. Thanks! - Jamie"
+
+Check: "Let me know if anything sounds off or if you need more details. Thanks! - Jamie" No forbidden.

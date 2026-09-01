@@ -1,0 +1,11 @@
+I’ve been helping organize a fencing competition and need to keep track of everything that happens during the event. There are a bunch of moving parts—different people, equipment, matches, and rules. I thought about how to sort all this out so it’s easy to find information later. 
+
+First, there are the fencers. Each one has a unique code, a name, and a score that shows how good they are. Some fencers switch between different kinds of swords, like foil or épée, and each sword has a specific hand it’s meant for. Then there are the matches, called bouts. Each bout has a number to show its place in the competition and a limit on how many times someone can touch their opponent before the match ends. Inside each bout, there are moments called touches—some count as valid, others don’t. These touches are tied to the specific bout they happened in, so they can’t exist on their own. 
+
+The competition happens at a venue, which has an address and enough lanes for people to practice. The event itself has a name, location, and dates. It also needs referees to make sure everything runs smoothly. Each referee has a level of training and a full name, which is split into first and last parts. 
+
+Teams are groups of fencers who compete together. Each team has a name, a category like "senior men’s," and a list of who’s on it. The tournament might feature multiple teams and fencers, and each fencer could be in more than one event. 
+
+There are also connections between things. A fencer might use different swords, but each sword is only used by one type of person. A match involves one fencer, but a fencer can be in many matches. A single match can have several touches, but each touch is only for one match. The tournament has one venue, but a venue can host multiple events. Referees are assigned to matches, and each match needs one referee. Teams have members, and fencers can be part of multiple teams. 
+
+It’s all a bit complicated, but if I lay it out clearly, it should help everyone stay organized. The key is making sure every detail is linked properly so nothing gets lost.

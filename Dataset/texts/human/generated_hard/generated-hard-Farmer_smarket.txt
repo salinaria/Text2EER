@@ -1,0 +1,11 @@
+When I run the farmer's market, I keep track of everyone in my head, but it's easier to write it down. Each farmer gets a little badge with a unique number, their name, and where they live. That number is the only thing I need to know which farmer is which.
+
+Now, the vendors who set up stalls here aren't just anyone. A vendor only exists if a farmer hires them, so their identity is tied to the farmer. I give each vendor their own stall number and note what kinds of payments they take—cash, card, or whatever. Then there are the craft vendors, who are a special kind of vendor. They have their own unique number and tell me what kind of crafts they make, like pottery or jewelry.
+
+The produce is tracked by its own unique number, the name of the item, what type it is—like fruit or vegetable—and the price. Each farmer grows many different produce items, and each vendor sells many items too.
+
+Customers are people with a unique number, their name, and email. Their address is a full thing: street, city, state, and zip code. When a customer buys something, I write down a purchase with a unique number, the date, and the total amount. Each purchase must have a transaction attached—it can't exist without one. That transaction has its own unique number, how they paid, and the amount. Just like vendors, transactions are weak entities; they depend on the purchase.
+
+A purchase is made up of multiple produce items, but all from one vendor. So one vendor sells many items across many purchases, but each purchase pulls items from a single vendor. Customers can make many purchases over time.
+
+Vendors are hired by farmers, and one farmer can hire many vendors. Craft vendors handle many transactions, and each transaction is tied to one craft vendor. It's all connected, and I keep it straight by remembering who grows what, who sells what, and who pays for what.

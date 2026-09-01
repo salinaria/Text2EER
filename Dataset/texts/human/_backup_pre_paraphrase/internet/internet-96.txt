@@ -1,0 +1,18 @@
+Hey Alex,
+
+Just wanted to give you a quick heads‑up on what we’re trying to pull together for the new sports portal. I think the main thing is we need a way to keep track of coaches, teams, matches, players and the scores – nothing too fancy, just enough to show the basics on the site.
+
+So, every coach will have a unique code (like C001, C002…) and we’ll store their name, age, how many years they’ve been coaching and a little note on what they’re good at. Those coach codes will show up on the teams page – each team will have its own ID, a name, the coach’s name (so we can link back to the coach record) and the ground they call home. A team only ever has one coach, but a coach can be attached to a bunch of different teams over time, which is fine.
+
+Matches are a bit trickier. We’ll give each match its own ID, note the ground it’s played on, the date, and the two team IDs that are playing – one as the home side and one as the away side. Each match will also have a single score record linked to it, with the home and away goals and a field that says which team won (or a draw flag if we need it). It’s a one‑to‑one link, so every match gets exactly one score entry.
+
+Players are straightforward: a unique player code, their name, the position they play and the team ID they belong to. A player can only belong to one team at a time, but a team can have lots of players, which is what we expect.
+
+Just a little tangent – I was thinking about the coffee machine in the break room the other day. If we ever decide to log who uses it and when, we could use the same kind of ID system – but that’s probably a whole other conversation.
+
+Anyway, the overall picture is that coaches have many teams (but each team only one coach), teams have many players, matches have many coaches and players involved (since a coach can be linked to a match through the team) and each match has one score entry. Not totally sure about edge cases like loaned players, but we can tweak it later.
+
+Let me know if any of that sounds off or if you need more detail on any piece. Looking forward to seeing what you spin up.
+
+Cheers,
+Mike

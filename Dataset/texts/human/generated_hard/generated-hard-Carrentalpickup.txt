@@ -1,0 +1,13 @@
+I work at a car rental place, and we keep everything in a system that tracks our customers, cars, locations, and the people who help us run things. Let me tell you how it all fits together.
+
+Every customer who rents gets a unique number we assign them, and we also jot down their first name, last name, and phone number. When someone decides to rent, we create an agreement for them. Each agreement has its own number, a start date, an end date, the total cost, and mileage data. Actually, we track two mileage readings: one when they pick up the car and one when they bring it back. That agreement doesn't exist on its own; it's tied to a specific customer and a specific car. Without those, the whole thing wouldn't make sense.
+
+Each car has a unique vehicle identification number, like a fingerprint. We also record the make, model, year, and license plate. Every car belongs to a category, like economy or SUV. That category has its own ID, a name, and a daily rate that tells us how much to charge per day.
+
+Cars are parked at different locations around town. Each location has an ID, street address, city, state, and ZIP code. A car can only be at one location at a time, but over time it might move around, so we keep a history of where it's been.
+
+We have employees who manage rentals. Each employee has an ID, job title, and hourly rate. They work at one location, but a location can have many employees. Also, an employee can be involved in many rental agreements, and a single agreement might involve several employees helping out.
+
+When customers pay, we record each payment with a date, amount, and method. Payments are tied to the rental agreement, but not every agreement has a payment recorded yet. If a car comes back with damage, we write up a report. That report has a description, estimated repair cost, and the date we noted it. Like payments, damage reports are optional and linked to the agreement.
+
+One customer can have many rental agreements over time, but each agreement belongs to just one customer. Each rental agreement is for exactly one car, and that car can be part of many agreements over its lifetime. A car belongs to exactly one category, but a category can include many cars. A car is at one location at a time, but a location can have many cars, and over time a car can be at many locations. One rental agreement can have many payments, but each payment belongs to one agreement. Similarly, one agreement can have many damage reports, but each report belongs to one agreement. One employee works at one location, but a location can employ many employees. And employees and rental agreements have a many-to-many relationship: one employee can manage many agreements, and one agreement can involve many employees.

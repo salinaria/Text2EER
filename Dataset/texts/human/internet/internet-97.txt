@@ -1,0 +1,15 @@
+So, picture this: we’re keeping track of all sorts of stuff that happens around here, like what we sell, who sells it to us, who buys it, and who’s handling what where. Let me walk you through how it all ties together in my head.  
+
+First off, we’ve got product categories—things like “Bakery Supplies” or “Office Gadgets.” Each one has its own name, a little description, and even a picture we can pull up when needed. Every product we carry lives under one of those categories, and it’s got its own name plus a yes-or-no flag telling us if it’s been officially retired.  
+
+Products don’t just appear out of nowhere though—they come from suppliers. We don’t store full details on suppliers beyond their name and some internal tag we use to reference them, but each product traces back to exactly one supplier.  
+
+When someone places an order, we log it with a unique order number and the date it came in. That order belongs to just one customer—again, we only keep their name and a tag, like “Acme Corp” or “John’s Hardware.” But here’s where it gets fun: an order can include lots of different products, and any given product can show up on many different orders. It’s like the products get borrowed and returned across orders over time.  
+
+Now, who’s putting those orders together? Our employees. Each one’s got a first and last name, and a personal tag we use behind the scenes. One employee might handle dozens of orders, but each order is tracked to just one person.  
+
+Then there’s geography—where folks actually work. Employees might cover multiple regions (we call them territories), and a single territory could be managed by several people. Each territory’s just described by a name or brief note, and it’s always linked to one specific office—like “Main Street Hub” or “Westside Warehouse”—and that office only shows up for that one territory. We only keep the office’s name and address line.  
+
+Oh, and we also keep tabs on all the U.S. states we operate in—just their official names, abbreviations (like CA for California), and a little label to help us match things up later.  
+
+It’s a lot of moving pieces, but somehow it all fits—categories hold products, suppliers feed products into the mix, customers place orders, employees take those orders and cover certain zones, and those zones sit on top of specific offices, all while states quietly sit in the background, ready to help us sort things geographically when we need to.

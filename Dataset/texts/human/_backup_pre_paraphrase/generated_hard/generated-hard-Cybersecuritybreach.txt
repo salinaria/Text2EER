@@ -1,0 +1,15 @@
+Alright, so—we need to track who’s who and what’s happening with systems and attacks. First, the basics: every user has an account with an ID, username, password hash, and when they signed up. That’s just the user info.
+
+Then there are systems—servers, maybe? Each has its own ID, a hostname, what OS it runs, and its IP address. Simple enough.
+
+Now, networks: these systems belong to networks, which have addresses and subnet masks. So a system is tied to exactly one network, but a network can have lots of systems.
+
+Attacks are where it gets messy. Each attack has its own ID, type, date, and description. Some attacks are phishing—those have extra details like email titles, content, and sender info. So phishing is a special kind of attack.
+
+Systems can be vulnerable—each system can have multiple vulnerabilities, and each vulnerability has a severity score and a CVE ID. That’s how we know what’s weak.
+
+Now, logs: every log event has an ID, timestamp, type, and description, but it’s tied to a user account (who generated it) and also has source and destination IPs—those are like location tags.
+
+Here’s the tricky part: attacks can target systems, and those systems generate log events when they’re attacked. So one attack can trigger many logs on many systems. Also, attacks can deploy malware—each attack uses one type of malware, but malware can be used in multiple attacks.
+
+Finally, phishing attacks are sent to users. So a phishing attack can reach many users, but each phishing attack is just one thing. I think that covers it?

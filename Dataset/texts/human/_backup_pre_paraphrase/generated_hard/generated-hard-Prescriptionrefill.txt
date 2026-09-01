@@ -1,0 +1,17 @@
+Okay, here's the deal. We really need to keep track of everything to do with prescriptions. So basically, we have:
+
+Patients – each has their own special ID, plus first and last names, date of birth, and full address, which breaks down into street, city, state, and zip code.
+
+Doctors too – they get an ID, first and last names, and their specialty.
+
+Then there's the medications themselves – each with an ID, the name, how much to take (dosage), and what form it comes in (like a pill or liquid).
+
+Prescriptions are a big one. Each prescription gets an ID, the date it was written, how many to give out, how many refills are allowed, and of course, who wrote it (the doctor) and who it’s for (the patient).
+
+Pharmacies also need details – their ID, name, address (again, street, city, state, zip), and phone number.
+
+Oh, and refills! These are kinda special because they’re linked to the original prescription. So a refill has a number, the date it was filled, how much was given out, and connects back to the prescription and pharmacy it came from.
+
+Insurance plays in too – we track each insurance plan with its own ID, the plan name, what the co-pay is, and the deductible. Plus, how patients are covered by these plans – which patient has which plan, when coverage starts and ends.
+
+And of course, the prescriptions are for specific medications, doctors write prescriptions, patients get them, and pharmacies fill those refills. It's all connected!

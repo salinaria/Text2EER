@@ -1,0 +1,13 @@
+So, okay, let me explain what we need here. Basically, we’re building this system to keep track of... well, cities and the matches they host, plus the weather stuff. Like, a lot of sports events happen in different places, right? And we need to know not just *where* they happened, but also how the weather was in those places that month.  
+
+Starting with the city data: each city has a unique ID—something like “C001” or “Shanghai”—and then we store its name in English, the Chinese characters, the pinyin version, how many people live there, and its GDP. I think that’s all? Maybe the GDP is optional, but the client wasn’t totally sure.  
+
+Then there are matches. Each game or event has its own ID, the date it happened, where it was held (like a stadium name), the final score, who won, and what competition it was part of. That part’s pretty straightforward.  
+
+Now, the temperature thing. For every city, we’ve got monthly averages—like, January’s average temp, February’s, all the way to December. And each of those is linked back to a city by its ID. So if you want to know how hot it was in Beijing in July, you’d look up the temperature record tied to that city’s ID.  
+
+The hosting part is a little trickier. We need to track *which city* hosted a specific match in a given year. Like, if the World Cup final in 2025 was in Qatar, we’d have a record saying 2025 + the match ID + Qatar. And here’s the thing: the year is the main identifier for these hosting records. So each year can only have one host, or maybe multiple matches in the same city? Not totally sure, but the client said something about it being per year.  
+
+Oh, and the relationships: temperature is tied to a single city, but a city can have many temperature records (one per year, probably). Hosting records link to both the match and the city, meaning each hosting entry points back to one match and one city. But a match or a city can appear in multiple hosting entries across different years.  
+
+Wait, does that make sense? Like, if a city hosts two matches in the same year, does the year still work as the main ID? Hmm, maybe the client wants to enforce one host per year, but I’m not sure. I’ll let the developer figure that out. But for now, that’s the setup. Let me know if I missed anything!

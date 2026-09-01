@@ -1,0 +1,9 @@
+So for our medical practice, we've got patients, doctors, and staff. Each patient has their own ID, name, birthday, address, and phone number. Doctors have an ID, their first and last name separately, what they specialize in, and their clinic address.
+
+Then there are appointments - each one has an ID, date, time, and room number. Patients can have multiple appointments, but each appointment belongs to one patient. Doctors conduct appointments - each doctor can do many appointments. Receptionists also manage appointments, each handling many of them. And receptionists are a type of employee, so they have the employee stuff like ID, name, position, plus their own ID and shift info.
+
+Prescriptions are tied to appointments - each appointment leads to one prescription, and the prescription records which appointment it came from. The prescription has its own ID, date prescribed, and dosage. Now, a prescription can include multiple medications, and a medication can appear in many prescriptions - that's the many-to-many part. Medications have their own ID, name, and description.
+
+For billing, each patient gets one bill with an ID, amount, dates for when it's issued and due, and payment status. Each bill is covered by one insurance policy, and that insurance is tied to one patient. But a patient can have multiple insurance policies overall - that's the separate relationship there.
+
+The main challenge is tracking which medications go with which prescriptions, since that's a many-to-many. And keeping the insurance relationships straight - each bill connects to one insurance, but patients can have many insurances. That should cover everything, right?

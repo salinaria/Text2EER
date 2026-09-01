@@ -1,0 +1,11 @@
+I’ve been thinking about how to track all the details for an airport system, like how a traveler moves through the process. Let’s start with the people—each traveler has a unique number, kind of like a secret code, that’s their ID. Their full name is split into two parts: first and last. We also need to know their birthdate and where they’re from, since that matters for paperwork.  
+
+Now, flights are the big events. Every flight has its own number, like a special label. It’s got a departure airport, arrival airport, and specific times for when it leaves and arrives. Each flight is assigned to a gate, which is identified by a number and a terminal, like a room in a building. But the same gate can be used for multiple flights over time—think of it like a shared space that gets reused.  
+
+Flights also have an airplane, which is tracked by its own ID, model, and how many people it can hold. A flight uses exactly one airplane, but that airplane might be used for other flights later. When a traveler books a flight, they’re linked to it, and they get a boarding pass. This pass has its own unique number, along with seat details, a group number for boarding, and a priority level. The boarding pass is tied directly to the traveler, so it can’t exist without them.  
+
+Travelers might also carry bags. Each bag has its own ID, weight, size, and a flag saying if it’s checked in. A traveler can have multiple bags, and each bag is connected to them.  
+
+When someone goes through security, it’s recorded with a unique check number, the officer’s name, and the time. But here’s the twist: the security check is also linked to a specific flight and traveler. So, even if a traveler goes through security multiple times (say, for different flights), each check is tied to one flight and one traveler. It’s like a puzzle where every piece connects to others, but you have to figure out the links from the story.  
+
+This system keeps track of everything, from the traveler’s identity to the airplane they’re on, and even the security checks they undergo, all while making sure nothing gets lost in the process.

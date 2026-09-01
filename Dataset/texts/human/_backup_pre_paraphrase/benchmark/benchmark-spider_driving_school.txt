@@ -1,0 +1,15 @@
+Last Tuesday was a total nightmare because I spent three hours hunting through a bunch of old notebooks trying to figure out which instructor was using which car for a lesson, and I still couldn't find the customer's phone number to tell them we were running late. It's just getting too big to handle with a clipboard. I need some kind of system where I can just look everything up.
+
+Basically, I need to keep track of my staff. I want their full names—first, middle, and last—and their birthdays, and obviously when they started working for me or when they left if they've moved on. Some of them have nicknames, so I should probably have a spot for that too. Each person needs a unique ID number so I don't mix up two people named Dave.
+
+The main thing is the addresses. I don't want to type the same city, state, county, or country over and over again for everyone. I just want a list of addresses with a number, the street and building info, and the zip code, and then I can just link a staff member or a customer to one of those addresses. 
+
+I need to know who my customers are. I want their names, birthdays, and when they first signed up. I need their email, their main phone, and their cell number. I also need to track how much money they still owe me and some kind of status code to know if they're active or not.
+
+Then there's the money part. I need records of payments, which should be linked to the specific customer who paid. I need to know the exact date and time they paid, how they paid—like if it was cash or card—and how much the payment was for. 
+
+The lessons are the trickiest part. Each lesson needs its own ID number and I need to record the date, the time, and what I charged for it. I also need to know the status of the lesson, like if it actually happened or was canceled. Each lesson needs to be linked to one customer, one staff member, and one of the vehicles. 
+
+Speaking of the cars, I just need a simple list of my vehicles with a unique ID for each one and some general details about the car.
+
+I think that covers it. Just make sure that one customer can have many payments and many lessons, and one staff member or one car can be used for lots of different lessons over time. That's basically it.

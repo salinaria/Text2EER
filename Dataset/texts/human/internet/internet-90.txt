@@ -1,0 +1,17 @@
+I spent months helping build a diagnostic reasoning tool, and the trickiest part was mapping out how everything connects. We start with questions — each one is a prompt in the flow, like "Do you have a fever?" — and every answer a user gives gets tied back to exactly that question. One question can collect many answers over time, but each answer points to only one question.
+
+At the center are problems. Each problem is uniquely identified by a combination of a problem key and its definition; you need both together to tell one problem apart from another, because two problems might share a similar definition but differ in context.
+
+Symptoms are the observable indicators we track. Every symptom is linked to a specific question, so we can see which question brought up that symptom.
+
+Causes sit underneath problems. They're independent factors that can lead to one or many different problems, and each problem can stem from multiple causes. Think of "database corruption" — it could come from hardware failure, software bugs, or user error, and the same cause might lead to several distinct problems.
+
+Now, the web of connections. A single question can relate to many different problems, and a single problem can be probed by many questions. "Do you have a fever?" might point toward infections, inflammation, or heat exhaustion.
+
+Problems and symptoms share that same many-to-many link: a problem can show up with multiple symptoms, and a symptom like fatigue might indicate anemia, depression, or thyroid issues.
+
+Problems and causes are similarly tangled — many problems can have many causes, and many causes can underlie many problems.
+
+Finally, problems can associate with other problems in a self-referential way. A network outage might relate to a server crash or an ISP disruption, and those problems can relate back to each other, forming a mesh that supports hierarchical or associative reasoning.
+
+The whole design prioritizes flexibility and granular diagnostic mapping, letting overlapping relationships among questions, answers, problems, symptoms, and causes coexist without forcing one-to-one constraints.

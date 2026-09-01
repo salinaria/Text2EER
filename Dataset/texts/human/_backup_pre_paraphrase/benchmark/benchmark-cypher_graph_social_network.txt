@@ -1,0 +1,9 @@
+I opened my little coffee shop a couple years ago, and at first I just wrote down names on a napkin when someone came in for a latte. After a while I realized I wanted to remember who came back, when they first showed up, and maybe send them a note about a new pastry. I also started posting pictures of our cakes online, and I wanted to keep track of what I posted and when, so I wouldn’t repeat the same photo too often. Plus, I have a few groups of regulars — like the morning crew and the weekend brunch bunch — and I like to know which group each person belongs to so I can send them special offers. I think a simple computer system could help me keep all that straight without losing any napkins.
+
+Basically I need three kinds of records.
+
+One kind is for people. Each person record would have a special number that no one else gets, plus their name and the date they first walked in. Another kind is for the posts I make online. Each post record would need its own special number, the actual words or picture I shared, and the time I put it up. The last kind is for groups. Each group record would just have its own special number and a name like "Morning Crew" or "Weekend Brunch".
+
+Not totally sure but I think that’s all.
+
+The main thing is that each record can be told apart by its number.

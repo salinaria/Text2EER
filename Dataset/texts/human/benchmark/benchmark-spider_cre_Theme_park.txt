@@ -1,0 +1,15 @@
+When I think about how we track everything for tourists, it feels like we’re building a giant map of experiences. Every place—like a hotel or a museum—has a unique number so we can find it easily. That number is like a fingerprint for the location. Along with that, we note the name, address, and any extra stuff people might need, like wheelchair access or parking info.  
+
+Hotels are special because they have a rating system. Each one gets a code, like a star rating, and we keep a list of what each code means. For example, a 4-star hotel might have a different description than a 3-star. We also track if pets are allowed, price ranges, and any other notes guests might want to know.  
+
+Attractions are linked to these locations. Each attraction has its own unique number too, and we note what type it is—like a museum or a theme park. The type is connected to a code that explains what kind of place it is. We also record details like how to get there, opening hours, and any special features.  
+
+Some attractions have subtypes, like street markets or royal family sites. Each of these has its own unique number and extra details, but they’re all tied back to the main attraction list. It’s like having different sections of a big book, all connected to the same main entry.  
+
+Visitors have their own unique number, and we keep track of their personal info. When they visit an attraction, we log the date and any notes they want to add. Each visit is linked to one person and one place, so we can see where people go and when.  
+
+Photos of attractions are stored with their own number, name, and description. Each photo is tied to a specific attraction, like a snapshot of the front entrance. Staff members working at places are also recorded with their own number, name, and details, linked to the attraction they’re associated with.  
+
+Sometimes, attractions have multiple features, like guided tours or audio guides. We use a special list to connect attractions to these features, so an attraction can have several features and a feature can be used by many attractions. It’s like a matchmaking system for places and their offerings.  
+
+Overall, it’s all about making sure every detail is tracked so we can help tourists plan their trips, find what they need, and share experiences without missing a thing.

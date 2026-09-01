@@ -1,0 +1,5 @@
+I think we need to make sure everything is clear about who’s connected to what in this system. For example, when a business adds a new category, it should link to its parent, which helps organize how info about topics is stored. The main focus is tracking connections so we can see which reviews belong to which users or which listings are being checked in by neighborhoods. 
+
+Basically, we want to see how each piece of data relates to the next without getting lost in technical details. It’s important that we keep the links straightforward, especially since we’re dealing with real records in daily work. The key thing is to remember that every relationship matters for organizing the information correctly. 
+
+We should also note that the system needs to handle details like reviews and check‑ins accurately, linking them to the right business and user. This helps in monitoring performance and maintaining smooth operations.

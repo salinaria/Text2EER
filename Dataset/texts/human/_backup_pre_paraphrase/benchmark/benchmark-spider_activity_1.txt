@@ -1,0 +1,19 @@
+Okay, so we need this thing that keeps track of all these activities people do, right? Like, imagine you’re at a school or something, and there are events or projects or whatever. We need to know what each activity is—like its name and maybe a unique ID so we don’t mix up two different things with the same name. I think the ID part is important, but I keep forgetting to mention it because it feels so basic. But yeah, each activity should have its own code or something.  
+
+Then there are people involved. Students and faculty, basically. For students, we need their full name, age, gender, what they’re studying, who their advisor is, and maybe their city code—though I’m not totally sure why we need the city code. Maybe it’s for some location thing? Not sure. But anyway, each student should have a unique ID too, like a student number. Same goes for faculty members. They need their name, job rank, phone number, where they work (like room and building), and a unique faculty ID.  
+
+Now, the tricky part is how they connect to activities. Students can join activities, right? So we need a way to say, “Student X is in Activity Y.” But it’s not just one-to-one; a student can be in multiple activities, and an activity can have many students. So we need a separate record for each time a student signs up, I guess. Same with faculty—if a professor helps out in an activity, we need to track that too. So there’s another record linking faculty to activities.  
+
+Wait, but how do we make sure we don’t mix up students and faculty in these records? Like, if we just have a list of people and activities, how do we know which is which? Maybe we split it into two separate records: one for students participating and one for faculty participating. That way, we can tell who’s who. But I’m not sure if that’s the best way or if there’s a simpler method. Maybe the developer will figure that out.  
+
+Also, the city code for students—should we really include that? I mean, maybe it’s useful if we need to track where students are from, but it feels a bit extra. The main thing is linking people to activities, right? The city code might be optional or something.  
+
+Another thing: each activity has to have its own ID. We can’t have two activities with the same ID because then we’d get confused. But how do we enforce that? I suppose the developer will set up rules so that ID is unique. Same with student and faculty IDs. No duplicates allowed.  
+
+Oh, and faculty have ranks, like assistant professor or whatever. That should be in their record. And their contact info—phone number, room, building. Students don’t need that, but faculty do. Got it.  
+
+So, putting it all together: we need separate lists for students, faculty, activities, and then these “participation” records that link them. Each participation record is like a ticket saying, “This student or faculty member is doing this activity.” But we need two types of participation records—one for students and one for faculty. That feels redundant, but maybe it’s necessary to keep things clear.  
+
+I think that covers most of it. Maybe I missed something? Like, what if a student and a faculty member have the same name? But that’s probably not a big deal. The IDs should handle that. Or maybe we just assume names are unique enough. Either way, the developer will handle the details. The main goal is to track who’s in what activity without mixing things up.  
+
+Not sure if we need to track when they joined or anything. The schema didn’t mention dates, so maybe it’s just a simple link. Yeah, that makes sense. Keep it simple unless more details come up later.

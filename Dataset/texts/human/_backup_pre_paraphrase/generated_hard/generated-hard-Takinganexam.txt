@@ -1,0 +1,5 @@
+So, I need to talk about the info we're keeping track of for students, their exams, and all that. Basically, each student has an ID, name, major. And each exam has its own ID, name, date, how long it is. Then there's the professor side, where each prof has an ID, name, department. And professors create exams. Also, courses – each course has an ID, name, credits, and each exam is included in one course.
+
+Now, exams have questions. Each question has an ID, the text of it, and the points it's worth. And each question can have answers. These answers are kind of specific to the question, each with an answer ID, the answer text, and whether it's correct or not. Then, students take these exams – they submit answers to questions. And for every exam a student takes, there's a submission record. Each submission has an ID, the date they submitted, and a grade. The grade itself is a bit more detailed – it has a score and some feedback.
+
+So yeah, that's the main stuff. Everything kind of ties together, professors make exams, exams are for courses, students take them, answer questions, and we record their submissions and grades. I think that covers it.

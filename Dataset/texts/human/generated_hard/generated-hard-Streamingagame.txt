@@ -1,0 +1,13 @@
+I’ve been thinking about how to build a system for a live-streaming site, and it all starts with the people who stream. Every gamer has a unique ID, a username they choose, an email address, and the day they joined the platform. When they go live, each session is tracked with a separate ID, along with when it started and ended, and how many people were watching at the same time. These sessions are tied to the gamer who ran them, like a log of their activity.  
+
+The games they play are separate from the streamers themselves. Each game has a name, a genre, a release date, and a unique number. A stream can only focus on one game at a time, but the same game can show up in dozens of different streams. It’s like a playlist—each stream picks one song, but the same song can be played in many playlists.  
+
+The way the stream is shared online matters too. There’s a list of platforms—like Twitch or YouTube—each with their own name and website. Every stream is linked to one of these, and each platform holds many streams. It’s like a venue where the action happens.  
+
+Then there’s the chat where viewers talk. Each message has a number, the words people type, when they sent it, and the name they use. Moderators watch over these chats, making sure no one breaks the rules. They’re assigned to specific chats, and each can handle a bunch of them.  
+
+Money comes in through donations. Each one has a number, an amount, and a time. A gamer might get multiple donations, but every donation is tied to a single stream. It’s like tips left for a specific performance.  
+
+Gamers also use equipment—cameras, microphones, computers. Each piece has a type, model, brand, and some details like screen resolution or how fast the display refreshes. A gamer might switch between different setups over time, but each setup is only used by one person at a time.  
+
+It’s all connected, but none of it is spelled out as strict rules. You have to piece it together from how things are linked. A stream is part of a gamer’s history, a game is part of what they’re showing, a platform is where it’s shared, and so on. Everything has its own number to keep things straight, but the real story is in how these pieces fit together.

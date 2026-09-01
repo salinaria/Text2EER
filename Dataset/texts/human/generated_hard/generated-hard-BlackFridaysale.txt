@@ -1,0 +1,17 @@
+I finally had to sit down and map out how my friend’s little online shop actually works—because every time I order something and then call him to ask where it’s at, he starts digging through crumpled receipts and sticky notes like a detective. The whole thing only made sense once I drew it out like a family tree, starting with the people who buy things.
+
+First there’s the customer card: every shopper gets a little numbered tag that stays with them forever, and it holds their first name, last name, the street they live on, the town, the state, and the zip. Like my neighbor Sarah—she’s Sarah Miller, lives at 42 Maple Way, Anytown, ST 12345, customer number 214.
+
+Then there’s the catalog itself. Every product on the site has its own code—imagine a barcode that never changes—and next to it sits a name, what it does, the price it started at, how much the sale knocks off, and how many are still on the shelf. Think of the green hoodie: “Hoodie Classic,” tells you it’s soft fleece, originally sixty bucks, now twenty percent off, and they’ve got twelve left.
+
+Products fall into buckets too—a hoodie is Outerwear, and Outerwear is one of those labeled folders that keeps similar stuff together. One folder can hold a hundred hoodies, but each hoodie only lives in one folder.
+
+When someone checks out, a new paper is born: an order form. It has its own number, the date Sarah clicked “buy,” and what everything adds up to. Behind that form sits the exact store that actually handed Sarah the hoodie—like the downtown branch on 5th Street. One customer can leave a trail of order forms, but each order form belongs to just one customer and just one store.
+
+And you can’t have an order form without two sidekicks appearing automatically. The first is a payment slip—its own number, the day it was paid, whether it was credit card or PayPal, and how much changed hands. The second is a shipping label with its number, the day it got sent, the address it’s heading to, which courier took it, and when it’s supposed to land. Every order gives life to one payment slip and one shipping label, no more, no less.
+
+Then there are the little notes customers scribble—reviews. Each note has a number, the star rating they gave, and what they typed. Only the person whose name is on the customer card can write that note, and it sticks to exactly one product. A hoodie might collect a handful of reviews from different buyers over time.
+
+I also realized the site lets Sarah buy from any store that stocks that hoodie—downtown, the mall kiosk, even the airport branch. And each store can carry lots of hoodies. So the green one shows up in multiple shop locations at once, and every location keeps track of how many it has left.
+
+That’s the whole loop: customers, products, orders, payments, shipping labels, reviews, and the stores themselves—all tangled together like holiday lights behind the tree.

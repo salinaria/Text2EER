@@ -1,0 +1,15 @@
+I used to work for this big department store chain, the kind that’s everywhere, and I learned real quick that keeping track of everything is no joke. At the very top sits the overarching brand—let’s call it MegaMart—with its own special code so we know which chain we’re talking about if the company ever adds another one. Every single store under that brand has its own name, address, phone, and email, plus a unique store ID that ties it back to MegaMart. A store can only belong to one chain, but MegaMart sure has a lot of stores.
+
+Inside each store are different sections—electronics, clothes, kitchen stuff, you name it—each with its own sign and ID. That ID helps us remember which store the section lives in, because one store has many sections, but a section never jumps from one store to another.
+
+Then there’s the staff. Every employee has a badge number that follows them forever, plus their name and what they’re like. Sometimes they switch sections or roles, so we keep a little log of who was where and when. That log lets one person move around over time, but each log entry ties straight to the person and the section.
+
+Customers are tracked too, with their own unique code, real names, and all their contact info. People move, so we keep their old addresses on file and date-stamp when each one was valid. That way we can see where someone lived back in 2019 or whenever, even if they’ve moved since.
+
+When folks shop with us, each purchase gets its own order number, the date it happened, and whether it’s still sitting in the cart, on the truck, or already back home. One customer can place lots of orders, and each order can include many items like shirts or toasters.
+
+Speaking of items, we list every product with its name, price, and category. Some things come from just one supplier, others hop between lots of them. We keep a running tally for each product and supplier, showing when we started buying from them and how much we spent over the months.
+
+And don’t forget where everyone is. Suppliers have their own addresses too, and sometimes those addresses change. We track every address change with start and end dates so we always know where to send the next shipment.
+
+It’s a lot to juggle—customers, staff, stores, products, orders, addresses—all with their own codes and dates and connections. But if we keep every piece labeled just right, the chain runs smoother than when I had to scribble everything on napkins.

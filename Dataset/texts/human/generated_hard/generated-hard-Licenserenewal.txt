@@ -1,0 +1,15 @@
+I work with a system that keeps track of people who hold various licenses. Each person is recorded with a unique license number, their first and last name (which together make up their full name), and their date of birth.
+
+Then there are the licenses themselves. Each license has its own identifier, when it was issued, when it expires, and the type of license it is. One person can hold several different licenses, but each license belongs to just one person.
+
+When someone needs to renew, they fill out a renewal application. This application doesn't exist on its own—it's tied to a specific license. The application has its own identifier, shows when it was submitted, what the current status is, and how much the fee is.
+
+Once the application is in, a payment gets attached to it. The payment has its own identifier, records when it was made, what method was used, and the amount paid. Again, this payment is connected to one specific renewal application.
+
+People can have multiple addresses on file. Each address has its own identifier and includes the street, city, state, and zip code. A person can have many addresses, but each address is linked to one person.
+
+We also keep track of violations. Each violation has its own identifier, the date it occurred, a description of what happened, and how severe it was. A person can have multiple violations, but each violation is connected to one person.
+
+For renewals, people often need to take continuing education courses. Each course has its own identifier, a name, who provides it, and how many credits it offers. When someone goes to renew, they need to take multiple courses, and each renewal application is connected to one person and multiple courses.
+
+Additionally, certain courses can satisfy the requirements for different types of licenses, and one license type can accept multiple courses.

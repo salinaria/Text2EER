@@ -1,0 +1,17 @@
+So, I need to walk you through what we're building here. It's basically a student and teacher management system, but it's got some specific quirks around addresses and behavior tracking that I want to make sure we get right.
+
+Let me start with the reference stuff first because it's simpler. We've got these lookup tables - one for address types, one for detention types, and one for incident types. Each of these just has a code and a description, like "Home" or "Mailing" for addresses, "Lunch Detention" or "After School" for detentions, and then incident types like "Tardiness" or "Disruptive Behavior." These are pretty straightforward - we just need to be able to pick from these lists when we're recording things.
+
+Now, for the actual address records themselves - we need to store full addresses with up to three lines, city, zip or postcode, state/province/county, country, and maybe some other details. Each address gets its own ID number, which we'll use to link people to their places.
+
+Here's where it gets interesting with the students. Each student has their basic info - names, phone, email - but we also track when they first rented their place and when they left the university. Not every student leaves though, so that date can be blank sometimes. The tricky part is that students can have multiple addresses over time, and we need to track that. So we've got this separate thing that links students to addresses and includes dates for when they lived there and how much they paid each month. Basically, a student might live in dorm A from September to December, then move to dorm B - we need all that history.
+
+Same thing for teachers actually - they've got their basic info too, plus gender, and they link to addresses. Though I think teachers probably have simpler address situations than students, but we still need to connect them.
+
+For the behavior and detention side of things... so when a student does something that gets them in trouble, we record an incident. Each incident has the type (from our reference list), which student it was, when it started and ended, a summary, and any recommendations. Then separately, we have detentions - which teacher assigns it, what type of detention it is, when it happens, and a summary. The key thing here is that detentions and incidents are linked through this middle piece - students can be in multiple detentions per incident, or I guess multiple incidents could lead to one detention? Not totally sure about the exact logic there, but we need to track which students attended which detentions for which incidents.
+
+Oh, and the assessment notes - teachers write notes about students, right? So each note belongs to one teacher and one student, and we need the date and the actual text of the note. Teachers can write lots of notes, but each note is about one student.
+
+I think the main thing is that we're tracking people's addresses over time, not just their current address. And we're connecting behavior incidents to detentions through which students attended what. The reference tables for the types let us standardize what kind of problems we're dealing with and what kinds of consequences we're giving out.
+
+Does that make sense? I might be missing some edge cases, but that's the core of what we need to store and how it all connects together.

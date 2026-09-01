@@ -1,0 +1,13 @@
+So, picture this: I’m trying to keep track of all the code we write, who wrote it, and how it’s holding up—kinda like keeping a diary for our software, but way more organized.  
+
+Here’s what we need: First, reviewers—each has a name and experience level, and each gets their own unique ID. Then there’s the actual code snippets: a snippet has its code, the programming language used, and a unique ID. Every time a reviewer checks a snippet, they leave a review—this review is tied only to that one snippet and one reviewer, and it includes a date, a rating, and any overall comments.  
+
+Developers are separate—each one’s got their name, team, and ID, and they own multiple files (like .py or .js files), each with its own ID, filename, and path. Those files hold one or more snippets.  
+
+Comments come inside reviews—they’re line-by-line notes, with a date and the specific line number they refer to.  
+
+Projects have names, descriptions, start dates, and a contact person with email and phone. Developers can work on multiple projects, and each project has one or more files.  
+
+Issues are like bug reports—each has a title, description, and severity—and they’re attached to a specific snippet, though one snippet might have multiple issues.  
+
+Phew. That’s the whole loop: reviewers review snippets, developers own files that hold snippets, reviews carry comments, projects tie to files, and issues tag along with snippets. Hope that makes sense—I think it covers everything we actually need to track.

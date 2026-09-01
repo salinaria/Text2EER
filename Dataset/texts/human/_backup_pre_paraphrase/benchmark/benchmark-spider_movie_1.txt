@@ -1,0 +1,17 @@
+Iremember last summer when the boss asked me to pull up every review for that new superhero flick and I spent half the morning scrolling through a spreadsheet that had the movie title typed in three different ways — one row said “Guardians 2024”, another “Guardians (2024)”, and a third just “Guardians”.  It was a mess because we only had the title to go on, no unique number to lock it down, and the director’s name was stuck in a separate column that nobody ever updated.  So basically each movie needs its own ID, like a little badge, and then we store the title, the year it came out, and who directed it all in one place.
+
+Oh and we also need to track the reviewer’s ID and name.
+
+The reviewers are just people who send us their thoughts, right?  Each one gets a personal number — rID — and we keep their name next to it.  No two reviewers share the same number, that’s the main thing.
+
+Not totally sure but I think the rating itself is a separate note: we write down which reviewer number gave it, which movie number it’s for, how many stars (one to five), and the date they posted it.  Each rating is tied to exactly one reviewer and exactly one movie, but a reviewer can leave tons of ratings and a movie can collect tons of ratings.
+
+I guess the date is important because the boss wants to see trends over time.
+
+And we have to make sure the reviewer number on a rating actually matches a real reviewer, same with the movie number.
+
+The main thing is we can look up “show me all five‑star ratings for movie 42” and get a clean list without hunting through multiple sheets.
+
+Oh, and we need to know the director for each movie so we can group by director later.
+
+Basically that’s it — movies, reviewers, ratings, all linked by their own numbers.

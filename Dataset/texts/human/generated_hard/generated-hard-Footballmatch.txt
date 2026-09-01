@@ -1,0 +1,9 @@
+So, imagine we’re building a system to track everything about football games. Let’s start with the games themselves. Every match needs a unique number, like a game ID, so we can tell one game apart from another. We also need to know when it happens—like the date and where it’s played, maybe a city or stadium name. Each game has two teams playing, and those teams need their own special numbers too. Teams also have names, like “Red Devils,” and a coach, the person who leads them.  
+
+Now, the players. Each one has a unique player number, their full name (split into first and last), what position they play, and when they were born. Players belong to a team, so we need to link them to their team. But wait, a team can have multiple players, and a player can only be on one team at a time.  
+
+What about goals? Every goal needs a unique identifier, like a goal number, and we should note when it happened—like the minute mark in the game. We also need to know what kind of goal it was, like a header or a shot from distance, and if someone assisted it. But here’s the thing: a goal can’t exist without a player and a match. So we have to tie it back to those. Same with fouls—each one has a unique number, the minute it happened, what type of foul it was, and a description. But fouls are connected to players and matches too.  
+
+Then there are referees. Each has a unique ID, their name, and how experienced they are. A game might have one or more referees, so we need to link them to the match. And the stadium where the game happens—every match is at one specific stadium, which has a name, capacity, and location.  
+
+Oh, and here’s a twist: sometimes a goal might be linked to a foul that happened before it. So we need to note if a foul directly led to a goal. And players are connected to their teams, and goals are connected to both the player and the match they happened in. It’s like a web of connections, making sure nothing gets lost in the chaos of a game.

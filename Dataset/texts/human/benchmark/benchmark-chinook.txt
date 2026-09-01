@@ -1,0 +1,11 @@
+So picture this: we’re running a little online record shop—people come by to buy music, and we need to keep track of everything that’s happening, who’s buying, what they’re buying, and who’s helping them do it.  
+
+Let’s start with the music itself. Each album is like a box of songs, and every box has its own name and belongs to one artist—though that same artist might have dozens of boxes out there. Each song inside? That’s a track, and it’s tied to exactly one album, one genre (like rock or jazz), and one format (like MP3 or AAC), plus it has all the little details: who wrote it, how long it is, how big the file is, and what it costs.  
+
+Now, when someone buys something, we print up an invoice—it’s like a receipt, but for us, it’s also a snapshot of who bought it, when, and where they live. That invoice lists every single track they grabbed, with the price we charged at that moment and how many copies they took. Each invoice belongs to just one person, but each person can rack up lots of invoices over time.  
+
+Speaking of people—our customers come with all kinds of info: names, where they live (down to the city, state, even the zip), their phone and fax numbers, and who their support person is. That support person? They’re one of our employees, and yeah, we keep track of who reports to who in the office too—some folks answer to managers, who answer to directors, and so on. Every employee has their own address, phone, fax, email, and job title, plus the dates they joined and when they were born.  
+
+Oh, and playlists! People love making custom mixes, so we let them save those collections—each playlist has a name and a list of tracks, and the same song can show up in lots of different playlists.  
+
+The whole thing’s built around keeping those threads connected: albums to artists, invoices to customers, tracks to invoices, employees to customers, playlists to tracks—and all the little addresses and contact bits tucked in where they belong. Everything’s woven together just enough that if someone asks, “Who bought this album, and what’s their fax number?” or “Which employees work in Berlin?” we can actually answer it.

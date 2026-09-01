@@ -1,0 +1,13 @@
+I help keep track of everything that goes on in our Formula 1 organization, from the tracks we visit to the people who drive and the teams they represent. We need to remember a lot so we can look back later and tell stories or check how things went.
+
+When I think about a racing track, each one gets its own special number so we never confuse it with another. We give it a short tag, the full official name, and we write down the city and country where it sits. On a trip last year I pulled out my phone to save the exact latitude and longitude of the place, plus how high it was above sea level, and if there was a website about it we kept that link too.
+
+Planning a race weekend means every event gets a unique race number. We note the year it happens, and also which round of the season it is, like the third or tenth race. We say which track it uses, the event name, the date and time, and we save a URL for more details. Over the years many events can be held at that same track.
+
+Each driver who climbs in a car has a personal ID. We keep a reference nickname, their racing number, a three-letter code, their first and last name, the day they were born, the country they come from, and a web link to read more. For every race they run we later make a fresh result entry with its own ID, and we tie that to the event, the driver, and the team they drove for. We note their starting grid spot, final placing and a written position text, the overall order, points, laps, time in seconds and milliseconds, fastest lap indicator, its rank, time and speed, and what became of them using a code from our list of outcomes where each outcome has its own ID.
+
+The teams we call constructors have their own ID, a short code, name, nationality, and link. After a race we write a standing note with a unique ID that points to that event and the team, showing points, position, text position, and wins. We also log a separate team result with its own ID, points, and status. For drivers we do similar with a unique standing ID linking race and driver, holding points, position, written position, and wins.
+
+When Saturday qualifying happens we create a qualify ID that connects the event, driver, and team, with the driver number, position, and lap times for Q1 Q2 Q3. During the race we note pit stops filed under the race they happened in, saying which driver, stop number, lap, time, duration, and milliseconds. We also keep lap times under the race and driver, with lap, position, time, milliseconds.
+
+We keep a simple list of seasons by year, each year itself the marker, with an optional link.

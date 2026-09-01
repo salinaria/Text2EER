@@ -1,0 +1,17 @@
+Iran a little café downtown for years, and keeping track of who ordered what and when was a nightmare. I’d scribble names on sticky notes and lose them all over the place. So now I wanted a system to handle this—something simple, not some fancy tech stuff. I don’t even know what a “database” is, really. Just… a way to remember names, orders, and maybe who’s connected to whom? Like, if someone always buys coffee with Mrs. Lopez, I should be able to pull that up fast.  
+
+Okay, so here’s what I think I need. First, there are people—customers, maybe staff too. Each person should have a record with their name and email, right? And maybe a number to track orders? Not sure about the “partitionid” thing, but I guess that could be a location code or something. Also, some people follow others? Like, if a customer signs up for repeat visits, they might “follow” another person in the system? I don’t know why, but it feels important.  
+
+Then there are tweets. Wait, tweets? No, not social media—maybe posts? Like, if someone orders a special drink, I need to record what they ordered and when. So each order would be like a tweet, with the person’s name linked to it. And dates, of course. I need to know when things happened. But why “createdate”? That sounds techy. Maybe just “date made”?  
+
+The “follows” part is tricky. I think it means if one person is linked to another. Like, if a regular customer follows a staff member to get discounts? Or maybe it’s about customers following each other for some reason. Either way, each follow should be a separate note in the system. But how do I make sure it’s not messy? Maybe each follow has two people—the one following and the one being followed?  
+
+I’m not totally sure about the “primary key” stuff. Does that mean each person or order has a unique number? Like a name tag? Maybe. I just want to avoid duplicates. So if someone orders multiple times, each order gets its own number. That makes sense. But what if they delete an order? Should the system let that happen? Probably not—maybe keep all records forever.  
+
+The “followers” count on a user profile? Why would I need that? Oh, right! If someone is popular, like a staff member everyone follows, I should be able to see how many people follow them. That’s a quick number to show on their record. But how does the system update that? Does it count every time someone new follows? I guess so. But that sounds complicated.  
+
+I think the main thing is linking people to orders, orders to people, and people to other people if they follow each other. And all this has to be in one place so I don’t have to flip through paper. But I’m worried it’ll be too hard to use. Maybe the person building it should make it simple, like clicking on a name to see all their orders or who they follow. No buttons labeled “entity” or “foreign key”—just words I understand.  
+
+Wait, what about partitions? The “partitionid” is probably where orders or people are stored in different parts of the system? Like, if I have multiple locations, this number tells which one? I need to check that. But for now, I just want it to work at my main café. Maybe add that later if I expand.  
+
+So bottom line: I need a system that remembers people, their orders, who follows whom, and keeps counts. No jargon, just real stuff. And if it breaks, I should be able to tell the tech person in plain English what’s wrong. Like, “Why can’t I see Mrs. Lopez’s orders?” Not “The foreign key is missing.”

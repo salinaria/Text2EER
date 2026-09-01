@@ -1,0 +1,11 @@
+So here’s how things actually get done around here—imagine I’m walking you through a typical week in our facility-management workflow.  
+
+We start with people: each one has their own name, address (which we break down street by street, city by city, zip by zip), and a unique ID that keeps them straight in the system. These people own rooms—some own just one, others juggle several—but no room ever gets shared between owners. A room itself is pretty simple: it’s got its own ID, a sense of what kind of space it is (like office, kitchen, lobby), and how big it is.  
+
+Now, when it comes time to clean, we create what we call a cleaning task—just a clear description of what needs doing, plus how long it usually takes and how much it costs to get it done. Each task is tied to one specific room, but that room might need a whole list of different tasks over time. Those tasks get assigned to one person, though they’re free to handle many tasks across different rooms.  
+
+For supplies, we keep track of what’s in stock—like how many rolls of paper towels or how much disinfectant we’ve got—so we never run dry mid-job. And appliances? We log each one by type and model, since not every cleaning job can get away with just a broom and bucket.  
+
+Here’s where it gets interesting: a single cleaning task might call for multiple supplies and multiple appliances—imagine needing both a vacuum and a mop bucket for a big floor job—and the same supply or appliance can show up across many different tasks.  
+
+Every cleaning task also carries a chore along with it—this isn’t a separate job, just a way to mark how urgent it is and whether it’s still pending, in progress, or done. Finally, we plan out when all this happens using schedules. One schedule can line up multiple rooms and many cleaning tasks for the same day, and a given room or task might pop up on more than one schedule over time—like if a lobby needs weekly deep cleans and daily light touches.

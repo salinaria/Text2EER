@@ -1,0 +1,9 @@
+So, imagine you’re trying to keep track of everyone who works or studies at this place. It’s like organizing a big family tree, but with lots of different roles. First, there’s this main group called "people" — that’s where you start. Everyone, whether they’re a teacher, a student, or someone else, has basic info like their name, when they were born, and how to reach them. But then things get more specific. 
+
+If someone is a teacher, they’re part of a bigger group called "employees." Employees have their own set of details, like their job title or department. But not all employees are the same — some are professors, who teach classes, and others are administrators, who handle the behind-the-scenes stuff. So professors and admins are like sub-groups under employees, each with their own special traits. 
+
+On the flip side, students are another main group. They’re all part of the "people" category too, but they have their own unique stuff, like which classes they’re taking or their grade level. Students are split into two types: undergrads and grads. Undergrads are like the newer kids, still figuring things out, while grads are more experienced and have different requirements. 
+
+The cool thing is, the system knows how these groups connect. If someone is a professor, they’re automatically an employee, and then a person. If you’re a grad student, you’re a student, and then a person. It’s like stacking layers — the more specific the role, the more details you can add. This way, the system doesn’t get confused. It just knows where to put each person’s information, whether they’re a professor, a student, or someone else entirely. 
+
+It’s not about making everything fit into one box. It’s more like building a ladder, where each rung represents a different role, and the system knows how to climb up or down based on who you are. That’s how it keeps track of everyone without mixing up the details.

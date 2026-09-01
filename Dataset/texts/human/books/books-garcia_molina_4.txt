@@ -1,0 +1,7 @@
+So, my buddy here developed this system to track all the courses our university offers. Let me explain how it works in layman's terms. 
+
+First off, we've got all the different departments like history, biology, you name it. Each department has a head honcho, the chairperson, and you can tell them apart by their unique names. Now, all the courses we offer are kind of attached to these departments. Each course has its own special number to identify it and a room where it's held. But here's the kicker – these courses are like the department's kids. They can't exist on their own; every single one has to be assigned to exactly one department. A course might be offered by multiple departments, but usually it's just one. And there's a rule: no course can float around unassigned; it has to belong to a department. 
+
+Now, some courses are special – they're lab courses. These lab courses are like a subset of the regular courses. They have all the same stuff the regular courses do – course numbers and room assignments – but they also get an extra detail: the computer equipment they need, because you need those extra resources for labs. These lab courses are totally dependent on the regular courses; you can't have a lab course without it being a regular course first. And just like the regular courses, they have to be attached to a department too, no exceptions. 
+
+It's kind of like how you need a family to have kids – no family, no kids. The department is the family, the courses are the kids, and the lab courses are the special kids who need a bit more stuff.

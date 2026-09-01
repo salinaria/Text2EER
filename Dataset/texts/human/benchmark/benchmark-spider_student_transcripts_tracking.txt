@@ -1,0 +1,11 @@
+The new system I’m helping build has to keep track of everyone and everything involved in running a university. So we’re putting all the people, buildings, classes, programs, sign-ups, room assignments, school terms, and grades into one place so the registrar can actually see what’s going on.
+
+When students fill out those little green address cards every year, we’ll store every line of their home and mailing addresses—street, apartment number, city, zip, state, country—so we aren’t scrambling for return labels when final grades go out. Each student gets two address links: where they live now and where their family lives long-term. That way we can mail things where they’ll actually reach them.
+
+Classes aren’t just thrown onto a big spreadsheet; they’re split into smaller sections so a professor doesn’t have to teach calculus to three hundred students at once. Every section still belongs to a single course, but one course can spin off as many sections as the dean approves.
+
+We also need to know which department is running which degree. An English major and a physics major both live in their own program folders, and each folder remembers which department it’s officially housed in. If someone wants to know who runs the dance program, we can point them to the faculty directory without tracing sticky notes across three offices.
+
+The calendar is what lets us line up students, programs, and classrooms. Each semester acts like a big pegboard; when students register for a degree plan, we hang their name on the right semester peg along with the exact class sections they’ve signed up for. Later, when finals roll around, we can double-check who’s supposed to be where.
+
+Once the term ends, the grades have to live somewhere permanent. We’ll take every course a student finished—whether it was in fall 2023 or spring 2024—and tuck it into their transcript record. That way if an alum needs a replacement copy twenty years from now, we’re not digging through box after box of yellowed paper.

@@ -1,0 +1,11 @@
+I’ve been running this little online shop for a few years now, and honestly, keeping track of who’s buying what feels like juggling soup while riding a unicycle. Every customer who comes through gets a little ID number — not something fancy, just a quiet little string that sticks with them no matter how many times they order. Their name’s in the system, sure, and their address too — I need to know where to ship the books, after all.  
+
+When someone decides they want something, they don’t just click “buy” and vanish. They go look at books, pick a few, then sit there thinking. That’s when I start writing down their order — each one gets its own number, stamped with the day they asked for it and how much it all adds up to. And then? Right after they confirm, I print off a delivery slip — it’s got its own unique number, and I scribble the date I’ll drop it at their door. One order, one slip. Always.  
+
+But here’s the messy part: one order can include five different books, and one book can show up in ten different orders. I’ve got a list of everything we carry — each has its own code, a name, how much we charge, how many we keep on hand, even how they’re packaged (boxed? rolled? bundled?). And I watch that “on hand” number like a hawk — if it dips below the re-order line, I’m calling the distributor before lunch.  
+
+And every book? It belongs to a genre — mystery, sci-fi, cookbook. Those categories have names and little codes so I don’t mix up “children’s fantasy” with “adult fantasy.” A book doesn’t just float around; it’s tied to one category, no exceptions.  
+
+Sometimes I’ll look back at last month’s orders and think — wow, Mrs. Rivera ordered three books last time, and now she’s back with two more. Her address hasn’t changed, her name’s still the same, and I’ve already got her delivery date penciled in. I don’t need to ask again. The system remembers.  
+
+It’s not perfect. Some days, the inventory list feels like a living thing. But at least I know who’s behind each order, what they got, when it’s coming, and where it came from — all because someone took the time to write it all down, quietly, one detail at a time.

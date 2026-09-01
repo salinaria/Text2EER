@@ -1,0 +1,7 @@
+So basically, the main thing we need is to keep track of our folks and the work they do. Each person has an ID number, a name, the date they were hired, and an address with street, city, state, and zip. Everyone works in one department, and each department has its own ID, a name, and a location, with lots of people in the same one.
+
+Our people can jump on several projects at once, and each project has many folks on it. Every project has an ID, a name, a start and end date, and breaks into tasks with their own ID, a description, and a due date. Each employee also has one manager record holding an ID and a performance rating.
+
+We pay people through pay rates that have an ID, an hourly rate, an overtime multiplier, and the date they kick in, and each person can have several over time. When someone works extra, they file overtime slips with a record ID, date, hours, and reason. Each slip comes from one employee and needs one approval with its own ID, date, and status, plus a manager to sign off. That approval only exists because the slip does.
+
+For example, Jane in shipping (department location Chicago) is on project X, logs 3 overtime hours for stocktake, and her manager approves it. That’s the daily stuff we need to see.

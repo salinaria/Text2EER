@@ -1,0 +1,24 @@
+Hey Alex,
+
+I’ve been sketching out how we’re supposed to keep track of everything in the new system and figured I’d drop you رجل! Basically, we’re putting together a little map that shows how our customers, the projects they order, the companies that run небольшой software, and the developers who actually build the code all fit together.
+
+First off, we’ve got the customers. Think of each of them as a person who has a contact detail plus a name. That’s all we need to identify them. They can place a bunch of orders – so one customer can have many orders, but each order is tied to a single project. I’m not going to dive into fancy terms, just say every order is linked to one project, but a customer can do a handful of orders.
+
+Now the projects. These are the work items themselves, and each one has an ID and a name. Projects are “specialized” by a software development company. That means one company is behind the bulk of the work on a project. In practice, that’s just a link that points a project to its company. The company side of that link is that one company can specialize on multiple projects – so we’re not limiting a company to only one job.
+
+Speaking of companies, we’re recording the company’s name and location. Each company is the home base for a bunch of developers. So we’ll have a list where each developer works for one company, but a company can employ many developers. The developer’s info is simple too: name, hourly rate, and the tech they товаров. I’d say these are the core facts we need to capture.
+
+What’s fun is that developers also “work” on projects. In the old-school talking, this is a many-to-many thing: one developer can work on several projects and each project can have many developers. So we’ll link developers to the projects they’re pulling in, and vice versa. You can picture a map where lines go fromClients to orders, orders to projects, projects to companies, companies to developers, and developers back	Error to projects.
+
+One thing I am not totally sure but feel important – when we set up the system, we need some way to flag that an order is actually a record that connects a customer to a project. We should keep that flag simple, maybe a status code or something. I think it will help the analystsкры keep a clean view later.
+
+On a tangent, I was sipping coffee and realizing how a lot of our reading shows up in this little web. The way a developer’s hourly rate gets applied isn’t just a number; people use it to calculate budget forecasts. We might wanna record that if we’re going to expose budgeting tools. Anyway, I’ll leave that to the folks who know the finance side.
+
+So to recap in plain terms: We have customers pointing to orders pointing to projects. Projects are linked to one company, and that company provides many developers. Those developers in turn are attached to many projects back again. And customers can also pay companies, with one big company receiving many payments. All the same info we wrote in fancy database language is now just a bunch of people, records, and links.
+
+Let me know if you spot something I missed or if we should tweak a link. I’ll hand a draft of the diagram over next week so you can play around with the tech side.
+
+Talk soon,  
+Jamie
+
+P.S. If you’re up for it, I’ll bring my favorite pizza to the next dev meeting!

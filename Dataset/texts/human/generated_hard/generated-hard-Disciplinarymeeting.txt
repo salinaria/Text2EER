@@ -1,0 +1,9 @@
+In our office, we keep track of disciplinary processes, and it all starts with the students. When a student comes to our attention, we open a file for them. That file has a unique number, their full name, what they're studying, and their email address. Each student can have several meetings over time, but every meeting is about one specific student.
+
+Each meeting gets its own number, and we write down the date, the time, and the room where it happens. During a meeting, we might talk about more than one violation. Each violation gets its own number, a plain-language description of what happened, and how serious we consider it. One meeting can involve several violations, but each violation belongs to just that one meeting.
+
+Every meeting is led by one staff member. We keep that person's staff number, name, and job title. The same staff member might lead multiple meetings, but each meeting has exactly one designated leader. Sometimes we bring in witnesses. Each witness has a unique number, their name, and the role they play in the process. A meeting may include several witnesses, but each witness is only connected to that one meeting.
+
+After the meeting, we document the outcome. That outcome gets a number, a description of what happened, the date it was issued, and the deadline by which an appeal must be filed. Each meeting results in exactly one outcome, and that outcome is directly tied to that meeting.
+
+If someone decides to appeal, we record the appeal with its own number, the date it was filed, the reason for the appeal, and its current status. Each outcome leads to exactly one appeal, and each appeal is reviewed by one staff member. That staff member is the one assigned to handle the appeal, and they handle only that one appeal.

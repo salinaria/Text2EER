@@ -1,0 +1,5 @@
+I think we should focus on understanding how the music data moves around in this system. It’s important to remember that each artist should link to a genre, and those genres should connect to songs and files. When tracking what a user plays, we need to know which songs belong to which genres and which artists. It matters a lot to keep these links clear so we can see patterns without confusion. 
+
+Basically, we’re looking at the people—artists—talking about genres, and genres talking about the songs that belong to them. Each record needs a clear tool to stay organized. Noticing how these elements connect is key to maintaining the right information. 
+
+The main thing is to ensure that every time we add a song, we also note the genre it fits into. Similarly, artists must properly reference the genres they prefer. This helps when we later check which playlists or listeners are interested in certain styles.

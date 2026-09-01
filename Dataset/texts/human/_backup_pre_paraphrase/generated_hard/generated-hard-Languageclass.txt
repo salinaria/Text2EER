@@ -1,0 +1,9 @@
+Oh man, let’s break this down so it makes sense for how we actually work. Imagine you’re trying to keep track of classes, teachers, and students—like how you’d organize your own notes, but way more detailed.
+
+First, we need people—students and teachers. Each student has their own ID (so we don’t mix them up), their name, email, and what they’re studying (their major). Teachers get their own ID too, but their name is split into first and last (so we don’t mess up "Dr. Smith" vs. "Smith, Dr."). They also have their department and rank (like professor or TA).
+
+Now, classes—each one has its own ID, a title (like "Intro to Physics"), and how many credits it’s worth. But classes don’t just float around; they happen in rooms—so each class is tied to one room (and we know how big it is). Oh, and classes use textbooks—one class might use one textbook, but that same textbook could be used in multiple classes (like if two professors teach the same book).
+
+Here’s where it gets fun: assignments. Each assignment has a due date and points, but it has to belong to a class—no lone assignments floating around. Grades? Each grade is tied to a student and a class (so we know who got what in which class). And some classes teach a specific language—like Spanish 101 is only Spanish, not mixed languages.
+
+The wild part? Students can study multiple languages, but each language is just one thing (like Spanish or French). Teachers can teach multiple classes, but each class has one teacher (no splitting duties). Basically, we’re just trying to keep all these pieces connected so we don’t lose track of who’s doing what.

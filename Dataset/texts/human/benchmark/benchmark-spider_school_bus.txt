@@ -1,0 +1,13 @@
+I was helping organize the district's transportation records recently, and I want to walk you through how we ended up sorting everything out, because it's actually kind of interesting how the pieces fit together once you stop thinking about it as spreadsheets and just picture the people and things involved.
+
+So we're tracking three main kinds of information. First, there's the drivers. Each one has a unique number assigned to them — their DriverID — and around that we keep their full name, what political party they belong to, where they call home, and how old they are. That unique number is what keeps them straight when there are two people with the same name.
+
+Then there's the schools. Every school gets its own unique SchoolID, and alongside that we note what grade levels it covers, the actual name of the school, where it's located, and what type it is — like whether it's public, private, charter, that kind of thing.
+
+And then there's the buses themselves. Each bus is also identified by a SchoolID, which is its own unique tag. But here's where it gets interesting — the bus records also carry along the DriverID of whoever is behind the wheel, plus how many years that driver has been working, and whether they're full time or not.
+
+Now, the way the pieces connect in real life is pretty straightforward. When you're looking at a bus, there's exactly one driver assigned to it — you wouldn't have two people sharing the wheel at the same time. But flip it around, and that same driver can show up on lots of different bus records throughout the week. One driver, many buses.
+
+The same logic applies to schools. Each bus belongs to exactly one school — it's either serving Lincoln Elementary or it's not. But any given school can have several buses rolling out of its lot, each one a separate record. One school, many buses.
+
+That's really all there is to it. We've got our three groups — drivers, schools, buses — each with their own identifying numbers and details, and the connections just follow from how the real world actually works.

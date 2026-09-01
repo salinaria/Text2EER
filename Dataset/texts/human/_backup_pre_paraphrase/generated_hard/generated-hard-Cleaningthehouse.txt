@@ -1,0 +1,9 @@
+Okay, so I need this computer system for our small business. Basically, we have a few different things we need to keep track of: people who work here, the rooms or spaces we manage, the cleaning tasks we assign, the supplies we use, the appliances we have, our schedule, and the chores that come along with everything else. 
+
+Each person has a name, an address with street, city, and zip code, and a unique ID. Rooms have a type, like office or break room, a size, and that same unique ID. Cleaning tasks need a task ID, a description, and how long they take. We also track the supplies we have, like cleaning chemicals, by name and quantity. Appliances have a type and a model, with their own ID.
+
+Our schedule has a day and time with a unique ID. Chores have a priority and status, but they’re a bit of a special case. 
+
+Now, the relationships. Each person can be assigned many cleaning tasks, but each task is done by one person. Each room needs a cleaning task, but a task can cover multiple rooms. Task also uses supplies, but it's not one-to-one. Appliances are used in tasks, but a task usually uses one. The schedule plans the cleaning around rooms and tasks, and every task can have a chore linked to it.
+
+It’s all about making sure everything’s connected and we can track who’s doing what, where, and when. Pretty straightforward, right?

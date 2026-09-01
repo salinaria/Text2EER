@@ -1,0 +1,119 @@
+We need to write a casual email to an IT contractor, from a department manager, not a database person. The email jumps between detailed examples and vague hand-waving. Include one small tangent. Sign off informally. No bullet lists unless natural.
+
+We must avoid forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Use plain language: people, records, info about, linked to, each X has one Y.
+
+We must cover all schema facts, but hide them inside natural speech, never as a structured list.
+
+Schema facts:
+
+- party: attributes Party_ID, Party_Theme, Location, First_year, Last_year, Number_of_hosts; primary key Party_ID
+- host: attributes Host_ID, Name, Nationality, Age; primary key Host_ID
+- party_host: attributes Party_ID, Host_ID, Is_Main_in_Charge; primary key Party_ID (note: that seems odd: primary key Party_ID only? but we must follow)
+- Relationship References_party_host_to_party connects party_host, party; cardinalities: {'party_host': 'N', 'party': '1'}
+- Relationship References_party_host_to_host connects party_host, host; cardinalities: {'party_host': 'N', 'host': '1'}
+
+So we need to mention each piece in layperson terms.
+
+We need to avoid "primary key". Use "unique code" perhaps. But can't use "primary key" phrase. So we need to convey that each party has a unique ID etc.
+
+We cannot use "relationship". Use "linked to", "connected". Not "relationship". We must not use "cardinality". So we need to describe the linking: each party_host record links to one party and one host, but many such records can link to same party/host.
+
+Also we need to mention that party_host primary key is Party_ID (meaning each party can only have one party_host? Actually if PK is Party_ID only, then each party appears once; but then linking many hosts would be impossible. But we must follow the given fact. However we need to hide it; maybe we say something like "the linking record is identified by the party code". That implies each party has one linking record. But then we also need to convey many hosts per party? Hmm contradictory. But we must include all facts; maybe we interpret that the PK is Party_ID (so each party has one linking record) but there could be multiple rows? Actually if PK is Party_ID only, you cannot have multiple rows with same Party_ID. So each party can appear only once. Then the linking record would have Host_ID and Is_Main_in_Charge. That would mean each party has exactly one host. But the relationships say party_host N to party 1 (many party_host to one party) and party_host N to host 1 (many party_host to one host). Actually if party_host PK is Party_ID, then party_host N to party 1 means many party_host per party? Wait cardinality: party_host N, party 1 means each party can be linked to many party_host records (N on party_host side). That is typical linking table: many party_host rows per party. But if PK is Party_ID only, you cannot have multiple rows with same Party_ID. So something is off. But we must just mention the facts as given, not question them. We'll just say something like "the linking bit is identified by the party code" maybe.
+
+We need to hide them in natural speech, not as a list. So we can talk about parties, hosts, linking.
+
+We must not use bullet lists unless natural; we can avoid them.
+
+Include one small tangent: maybe about coffee or weekend plans.
+
+Sign off informally: "Thanks, [Name]" or "Cheers".
+
+We need to sound human-written, not AI. Include markers like "I think", "basically", "not totally sure but", "the main thing is".
+
+We must avoid the forbidden words. Let's list them again to ensure we don't accidentally use:
+
+- entity
+- attribute
+- relationship
+- cardinality
+- primary key
+- foreign key
+- weak entity
+- schema
+- ERD
+- normalization
+- table
+- tuple
+- participation constraint
+
+Also avoid "primary key". So we need to convey uniqueness without using that phrase. Could say "each party has its own ID that doesn't repeat", "each host has a unique code", "the linking record uses the party ID to identify it". Avoid "primary key". Also avoid "foreign key". Use "links to". Avoid "relationship". Use "linked to". Avoid "cardinality". Use phrasing like "each party can have many links, each link points to one host" etc.
+
+Also avoid "table". Use "list", "record", "bit of info". Avoid "tuple". Use "entry". Avoid "normalization". Not needed.
+
+We need to mention the attributes: Party_ID, Party_Theme, Location, First_year, Last_year, Number_of_hosts; Host_ID, Name, Nationality, Age; Party_ID, Host_ID, Is_Main_in_Charge.
+
+We need to mention that party_host primary key is Party_ID (so linking record identified by party ID). We'll say something like "the linking info is keyed off the party code".
+
+We need to mention the relationships: each party_host links to exactly one party and one host, but many party_host can link to same party/host.
+
+We'll embed in sentences.
+
+Let's craft email:
+
+Start: Hey [Contractor Name],
+
+Then a paragraph about needing a system to track parties and hosts.
+
+Then a longer paragraph with examples.
+
+Then a short sentence.
+
+Then a tangent about coffee.
+
+Then sign off.
+
+Make sure not to use forbidden words.
+
+Check each sentence for forbidden words.
+
+Let's draft.
+
+Paragraph 1: "Hey Alex,
+
+I’ve been thinking about how we keep track of the themed gatherings we run each year and the people who help put them together. Right now it’s all in scattered spreadsheets and it’s a pain to see who’s doing what."
+
+Check: No forbidden words. "themed gatherings" ok. "people". No "entity". Good.
+
+Paragraph 2 (longer story): "Basically, what we need is a way to store each gathering with its own code, the theme, where it’s held, the first year we ran it, the most recent year it happened, and a count of how many hosts were involved. Each host should have their own code, name, where they’re from, and their age. Then we need a little bit that ties a host to a gathering and notes whether that host is the main organizer for that event. I think the linking bit should be identified by the gathering code, and it will hold the host code and a yes/no flag for main organizer. This way, one gathering can show up many times in that linking bit (once per host), and each linking bit points to just one gathering and just one host."
+
+Check for forbidden words: "code" ok. "store", "gathering". No entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Good.
+
+We used "linking bit". Not "table". Good.
+
+Paragraph 3 (short): "Not totally sure but I hope this makes sense for the dev team."
+
+Check: No forbidden.
+
+Paragraph 4 (tangent): "By the way, I tried that new oat milk latte place near the office yesterday – surprisingly good, though I’m still torn between that and my usual espresso."
+
+Paragraph 5 (sign off): "Thanks for taking a look, let me know if you need more details. Catch you later, Jordan"
+
+We need to ensure we covered all schema facts:
+
+- Party: Party_ID (code), Party_Theme (theme), Location (where it’s held), First_year (first year we ran it), Last_year (most recent year it happened), Number_of_hosts (count of how many hosts were involved). Covered.
+
+- Host: Host_ID (code), Name (name), Nationality (where they’re from), Age (their age). Covered.
+
+- party_host: Party_ID (gathering code), Host_ID (host code), Is_Main_in_Charge (yes/no flag for main organizer). Covered.
+
+- Relationship References_party_host_to_party: each party_host links to one party, many party_host per party. We said: "one gathering can show up many times in that linking bit (once per host), and each linking bit points to just one gathering". Good.
+
+- Relationship References_party_host_to_host: each party_host links to one host, many party_host per host. We said: "each linking bit points to just one gathering and just one host." Actually that says each linking bit points to one host; we need to convey many linking bits can point to same host. We said "one gathering can show up many times in that linking bit (once per host)" which implies many per gathering, but not about host. We could add: "and a host can appear in many of those linking bits". Let's adjust.
+
+Add: "and a host can appear in many of those linking bits". Let's incorporate.
+
+We need to ensure we don't use forbidden words. "appear" fine.
+
+Let's modify paragraph 2 to include that.
+
+Revised paragraph 2: "Basically, what we need is a way to store each gathering with its own code, the theme, where it’s held, the first year we ran it, the most recent year it happened, and a count of how many hosts were involved. Each host should have their own code, name, where

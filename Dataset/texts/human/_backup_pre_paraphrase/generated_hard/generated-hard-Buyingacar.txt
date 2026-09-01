@@ -1,0 +1,10 @@
+Hey there,
+
+Quick question about this project we're working on for the dealership. We need to make sure all the different pieces of the system are talking to each other smoothly. Basically, there are customers, and each customer has some details like their name, where they live, and how to get in touch. Then there are the cars they’re interested in, and we’re keeping track of each car with a specific number.
+
+We’re also thinking about the staff who will be selling the cars and the loans that customers might take out to finance them. Payments are going to come into play too, as are things like warranties and insurance policies—all of which are going to need to be linked up so we can keep track of everything.
+
+The main thing is to make sure all these different sets of information are connected in a way that makes sense, so we can get a clear picture of what’s happening day-to-day. If you have any thoughts or questions as you’re diving into this, let me know. Looking forward to hearing your updates!
+
+Best,  
+[Your Name]

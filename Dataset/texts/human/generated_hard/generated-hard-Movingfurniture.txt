@@ -1,0 +1,15 @@
+Alright, so I’m thinking about this moving company, and what they need is a system that keeps track of all the nitty-gritty details of their operations. Let’s see… There’s the whole setup with customers. Every customer has to be registered, right? So we need to make sure we can pull up their information anytime. Each customer gets a unique number – a customer ID – so the system knows who they are. Along with this ID, we’re storing their name, address, and phone number. It’s all about making sure we can find them when they need something.
+
+Then there’s the move itself. Every time someone books a move, we’re creating a new record – a move ID – and logging the date, where they’re moving from, where they’re moving to, and what we estimate the cost to be. This helps us keep track of everything and gives us a good idea of what to expect.
+
+And the items. Every single item that’s being moved needs to be logged, too. Each item gets a unique number – an item ID – and we make sure we know what it is, how much it weighs, and how much it’s worth. Some of these items are furniture pieces, so we’ve got a special category for that. We know which ones are furniture, what type they are, what they’re made of, and even the dimensions. This helps us plan how to move them and what we might need to protect them during the move.
+
+Trucks are another important thing. Every truck used for moving has a license plate number and a maximum capacity, which tells us how much stuff they can carry. We need to keep track of which trucks are available and when they’re on the road.
+
+Then there are the employees. Every person who works for the company gets a unique employee ID, and we note their name, their job title, and how much they make per hour. This helps us keep tabs on who’s doing what and how much work they’re putting in.
+
+Packing materials are another key part of this. Every time we wrap an item, we need to know what materials we used, how much we used, and what those materials cost. This is important for figuring out the total cost of the move and keeping track of expenses.
+
+Finally, every move generates a payment. We record the date the payment was made, how much was paid, and how it was paid. This helps us keep track of money coming in and out.
+
+It’s all about making sure we can track everything and have the right information at our fingertips, so we can run the company smoothly.

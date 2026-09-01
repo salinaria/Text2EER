@@ -1,0 +1,10 @@
+Hey there — hope your week’s going well! Quick heads-up on the rental system we’re sketching out: customers (each with a unique ID, first/last name, and phone number) can rent one or more cars, and each rental gets its own agreement with start/end dates, mileage in/out, and total cost. Every car has a unique VIN, make, model, year, and license plate, and belongs to just one category (like “compact” or “luxury”), which also has a daily rate. Cars live at one location at a time, though a location can hold multiple cars — makes sense, right?  
+
+Each rental agreement might have several payments (different dates, amounts, methods), and could also trigger multiple damage reports — each with a description, estimated fix cost, and when it was filed. Payments and damage reports can’t exist on their own without a rental behind them, so they’re kind of tied to those agreements.  
+
+Then there’s the staff side: employees (with their own IDs, titles, and hourly rates) work at one location, and can manage multiple rentals — and sure enough, a single rental can be managed by more than one employee.  
+
+So to recap: customers open rentals, rentals link to one car (which lives at one spot), cars fall into one category, rentals can spawn several payments or damage reports, and employees — scattered across locations — team up to handle rentals. Just a bit of scaffolding to keep it all clean and linked up. Let me know what jumps out at you!  
+
+Cheers,  
+Alex

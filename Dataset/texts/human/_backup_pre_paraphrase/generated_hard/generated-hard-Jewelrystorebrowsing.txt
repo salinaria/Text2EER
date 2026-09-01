@@ -1,0 +1,9 @@
+So here’s the thing: I run a little jewelry shop and need a clean way to track who’s buying what, where it came from, and how we’re discounting things.  
+
+Each customer has their own ID plus a full name and address — basically, just enough to know who they are and where to ship stuff. Every jewelry piece gets a unique ID, a description, the material it’s made of, and its price. Pieces belong to one category (like “rings” or “necklaces”), and each piece is supplied by just one vendor, so I know who to call if something’s out of stock.  
+
+When someone places an order, that order gets its own ID, a date, and a delivery address. An order can have multiple line items — like three earrings or two bracelets — and each line item tells me how many pieces were ordered and what price they sold for at that time. Those line items only exist because there’s an order, so they’re tied closely to it.  
+
+Payments also link directly to orders — one payment per order — and include when it was made, how much, and how (credit, cash, etc.). Discounts are simple: a code and a percentage. A customer can apply a discount to multiple pieces, and an order can use one discount, but a customer doesn’t have to use one at all.  
+
+The main thing is: I want to see who bought what, how much, who supplied it, and whether we gave a discount — all without getting tangled up.

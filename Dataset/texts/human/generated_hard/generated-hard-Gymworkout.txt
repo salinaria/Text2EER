@@ -1,0 +1,11 @@
+Let me tell you how the fitness app works. Imagine you’re a member who signs up — you get a unique number, like a membership card, to track your stuff. Your name is split into first and last, and the app notes when you joined. Trainers also have their own numbers and names, plus a specialty, like weightlifting or yoga.  
+
+Now, think about workout routines. Each has a code, a name, and a description. For example, "Cardio Blast" might include a list of exercises. These routines are tied to members — you can follow one or more, but each routine is assigned to just one person.  
+
+When you start a workout, you pick exercises. Each exercise has its own code, a name (like "push-ups"), and details about which muscle group it targets, like chest or shoulders. The app also records a description, so you know what to do. Some exercises need specific gear. For instance, a bench press requires a barbell, which has its own code, name, type (like free weights), and condition (new or used).  
+
+Workout sessions are like time slots. Each has a date, how long it lasts, and is linked to a routine. But here’s the twist: a session isn’t standalone. It’s connected to a routine, and within that session, you do sets. Each set has a number, reps, and weight. The app tracks all this, but the session itself is like a placeholder — it depends on the routine to make sense.  
+
+Trainers and members have a special bond too. A trainer can work with multiple members, but each member is assigned to only one trainer. It’s a one-way link — the trainer isn’t tied to a specific person.  
+
+The app also handles the tricky parts, like making sure you can’t have an exercise without a routine or a set without a session. It’s all about keeping things organized so the data doesn’t get mixed up. Every piece of info, from your name to the barbell’s condition, has a place — just like a well-organized gym.

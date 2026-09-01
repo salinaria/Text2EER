@@ -1,0 +1,11 @@
+I’ve been thinking about how to build a system for people who love hiking in the mountains. It needs to keep track of all the details that matter when planning a trip. For example, every person going on a trek should have a unique ID, a name, a phone number, and any medical conditions they have. That way, if something happens, the team can quickly reach someone or know if there are special needs.  
+
+Then there are the guides who lead these trips. They each have a special license number and years of experience, which helps users pick someone they trust. The mountains themselves aren’t just names on a map—they have a height, a location, and a name. Trails, which are the paths people hike, have their own details like how hard they are and how long they are. And each trail is tied to a specific mountain, like a thread in a bigger tapestry.  
+
+When someone rents gear, like a tent or a backpack, the system needs to know the item’s name, what kind of gear it is, how much it costs per day, and a unique ID to track it. If something goes wrong, emergency contacts are linked to each trekker. Those contacts have a name, a phone number, and how they’re related to the person—like a parent or a friend.  
+
+Trips are the main events. They have start and end dates, how many people are on them, and a guide assigned. The trip also follows a specific trail, which is part of a mountain. Equipment might be rented for the trip, and after it’s done, trekkers can leave reviews. Each review has a rating, a comment, and a way to link it back to the trip.  
+
+The system needs to connect all these pieces. A trekker can join multiple trips, and a trip can have many trekkers. A guide leads one trip but can handle many. A mountain holds multiple trails, and a trail is part of one mountain. Emergency contacts are tied to a single trekker, but a contact can help more than one person. Gear is used in trips, but the same item can be rented for different adventures. Reviews are linked to trips, and a trip can get many reviews.  
+
+Everything has a unique ID to avoid confusion, and some details are connected in ways that matter. For instance, a trekker’s medical info is important for safety, and a trail’s difficulty affects who can join. The goal is to make sure all these parts work together smoothly, so people can plan safely and enjoy their time in the mountains.

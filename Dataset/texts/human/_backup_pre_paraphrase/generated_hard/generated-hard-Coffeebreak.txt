@@ -1,0 +1,16 @@
+Hey,
+
+Hope you're having a good week. I need your help putting together a schema for our café.
+
+The core idea is a Person record that holds a personid, name, and address. Both employees and customers are really just specialized people, so they each have their own identifier but also pull from that base Person record. Employees carry salary and hiredate, while customers track loyalty points and have a first and last name.
+
+Then we've got Coffee with its own id, name, roast type, and price. Orders have an order ID, date, and total, and each order can hold multiple OrderItems, each with a quantity. Every OrderItem points to one specific Coffee.
+
+On the financial side, each Order has exactly one Payment with a payment date, amount, and method.
+
+Here's the flow: a Customer places one or more Orders, but each Order is handled by just one Employee. That same Employee also brews one or more types of Coffee. And the three-way handling relationship ties it all together — one Employee can handle multiple Orders and multiple Customers.
+
+Let me know if any of this feels off.
+
+Cheers,
+Mike

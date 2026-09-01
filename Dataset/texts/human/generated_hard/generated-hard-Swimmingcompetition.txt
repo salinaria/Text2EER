@@ -1,0 +1,11 @@
+I’ve been working on organizing all the details for the swimming program, and it’s been a bit of a puzzle. Let me try to explain how everything connects. There are people like swimmers, coaches, and sponsors, each with their own unique details. For example, every swimmer has a special number, a name, and a birthdate, along with where they’re from. Coaches have their own numbers too, plus a list of years they’ve been coaching and an address that includes a street, city, and zip code.  
+
+Then there are the teams, which have a name and a base location. Competitions happen in specific places, and they have start and end dates. Events, like races, have types, distances, and strokes—like freestyle or butterfly. Each event is part of a competition, but not all competitions have the same events.  
+
+The tricky part is the performance records. These don’t exist on their own; they’re tied to a swimmer and an event. Each performance has a unique number, a time, a ranking, and points scored. It’s like a scorecard that can’t be separated from the swimmer’s name and the event they raced in.  
+
+People join teams, but it’s not always straightforward. A swimmer might be part of multiple teams at once, though they’re officially in one. Coaches work with swimmers too, but a single swimmer could have multiple coaches. When swimmers race, they’re linked to events and competitions—sometimes doing several events in one competition.  
+
+Sponsors support competitions, but each competition only has one main sponsor. That sponsor might help with multiple competitions though. And every performance is connected to a specific swimmer, but a swimmer can have many performances. Events are hosted by competitions, and each event is part of just one competition.  
+
+It’s all a bit tangled, but the goal is to keep track of every detail without missing anything. Whether it’s a swimmer’s birthdate, a coach’s address, or how much a sponsor contributes, everything needs a place to fit. The challenge is making sure the connections feel natural, even if they’re not always obvious.

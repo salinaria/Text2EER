@@ -1,0 +1,9 @@
+So, imagine you’re running a chain of phone stores and need to keep track of what’s in stock where. You’d need three main groups of info: the phones themselves, the markets you operate in, and how much of each phone is available in each market. 
+
+For the phones, every model has a unique code, like a fingerprint, to tell them apart. Along with that code, you’d note the phone’s name, how much memory it has, which carrier it’s tied to, and how much it costs. Think of it like a product catalog — you need to know all the details so customers can compare options.
+
+Now, for the markets, each one has its own code too. You’d track where it’s located, how many people work there, how many stores it runs, and maybe a ranking based on sales or popularity. It’s like having a profile for each store location, so you can manage them differently if needed.
+
+The tricky part is linking the phones to the markets. You need a way to say, “This market has 50 units of this phone model.” So you create a list that connects each market to the phones it carries. But here’s the catch: a single market can have lots of different phones, and one phone can be sold in many markets. So the list has to be flexible enough to handle that. To keep things organized, each entry in this list is tied to a specific market, but you can add as many phone entries as needed for that market.
+
+Everything has to fit together so you can quickly check what’s available where, update stock levels, and make sure no one tries to sell a phone that’s not in stock. It’s like making sure your inventory records are always accurate, no matter how many phones or markets you have.

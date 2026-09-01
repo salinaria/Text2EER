@@ -1,0 +1,7 @@
+I need to understand what needs to be captured here for the academic setting. It’s about tracking people like professors and students, courses, semesters, and more. The key is showing how each piece connects without sounding too technical. 
+
+Not sure about all the details, but I think the main thing is linking professors to their departments and making sure each department has several professors. Also, students should be tied to their schools and semesters they’re enrolled in. 
+
+I also have to remember relationships must be clear. For example, a professor can belong to many departments, but each department can only have one professor at a time. That makes sense for organizing a university. 
+
+The main thing is keeping everything visible and linked properly, so when we check data later it feels natural. Not too much detail, but enough to guide the tracking.

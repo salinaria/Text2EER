@@ -1,0 +1,11 @@
+Hey there,
+
+I wanted to loop you in on the database setup for the new workplace safety systems we're rolling out. It's pretty straightforward, but I'll run through what we've got and see what you think. 
+
+Basically, we have records for employees with an employeeid, name, jobtitle, and department. We also track drills – each drill has a drillid, type, date, time, and location. Each drill is linked to one assembly point, which has a pointid, locationdescription, and capacity. Evacuation routes (each with a routeid, startpoint, endpoint, and length) are also part of the picture, and drills can involve several routes. 
+
+There's also a spot for incident reports – these tie back to a specific drill and have a reportid, description, timereported, and an injuredparty. An employee files each report. Floors are also in the mix, with a floornumber and layout, and each floor has evacuation routes linked to it. 
+
+Finally, we've got building records that include a buildingid, buildingname, and a full address (street, city, state, zip_code). Each building has multiple floors, and drills occur in one specific building. 
+
+That covers the main pieces I think. Let me know if anything seems off or if you need more details!

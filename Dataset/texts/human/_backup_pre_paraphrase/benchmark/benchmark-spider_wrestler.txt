@@ -1,0 +1,9 @@
+So we're trying to get a handle on all the wrestlers and their elimination history, right? The main thing is each wrestler gets their own ID number — like a badge number — and then we track their name, how long their reign lasted, the actual number of days they held whatever title, where they were based out of, and the main event they're associated with. I think that covers the basics for the wrestler side of things.
+
+Oh and we also need to track every elimination that happens. Each one gets its own ID too. For each elimination we write down which wrestler it was — that's where the wrestler ID comes in handy — what team they were on at the time, who eliminated them, what move finished them off, and the exact time it went down. Basically a play-by-play record.
+
+Not totally sure but I think one wrestler can have a whole bunch of elimination records over their career, right? Like they get eliminated multiple times across different matches. But each elimination record only ever points to one wrestler. That's the connection we need — every elimination linked to exactly one person, but that person can show up in the elimination log as many times as they've been tossed.
+
+The location field on the wrestler side... sometimes it's their home base, sometimes it's where the big event happened. Honestly it varies. Reign and days held are separate things — one's the title reign name or number, the other's the actual count. We've had arguments about that before.
+
+Oh and the event field on the wrestler — that's usually their signature event or debut show. The elimination time field needs to be precise, down to the minute if possible. Team changes mid-career so that's per-elimination, not per-wrestler.

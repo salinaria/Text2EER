@@ -1,0 +1,7 @@
+Imagine a place where people buy and sell cars, and there’s a system to keep track of everything. Every customer has a special number that’s unique to them, like a personal ID. They also have a name, a home address, and a phone number so others can reach them. The people who help sell cars, called salespeople, each have their own ID too. They have names, phone numbers, and email addresses so customers can contact them.  
+
+When someone buys a car, there’s a record of the deal. Each sale has a number, and it includes how much money the salesperson gets as a bonus and how much the car cost. But not every sale is the same. Some cars are part of special plans called schemes. These schemes have a number, a name, and a time frame in years, like a payment plan that lasts five years. A sale might be linked to one of these plans, but it’s not required.  
+
+Now, the way things connect matters. A customer might make several sales over time, but each sale is tied to just one customer. A salesperson handles multiple sales, but each sale is worked on by only one salesperson. When a car is sold, it’s connected to one sale, but a single sale could involve just one car. If a sale is part of a scheme, that scheme is linked to only one sale, but a scheme can cover many sales.  
+
+There’s also a rule that makes sure everything lines up. For example, if a sale includes a car, the car’s code has to match one in the system. And a salesperson’s ID has to be real, not made up. It’s like keeping track of who did what and making sure all the pieces fit together without mistakes.

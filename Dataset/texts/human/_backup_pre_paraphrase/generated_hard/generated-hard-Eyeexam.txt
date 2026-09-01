@@ -1,0 +1,12 @@
+Hey there — hope you’re having a good one.
+
+So we’re putting together the backstage system for our eye care stuff, and I need you to tie all the pieces together like a good puzzle. Each patient has a unique ID, their first and last name (we don’t split ‘em), birth date, and phone number — and they can carry more than one insurance plan, which just means each ins plan has its own ID, company, policy number, and coverage notes. Doctors? Unique ID, specialty, and license number. Every appointment gets its own ID, date, time, and why they came in — and each one’s tied to exactly one doctor and one patient. 
+
+Now, every appointment leads to exactly one eye exam — that’s where we record vision numbers, eye pressure, notes, and when the prescription kicks in. Each exam can result in one or more lens types (like progressive or tinted) with their power and brand, and patients can buy multiple frames — style, color, material, price — all linked back to them. 
+
+Oh, and the exam doesn’t exist on its own — it only shows up because someone had an appointment. Same with lenses and frames — they’re tied to exams or patients, not floating free. 
+
+Basically, if I pick a patient, I should see all their insurances, their past appointments, each exam from those visits, and every pair of glasses they’ve bought. And if I look up a doctor, I should see all their scheduled patients that week.
+
+Thanks so much — you’re a lifesaver.  
+— Jen

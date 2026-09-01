@@ -1,0 +1,11 @@
+I'm trying to put together a system for a school that keeps track of everything from students to textbooks and how they all work together. Let me see, we have students who need IDs, their names, email addresses, and their majors. Then you have teachers who each have an ID too, along with first and last names, their email, the department they're in, and their rank. 
+
+We also have to keep track of courses with their own identification numbers, titles, and how many credits they're worth. And of course, every course happens in a classroom. That classroom has a room number (which is its identifier) and a certain number of seats. 
+
+Now, each course usually uses one or more textbooks, and each textbook has an ISBN, a title, and the author's name. The courses also have assignments—like homework or tests—each with their own assignment ID, title, when it's due, and the points it's worth. But here's the thing: those assignments don't really stand alone; they’re part of the courses, you know?
+
+Then we have languages. Languages are identified by their language codes (like "en" for English) and come with their names and levels of proficiency. And we track both what language a course is taught in and also what languages each student studies.
+
+Oh, and grades. Grades are a bit tricky—they're kind of dependent on the students and the courses they're taking, so they aren't standalone either. Each grade ties a student's ID to a course ID and then has the actual grade value. 
+
+The system also knows how everything connects: a student can take many courses and get a grade for each, a teacher can teach many courses, each course is held in one classroom, a course might use many textbooks, and it can include many assignments. Plus, each course is taught in one language, but a student might study many languages. It all has to fit together neatly so nothing gets lost or confused.

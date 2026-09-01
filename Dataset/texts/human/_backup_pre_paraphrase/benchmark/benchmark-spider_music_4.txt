@@ -1,0 +1,17 @@
+Here’s the requirements prose in plain language:  
+
+---  
+
+I think the main thing is tracking people who make music. Like, if someone comes to our store selling their songs, we need to remember their name, how old they are, their most popular song, and when that song came out. But each person has to have their own unique number so we don’t mix them up with anyone else. We just scribble it down as “Artist ID” but call it that because it’s their personal code.  
+
+Oh, and we also need to track these weekly charts. Each chart has a number like “Volume 123,” and we need to write down which song was number one, how many weeks it stayed there, and when it started. We have to link each chart to the artist who made the song. Like, if a new artist drops a hit, we automatically tie that chart to them. But the main thing is each chart can only be linked to one artist, not more than one. It’s like saying, “This chart belongs to Taylor, not to anyone else.”  
+
+Another thing is the festivals we help organize. We need to remember when the event happens, what kind of award it is—award for rock songs, indie stuff, whatever—and which chart’s top song they’re giving the award to. Say a festival wants to honor the best pop song of the year. They’ll pick the chart volume that had the top pop song, and then we note if the artist won or just got nominated. Each festival event is tied to one specific chart, but the same chart might be respected in different festivals later.  
+
+I’m not totally sure about the numbers though. Like, does each chart need a unique ID too? I think so. We call it “Volume ID” because we don’t want two charts sharing the same number. Same with festivals—they need their own ID, just a number we assign. But we don’t use fancy words like “primary key” or anything. Just “this is their number.”  
+
+And here’s the weird part: a chart can only be linked to one artist, but an artist can have tons of charts. It’s like one person making multiple hits. But when it comes to festivals, each festival picks just one chart. So if Taylor has 20 charts, a festival might pick the one from 2023 for an award. But next year, they might pick another one if she’s still on top.  
+
+Oh, and we need to remember the results. Like, if an artist wins an award or just gets nominated. We write “Winner” or “Nominee” next to the festival record. But we don’t need to know why they won or lost. Just the result.  
+
+I think that covers it. Maybe we’ll add more details later if someone asks, but for now, it’s about tracking people, their songs, the charts, and the awards tied to those songs.

@@ -1,0 +1,5 @@
+So I’m trying to track how our garden team works, what plants need, and where stuff is. Each gardener has a unique ID, name, and how long they’ve been doing this—like 5 years or whatever. Their address is split into street, city, and zip. Plants have an ID, species, how much sun they need, how often they get watered, and when they were last watered. Each plant lives in one soil type, which has its own ID, type (like sandy or clay), and pH level.  
+
+Gardeners use watering cans—they each have a can ID, capacity, and material (plastic or metal). Those cans fill up from a water source, which has a type (hose, bucket) and location. Fertilizer has an ID, name, and NPK numbers. Plants can get multiple fertilizers, but each fertilizer goes to one plant at a time.  
+
+Plants are in specific locations (like garden bed 3) and each location has multiple plants. A gardener waters one plant at a time, but they might tend to several over days. The main thing is linking all these so we know who’s handling what, what’s needed, and where everything is. Oh and we also need to track which can was used for which plant and when.

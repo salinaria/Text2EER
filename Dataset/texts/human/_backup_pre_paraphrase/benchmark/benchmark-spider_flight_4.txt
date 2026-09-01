@@ -1,0 +1,9 @@
+Istarted this little charter thing a couple of years ago, flying folks between nearby towns, and at first I just scribbled flight details on a napkin or a sticky note. I think I was okay when we had only a handful of trips each week, but then the phone started ringing nonstop and I found myself double‑booking the same plane or mixing up which airport we were supposed to land at. Basically it became a mess, and I realized I needed a place where I could keep all the flight info straight without losing my mind.
+
+So what I need is a way to store each flight’s own number, the airport it leaves from and the one it’s heading to, plus which airline is actually operating it and whether it’s a codeshare deal. Each flight gets its own code that makes it unique, and I want to note the source airport code and name, the destination airport code and name, the airline’s code and name, and a simple yes or no for codeshare.
+
+Every airport I deal with should have its own identifier, the official name, the city and country it sits in, its latitude and longitude (I call them x and y), how high it is above sea level, and the IATA and ICAO codes that everyone uses. That way when I look up a place I can see all the basics at a glance.
+
+For the airlines I work with, I want to keep track of each carrier’s own code, the legal name, the IATA and ICAO tags, the callsign they use on the radio, the country they’re based in, and a flag that tells me if they’re currently active or not.
+
+The main thing is that every flight is linked to just one airline—lots of flights can share the same airline, but each flight points to only one. And each flight’s departure and arrival airports are each linked to a single airport record; many flights can use the same airport, but a flight only points to one specific airport for its start and one for its end. That should keep everything tidy and stop me from mixing up the pieces.

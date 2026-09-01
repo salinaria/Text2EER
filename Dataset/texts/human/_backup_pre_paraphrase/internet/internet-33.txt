@@ -1,0 +1,15 @@
+I remember the night we lost the championship because nobody could tell me which kid had the worst shooting pattern, and the referee showed up late and the team photo was missing from the program. That mess made me realize I need a single place to keep every little detail — shot charts, the glossary of terms we use, the referees’ numbers, the kids, the squads, the games, and the pictures — so I can pull it up on my phone before the next match.
+
+So each shot‑dispersion record gets its own Pid, and it’s tied to exactly one glossary entry; a glossary entry (with its own Gid) can be referenced by lots of different shot records. The same glossary is also the one each team adopts — every squad picks one glossary and sticks with it, but a glossary can serve many squads. Referees are identified by a simple number, and a ref may work zero, one, two, or three games, while every game must have at least one ref and can have several.  
+
+Players are a bit special — they don’t exist on their own, they always belong to a team. Each player has a unique Pid, belongs to exactly one team, and has one shot‑dispersion record that matches them one‑to‑one. A player also gets exactly one picture, and that picture also belongs to the player’s team.  
+
+Teams have a unique Tid (and they also carry a Pid for the captain, I think). A team can have many players, uses one glossary, and plays in one or more games — each game involves either one or two teams. Every team also has a single team picture.  
+
+Games are identified by a Game_id. They always have at least one referee, can have many, and involve one or two teams.  
+
+Pictures carry a Pic_id, the player’s Pid, the team’s Tid, and the actual image file. Each picture is linked to one player and one team, no more, no less.  
+
+Finally, players can oppose each other — any player can be matched up against many others, and vice‑versa.  
+
+The main thing is I want to open one screen and see all of that without digging through spreadsheets. Not totally sure how it’ll look, but that’s the gist.

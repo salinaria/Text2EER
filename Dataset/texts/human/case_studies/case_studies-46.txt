@@ -1,0 +1,5 @@
+Imagine you work for the public housing agency of a city, and you have been charged with keeping track of who is living in the agency's developments over time.
+The city has three public housing developments. You want to record their names, locations, the year they opened, and their height in stories.
+For each unit in the development, you want to keep track of the number of bedrooms, the number of bathrooms, whether the unit has a kitchen or living room, and the square footage.
+The database should keep track of the households living in the units. For each member of a household, you want to record their name, date of birth, sex, and indicate whether or not they are the head of the household (more than one person can share that distinction).
+You also want to keep track of when a household moved into and out of a particular unit. You want to be able to follow households as they move from one unit to another or from one development to another.

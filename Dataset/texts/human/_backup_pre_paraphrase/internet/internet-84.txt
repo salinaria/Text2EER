@@ -1,0 +1,13 @@
+Look, I'm not a computer guy, but I know how my shop works. The main thing is we have our staff—the users. We need to keep their basic stuff like their ID number, their full name, an email, and where they live. Now, the login part is where it gets a bit confusing for me. Basically, each person has a login that has its own ID and a username and password. But the login also needs to be tied to a specific role, so we know who is a manager and who is just a clerk. 
+
+Speaking of roles, we need a way to define those. Just a role ID, a name for the role, and maybe a little description of what that role actually does. Then, it's like a chain, because those roles are what give people their permissions. I think we need to track a permission ID, which module of the software it's for, and the name of the permission itself. So, the person is linked to a login, which is linked to a role, which then tells us what permissions they have. 
+
+Oh, and we also need to track customers somehow.
+
+I remember this one time we had a customer who moved three times in a year, and it was a nightmare. So we really need to be careful. We need their ID, name, phone number, email, and address. And we need to know which store they usually go to—like a store password or some kind of code that links them to a specific location.
+
+Then there's the daily grind of managing things. Our staff—the users—are the ones who handle everything. They manage the customers, they handle the payments, and they keep track of the products. For the payments and the products, I think we just need the user's ID, their phone, email, and address on the record so we know who processed it.
+
+Actually, wait, the stores are important too. We need a store ID, the type of store it is, and a description. And since the stores are where the money happens, the stores have to be linked to the payments.
+
+I'm not totally sure if that's all, but that's basically how it works in my head.

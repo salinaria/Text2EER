@@ -1,0 +1,5 @@
+So, the main thing is, we need to track people, laundry stuff, and how everything connects. Let me break it down. There’s a Person — each person has an ID, name, and address. They own laundry baskets, right? Each basket has its own ID, material like plastic or fabric, and how much it can hold. Now, Clothes are linked to baskets — each basket can have multiple clothes, but clothes themselves are kind of dependent on baskets. They have an ID, material, color, and type.  
+
+Then there are washing machines and dryers. Machines have an ID, model, and capacity in kg. Their location is tracked via building, floor, and room number. Detergent is another thing — each has an ID, brand, type, and volume.  
+
+Laundry cycles are key. Each cycle has a start and end time, temperature, and is linked to a machine. A cycle can use one detergent and wash multiple clothes. Some cycles might follow a dryer. People can start multiple cycles, and each cycle is tied to one person. Got it? Let me know if I missed anything.

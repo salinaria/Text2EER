@@ -1,0 +1,11 @@
+So, picture this: we’re setting up how a hospital keeps track of everyone and everything—patients coming in, staff working, meds on hand, rooms booked, and all the little details that make sure care flows smoothly.  
+
+First, every patient gets a unique tag—let’s call it their P_ID—and that’s how we know who’s who. Alongside that, we jot down their name, sex, address, and contact number. When they check in, we record when they arrived and when they left—those two dates travel together like a pair of shoes, forming their full stay story.  
+
+Now, the people running things: we’ve got employees—doctors, nurses, receptionists—all sharing a core set of info like their employee ID (EID), salary, address, sex, national ID (NID), and a running history of what they’ve done on the job. Doctors are a special kind of employee, and they split further into trainees just learning the ropes and permanent staff who’ve been around a while. Nurses and receptionists are also types of employees, each with their own focus but still part of that bigger staff family.  
+
+When a patient comes in, we document what’s going on with them—appointments, notes, all of it—using a unique record number tied to the patient’s ID. Rooms have their own IDs too, and we track how long someone’s staying in a particular one using a “period” field—like marking a hotel reservation.  
+
+Medicine is tracked by code, price, and how much we’ve got in stock—quantity matters, especially when things run low. Treatments don’t exist on their own; they’re always linked to a patient and a doctor’s care plan. And when it comes to billing, each treatment can involve multiple patients and multiple medicines, but each medicine line ends up on just one bill.  
+
+A patient shares a room with only one other person at a time—so it’s a one-to-one fit. Same with doctors and patients: one doc, one patient per visit. But a room can be supervised by several nurses at once, and a single receptionist might handle dozens of patient records over time. Everything’s connected, like puzzle pieces—some fit one way, others another—but nothing’s floating loose.

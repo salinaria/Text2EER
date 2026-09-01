@@ -1,0 +1,9 @@
+Iwas thinking about how we could keep track of the book club members and the clubs they join. Basically we need a place to store info about each student, like their ID, last name, first name, age, sex, what they're studying, who their advisor is, and maybe the city they come from. The main thing is that each student should have a unique ID so we can tell them apart easily.
+
+We also need to store info about each club, such as its ID, name, a short description, and where it meets.
+
+Then we need a way to show which student belongs to which club and what role they have in that club. So we would have another kind of record that keeps the student ID and the club ID together, plus a field for the position they hold, like president or treasurer. This record essentially links a student to a club.
+
+Each link record points to just one club and just one student, but you can have many link records for the same club or the same student.
+
+That means a club can have lots of students linked to it through different records, and a student can be linked to many clubs through different records as well. I think that covers everything we need: student info, club info, and the connections between them with the position detail.

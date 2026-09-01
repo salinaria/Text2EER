@@ -1,0 +1,9 @@
+Let me tell you how I track everything for a customer and their money—because if I don’t, I lose the thread fast.
+
+Picture this: every customer starts with a little profile where I jot down their name and a secret code just for them—something like "CustID-789". That code isn’t just random; it’s like their fingerprint for all their accounts. I can’t have "Jane Doe" without that code, because if I did, how would I know which money belongs to her? That code sits right there with her name, and it’s the only thing that can uniquely call her out.
+
+Now, take their savings. Imagine Jane has three separate stashes of money—three different savings accounts. Each one of those stashes has its own balance, but here’s the catch: every single stash carries the same code, "CustID-789". That’s how I know they’re all hers. If I see "CustID-789" again on someone else’s savings, I’d know I’ve messed up, because that code isn’t supposed to belong to two people at once. It’s like a phone number—if someone else has it, my records are in a mess.
+
+Same goes for checking accounts. Jane might have one checking account, maybe even two, but each one still has that same code, "CustID-789", tucked inside. That’s how I match the account back to her name. And if I ever see that code in a checking account where it doesn’t belong? That’s a red flag. I’d have to go back and fix whatever went wrong, because the system only works if every account has the right owner.
+
+There’s a rule I follow like clockwork: when I make a new savings or checking account, I have to pair it with a valid customer code. If I try to make an account without one? Nope. That’s how I keep things clean. It’s not just about storing numbers—it’s about making sure every piece of information has a home and that home belongs to someone real. Otherwise, I’m just stacking receipts without knowing who they belong to.

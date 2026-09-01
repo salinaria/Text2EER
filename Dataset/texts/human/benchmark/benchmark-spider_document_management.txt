@@ -1,0 +1,9 @@
+I’m trying to build a system that keeps track of how people interact with documents and the stuff inside them. It’s like organizing a library but with more layers. Every person using the system has a role—like admin, editor, or guest—and each role has a code and a simple description. The roles help decide what someone can do. Then there are the people themselves, each with their own ID, a username, a login name, and a password. Their role is tied to them through that code, so the system knows their permissions.  
+
+Documents are grouped into sections, kind of like folders inside folders. Each folder has a code and a name, and some can be inside other folders. Inside those folders, there are documents. Each document has a code, a name, and a number that counts how many times it’s been opened. They also link to the folder they’re in.  
+
+Then there are the actual parts of the documents. Sections inside a document have their own codes and numbers to keep them in order. Each section might have images, which are stored with their own codes, captions, and links to where the pictures live. Some sections are connected to multiple images, and each image can only be in one section at a time.  
+
+There’s also a way to connect documents to specific topics or areas. A document might relate to several topics, and a topic could apply to many documents. But there’s a strict way to make sure those links are valid. For example, if a document is linked to a topic, the system checks that both the document and the topic exist. Same with sections and images—every connection has to point to something real.  
+
+Everything has a unique code so there’s no confusion. If something is linked to another thing, like a user to a role or a document to a folder, the system makes sure the link is correct. It’s all about keeping track of how different parts of the system fit together without mixing things up.

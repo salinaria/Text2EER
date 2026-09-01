@@ -1,0 +1,147 @@
+We need to output requirements prose in natural human style, no forbidden words. Must convey all schema facts but not using forbidden terms. Must avoid words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also must avoid "ISA"? Not prohibited but likely safe. Use plain language like "people", "records", "info about", "linked to". Must not use the forbidden words. Must be careful not to accidentally use them.
+
+We need to convey:
+
+- Patient: has ID (P_ID), name, sex, address; composite P_details: date_admitted, date_discharged. So each patient has an ID, name, sex, address, and admission and discharge dates.
+
+- Doctor entity (just a type of employee). Trainee and Permanent specialize Doctor (subtypes). So Doctor has subtypes Trainee and Permanent.
+
+- Rooms: have rooms_id, period; primary key rooms_id. So each room has an ID and a period (maybe time period?).
+
+- Medicine: price, code, quantity.
+
+- Treatment: weak entity (so it depends on something else). Probably linked to Patient and Medicine via bill relationship.
+
+- Employee: attributes: EID, salary, E_address, sex, NID, history; primary key EID.
+
+- Record: attributes: record_no, patient_id, appointment, discription (typo description). So each record has a number, linked to patient ID, appointment, description.
+
+- Nurse: weak entity.
+
+- Receptionist.
+
+- Relationships:
+
+  - bill connects Treatment, Patient, Medicine; cardinalities: Treatment many, Patient many, Medicine one. So each bill involves many treatments? many patients? one medicine? Actually description: bill connects Treatment, Patient, Medicine; cardinalities: Treatment many, Patient many, Medicine one. Means for a bill, there may be many treatments, many patients, but one medicine? We'll convey as: a bill lists several treatments, several patients, but only one type of medicine? We'll just say each bill includes multiple treatments, multiple patients, but only one medicine.
+
+  - assigned connects Patient, Rooms; cardinalities: Patient one, Rooms one. So each patient assigned to one room, each room assigned to one patient (maybe at a time).
+
+  - attends connects Patient, Doctor; cardinalities: Patient one, Doctor one. So each patient sees one doctor, each doctor attends to one patient (maybe at a time).
+
+  - governs connects Rooms, Nurse; cardinalities: Rooms one, Nurse many. So each room has one nurse overseeing? Actually room governed by many nurses? We'll say each room is overseen by one nurse, but a nurse can oversee many rooms? Wait cardinalities: Rooms one, Nurse many. Means for each room, there is one nurse? Actually relationship governs connects Rooms, Nurse; cardinalities: Rooms one, Nurse many. So each room is linked to one nurse? But nurse many means a nurse can be linked to many rooms? Usually if Rooms side is one, Nurse side many means each room has one nurse, but a nurse can govern many rooms. We'll convey that.
+
+  - maintains connects Receptionist, Record; cardinalities: Receptionist one, Record 1..* (so each receptionist maintains many records, each record maintained by one receptionist).
+
+- ISA: Doctor, Receptionist, Nurse specialize Employee (they are subtypes of Employee). So Employee is a supertype; Doctor, Receptionist, Nurse are subtypes.
+
+- ISA: Trainee, Permanent specialize Doctor (subtypes of Doctor).
+
+We must not use the word "entity". Use "thing", "record", "info about". Avoid "relationship". Use "link", "connect". Avoid "cardinality". Use "each X has one Y", "one X can be linked to many Ys". Avoid "primary key". Use "main ID", "unique code". Avoid "weak entity". Could say "thing that only makes sense when attached to something else". Avoid "ISA". Could say "is a kind of". Must not use "schema". Must not use "normalization". Must not use "table". Must not use "tuple". Must not use "participation constraint". Must not use "foreign key". Must not use "weak entity". Must not use "ERD". Must not use "attribute". Must not use "entity". Must not use "relationship". Must not use "cardinality". Must not use "primary key". Must not use "foreign key". Must not use "weak entity". Must not use "schema". Must not use "ERD". Must not use "normalization". Must not use "table". Must not use "tuple". Must not use "participation constraint".
+
+We can use words like "ID", "code", "number", "details", "info". Must ensure not to accidentally type any of the forbidden words. Let's list them: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also maybe "ISA" is okay but safer to avoid; but it's not prohibited. We'll avoid using it to be safe.
+
+We need to produce uneven structure: some long story paragraphs, some short 1-2 sentences.
+
+Let's craft.
+
+Paragraph 1: Long story about patient admission process, describing patient ID, name, sex, address, admission/discharge dates.
+
+Paragraph 2: Short: "We also need to keep track of doctors, and there are two kinds: trainees and permanent staff."
+
+Paragraph 3: Long story about rooms and assignments.
+
+Paragraph 4: Short: "Medicine info includes price, a code, and how much we have in stock."
+
+Paragraph 5: Long story about treatment and billing: treatment only makes sense when linked to a patient and medicine; bill includes many treatments, many patients, but only one medicine? We'll describe.
+
+Paragraph 6: Short: "Each patient gets assigned to a room, and each room holds one patient at a time."
+
+Paragraph 7: Long story about doctors attending patients.
+
+Paragraph 8: Short: "Nurses look after rooms; a room has one nurse looking after it, but a nurse can watch several rooms."
+
+Paragraph 9: Long story about receptionists maintaining records.
+
+Paragraph 10: Short: "Records have a number, link to a patient, note the appointment time, and a short description."
+
+Paragraph 11: Long story about employees: each staff member has an ID, salary, address, sex, NID, history; doctors, receptionists, nurses are kinds of employees.
+
+Paragraph 12: Short: "Trainee and permanent doctors are just subtypes of doctor."
+
+Make sure no forbidden words appear.
+
+Check each paragraph for forbidden words.
+
+We'll need to be careful not to accidentally write "relationship" etc.
+
+Let's draft.
+
+Paragraph 1:
+
+"When someone comes in for care we write down their personal number, which is unique to them, along with their name, whether they are male or female, and where they live. Besides that we also note the day they checked in and the day they left, because those two dates together tell us how long the stay lasted."
+
+Check: words: "personal number" (OK), "unique" (OK). No forbidden.
+
+Paragraph 2:
+
+"We also need to keep track of doctors, and there are two kinds: trainees and permanent staff."
+
+Check: "doctors" fine, "kinds" fine. No forbidden.
+
+Paragraph 3:
+
+"Each room in the building gets its own number and a time period that tells us when it is available. When a patient is admitted we pick a room for them, and that room stays with that one patient until they are discharged; at any given moment a room is linked to just one person and a person is linked to just one room."
+
+Check: "number", "time period". No forbidden.
+
+Paragraph 4:
+
+"For every medicine we store its price, a short code that identifies it, and how many units we have on hand."
+
+Check: fine.
+
+Paragraph 5:
+
+"Treatments are a bit different because they don’t make sense on their own; they only exist when we connect them to a patient who is receiving the care and to the medicine that is being used. A single bill can list many different treatments, involve several patients, but it only refers to one medicine at a time."
+
+Check: "Treatments" okay. "different" okay. No forbidden.
+
+Paragraph 6:
+
+"Assigning a patient to a room is a one‑to‑one link: each patient gets exactly one room and each room holds exactly one patient."
+
+Check: fine.
+
+Paragraph 7:
+
+"When a patient sees a doctor we record which doctor it is, and each patient is seen by one doctor while each doctor is responsible for just one patient at that moment."
+
+Check: fine.
+
+Paragraph 8:
+
+"Nurses watch over the rooms. A room has one nurse looking after it, but that same nurse can be in charge of several rooms."
+
+Check: fine.
+
+Paragraph 9:
+
+"The receptionist keeps the clinical notes. Every note is looked after by one receptionist, while a receptionist can keep many notes."
+
+Check: fine.
+
+Paragraph 10:
+
+"Each note gets its own number, we write down which patient it belongs to, we note the time of the appointment, and we add a short description of what happened during that visit."
+
+Check: fine.
+
+Paragraph 11:
+
+"Everyone who works for the clinic – doctors, receptionists, nurses – has a staff number, a salary, an address, a sex, a national identifier, and a brief work history. Doctors, receptionists and nurses are just different kinds of staff members."
+
+Check: fine.
+
+Paragraph 12:
+
+"The doctor group

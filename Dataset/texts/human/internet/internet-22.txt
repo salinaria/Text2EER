@@ -1,0 +1,9 @@
+I need to set up a system that keeps track of our employees, the orders they handle, and the products they sell. Let's start with the employees. Each one needs a unique account number, which acts like their personal ID. We'll also store their email, first name, and last name so we can keep track of them easily.
+
+Now, the orders. Each order has a number, a date it was placed, and how many items are in it. The order number is its main identifier, but orders are considered a bit like dependent entities. They need to be linked back to an employee who created them. That's why each order belongs to exactly one person, but each person can create many orders.
+
+Then there are the products. Similar to orders, each product has a unique product number and a name. We'll also keep track of the price for each product. Like orders, products are weak entities because they need to be connected back to an order that includes them. So, while the product number is its main identifier, each product instance is tied to exactly one order.
+
+The way these entities connect is important. Each employee can create many orders, but each order is tied to only one employee. On the flip side, each order can contain many products, and each product instance in an order is linked to only that one order.
+
+This setup ensures that we can track everything accurately. We'll know which employee created which order, and which products are in which order. It's all about keeping the records clear and making sure we can reconstruct the relationships between employees, orders, and products easily.

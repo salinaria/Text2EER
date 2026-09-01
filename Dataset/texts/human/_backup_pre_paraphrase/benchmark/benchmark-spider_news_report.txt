@@ -1,0 +1,7 @@
+So basically, I need to tell you about how we're going to keep track of stuff for this event coverage project. There's going to be events - like, actual events that happen - and for each one we need to store some basic info. I think each event has its own ID number, which is probably how we'll find it later. We'll need the date when it happened, where it took place, what it was called, and how many people showed up. That last one is kind of important for the news angle.
+
+Then there are journalists - you know, the reporters who actually go cover these things. Each journalist needs their own ID too, and we need to record their name, where they're from (nationality, I guess), how old they are, and how long they've been working. I feel like experience matters for this kind of thing.
+
+Now here's the tricky part - the news reports themselves. These connect journalists to events, right? So each news report needs to know which journalist wrote it and which event they covered. And we should probably note what kind of work it was - like was it a feature story, breaking news, analysis? Each news report record links back to one journalist and one event, but the same journalist might have multiple reports, and the same event might get covered by multiple journalists.
+
+I think that's the main structure - events with their details, journalists with their info, and then these connecting records that show who covered what event and what type of story it was. The system needs to make sure these connections work properly so we don't lose track of who did what.

@@ -1,0 +1,13 @@
+I run a little online meeting space where people drop in to chat, share ideas, and sometimes just listen. Every person who shows up has a full name, an email they use to log in, and a unique number tied to their account—like a digital name tag that never changes. That number? It’s how we keep track of who’s who, even when someone changes their name or email later.  
+
+When someone hosts a meeting, they’re the one who starts it, schedules it, and picks the topic. That host is always one person, and each meeting has just one host. The meeting itself has a start and end time, a topic like “Q3 Budget Review,” and its own special ID—so if ten people join the same meeting, we know exactly which one they’re in.  
+
+Now, everyone who joins that meeting isn’t just a host—they’re a participant. They show up, they sign in at a certain time, they leave when they’re done, and sometimes they’re there as a guest, a note-taker, or even a moderator. Each participant gets their own little tracker, tied to the meeting they joined, and that tracker only lives as long as the meeting does.  
+
+If someone speaks up in the chat during the meeting, their message gets saved with a timestamp and a unique ID. But it’s always linked back to the person who typed it—not the meeting itself. So if I sent three messages in one meeting, you can trace them all to me, not the room.  
+
+We also record the meetings. Each recording has its own file location, a start and end time that matches the meeting, and its own ID. But here’s the thing: every recording belongs to exactly one meeting, and every meeting has at most one recording.  
+
+Sometimes, during bigger meetings, we split into smaller rooms—breakout spaces with names like “Design Team” or “Feedback Circle.” Each has a creation time and its own ID, but they’re always born from one main meeting. And if we run a quick poll—say, “Should we switch to weekly check-ins?”—that poll gets saved with its question and the type of answer we’re collecting. Those polls? They’re tied to the meeting too, and one meeting can have several.  
+
+The person who hosts? They’re also the same person who shows up as a participant. So if I host a meeting, I don’t show up twice—I’m just one person with two roles in the system.

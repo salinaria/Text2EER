@@ -1,0 +1,13 @@
+So I've been helping a friend map out how their ATM network actually works, and it's kind of like organizing a whole web of people and things that all touch each other in different ways. Let me walk you through it like we're just chatting over coffee.
+
+First, there are the ATM machines themselves. Each one has its own little number that identifies it, and we write down its name, its address, and which bank it belongs to, plus which branch it's sitting at. Then there are the technicians who keep these machines running. Each technician has a unique number, along with their name, address, and phone number. An operator is similar but simpler—just a unique number and a name.
+
+Now, the cards. Every card has a unique number, and we track its type, the CVV code, the current balance, which bank issued it, and when it expires. Customers each have their own unique number, address, and phone number, and their name is split into first, middle, and last parts. Transactions are events—each gets a unique ID, a timestamp of when it happened, a status, and a type descriptor.
+
+Banks have a bank code, a bank ID, name, address, and an IPSC code. Branches have their own ID, name, and location. Accounts have an account number and a type.
+
+Here's where it gets interesting with the connections. A technician might maintain zero or one ATM machine, but a single machine can have many technicians looking after it. Operators operate machines—one operator can handle many machines, and a machine can be operated by many operators. Cards get inserted into machines—a card can go into many machines, and a machine can accept many cards. Customers use cards—one customer can use many cards, and a card can be used by many customers.
+
+Transactions are performed by customers. Each transaction is done by exactly one customer, involves one or more cards, and a customer can do many transactions while a card can be part of many transactions. Banks belong to something with a one-to-one relationship, and each bank has exactly one branch, while each branch belongs to exactly one bank. Customers hold accounts—one customer can hold many accounts, and each account is held by exactly one customer.
+
+Finally, there are special kinds of accounts: Savings, DEEMAT, and Current are all types of accounts. And special kinds of transactions: Deposit, Inquiry, Transfer, and Withdraw are all types of transactions.

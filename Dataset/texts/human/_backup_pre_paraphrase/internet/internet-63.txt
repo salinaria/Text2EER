@@ -1,0 +1,15 @@
+So we're building this social thing, right? And the core of it — the main thing is — people sign up with their email and a password. That's their account. And we grab their phone number, where they live — city, state, country — gender, birthday, and we calculate their age from that. Name gets split into first and last, you know, so we can search or display it however.
+
+Actually wait, there's also this profile page. Separate from the account but tied to it. One profile per person. It has a lot of the same stuff — name, contact, location, gender, birthday, age — but then there's more. High school, senior school, college, university. Work history. An "about you" section. Hobbies, interests, skills. Basically a resume but social.
+
+Friends work like... you send a request. There's a transaction ID, your email, their email, whether it's approved or pending, and some details about the request or response. Each user can have a bunch of these friend connections.
+
+Testimonials — people write nice things about you. Or not nice. There's an ID, who wrote it (their email), who it's for (your email), the text, whether it's liked, and when it was posted. Users can have lots of testimonials.
+
+Status updates. Just... what you're doing or thinking. Transaction ID, your email, the update text, timestamp. Simple. Many per user.
+
+Photos. Upload a picture, add a caption, timestamp, like count, and a flag for "is this my profile photo?" Again, lots per person.
+
+Scraps — oh, that's like... wall posts? Comments on someone's page? There's an ID, your email, their email, the scrap text, like status, time posted. Users can send and receive a bunch of these.
+
+I think that's... mostly it? Not totally sure if I missed any edge cases but those are the big pieces.

@@ -1,0 +1,5 @@
+So, we’re tracking hikes, right? Let me think… Each hiker has a unique ID, their name split into first and last, and how experienced they are. They can have emergency contacts—like a name and phone number—but those are linked to the hiker. Hikers also bring gear, which has its own ID, name, and type.  
+
+Then there’s the hike itself: each has an ID, a name, date, how long it takes, and difficulty. Every hike happens on a trail, which has its own ID, name, length, and elevation gain. Trails are located at specific places, which have names and coordinates.  
+
+Weather conditions are tied to hikes—like temperature and precipitation—each with a unique ID. Oh, and hikes are organized by people at specific locations. Wait, some relationships are one-to-many or many-to-many. For example, one hiker can be in many hikes, and one hike can have multiple hikers. Emergency contacts are tied to hikers, and gear is linked to hikers too. Trails are connected to locations, and hikes can be at different places. Got it. I think that covers everything without getting too technical.

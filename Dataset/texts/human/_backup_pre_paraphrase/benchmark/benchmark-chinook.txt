@@ -1,0 +1,23 @@
+Okay,so here’s the thing—I run this little music store out of my garage, and man, it’s a mess trying to keep up with everything. Like, I sell albums, tracks, playlists, you name it, and I need a system that doesn’t make me pull my hair out every time I try to track a sale or find a customer. I remember one time a customer bought like 20 songs, and I had a paper invoice that looked like a disaster zone. That’s why I want this computer thing: to make life simpler, not harder.  
+
+So, first off, I need to record all my albums. Each album has a name, obviously, and I need to know who made it—like the artist’s name. But I don’t need any fancy numbers or codes; just plain names and maybe a unique ID to link them together. That way, if someone buys an album, I can instantly say, “This was made by that artist.”  
+
+Then there’s the artists themselves. I need their names and maybe a unique ID for them too. Because, you know, some artists have the same name, and I don’t want to mix them up. Also, each album should point to one artist, but an artist can have tons of albums. Like, if a band releases five albums, all linked to the same artist name.  
+
+Now, customers. I have to track all their info: name, address, phone number, email. But it’s not just names; I need to know where they live, their company if they’re a business, their postal code. And I need to link them to an employee who’ll handle their support. Like, if they have a question, I know who to call. That employee’s also got their own details—name, job title, who they report to, birth date. And I need to track all that without making a spreadsheet that crashes my computer.  
+
+Employees, yeah. Each one has their own ID, name, job title. Some are managers, some are sales staff. And I need to know who reports to whom. Like, the manager’s ID shows up in the reports-to field of their underlings. That way, I can see the chain of command. Also, their contact info—phone, email—so I can reach them if needed.  
+
+Genres are another thing. I sell music in different styles—rock, pop, jazz. I need to tag each track with a genre so customers can filter what they want. But again, no technical terms here. Just names for genres and a way to assign them to tracks.  
+
+Invoices. When someone buys something, I need an invoice. It should have a unique number, the customer’s info, the date, and the total amount. But it also needs to list every track they bought, the price, and how many. That’s where I get tangled. If someone buys the same track twice, I need to record that separately. And each track on the invoice should link to the actual track details in my system.  
+
+Tracks themselves are a pain. Each one has a name, the album it’s from, the media type like MP3 or CD, the composer, how long it is, file size, and price. I need to track all that so when I restock or update prices, I know where everything is. Also, each track belongs to one album, but an album can have dozens of tracks.  
+
+Playlists are another hurdle. Customers might want to create their own playlists, so I need to track which tracks are in which playlists. Like, “Summer Vibes” playlist has tracks A, B, and C. Each playlist has a name, and each track in it is linked. But I don’t want to force people to use some complicated system; just let them add tracks to playlists easy-peasy.  
+
+And here’s the kicker: all these things need to connect. Like, a customer buys an invoice, which has invoice lines for each track. Each invoice line links to a track, which links to an album, which links to an artist. If I mess up one link, the whole thing falls apart. But I don’t care about the tech stuff—just that it works.  
+
+Wait, what about media types? I sell MP3s, CDs, maybe vinyl later. Each track has a media type, so customers can choose what format they want. And genres again, because some tracks belong to multiple genres? No, maybe not. Just one genre per track to keep it simple.  
+
+Oh, and employees report to other employees. So if I hire a new staff member, I need to pick who they report to from existing employees. That way, the

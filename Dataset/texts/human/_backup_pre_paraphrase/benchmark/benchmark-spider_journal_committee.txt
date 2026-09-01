@@ -1,0 +1,11 @@
+I think the main idea here is to keep things clear and simple. We’re building a system that tracks journals, their editors, and the groups they work with. Each journal needs its own ID, along with details like when it was published, what topic it covers, and how it performed in sales. 
+
+Editors are individuals, and we want to link them to both journals and committees they’re part of. It probably makes sense to show how each editor is connected to their assigned journal and the group they help manage.
+
+The core of it is linking these pieces together so that the info flows naturally. Not every detail needs to be numbered—just enough to make sure everything fits together without masks.
+
+I’m not sure about the exact numbers yet, but I’ll focus on getting the relationships right and keeping the flow smooth. Let’s aim for clarity over perfection. 
+
+P.S. The tangent to consider is that keeping the links tidy will help with future updates. 
+
+Happy to adjust as we go.

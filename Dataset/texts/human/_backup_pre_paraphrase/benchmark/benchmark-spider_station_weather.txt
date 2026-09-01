@@ -1,0 +1,13 @@
+So we're tracking trains, right? Each train has an ID, obviously, plus the train number — like the public-facing one people see on the board — and a name if it has one, like "Northeast Regional" or whatever. Then origin, destination, scheduled time, and interval between departures. The ID is the main thing that identifies each train record.
+
+Stations are separate. Each station gets its own ID, the network it belongs to — like "Northeast Corridor" or "Midwest Line" — a list of services available there, you know, ticket machines, waiting rooms, that kind of thing, and which local authority oversees it. Could be a city transit department, could be a regional board.
+
+Now routes... this is where it gets a little messy. A route basically links a train to a station. So you've got train_id and station_id. The primary key is just train_id, which... I think means each train only has one route entry? Or maybe one primary station? Not totally sure but that's how it's set up right now.
+
+Oh, and weather. Weekly weather per station. So for each station, you store the day of week, high temp, low temp, precipitation, wind speed in mph. Primary key is station_id, which again suggests one weather record per station? But it's weekly... so maybe it's like a typical week summary? The main thing is it's tied to the station.
+
+Routes point to stations, obviously. Many routes can reference the same station. And routes point to trains — many routes per train? Wait, if train_id is the PK on route then... hmm. Anyway, each route connects to one train and one station.
+
+Weather also points to stations. Many weather records per station? But station_id is the PK... I'm confused but that's what we have.
+
+Basically we need to store trains, stations, how they connect via routes, and weekly weather patterns per station. The linking is straightforward — routes know their train and station, weather knows its station. That's the core of it.

@@ -1,0 +1,11 @@
+So, imagine we’re building this system to track what developers are doing across different projects. The backbone is the developers themselves — each has an id, how many years they’ve been coding, and what languages they know. Then there’s the projects, basically a folder for everything, with a name, start and end dates, and like a problem statement and solution overview to describe it.
+
+Now, inside each project there’s a code repository — you know, a place to store the actual code. Every repo has a name, when it was created, a url, and that’s linked to exactly one project. Each repo also has commits — every time someone saves changes to the code, that’s a commit. We need to store the hash, message, and date of each commit.
+
+Then there’s issues — bugs or tasks people report. Each one has a title, description, and a status. Issues are reported for one specific repo. And when an issue is found, sometimes it’s actually a bug with a severity level, so we link issues to bugs one-to-one.
+
+Developers contribute to repos, so we need that link too. They get assigned to issues, so each issue can have one developer working on it but developers can handle many issues.
+
+Finally, we need to track testing. A test run is tied to one repo — it’s like a test suite check. And inside each test run, there can be many test cases — little pieces of input with expected outputs to verify the code works. So the test case belongs to one test run.
+
+I think that covers how everything connects — who did what, where, and how it’s tested.

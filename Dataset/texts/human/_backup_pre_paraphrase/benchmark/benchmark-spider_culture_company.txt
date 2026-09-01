@@ -1,0 +1,11 @@
+I’ve been staring at these lists and trying to keep it simple. Basically, you’ll want a place to keep each club’s info—think ofープ a record for each club meeting,rowing with a unique number. That number is the main identifier, so you can always say “look at club 12” and get its year, who wrote the book, the title, the publisher, the genre, and what the group decided at the end.
+
+On the other side, you have movies. Each movie gets its own ID you can use to find it later. Store the title, the year it hit Cleft, the director’s name, plus the budget and how much it actually brought in worldwide. A movie ID is the key for each movie, so if you ask for movie 23, you get all of that.
+
+Now, there’s a company that can be linked to both. Think of it like a “culture company” record that carries a name, the type of company, where it was set up, and its shareholding structure. हो the company also keeps track of which clubs and movies it’s tied to; it stores a club ID and a movie ID. The company name is the unique key here – you’ll never have two companies with the same name in this system.
+
+The tricky part is describing how the company ties to the club and to the movie. A company can be linked to many movies, but each movie is linked back to only one company. So if a company does a film, that film is marked with that company’s name, but you can’t have one film listed under two different companies. Likewise, a company can be involved in many clubs, but each club is only associated with one company. So, you end up with a many‑to‑one link from company to movie and another many‑to‑one link from company to club.
+
+In other words, for each record you’re looking at, you’ll see its unique ID, and the link to the other side is by that ID. If a club’s record has a company name, it knows which company is behind it. If a movie’s record has a company name, you know who’s handling it. You just have to make sure you always keep those IDs in sync.
+
+The main thing is to keep the IDs relating to the right items. That Cluster of IDs is what ties everything together—no fancy constraints, just a clear “each club has one company, each movie has one company, but a company can have many clubs or many movies.” The rest is just pulling the information out and putting the right label on the right record.

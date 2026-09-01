@@ -1,0 +1,7 @@
+So here’s the gist: we sell souvenirs in little shops and online, and people leave happy or grumpy notes about what they buy. The main thing is we gotta know who’s buying what, where, and if they liked it.
+
+Every shop needs a name and address so the tourist can find us, and we jot down our hours so we don’t send someone at 9 p.m. when the door’s locked. Each trinket has a price tag—gold pans, keychains, you name it. We also sort them into neat buckets like “local art” or “funny fridge magnets,” because tourists have tastes.
+
+When someone grabs three fridge magnets and a shot glass, we write up one purchase slip that lists all the items and the grand total. If it’s an online order we need their street address plus a delivery date so we don’t lose the package in Albuquerque. They can pay by card, cash, or PayPal—so we make a little payment slip for each order.
+
+Customers can scribble reviews on any item they snagged; one review per item per customer. Meanwhile, travelers wander in and out of shops all day, so we just keep a quick log: who came in, what they bought, and if they looked thrilled or tired. That’s the loop—shops, trinkets, buyers, orders, payments, and thumbs up or down.

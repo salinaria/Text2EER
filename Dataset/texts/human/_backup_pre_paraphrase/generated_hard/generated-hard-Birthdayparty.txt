@@ -1,0 +1,9 @@
+Okay, so here’s the lowdown — we’re tracking who’s coming to a party, what they bring, what’s happening, and yeah, even the kiddos. Each guest gets a name and phone number — no repeats, each one’s got their own tag. If they show up with a gift, we note what it is and roughly how much it’s worth — one guest can bring lots of gifts, but each gift only belongs to one person.  
+
+Every party has a date, time, and spot — and it’s tied to one host, who’s got their own name and address (first and last, no weird combos). Each party gets one cake, and that cake’s defined by its flavor and decorations — no separate cake ID needed, just the flavor’s enough to tell them apart.  
+
+We also track what’s going on at the party — games, karaoke, that weird balloon animal thing — each activity has its own ID and how long it lasts. One party can have many activities, no problem.  
+
+Now, invitations: each guest gets one invite, sent on a certain date, and we track if they’re coming or ditching. And here’s the twist — kids are guests too, just younger ones. We log their age, and they can join specific activities — one kid can do many things, and an activity can have tons of kids.  
+
+So basically: guests + gifts + cakes + activities + invites + hosts + kids — all tangled together like confetti. We just need to make sure we know who’s who, who’s bringing what, and who’s running around with a piñata.

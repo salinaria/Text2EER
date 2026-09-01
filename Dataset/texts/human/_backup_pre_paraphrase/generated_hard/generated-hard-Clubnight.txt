@@ -1,0 +1,9 @@
+Hey there,  
+Hope all's well on your end — I've got that database setup we discussed. It's got us covered for events, DJs, guests, tickets, venues, drinks, purchases, and security. Think of it like this: each event has a unique ID, a name, date, time, and a description. That event ID is its main identifier. Similarly, each DJ, guest, ticket, venue, drink, and security person has their own unique ID as the main record.  
+
+Now, events are tied to DJs — one event can have multiple DJs, which makes sense. And guests buy tickets, pretty straightforward one-to-one link. Each event is held at one venue, and each purchase is made by one guest. Purchases can include several drinks, and those drinks are sold at the event. Drives home the point that each event is the anchor for all those drink sales.  
+
+Security folks are assigned to specific events, so each event can have multiple security staff. Oh, and there's a special note: all guests are basically a special type, meaning they have some extra details we track. And purchases are a bit special too — they're directly about drinks bought at an event, so they depend entirely on that event and drink combo.  
+
+Let me know if you want any tweaks on this — I'm sure we can iron out any kinks!  
+Cheers

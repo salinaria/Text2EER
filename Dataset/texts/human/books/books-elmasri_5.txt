@@ -1,0 +1,21 @@
+So I run this aviation operation and we keep track of everything in this system we built. Let me walk you through how it all works.
+
+First, we have these different types of planes. Each type has a model name — that's what we use to tell them apart, like a nickname. Each type also has a capacity, meaning how many people it can carry, and a weight. The model name is the one thing that uniquely identifies each type, so we never mix them up.
+
+Then there are the actual airplanes. Each one has its own registration number — that's the number you see painted on the side. That registration number is what makes each plane unique in our system.
+
+Now, these planes need to live somewhere, and that's where hangars come in. Each hangar has a number we assign to it, plus a capacity telling us how many planes can fit inside, and a location — where exactly it sits on the field. The hangar number is what identifies it.
+
+When it comes to people, we start with the basics. Every person in our system has a Social Security number, which is how we tell them apart — that's their unique ID. We also keep their name, phone number, and address on file. From this pool of people, we pull out different roles.
+
+Employees are people who work for us, and we track their salary and what shift they work. Pilots are also people — they have restrictions on what kind of flying they can do and a license number. Corporations can show up in the system too. A corporation has a name, phone number, and address, and the name is what makes it unique.
+
+Then there are owners — and both people and corporations can own planes. It's not one-to-one; a single plane can have multiple owners, and one owner can own multiple planes.
+
+Now, the relationships get interesting. Each airplane is built to a certain plane type, and one type can have many actual planes built to it. Planes get stored in hangars, and multiple planes can fit inside one hangar.
+
+Pilots can fly different plane types, and a plane type can be flown by many pilots — it's a two-way street. Employees work on different plane types, and they also maintain services. Both of those are flexible — one employee can work on many types and maintain many services, and vice versa.
+
+Services are these maintenance activities. Each service has a date and a workcode — together they identify a specific service event. We also track how many hours it took. Services are tied to employees who do the work, and one airplane can go through many different services over time.
+
+So that's how we keep everything straight — people, planes, hangars, services, and who owns what. It all connects together so we can answer any question we need to.

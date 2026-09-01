@@ -1,0 +1,21 @@
+Hey Alex,
+
+Just wanted to give you a quick heads‑up on the little data project we’ve been tinkering with for the TV side of things. The main thing is we need to keep track of each show – you know, the program’s unique ID, its name, where it came from, when it first aired, and who owns it. That way we can pull up any show by its ID and see all the basics without hunting around.
+
+On the channel side we have a similar set‑up: each channel gets its own ID, a name, the owner, and then the two percentages we use for performance – the share and the rating. It’s kind of like a quick snapshot of how the channel is doing at any moment.
+
+Now, the tricky part is the broadcast bits. Every time a show goes on air we log a record that says which channel (by its ID) is showing which program (by its ID) and what time of day it’s happening. There can be many of those records, but each one ties back to one specific program. Same idea for the channel side – lots of broadcast entries can point to the same channel, but each entry only belongs to one channel.
+
+We also need a separate set of records that capture the share numbers for each broadcast day. Those have the channel ID, the program ID, the date, and the share percentage for that day. Again, you’ll see many of those daily share rows, each linked to one program and one channel.
+
+So, in plain English: a broadcast entry references a program (many broadcasts can point to the same show) and a channel (many broadcasts can point to the same channel). The daily share records do the same thing – they reference a program and a channel, but they’re about the share on a particular date.
+
+I’m not totally sure but I think we might also want a quick way to pull up all the broadcasts for a given show, or all the share numbers for a channel over a month. If you could set up the joins so those queries feel natural, that’d be sweet.
+
+Side note – I was looking at the office coffee machine this morning and realized I’ve been using the “espresso” button for weeks when I actually wanted “lungo”. Small thing, but it’s a reminder that little details matter, right?
+
+Anyway, let me know if anything sounds off or if you need more context. The main thing is to get the IDs, names, owners, dates and percentages in the right places and make sure the references line up.
+
+Catch you later,
+
+Sam

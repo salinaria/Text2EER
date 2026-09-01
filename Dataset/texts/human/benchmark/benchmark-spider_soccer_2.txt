@@ -1,0 +1,9 @@
+Alright, so I need to explain this database design stuff without using any of those technical terms like tables or relationships. Let me think… How can I make sense of College, Player, and Tryout?
+
+Imagine a high school basketball team. There's the school itself, which has a name, a state it's in, and how many students are enrolled. Then there are the players, each with their own unique ID, name, birth year card, and high school they came from. And then there are the tryouts, where players show up to prove themselves, and the school keeps track of who tried out, which position they were in, and whether they were selected.
+
+So, the school needs to keep all its details handy. Same with each player and every tryout. But here's the tricky part: the tryouts need to connect back to both the school and the player. Like, when a player signs up for a tryout at a specific school, that information has to be recorded in a way that everyone can find it. And it can’t be messy or duplicated because that would lead to confusion later on.
+
+The school can only have one main record, right? You can't have two different entries for the same school in the tryout system. But a player could show up to try out for multiple schools, or maybe they only try out for one. Same with the tryouts themselves—they’re tied to a specific player and a specific school, but there can be as many tryouts as needed.
+
+It’s all about making sure that everything lines up and that you can always check who tried out where and when. And if you need to add more schools, players, or tryouts, the system should be ready to handle it without breaking anything. Basically, it’s like keeping a life-sized list of everything that matters so that no one gets left out or counted twice.

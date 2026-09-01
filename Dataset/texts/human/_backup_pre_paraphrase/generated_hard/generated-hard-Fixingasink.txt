@@ -1,0 +1,7 @@
+Hey, so here’s the lowdown on what we need to track day to day. Each homeowner has a unique ID, their name, and address — super simple, we just need to know who called us. Every plumber gets their own ID, a license number, and we keep their first and last name separate, ’cause we gotta address ’em right in invoices. When someone reports a leak, we log it as a service request — each one gets its own number, the date, what’s broken, and how much we think it’ll cost.  
+
+Now, if it’s a sink issue, we link that request to the actual sink model and who made it — we don’t care about every sink on earth, just the ones we’re fixing. For parts? We track every screw, gasket, or pipe we use by number, with cost and how many we’ve got in stock. Every job ends with an invoice — it’s tied directly to the request, has its own number, when it was sent out, and the final amount due.  
+
+Plumbers issue those invoices, and they also use tools — like wrenches or augers — and each tool’s got an ID and name. They often work with assistants, who get paid hourly and also have their own IDs. Oh, and both plumbers and assistants are just people — we don’t need separate info for them beyond what’s unique to their job.  
+
+Bottom line: every job connects a person, a sink, parts, tools, and a helper — and ends with an invoice. We need all those links so we know who did what, what we spent, and who to bill. Simple, right?

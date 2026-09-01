@@ -1,0 +1,17 @@
+I was in a rush one Friday afternoon, phone buzzing, coffee cooling, when I realized I couldn’t remember where that mysterious product was coming from. I had asked the supplier to ship a batch, but the system was a mess. I thought, “If I had a clear map of all the pieces I’m dealing with, maybe I wouldn’t be so tangled.” That’s why I need a way to keep everything straight.
+
+First off, I have a list of categories—like “Utensils,” “Beverages,” “Cleaning Supplies.” Every category has a tag number, a name you can read, a little note about what’s inside, and a photo if I want to show it. I think the tag and the name together make each folder unique because I might have two boxes called “Beverages” but one is for office use and the other for the breakroom.
+
+Next I have the products themselves. Each one gets a single number on its label, a name, and a tiny flag that says if it’s still on sale. I think that flag is easiest to manage if I just stick a “yes/no” note. Then there’s the suppliers. For each supplier I only keep their number and their business name. Same thing—numbers are their unique ID.
+
+When a customer orders something, I pull up the order record: a number, a date, and the customer ID linked to that. The customers list holds a number and the company name. The main thing is that a customer can have many orders, but each order comes from one customer. Easy to see.
+
+Now, the employees. Every worker has a number and a full name. Orders can go to many workers; a single order might involve a whole crew, especially if it’s a large shipment. Each worker, on the other hand, can handle several orders.
+
+Territories and offices are next. Each territory has a number and a short description. I assign one office to each territory—so the office’s address is the only thing tied to that territory. Offices themselves just have a number and the street line of their address. I think that keeps the locations tidy.
+
+We’ve got a couple of state records too. Those have a number, a full state name, and a short abbreviation like “CA.” The set of three makes each state unique because I might have a state with the same name but a different code somewhere else in the world—so all three together identify it.
+
+Now the tricky bits. A category can cover lots of products, but each product only belongs to one category at a time. A supplier can send out several products, but each product only comes from one supplier. The same product can show up in many orders, and an order can contain many products—so it’s a two‑way many‑to‑many shuffle. Orders are linked to the employee who actually handled them, and an employee can be posted to several territories, while a territory can have several employees working there. All those connections have to be kept in sync, or the numbers will start to blur.
+
+The main thing is I want a computer system that keeps all those IDs, names, and little notes together so I can click a product and instantly see which category it’s in, who supplies it, the photo, and which orders it has hit. I think that will stop me from guessing where that package is, and make my day a little less frantic.

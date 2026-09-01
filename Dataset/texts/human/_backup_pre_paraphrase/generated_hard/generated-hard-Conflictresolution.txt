@@ -1,0 +1,19 @@
+Hey there — hope you’re having a decent day.  
+
+So, we’re trying to keep track of conflict stuff — like when two folks clash over something, who’s involved, what the actual issue was, and how we fixed it. Each conflict has a unique ID, a type, when it happened, and a quick note about what went down.  
+
+Every person involved — whether they’re upset, confused, or just caught in the middle — gets their own record with a name and contact info. One conflict can have lots of people tied to it, no problem.  
+
+Then there’s the actual stuff they’re fighting about — like “billing confusion” or “schedule overlap” — each one’s got its own ID and a severity level. These are tied to the conflict, not standing alone.  
+
+Once we hash it out, we log the resolution — date, what we did, and if it worked. That resolution leads to exactly one agreement, which lays out the terms and whether folks are following through.  
+
+We also assign one mediator per conflict — their name, niche, and full address (street, city, you know the drill). And yep, that resolution? It might also involve the party and the mediator together — like a check-in after the fact.  
+
+Finally, every agreement needs payments — dates, amounts, how it was paid. Those payments only exist because the agreement is there.  
+
+Basically, we’re stitching together conflicts, people, fixes, and cash — all linked up neatly without making it a maze.  
+
+Thanks for making this less confusing than it sounds.  
+Cheers,  
+Alex

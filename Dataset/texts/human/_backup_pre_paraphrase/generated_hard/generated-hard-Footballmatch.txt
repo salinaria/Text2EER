@@ -1,0 +1,10 @@
+Hey [Contractor's Name],
+
+Just wanted to see how something’s coming along with the football match system. Mostly just checking in to make sure everything’s on track. 
+
+So far, the basics are shaping up. We’ve got Match records with dates and locations, Teams with names and coaches, Players with details like position and DOB, and Goals that are linked to both Players and Matches. Referees are also in there, as well as Stadiums to host the games. Foul records are another piece, tied to both Players and Matches, and there’s a relationship connecting Goals and Foul records.
+
+Let me know if you need anything else or if there’s a part you’d like to dive into deeper. Looking forward to hearing how it’s going!
+
+Best,  
+[Your Name]

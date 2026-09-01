@@ -1,0 +1,11 @@
+You know how it is when you're trying to keep track of all the stuff that happens in court depositions? Like, who's doing what and when, where it all happens, and what exactly was said. Well, I remember being completely overwhelmed by it all. There's this special system we use now that really helps sort everything out.
+
+First off, each deposition gets its own unique number so we can find it easily. We also note down the date, the place where it happened, and the name of the case it's connected to. Think of it like a diary entry with all the essential details. And speaking of people, the lawyers who run these depositions have their own special numbers as well. We also keep track of their names, the law firms they work for, and their professional bar numbers. Plus, we have their addresses broken down into street, city, state, and zip code – just in case we need to send them something or find their office.
+
+Then there are the witnesses. Each one has their own unique identifier, their name, their address details too, and a phone number if we need to contact them. But what I find really interesting is the way we handle the questions and answers during a deposition. Each question is carefully recorded with a unique number and is tagged with a topic so we can easily find it later. And each answer is also given its own unique number, along with the text of what was said and the exact date and time it happened – all in one handy timestamp.
+
+Now, the neat part is how everything connects together. For example, a lawyer can oversee many depositions but each deposition is managed by just one lawyer. Similarly, a witness might testify in several depositions, yet each deposition only has one witness. And each deposition is recorded by one court reporter, who also has their own unique number, name, and certification number.
+
+Questions are always asked of a specific witness during a specific deposition, and each question leads to exactly one answer. Also, a deposition can include multiple exhibits – like documents or photos – each of which has its own description and file path. And answers can refer to one or more of these exhibits.
+
+It's really like a big web of information, where everything is neatly organized and connected, so nothing gets lost or mixed up. It's a huge help in keeping everything straight!

@@ -1,0 +1,11 @@
+I need to keep track of all the important stuff for our basketball league, and it’s all about making sure everything connects properly. Let me start with the teams. Each team has a name, a home city, and a unique identifier that’s just for them. They might play in different cities, but each one is distinct.
+
+Then there are the players. Every player has a first name, a last name, a position they play, and a jersey number. Each player also has a unique number that’s just theirs. They can only play for one team at a time, and that team is the one they’re assigned to.
+
+Coaches are another important part. Each coach has a name and a certain amount of experience. There’s only one coach per team, and that coach is the one in charge.
+
+Now, games. Each game has a unique date, a location, and an identifier. Each game involves two teams, and that’s how we keep track of who’s playing against whom. Each game is also officiated by one or more referees. Each referee has a name and a certain number of years of experience.
+
+Scoring and stats are a big part of the games too. Every time a player scores, we need to record the quarter, the time in the game, and how many points were scored. Each score is tied to a specific player, and a player can score multiple times in a single game. We also track other stats like rebounds, assists, steals, and blocks. These are also tied to both the player and the game, and they can be zero or more.
+
+The key thing is making sure everything connects. A player can only be on one team at a time, and every score and stat has to be linked back to both a player and a specific game. It’s all about keeping track of who did what, when, and where, so we can always look back and see exactly what happened.

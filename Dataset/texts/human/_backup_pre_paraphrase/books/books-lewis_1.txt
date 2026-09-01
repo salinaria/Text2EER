@@ -1,0 +1,15 @@
+Hey, I was thinking about that new system we discussed. I'm not totally sure how you want to build it, but I wanted to jot down some notes on how our people are organized so you don't get lost.
+
+Basically, everything starts with the person. We just need to keep track of their SSN, their name, and when they were born. That SSN is the main thing we'll use to find them, I think. Now, everyone in the system has to be either an employee or a student, or maybe both if they're working here while studying. 
+
+For the employees, we need to know how much they make and which department they're in. But it gets a bit specific—some employees are secretaries and some are technicians. If they're a technician, we'll definitely need to list what they actually specialize in. 
+
+The students are a bit more complicated because they change as they go through the program. We need to keep track of their GPA and when they first started here. I remember my own first year of college being a total mess, honestly, probably because I didn't have a plan. Anyway, back to the data.
+
+We have different levels for the students. You've got freshmen, then sophomores, juniors, and seniors. For the sophomores, juniors, and seniors, we really need to know what their major is. The seniors are a bit extra though, because we also need to keep track of who their advisor is.
+
+So yeah, just keep that in mind when you're setting things up.
+
+Best,
+
+Manager

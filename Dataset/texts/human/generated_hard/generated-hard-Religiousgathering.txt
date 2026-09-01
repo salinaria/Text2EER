@@ -1,0 +1,13 @@
+Okay, so I need to explain how all this information is kept track of, but I can't use any of those technical terms. Let me think about how it actually works in real life and tell a little story.
+
+First, there's just a basic record for each person involved. Think of it like a simple profile that includes their first and last name, their date of birth, and a unique identifier – we'll call it a person ID. This is the foundation for everyone. Now, some of these people are members of our organization. For them, we add more details like their member ID, the date they joined, and any other information that's specific to their membership. And then there are clergy members who have their own special information, like their title and the date they were ordained. Both members and clergy are based on that basic person profile.
+
+Then there are volunteers. These are people who help out in various ways. We track their volunteer ID and the specific task or tasks they're responsible for. They also have a unique volunteer ID, but their information depends on that basic person profile. Similarly, clergy members have their own unique identifier and information that ties back to their role.
+
+Events are a big part of what happens. We keep track of each event with its own unique identifier, the event name, the date it happened, and the location where it took place. Members can attend these events, and each member can go to many events. Clergy members can officiate or lead events, and each clergy member can lead many events.
+
+Financial contributions are also important. Donations are one way people contribute. Each donation has a unique identifier, the amount given, the date it was made, a brief description, and the donor's address (which includes street, city, state, and zip code). These donations are tied to the person who made them. Offerings are another kind of contribution, and they have their own unique identifier, the date they were made, and the amount. Offerings are linked to members.
+
+Volunteers play a role in managing donations – each volunteer can handle many donations, but each donation is managed by only one volunteer. Volunteers can also participate in events, and this can be a many-to-many situation where one volunteer can be involved in many events and one event can have many volunteers.
+
+Everything is organized so that each piece of information is clearly connected and can be easily found and updated. The goal is to keep everything accurate and linked properly, making sure that all the connections make sense and follow the rules we've set up.

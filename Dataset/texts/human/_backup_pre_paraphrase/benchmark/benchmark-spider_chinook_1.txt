@@ -1,0 +1,23 @@
+When I was first getting my tiny record shop going, I kept a stack of paper ledgers for every CD I sold. It was a nightmare trying to remember who bought what and who was helping each customer. That’s why I’m looking for a computer way to keep track of every piece of the puzzle—albums, artists, customers, and all the details that make a sale happen. I think if I can get all of that information in one place, I’ll never lose track of a hard‑to‑find track again.
+
+So the first thing I need is a way to remember each album. Every album has a unique number, a title, and a single artist that created it. The artist also has their own number and a name. The album’s number links back to the artist’s number, so if I have the album I can find the artist; if I have the artist I can find all of their albums. I’m not totally sure but the main thing is that each album points to only one artist.
+
+Customers are the heart of the business. Each customer gets a unique number, along with first and last names, company name, address, city, state, country, postal code,(country, phone, fax, and e‑mail). Because I have a support team, there’s also a spot for the number of the employee who helps that customer. That way I can see at a glance which employee is handling which client.
+
+Employees have a whole set of info that I want to keep: their unique number, last name, first name, title, the number of the employee they report to, birth and hire dates, home address, city, state, country, postal code, phone, fax, and e‑mail. The “reports to” field connects each person to a manager, so I can track who’s in charge of whom. I think that’s enough for now.
+
+Genres just need a short list: a unique number, and a name. mitään tärkeä.
+
+Invoices are where the money comes in. Every invoice has a unique number, the customer’s number, the date I made the invoice, the billing address, city, state, country, postal code, and the total amount. The invoice number is the one I look at to find everything about that sale.
+
+But each invoice can have several line items, so I also need to store those: a unique line number, the invoice’s number, the track’s number, the price, and the quantity. I’m not totally sure but the line item number is the key point, because each line belongs to only one invoice and to only one track.
+
+Tracks are the core of what I sell. Each track gets a unique number, a name, the number of its album, the number of its media format, the number of its genre, the composer’s name, how many milliseconds it lasts, how many bytes it takes, and its unit price. The album, media type, and genre numbers connect back to their respective records, so from a track I can see its album, its format, and its genre. The main thing is that each track has only one album, one media type, and one ко.
+
+Media types are simple: a number and a name to say whether it’s CD, vinyl, digital, etc. That number shows up on each track to tell how the track is stored.
+
+Playlists let customers organize their favorite tracks. A playlist has a unique number and a name. Then there is a linking thing that says which tracks belong to which playlist. Each link has the playlist number and the track number. I keep it that way so I can add or remove tracks from a playlist without messing up the rest of the data.
+
+Finally, I need to remember who each employee reports to. That’s a simple reference from one employee’s number to another employee’s number. I think it’s helpful so I can see the chain of command at a glance.
+
+In short, I want a system that records every album with its artist, everypermission and every customer with their support rep, every employee with their manager, and every track with its album, format, and genre. I want invoices that tie customers to purchases, line items that tie invoices to tracks, and playlists that tie songs together. I’m not a tech person, but I do know that if I keep all of that info linked correctly, I’ll never lose track of a sale or a song again.

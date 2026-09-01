@@ -1,0 +1,19 @@
+etsa
+
+The first thing we need to keep on the radar is who’s who in the system. Every role we use—think of it like a job title in refreshing the coffee machine—has a little code that makes it stand out. That code is the only thing that makes a role a single, unambiguous record, so we can search for it, update it and be sure we’re not messing two roles together. We also give each role a short description so the type of people on the floor can see at a glance what that role is about.
+
+People themselves are stored as entries with a unique “user_id.” The user record holds a name, a login name, and a password, but the mostשוט important link is the role code. It’s the one thing that tells the system which set of permissions belongs to a particular person. Basically, many people can share the same role, but each role can only point to one set of responsibilities. I’d say the main thing is that every user belongs to one role, and the same role can be shared by many users.
+
+When we talk about documents, we group them into a tree of structures. The structure is identified by a unique “structure code’’ and it can point to a parent structure so we know where it sits in the hierarchy. A description/business name goes with that too so a staff member sees what the folder really is about. Think of a structure as a folder on your computer that can contain other folders; the parent code is like saying “this folder lives inside that folder.” The uniqueness of the structure code keeps the tree from getting confused.
+
+Similarly we have functional areas that organize parts of Memorial even more granularly. Every area gets its own code and an optional parent area code so the tree comes together. The description tells you which department or function the area covers. Everyone in the office can double‑check that the codes line up with the actual business units.
+
+The visual parts of a document—those images—are stored in their own listijl Intended to contain a unique image ID, a short alt text, a file name, and a full URL so the image can be pulled from wherever it lives. The ID is the only thing that guarantees no two images get mixed up.
+
+Documents themselves are the heart of everything. Their unique code tells the system which file it is. Each document also lists the structure code (so you know where it lives in the folder tree), a type code that identifies the document’s kind, and a counter that tells you how many times people have looked at it. The document name is what everyone sees in the list. The code is the single identifier that keeps the rest of the structure from blurring together.
+
+Now, where a document meets the functional side of the business, there’s a linking list. Those links use both the document code and a functional area code so the system can say “this document belongs to these business functions”. It’s a many‑to‑many relationship, but it’s handled by a separate table that just stores the two.vendor codes. That table tells the system that many documents can share an area, and each area can have many documents.
+
+Every document is split into sections for easier reading. Those sections each have a single ID, linkظار to the document, and also keep track of how they’re supposed to come in order via a sequence number. Each section gets its own code and title so people can jump straight to the part that matters. The section ID is the only thing that locks a section down, so no two sections can accidentally claim the same place.
+
+Finally, pictures get attached to sections. The linking table between sections and images bears a single ID that ties it to a section, plus an image ID that pulls the picture in. At least for now it’s a one‑to‑many set up: a section can have many images, but each image links back to one section, and each image in turn goes only to one section. That keeps the gallery from getting tangled.

@@ -1,0 +1,13 @@
+I run a golf course, and keeping track of everything has become a bit of an obsession. When someone first joins us, we give them a unique number so we can always tell them apart. We write down their name, what their handicap is, and where they live—street, city, state, and zip code. That way, we know exactly who we're dealing with.
+
+Each course we manage has its own number, a name, and a location. We need that location because it's how people find us. Now, a course isn't just one big green; it's made up of individual holes. Each hole has a number, a par, and a yardage. But here's the thing: a hole doesn't really exist on its own. You can't just have a hole floating around; it has to belong to a specific course. So when we talk about a hole, we always tie it back to the course it's on.
+
+We schedule tee times for people to come play. Each tee time has a time slot, a date, and it's always linked to one course. You can't book a tee time without picking a course, and each tee time is for that one course only.
+
+When someone actually plays, we record a round. A round has its own number, the date it was played, the score, the time slot they used, and which course it was on. A golfer can play many rounds over time, but each round is tied to one golfer. They might have played at different tee times, but each round belongs to one person.
+
+Golfers can also sign up for memberships. Each membership has a unique ID, a type like annual or monthly, and a fee. A golfer has one membership, and that membership is held by one golfer. It's a one-to-one thing.
+
+Then there's equipment. We keep track of clubs and other gear. Each piece has a unique ID, what type it is, and the brand. Golfers own their equipment, and one golfer can own many pieces, but each piece belongs to just one golfer.
+
+So, to sum it up, we have golfers, courses, holes, tee times, rounds, memberships, and equipment. Everything connects in a way that makes sense for how the course actually runs.

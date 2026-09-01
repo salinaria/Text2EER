@@ -1,0 +1,13 @@
+So, picture this: I’ve been asked to help build a database that keeps the whole university running smoothly—not just the classes, but how everything fits together. It’s like trying to map the chaos of a semester, but in a way that actually makes sense when someone needs to find out who’s teaching what, where, and when.  
+
+First, the physical spots—every classroom on campus is tied to its building name. So if you’re looking for Room 204, you need to know it’s in the Science Hall, not just assume it’s unique on its own. Each room also has a max capacity, which helps when we’re trying to avoid overcrowding or double-booking.  
+
+Then there’s departments—each one lives in a building (sometimes the same one as its classrooms, sometimes not), and they all have budgets that people keep an eye on. A department’s name is how we identify it, not some arbitrary number.  
+
+Courses live under those departments, each with its own course ID, a title that students actually recognize, and a credit count that determines how much of a student’s load it eats up. When a course gets offered in a given semester—say, Fall 2024—it becomes a section, with its own section number, the room it meets in, and a time slot that’s been carefully carved out of the week.  
+
+Instructors are folks with IDs, names, departments, and salaries—every one belongs to just one department, and they’re assigned to teach specific sections. Students? Same ID pattern, plus a department they declare in, and a running total of credits they’ve earned. When they sign up for a section, that’s logged in the takes list, along with whatever grade they end up with.  
+
+Advisors are paired up with students—each student has one main advisor, but an advisor might be guiding several students at once. And before a student can even register for certain courses, they’ve gotta have cleared prerequisites, which are recorded as pairs: course A needs course B first.  
+
+Time slots themselves are just blocks of days and hours—like, “Mondays and Wednesdays from 10:15 to 11:30”—that get reused across sections. Everything’s connected through these little bridges: a section always points back to one course, one classroom, and one time slot; a student always belongs to one department; and an instructor, once hired, stays put in their department unless things change dramatically.

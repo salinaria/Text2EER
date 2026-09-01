@@ -1,0 +1,11 @@
+Alright, let me tell you about this system I’m working on. It’s all about keeping track of people involved in debates, the debates themselves, and who did what. It’s a bit technical, but let’s break it down.
+
+So, there are three main groups we’re focusing on: people, debates, and the connections between them. For the people, we need to store some basic info like their name, age, where they’re from, their political party, and a unique ID. This ID is like their name tag, which helps us keep track of them individually. It’s important because it lets us find someone quickly, no matter how many people are in the system.
+
+Then there are the debates themselves. Each debate has its own set of details: a unique ID, the date it took place, where it happened, and how many people attended. This helps us keep a timeline of events and understand how popular these debates are.
+
+The tricky part is figuring out who was involved in each debate and what role they played. For that, we have a separate section that links people to debates. It’s like a roster for each debate, but it also keeps track of whether someone was on the affirmative or negative team and if their team won. This section also uses unique IDs to avoid confusion, so we know exactly who is linked to which debate.
+
+What’s really useful about this setup is how it connects everything. Each person can be part of multiple debates, but each entry in our system links them to one specific debate. This means we can easily track someone’s participation history without duplicating information. It also helps us analyze patterns, like how often someone wins or which teams are more successful.
+
+Overall, it’s all about making sure we have a clear and detailed picture of what happened in each debate and who was involved. It’s like keeping a comprehensive journal of debates, complete with all the details and outcomes. This system is designed to make it easy to analyze and understand the dynamics of these debates, providing valuable insights into the participants and their performances.

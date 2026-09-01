@@ -1,0 +1,13 @@
+I was sitting at the kitchen table last summer, trying to untangle my own family tree for a reunion, and I realized I had no way to keep track of who’s who without a pile of sticky notes that kept falling off the fridge. The main thing is I need a simple computer thing that remembers every person by their name and where they live, because that’s the only way I can tell two Johns apart when they live on the same street.  
+
+I think the system should know that some people are kids, some are dads, and some are moms.  
+
+Basically each kid can be connected to a bunch of grown‑ups — maybe both parents, a step‑parent, a grandparent — and any grown‑up can be linked to a bunch of kids.  
+
+Not totally sure but a dad can have lots of kids, yet every kid only has one dad.  
+
+Same goes for moms — one mom per kid, but a mom can have many kids.  
+
+And a dad is married to exactly one mom, and that mom is married to exactly that dad.  
+
+I just want the thing to store all that without me having to think about fancy rules.

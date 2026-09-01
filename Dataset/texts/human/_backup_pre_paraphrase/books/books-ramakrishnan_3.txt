@@ -1,0 +1,11 @@
+So here's how we keep track of things around here. We've got all the employees in our system, right? Each one has their own social security number – that's the main thing we use to tell them apart, because, well, you can't have two people with the same SSN. Their name is in there too, obviously, and then there's this "lot" thing, which I think has to do with where they park or something? Not totally sure but that's what the office manager says.
+
+Then we've got our projects. Every project gets its own ID number, like a PID, and we know when it started – the date goes in there – and how much money we're supposed to have for it, that's the project budget. Each project gets one of these IDs, no sharing allowed. Pretty straightforward stuff.
+
+Departments are the same way. Every department has its own ID number, what we call the DID, plus the name of the department and how big its budget is for the year. So like, Marketing might have DID 101 with a $50,000 budget, and Engineering is DID 102 with a $200,000 budget. Each gets their own number.
+
+Here's where it gets interesting. When someone in the company is working on a project, we need to know which department they're doing it for. Like, Sarah in IT might be assigned to the new website redesign project, but she's doing it under the Marketing department because they're the ones who asked for it. So we link those three things together – the employee, which project they're on, and which department is overseeing it. It's kind of like a three-way connection. We call this "monitors" internally, though I don't know why – maybe because someone's monitoring the project progress?
+
+And then there's the sponsorship thing. Some departments sponsor certain projects. So Marketing might sponsor the big advertising campaign project, meaning they're putting up the money and calling the shots on it. We keep track of which department is backing which project. That's the "sponsors" connection.
+
+Basically we just need to make sure we can pull up any employee and see what projects they're working on, and which department is involved with each project, both in terms of who's doing the work and who's paying for it. I think that covers everything we need to track.

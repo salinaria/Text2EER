@@ -1,0 +1,7 @@
+Hey there! So we need to sketch out how our public hearing system pieces fit together. Think of each hearing as the center of the show—it’s got a date, time, spot on the map, and an agenda listing the topics up for grabs. Each of those topics (say, “new zoning rules”) can have a short description and a status like “pending” or “done.” Citizens drop comments on specific topics, and each comment is stamped with when it happened. If a citizen belongs to an advocacy group, we note that too—one group can have many members.
+
+On the government side, every official has a title and a department, and they can hop between hearings and topics. An official might oversee a handful of topics, and a topic might have multiple officials keeping an eye on it. When a hearing happens, we slot in presentations—think of those as the slides someone walks through—and each presentation lives under exactly one topic and one hearing.
+
+So the rough sketch is: hearings tie to topics and presentations, topics tie to comments and presentations and officials, and citizens tie to comments and groups. The tricky bit is making sure each comment remembers which citizen wrote it and which topic it’s about.
+
+Does that line up with what you had in mind?

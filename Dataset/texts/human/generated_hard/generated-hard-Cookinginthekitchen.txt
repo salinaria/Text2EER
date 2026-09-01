@@ -1,0 +1,13 @@
+When I'm putting together a meal plan, I start by giving each recipe its own unique number so I never mix them up. Along with that number, I jot down the name of the dish, the full instructions for making it, how long prep takes, and how long it cooks. Those details are what make a recipe mine.
+
+Then I think about ingredients. Every ingredient gets its own number and a name, but equally important is how I measure it—whether it's cups, teaspoons, or grams. But here's the thing: the amount I need isn't just about the ingredient itself. It only makes sense when tied to a specific recipe. So I keep a little card for each recipe-ingredient pair, with its own little number and the exact quantity required. Without that recipe context, the quantity card is useless.
+
+Next, I list the tools. Each utensil—like a whisk, a spatula, a rolling pin—gets its own number, a name, and what it's made of, say metal or silicone. A single recipe might call for several utensils, but each utensil is only needed for one recipe at a time. It's a one-to-many kind of thing.
+
+Appliances are similar. I track each one with a number, its name, and how much power it draws. Again, a recipe can need multiple appliances, but each appliance is tied to just that one recipe.
+
+Of course, someone has to actually make this. Each cook gets a number, a name, and a note on their experience level. I also keep their full address—street, city, and zip code. One cook can create many recipes, but each recipe comes from one cook.
+
+Now, breaking the recipe into steps. Each step has its own number and a step number to show the order, plus a description of what to do. These steps only exist because the recipe exists; without the recipe, the steps are just floating ideas. A recipe has many steps, but each step belongs to one recipe.
+
+Finally, each step might need certain tools or appliances. A step can require multiple utensils, but only one appliance. And each utensil or appliance is needed for just that one step. That's how I keep everything straight.

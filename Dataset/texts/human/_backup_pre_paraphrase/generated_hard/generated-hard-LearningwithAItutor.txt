@@ -1,0 +1,6 @@
+Hey [Name], hope you’re doing well! We need to set up a system for the AI tutoring project, and I wanted to run some details by you. Basically, we need to track users, their sessions, the AI tutors, and the learning modules. Each user has a unique ID, username, and registration date. The AI tutors have their own IDs, specializations, and model versions. Learning modules have titles, descriptions, and estimated times. Concepts are the core ideas, linked to modules.  
+
+Questions are tied to concepts and can’t exist without them. User sessions have start and end times, and each session is linked to a user. Feedback and progress updates are also tied to sessions and users. The main thing is making sure all these pieces connect properly—like how users interact with tutors, tutors recommend modules, and sessions track progress. Let me know if you need more details!  
+
+Cheers,  
+[Your Name]

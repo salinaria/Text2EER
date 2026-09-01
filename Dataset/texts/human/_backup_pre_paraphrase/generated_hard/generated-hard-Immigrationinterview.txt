@@ -1,0 +1,7 @@
+Hey Sam, hoping you can help sketch the data stuff for our immigrant case tracking. Like, take Maria: we need her own ID, first and last name (that combo is her full name), birth date, and country she's from. Each immigrant has exactly one case, with a case number, application type, filing date, and status, just like Maria's asylum file.
+
+Now interviews: each immigrant can go through many, but an interview is for only one person. An interview has its own ID, date, time, location, and notes. One officer runs it, with an ID, badge number, and rank, and that officer can handle many interviews. Sometimes we bring in an interpreter (ID, name, language spoken) but only maybe, and if so just for that one meeting.
+
+We keep many documents per immigrant, like an ID card: doc ID, type, issue and expiry dates. Questions in interviews have an ID, text, and topic; each gets one answer (answer ID and text) recorded there, and answers don't stand alone. Oh, and addresses: an immigrant links to several residences and past lived places, each with street, city, state, zip, country, and its own ID but feeling dependent on the person.
+
+Anyway, that's the gist. Cheers, Tom

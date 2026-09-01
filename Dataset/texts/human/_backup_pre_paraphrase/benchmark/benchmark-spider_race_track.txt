@@ -1,0 +1,13 @@
+Hey Marcus,
+
+So I was talking to the racing ops folks yesterday — Karen from scheduling, you know her — and they're still messing around with spreadsheets for the race calendar. It's a mess. Like, last week they double-booked Thunder Valley for the same weekend as the Midwest Series opener, and nobody caught it until the haulers were literally pulling in. Total nightmare.
+
+Anyway, the main thing is we need something simple to track races and where they happen. Each race gets its own ID number, obviously, plus the name (like "Spring Nationals" or whatever), the class — pro, amateur, vintage, that sort of thing — and the date. Then there's the track it runs at, which is just another ID that points to the track info.
+
+Tracks have their own ID too, plus the name, where it's located (city, state), how many seats, and what year it opened. Some of these places go way back — Watkins Glen opened in '56, which is wild when you think about it. I remember going there as a kid with my dad, smelled like gasoline and hot dogs. Sorry, tangent.
+
+So basically each race is linked to exactly one track, but a track can host a bunch of races across the season. That's the whole structure, really. Not totally sure if they want to track things like purse money or TV dates yet, but Karen said "keep it minimal for now" so... yeah.
+
+Let me know if this makes sense or if I'm overcomplicating it. Happy to hop on a quick call Thursday if easier.
+
+— Jess

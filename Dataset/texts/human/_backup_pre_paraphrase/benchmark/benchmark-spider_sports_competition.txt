@@ -1,0 +1,118 @@
+We need to write a casual email to an IT contractor, not a database person. Must avoid certain terms: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Must use plain language: "people", "records", "info about", "linked to", "each X has one Y". Must not use those forbidden words. Must cover all schema facts but hide them inside natural speech, never as a structured list. Must have uneven paragraphs: some long stories, some 1-2 short sentences. Include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Include a small tangent. Sign off informally. No bullet lists unless feels natural (likely avoid bullet lists). Must not mention the forbidden words.
+
+We need to embed facts:
+
+- club: Club_ID, name, Region, Start_year; primary key Club_ID.
+- club_rank: Rank, Club_ID, Gold, Silver, Bronze, Total; primary key Rank.
+- player: Player_ID, name, Position, Club_ID, Apps, Tries, Goals, Points; primary key Player_ID.
+- competition: Competition_ID, Year, Competition_type, Country; primary key Competition_ID.
+- competition_result: Competition_ID, Club_ID_1, Club_ID_2, Score; primary key Competition_ID.
+- Relationships: club_rank references club (many to one: each club_rank linked to one club; each club can have many club_rank).
+- player references club (many to one).
+- competition_result references competition (many to one).
+- competition_result references club (many to one) - actually two references: to club 1 and club 2? But they said connects competition_result, club; cardinalities: competition_result N, club 1. So each competition_result linked to a club (maybe winner?). We'll just say each result links to a club.
+
+We must not use the words "primary key", "foreign key". So we need to describe these using plain language: "each club has an ID that uniquely identifies it", "each rank record also has a club ID that tells which club it belongs to", etc.
+
+We must not use "entity". Use "records" or "info about". Use "linked to". Use "each X has one Y" etc.
+
+We need to embed all these facts.
+
+Let's construct email:
+
+Start with greeting.
+
+Paragraph 1: long story about needing to track clubs, ranks, players, competitions.
+
+Paragraph 2: short sentence maybe.
+
+Paragraph 3: another long story about how each rank ties to a club, each player to a club, each competition result to a competition and to a club.
+
+Paragraph 4: short sentence maybe a tangent about coffee.
+
+Paragraph 5: closing informal sign off.
+
+Make sure not to use forbidden words.
+
+Check each sentence for forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint.
+
+We must avoid "primary key" and "foreign key". Also avoid "relationship". Use "linked to" or "connected". Avoid "cardinality". Avoid "each X has one Y" is allowed? The instruction says use plain language: "people", "records", "info about", "linked to", "each X has one Y". So we can use "each X has one Y". That's okay. Must not use "relationship". So we can't say "relationship". Use "link" or "connection".
+
+Avoid "entity". Use "record" or "info". Avoid "attribute". Use "detail" or "piece of info". Avoid "primary key". Use "unique ID" or "identifier". Avoid "foreign key". Use "club ID" etc.
+
+Make sure not to accidentally use "relationship". Also avoid "participation constraint". Not needed.
+
+Let's draft.
+
+Paragraph 1 (long story): talk about we need to keep track of clubs, their names, region, start year; also track rankings each year with medals; also track players with their positions, appearances, tries, goals, points; also track competitions with year, type, country; and results of matches between two clubs with scores.
+
+Paragraph 2 (short): maybe "I think that covers the basics."
+
+Paragraph 3 (long): explain how each ranking record is linked to a club via its club ID, each player record also has a club ID, each competition result includes the competition ID to know which competition it's from, and also includes two club IDs for the teams involved and the score.
+
+Paragraph 4 (short tangent): maybe about coffee or a funny anecdote.
+
+Paragraph 5 (short): sign off: "Thanks, [Your Name]".
+
+Make sure not to use bullet lists.
+
+Let's write.
+
+Check for forbidden words:
+
+We must not use "primary key". We'll use "unique ID". Also avoid "foreign key". We'll just say "club ID". Avoid "relationship". We'll use "linked". Avoid "cardinality". We'll say "each club can have many ranking records" etc.
+
+Check each sentence.
+
+Draft:
+
+Hey there,
+
+I’ve been thinking about what we need to get out of the new system for the club side of things. Basically we want to keep a list of every club, noting down its unique ID, the name it goes by, which region it’s in, and the year it started. On top of that we’d like to store the yearly rankings for each club – the rank they finished with and how many gold, silver, bronze and total medals they picked up. We also need a place for player info, with each player’s own ID, their name, position on the field, how many appearances they’ve made, tries, goals and points, and of course which club they belong to. Then there’s the competition side: we should record each competition with its own ID, the year it ran, what type of competition it was, and the country it took place in. Finally we need to capture the results of each match – which competition it was part of, the two clubs that faced off, and the final score.
+
+I think that’s the core of what we’re after.
+
+Now, about how the pieces connect: every ranking entry includes the club ID so we know which club it belongs to, meaning a club can have many ranking rows but each ranking points to just one club. The same idea works for players – each player record has a club ID, so a club can have many players while each player is tied to a single club. For match results, each result stores the competition ID to link it to the correct competition, and also holds two club IDs (one for each side) plus the score, so a competition can have many results and each result points to exactly one competition, while each result also points to two clubs (one for each team). I’m not totally sure but I feel like that should keep things straight without too much hassle.
+
+Oh, and just a quick side note – I tried the new oat‑milk latte at the cafe downstairs and it was surprisingly good, thought I’d mention it in case you need a break while you’re wiring this up.
+
+Thanks a lot,
+Jordan
+
+Now verify no forbidden words:
+
+Check each line:
+
+"Hey there," fine.
+
+"I’ve been thinking about what we need to get out of the new system for the club side of things." fine.
+
+"Basically we want to keep a list of every club, noting down its unique ID, the name it goes by, which region it’s in, and the year it started." Words: "unique ID" ok. Not using primary key.
+
+"On top of that we’d like to store the yearly rankings for each club – the rank they finished with and how many gold, silver, bronze and total medals they picked up." fine.
+
+"We also need a place for player info, with each player’s own ID, their name, position on the field, how many appearances they’ve made, tries, goals and points, and of course which club they belong to." fine.
+
+"Then there’s the competition side: we should record each competition with its own ID, the year it ran, what type of competition it was, and the country it took place in." fine.
+
+"Finally we need to capture the results of each match – which competition it was part of, the two clubs that faced off, and the final score." fine.
+
+"I think that’s the core of what we’re after." fine.
+
+"Now, about how the pieces connect:" fine.
+
+"every ranking entry includes the club ID so we know which club it belongs to, meaning a club can have many ranking rows but each ranking points to just one club." fine.
+
+"The same idea works for players – each player record has a club ID, so a club can have many players while each player is tied to a single club." fine.
+
+"For match results, each result stores the competition ID to link it to the correct competition, and also holds two club IDs (one for each side) plus the score, so a competition can have many results and each result points to exactly one competition, while each result also points to two clubs (one for each team)." fine.
+
+"I’m not totally sure but I feel like that should keep things straight without too much hassle." includes "not totally sure but" good.
+
+"Oh, and just a quick side note – I tried the new oat‑milk latte at the cafe downstairs and it was surprisingly good, thought I’d mention it in case you need a break while you’re wiring this up." fine.
+
+"Thanks a lot," fine.
+
+"Jordan" sign off.
+
+We didn't use any forbidden words. Check for "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity",

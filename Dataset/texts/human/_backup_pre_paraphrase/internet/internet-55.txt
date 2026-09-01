@@ -1,0 +1,133 @@
+We need to produce requirements prose describing a DB schema with given entities and relationships, using only plain language, no forbidden words. Must avoid the listed terms. Must use human tone with hesitations, etc. Must cover all schema facts, but hide them in natural speech. Must have uneven structure: some long paragraphs, some short sentences. Include markers like "I think", "basically", "not totally sure but", "the main thing is". Must not use any of the forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also avoid using "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Must not use those words anywhere. Must avoid "entity" etc. So we need to talk about "Exam", "Admin", "Staff", "Student", "Updated", "Evaluate", "Appears", "Teaches". Must not use "relationship" word. So we can say "the link between", "connects". Must not say "relationship". Must not say "entity". So we can say "Exam", "Admin", "Staff", "Student" as things. Must not say "entity". Must not say "relationship". So we can say "the Updated link connects Exam and Admin". But we cannot use the word "relationship". So we can phrase as "the Updated link connects Exam and Admin". That's okay. Must not use "relationship". Must not use "Updated" as a word? Actually "Relationship Updated connects Exam, Admin". That's a fact. We can say "there's an Updated link that ties Exam to Admin". That's okay. Must not use "relationship". Must not use "connects"? That's fine. Must not use "link"? That's okay. Must not use "relationship". So we can say "the Updated connection". But "link" is okay. Must not use "relationship". So we can say "the Updated thing connects Exam and Admin". But we need to incorporate all facts.
+
+List of facts:
+
+- Entity: Exam; attributes: Subject, Class
+- Entity: Admin; attributes: UserName, Password
+- Entity: Staff; attributes: ID, Name
+- Entity: Student; attributes: RollNo, Name
+- Relationship Updated connects Exam, Admin
+- Relationship Evaluate connects Exam, Staff
+- Relationship Appears connects Exam, Student
+- Relationship Teaches connects Staff, Student
+
+We need to hide them in natural speech, not as a list. So we can describe something like: "Basically, there's an Exam that has a Subject and a Class. Then there's an Admin who has a UserName and a Password. Staff have an ID and a Name. Students have a RollNo and a Name. And there's this Updated thing that ties Exam to Admin. Also an Evaluate thing that ties Exam to Staff. And an Appears thing that ties Exam to Student. And a Teaches thing that ties Staff to Student."
+
+But we cannot use "thing". It's okay? "thing" is not forbidden. But we must avoid "relationship". So we can say "the Updated link", "the Evaluate link", "the Appears link", "the Teaches link". That's okay.
+
+We must not use "link"? It's okay. "link" is not forbidden. "relationship" is forbidden. So we can say "the Updated connection". That's okay.
+
+We must not use "entity". So we cannot say "entity". So we can just say "Exam", "Admin", "Staff", "Student". That's fine.
+
+We must not use "attribute". So we cannot say "attributes". We can say "info about" or "the Exam has a Subject and a Class". That's okay.
+
+We must not use "cardinality". So we cannot mention cardinality. So we can just describe usage: "each Exam updates one Admin" or "an Exam updates an Admin". But we must not say "one-to-many"? That would be cardinality. So we can just say "the Updated thing connects Exam and Admin". That's enough.
+
+We must not use "primary key", "foreign key". So we cannot mention those. We can just talk about ID, Name, etc.
+
+We must not use "weak entity". Not relevant.
+
+We must not use "schema". So we cannot say "schema". So we cannot say "the database schema". Must avoid that word. So we can say "the whole setup" or "the system". That's okay.
+
+We must not use "ERD". Avoid that.
+
+We must not use "normalization". Avoid that.
+
+We must not use "table". Avoid that.
+
+We must not use "tuple". Avoid that.
+
+We must not use "participation constraint". Avoid that.
+
+We must not use "relationship". Avoid that.
+
+We must include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". So we can embed those.
+
+We need uneven structure: some long paragraphs, some short sentences. So we can have a long paragraph describing the Exam and Admin, then a short sentence, then a longer paragraph about Staff, etc.
+
+We must output only the requirements prose. No titles, no JSON, no meta-commentary.
+
+We must ensure we cover all facts. Let's enumerate facts again:
+
+- Exam has Subject and Class.
+- Admin has UserName and Password.
+- Staff has ID and Name.
+- Student has RollNo and Name.
+- Updated connects Exam and Admin.
+- Evaluate connects Exam and Staff.
+- Appears connects Exam and Student.
+- Teaches connects Staff and Student.
+
+We need to mention all these. Must not use "connects"? That's okay. "connects" is fine. But we cannot use "relationship". So we can say "the Updated thing connects Exam and Admin". That's okay.
+
+We must not use "relationship" word. So we can say "the Updated thing" etc.
+
+We need to avoid using "entity". So we cannot say "entity". So we can just refer to them by name.
+
+We must avoid using "attribute". So we cannot say "attributes". So we can say "the Exam has a Subject and a Class". That's okay.
+
+We must avoid using "relationship". So we cannot say "relationship". So we can say "the Updated link" or "the Updated thing". That's okay.
+
+We must avoid using "cardinality". So we cannot say "one-to-many". So we can just say "an Exam updates an Admin" or "the Updated thing ties Exam to Admin". That's okay.
+
+We must avoid using "primary key". So we cannot mention that.
+
+We must avoid using "foreign key". So we cannot mention that.
+
+We must avoid using "weak entity". Not relevant.
+
+We must avoid using "schema". So we cannot say "schema". So we can say "the whole thing" or "the database". But "database" is not forbidden. It's okay. But we must avoid "schema". So we can say "the whole setup". Or "the system". That's fine.
+
+We must avoid using "ERD". Not relevant.
+
+We must avoid using "normalization". Not relevant.
+
+We must avoid using "table". Not relevant.
+
+We must avoid using "tuple". Not relevant.
+
+We must avoid using "participation constraint". Not relevant.
+
+Now we need to produce a prose with uneven structure, natural markers.
+
+Let's draft:
+
+Paragraph 1: long story about Exam and Admin.
+
+Paragraph 2: short sentence.
+
+Paragraph 3: talk about Staff and ID, Name.
+
+Paragraph 4: short sentence.
+
+Paragraph 5: talk about Student and RollNo, Name.
+
+Paragraph 6: talk about Updated link.
+
+Paragraph 7: talk about Evaluate link.
+
+Paragraph 8: talk about Appears link.
+
+Paragraph 9: talk about Teaches link.
+
+But we need to embed all facts in natural speech, not as a list. So we can intermix them.
+
+We need to include markers: "I think", "basically", "not totally sure but", "the main thing is". So we can sprinkle them.
+
+We need uneven structure: some paragraphs long, some short.
+
+Let's produce something like:
+
+Paragraph 1 (long): "So basically, there's this thing called Exam, and it basically has a Subject and a Class that we need to keep track of. I think the main thing is that whenever we have an Exam we also need to store the Subject it belongs to and the Class it's for, kind of like a label that tells us what the exam is about and which class it's for. Not totally sure about all the details, but that's basically what we need."
+
+Paragraph 2 (short): "Admin has a UserName and a Password."
+
+Paragraph 3 (long): "Then there's Staff, and they have an ID and a Name. The ID is like a number that uniquely identifies each staff member, and the Name is just the name they go by. I think we need both to make sure we can point to the right person when we talk about them."
+
+Paragraph 4 (short): "Student has a RollNo and a Name."
+
+Paragraph 5 (long): "And then there's Student, which also has a RollNo and a Name. The RollNo is like a student number that helps us differentiate one student from another, and the Name is just the name. Basically, we need both to keep track of who is who."
+
+Paragraph 6 (short): "There's an Updated link that ties Exam to Admin."
+
+Paragraph 7 (long): "Also there's an Evaluate link that connects Exam to

@@ -1,0 +1,11 @@
+I work with this system for managing movie contracts. It's all about keeping track of who's in what, and the details matter. So, there are a few main things we track.
+
+First, there are movies. Each movie has a title and a year, which together form its main identifier. We also note how long the movie is and what type it is, like drama or comedy. That should cover the basics of what we're making.
+
+Then there are the stars. Each star has a name, which is how we identify them, and an address. Same goes for the studios; each studio has a name and an address that lets us find them. Easy enough.
+
+Contracts are a bit different. They're not really independent; they depend on a star, a studio, and a movie. That's why they're considered weak entities. Each contract has a salary, which is important for the deal.
+
+Now, the contracts don't just exist on their own. They link up with the stars, studios, and movies involved. A star might have several contracts over the years, but each contract is tied to just one star. The same goes for studios and movies. This system helps us keep track of who's working on what and the financial terms of those deals.
+
+It's all about making sure we have the right information at our fingertips, so we can manage the contracts effectively. Whether it's a star's salary or the details of a movie's production, everything's accounted for in this system.

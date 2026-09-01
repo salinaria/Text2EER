@@ -1,0 +1,17 @@
+Okay, so we’re building this thing for voting, right? Like, a website or app where people can vote on stuff. I think the basics are about keeping track of people who use it—like their name, where they live, email, how old they are, a password, and even a voiceprint so they can prove it’s them when they vote. I’m not totally sure if the voiceprint part is super necessary, but the idea is to make sure no one else can log in as them.  
+
+Then there are these different roles people take on. Most are voters, but some become candidates running for something, and others are admins who manage the whole thing. Voters will have info about their current vote and past votes, candidates need a code to manage their stuff and see how many votes they’ve gotten, and admins… I guess they just need a code too, but they probably do more stuff we haven’t thought through yet.  
+
+The main thing is questions and answers. Users can submit questions, each with a unique ID, and someone else has to write an answer. The question has to link to that answer somehow. I’m thinking the question sender’s email is recorded to make sure they’re the one who asked it. Then the answer gets sent to the admin or whoever needs to approve it. Wait, do answers need approval? Or is that automatically done? Hmm.  
+
+Once questions and answers are set, voters can cast votes. Each vote is connected to a category, like “education” or “healthcare,” so we can tally results by those groups. But how do we make sure a vote isn’t just random? Like, if someone votes multiple times in the same category, does that count? Probably not, but I’m not sure how to enforce that without making it too complicated.  
+
+Admins are involved in votes too. I think each vote needs to be linked to an admin who oversees it? Or maybe that’s only for certain votes. The categorization part feels important—without categories, grouping results would be messy. Also, every vote is tied to a user, right? So if a voter changes their vote later, we need to track that history.  
+
+Oh, and there’s a connection between answers and admins. Maybe admins review answers before they’re live? Or is that automatic? I don’t know. The system should probably let admins see all votes and maybe change them if there’s fraud, but that’s a later step. For now, just storing the info seems enough.  
+
+Wait, categories. Each category has a name and ID, so we can label votes properly. But who creates categories? Admins? Users? I think admins would set them up initially, but maybe users can suggest new ones. Not sure how that works yet.  
+
+The tricky part is making sure all these pieces link without using technical terms. Like, a voter has many votes, but each vote belongs to one category. A question has one answer, and that answer is linked to one admin. Candidates might not be directly linked to questions or votes, but they get votes counted for them.  
+
+I think we need to store all this info without overcomplicating it. Maybe start simple: users with their details, roles splitting into voters, candidates, admins, questions linked to answers, votes linked to categories and users. The main goal is to make voting possible and keep track of everything so results are accurate. But honestly, I’m still fuzzy on how some parts interact. Like, how do admins interact with votes? Do they just review them, or can they change them? That might need more discussion.

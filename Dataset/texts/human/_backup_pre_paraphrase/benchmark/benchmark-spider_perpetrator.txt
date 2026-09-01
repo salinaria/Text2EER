@@ -1,0 +1,12 @@
+hey there,
+
+hope you're doing well! so i've been thinking about this project and wanted to run the basic setup by you. basically, we need to keep track of some records about people who did... well, bad things. each of these perpetrator records needs an ID to keep things straight - that's the Perpetrator_ID - and then there's info about when and where it happened, like the date and year, location and country, and how many people were hurt or killed. pretty heavy stuff, i know.
+
+the tricky part is linking these perpetrator records to actual people. each perpetrator record connects to one person - we've got their People_ID in there - and that person has their own info like name, height, weight, and hometown. so each person can show up in multiple perpetrator records, but each perpetrator record only points to one specific person.
+
+i think that's about it for the main structure. there might be some edge cases i'm not totally sure about, but the core setup is that each bad-deed record links back to one identifiable person. oh, and by the way, did you see that new coffee place opened up downtown? the one with the robot barista? seemed pretty cool, though i'm not sure i'd trust a machine with my morning fix.
+
+let me know if this makes sense or if you need me to clarify anything. i'm probably forgetting something important, but hopefully this gives you the general picture.
+
+catch you later,
+[signature]

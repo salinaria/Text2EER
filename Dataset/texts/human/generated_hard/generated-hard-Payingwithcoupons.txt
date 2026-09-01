@@ -1,0 +1,9 @@
+When I think about how our system works, it's like a bunch of interconnected pieces that all need to fit together just right. Let’s say a customer comes in—each one has a unique code, like a secret ID, along with their name and address. That’s how we track who’s who. Now, when they make a purchase, it’s not just a single item; it’s a whole bunch of things. Each transaction has its own ID, a date, and the total amount spent. But that transaction isn’t just a list of items—it’s got line items, like little notes about what was bought. Each line item has its own ID, how many of that item were taken, and the price per unit. And those line items are tied to a specific transaction, like a shadow that follows it around. 
+
+Now, the tricky part is that some things depend on others. For example, the line items are like temporary notes that only exist because of the transaction. Without the transaction, they don’t make sense. Then there’s the payment—each transaction needs a payment, and that payment has details like the date, the method (which is a combo of type and account number), and how much was paid. 
+
+Coupons are another layer. They have codes, discounts, expiration dates, and descriptions. But they don’t exist in a vacuum—each coupon belongs to a category, like "Summer Sale" or "Electronics," and a category can have multiple coupons. 
+
+Stores and products are like partners in a dance. A product can be sold in multiple stores, and a store can carry many products. But that’s not a one-to-one thing; it’s more like a shared space where they both hang out. 
+
+And transactions? They can use coupons, but not always. A transaction might have zero or more coupons, and a coupon can be used for multiple transactions. It’s all about flexibility, but keeping things organized so we don’t lose track of anything.

@@ -1,0 +1,119 @@
+We need to produce prose meeting strict rules. Must avoid forbidden words. Use plain language, uneven paragraphs, human markers. Must cover all schema facts but hide them naturally. Must not use listed terms. Must not output titles, JSON, etc. Just prose.
+
+We must mention items, reviews, user accounts, trust relationships, i_id, u_id, title, rating, rank, source_u_id, target_u_id, trust, etc. Use plain language like "each item has a unique id i_id and a title". Use "each review has an id a_id, points to a user u_id and an item i_id, includes a rating and a rank". Must mention "useracct" and "trust" maybe as "trust relationships". Must mention relationships cardinalities implicitly: "each review points to one item, but an item can have many reviews". Also "each review points to one user account, but a user can have many reviews". Also "trust relationships link a source user to a target user, and a user can be source of many trusts". Must hide schema facts within narrative.
+
+We need uneven paragraphs: some long story, some short sentences.
+
+We need natural human markers: "I think", "basically", "not totally sure but", "the main thing is".
+
+We must not use "primary key", "foreign key", etc. But can refer to "unique id", "points to". Must avoid "entity", "attribute". Also avoid "relationship", "cardinality". Use plain language.
+
+We must not use the forbidden words list: "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Also "primary key" etc. So we must not write those exact words. Use synonyms like "unique identifier". That's okay.
+
+We must not use "relationship". So we can say "links to" or "connects". That's okay.
+
+We must not use "relationship References_review_to_item" etc. Just describe naturally.
+
+We must cover all facts: item attributes i_id, title; review attributes a_id, u_id, i_id, rating, rank; useracct attributes u_id, name; trust attributes source_u_id, target_u_id, trust; relationship cardinalities: each review references one item, each item can have many reviews; each review references one user account, each user can have many reviews; trust references user account etc.
+
+We need to embed these facts in prose.
+
+Structure: maybe first paragraph long story about platform and items and reviews. Then short sentence paragraph. Then more.
+
+Make sure we avoid "entity", "attribute". Use "thing", "piece of info". Use "record"? That's allowed? The rule says use plain language: "people", "records", "info about", "linked to", "each X has one Y". It says we can use "records". So we can say "records". But avoid "entity". So we can say "each record has...". That's okay.
+
+But we must not use "relationship". So we can say "links". That's okay.
+
+We must not use "relationship References_review_to_item". We can just say "each review is about one item, and an item can have many reviews". That's fine.
+
+We must not use "cardinality". So we can say "an item can have many reviews, but each review belongs to just one item". That's okay.
+
+We must not use "participation constraint". So we can just say "every review must be about an item" etc.
+
+We must not use "primary key". So we can say "each item has a unique id called i_id". That's okay.
+
+We must not use "foreign key". So we can say "points to the user's id" etc.
+
+We must not use "schema". So avoid that word.
+
+We must not use "model". Actually "model" is not forbidden. But we can avoid. The prompt says "Model the data requirements..." but we can just describe.
+
+We must output only the prose.
+
+Let's craft.
+
+Paragraph 1: long story: "I was thinking about how a site where people buy stuff works..." mention items, reviews, user accounts, trust.
+
+Paragraph 2: short: "Each review has an id..."
+
+Paragraph 3: more.
+
+Make sure we embed all facts.
+
+Let's write.
+
+Check forbidden words: cannot use "relationship". So avoid that word. Use "link" or "connects". That's okay.
+
+But "relationship References_review_to_item" is a phrase we must hide. We can just say "the link between a review and an item". That's okay.
+
+We must not use "relationship" word? The rule says NEVER use these words/phrases: "relationship". So we must not write the word "relationship". So avoid it entirely. Use "link", "connection", "ties". That's okay.
+
+Also avoid "entity". So cannot say "entity". So we must not say "entity". Use "thing", "record", "account". That's okay.
+
+Avoid "attribute". So cannot say "attribute". Use "field" maybe? But "field" might be okay; not forbidden. But better avoid "attribute". Use "details". That's fine.
+
+Avoid "cardinality". So cannot use that word. Use "many" etc.
+
+Avoid "primary key". So cannot say that. Use "unique id". That's fine.
+
+Avoid "foreign key". So cannot say that. Use "points to". That's fine.
+
+Avoid "weak entity". Not relevant.
+
+Avoid "schema". So not use that.
+
+Avoid "ERD". Not relevant.
+
+Avoid "normalization". Not relevant.
+
+Avoid "table". So cannot say "table". Use "list" maybe. But "table" is forbidden. So avoid that word. Use "record set"? Might be okay but "table" is forbidden. So avoid "table". Use "list of items". That's fine.
+
+Avoid "tuple". Not relevant.
+
+Avoid "participation constraint". Not relevant.
+
+Thus we must not write any of those words anywhere.
+
+Now craft.
+
+Make sure we mention "i_id", "title", "a_id", "u_id", "rating", "rank", "source_u_id", "target_u_id", "trust". Use them as identifiers.
+
+We can say "the review record carries an id a_id, a user id u_id, an item id i_id, plus a rating and a rank". That's okay.
+
+We can say "the trust record has a source user id source_u_id, a target user id target_u_id, and a trust value". That's okay.
+
+We must mention "useracct" maybe as "user account". That's okay. But "useracct" is a name of entity; we can refer to "user account". That's fine.
+
+Now produce final prose.
+
+Check for any forbidden words: "relationship" is forbidden. Must not use it. So avoid that word. Use "link" or "connects". But "relationship" appears in the phrase "Relationship References_review_to_item". We must not write that phrase. So we can just say "the link from a review to an item". That's okay.
+
+But we must not use the word "relationship". So avoid that word entirely. So we must not write "relationship". Use "link". Good.
+
+Also avoid "entity". So cannot say "entity". Use "thing". Good.
+
+Avoid "attribute". So cannot say "attribute". Use "detail". Good.
+
+Now write.
+
+Let's draft:
+
+Paragraph 1: "I was thinking about how a site where folks buy things works. Each thing they sell has its own id, like i_id, and a title that you can see. When someone writes a review, they pick one of those things, give it a rating and a rank, and the review itself gets its own id a_id. The review also points back to the person who wrote it, using their u_id, and it points to the thing they are talking about with i_id. So you can think of it as a note that is tied to a single product and to the user who left it."
+
+Paragraph 2 short: "Every product can have lots of notes, but each note belongs to just one product."
+
+Paragraph 3: "The site also keeps a list of user accounts, each with a unique u_id and a name. Those accounts can trust each other, and the trust info is stored with a source user id, a target user id, and a trust value. A user can be the source of many trust notes, and a user can be the target of many as well."
+
+Paragraph 4: maybe a short sentence: "That's basically the whole picture."
+
+Make sure we embed all required facts: i_id, title; a_id, u_id, i_id, rating, rank; u_id, name; source_u_id, target_u_id, trust; link from review to item (one-to-many); link from review to user account (one-to-many); trust linking to user account (many-to-one? Actually each trust references a user account? The schema says Relationship References_trust_to_useracct connects trust, useracct; cardinalities: {'trust': 'N', 'useracct': '1'}. That suggests each trust points to one user account? Actually trust entity has source_u_id and target_u_id; but the relationship connects trust to useracct; maybe each trust references a user account? Might be ambiguous. But we need to cover that each trust is linked to a user account (maybe target?). We can say "the trust note also points to the account that is being

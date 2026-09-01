@@ -1,0 +1,13 @@
+So, I was sitting in my office the other day, just staring at a pile of sticky notes and half-finished spreadsheets, and I realized I have no idea who is actually doing what in this school. I had a teacher call me up because they couldn't log in, and then an administrator called five minutes later saying they couldn't find a phone number for one of our staff members, and it was just a total mess. I can't keep doing this with paper and scraps of notes.
+
+Basically, I need a way to keep track of everyone. I think we should start with a general way to handle logins, like a standard record for every user that has their own ID, a username, and a password so they can actually get into the system. 
+
+Then we need a big list of all our faculty info. This would be the main stuff, like their names, what department they belong to, which school they are at, and their telephone number. Each person in that list should have their own unique ID so we don't get people mixed up.
+
+The main thing is how these people connect. For example, I want it set up so that one single user account can be linked to lots of different faculty records if they happen to manage more than one person. It's a bit confusing, but one user can look into many faculty files. 
+
+I also need to handle the bosses. We have administrators, and they need their own specific records with an ID, a username, and even a price for whatever services they're handling. Each administrator is linked to just one specific faculty info record, but one faculty record might be tied to a bunch of different administrators. 
+
+It's not totally sure how it'll all look, but I also have our teacher users. They need their own login details with an ID, username, and password, just like the general users. And just like the administrators, a bunch of different teachers can all be linked back to one single faculty info record. 
+
+I just need it to work. Please.

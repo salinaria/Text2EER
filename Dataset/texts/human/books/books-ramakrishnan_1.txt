@@ -1,0 +1,13 @@
+So, here’s how we’re keeping track of the people who work here. Every person in the system has a unique Social Security Number, which acts like their fingerprint. Along with that, we note their name and where they’re based—like which building or area of the office they’re assigned to. That’s the basic setup for each person.  
+
+Now, how they get paid is a bit more complicated. Some folks are paid based on the hours they work, and others have contracts. For the hourly workers, we need to know how many hours they’ve logged and what rate they’re getting per hour. For the contract folks, there’s a simple check—whether their contract is still valid or if there’s been a change.  
+
+Here’s where it gets interesting. Every person is linked to exactly one of these payment methods. If someone is paid hourly, their details are stored in one place, and if they’re on a contract, they’re in another. But the key thing is, their Social Security Number stays the same across both. So even if they switch from hourly to contract, or vice versa, their identity doesn’t get lost.  
+
+I should explain this like a puzzle. Imagine each person has a main file with their name and location. Then, depending on how they’re paid, they get a secondary file. But those secondary files can’t exist without the main one. And each secondary file is only connected to one main file. That way, there’s no confusion about who’s who, even if someone’s payment type changes.  
+
+Wait, there’s a catch. If someone is on a contract, we need to know if their contract has been altered. That’s a flag—like a yes/no question. And for the hourly workers, we track both how many hours they’ve worked and how much they’re paid per hour. But none of this can exist without the main employee record.  
+
+So, the system is designed so that every person has their core details, and their payment method is just an extra layer. It’s like having a main folder for each person and a subfolder for their pay info. But the subfolders can’t stand alone—they’re always attached to the main one. That keeps everything organized and prevents any mix-ups.  
+
+This setup ensures we never lose track of who’s who, even if their payment details change. It’s all about keeping the main identity intact while letting the payment method evolve as needed.

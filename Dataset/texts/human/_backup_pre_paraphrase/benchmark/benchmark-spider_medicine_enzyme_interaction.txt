@@ -1,0 +1,61 @@
+We need to produce a human description, non-technical small-business owner, first person, with story, uneven paragraphs, natural markers. Must cover all schema facts, but hide them in plain language, no prohibited words. Must not use entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Must avoid those words. Also must not use words like "primary key", "foreign key", etc. Must describe using plain language like "people", "records", "info about", "linked to", "each X has one Y". Must not use "entity", "attribute", etc. Must cover facts:
+
+- medicine: id, name, Trade_Name, FDA_approved; primary key: id
+- enzyme: id, name, Location, Product, Chromosome, OMIM, Porphyria; primary key: id
+- medicine_enzyme_interaction: enzyme_id, medicine_id, interaction_type; primary key: enzyme_id
+- Relationship References_medicine_enzyme_interaction_to_medicine: connects interaction to medicine; cardinalities: interaction N to medicine 1 (i.e., each interaction linked to one medicine, many interactions per medicine)
+- Relationship References_medicine_enzyme_interaction_to_enzyme: connects interaction to enzyme; cardinalities: interaction N to enzyme 1 (each interaction linked to one enzyme, many interactions per enzyme)
+
+Thus essentially each interaction record has one medicine and one enzyme, but many interactions can refer to same medicine or enzyme.
+
+We need to hide these in plain language. So we can say: "I keep a list of medicines, each with an ID number, name, trade name, and whether the FDA has approved it." Similarly for enzymes: "I also keep a list of enzymes, each with an ID, name, where they're found, what product they make, chromosome, OMIM number, and porphyria info." Then interactions: "When I note down how a medicine works with an enzyme, I write down the medicine's ID, the enzyme's ID, and what kind of interaction it is." Then we need to convey that each interaction is linked to one medicine and one enzyme, but many interactions can refer to same medicine or enzyme. So we can say: "Each note about an interaction points to exactly one medicine and exactly one enzyme, but you might have several notes for the same medicine or the same enzyme."
+
+We must avoid prohibited words. Must not use "primary key". Must not use "entity". Must not use "attribute". Must not use "relationship". Must not use "cardinality". Must not use "foreign key". Must not use "schema". Must not use "ERD". Must not use "normalization". Must not use "table". Must not use "tuple". Must not use "participation constraint". Must not use "weak entity". Must not use "each X has one Y"? Actually that phrase is allowed as plain language? It says use plain language: "people", "records", "info about", "linked to", "each X has one Y". So we can use "each X has one Y". That's okay.
+
+We need uneven paragraphs: some long rambling sentences, some short 1-2 sentences. Must include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Must sound human, not perfect.
+
+We must not use prohibited words anywhere. Let's check list: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint.
+
+We must avoid "primary key" exactly. Also avoid "foreign key". Also avoid "entity". Also avoid "attribute". Also avoid "relationship". Also avoid "cardinality". Also avoid "weak entity". Also avoid "schema". Also avoid "ERD". Also avoid "normalization". Also avoid "table". Also avoid "tuple". Also avoid "participation constraint". Also avoid "weak entity". Also avoid "relationship". Also avoid "participation constraint". Good.
+
+We also must not accidentally include words like "primary" or "key" together? The phrase "primary key" is prohibited as a phrase; but using "primary" alone maybe okay? Safer to avoid "primary" and "key" together. But "primary" alone might be okay but could be misinterpreted. Safer to avoid "primary". Similarly avoid "foreign". Also avoid "key" alone? The phrase "key" alone might be okay but could be part of "primary key". It's not prohibited explicitly, but safer to avoid using "key" alone if it might be confused. But we can use "ID number" instead.
+
+We need to cover the facts: medicine has id, name, Trade_Name, FDA_approved. enzyme has id, name, Location, Product, Chromosome, OMIM, Porphyria. interaction has enzyme_id, medicine_id, interaction_type. Each interaction linked to one medicine and one enzyme; many interactions per medicine/enzyme.
+
+We must not use "ID" maybe okay; it's not prohibited. Use "ID number". Use "code". Use "identifier". Might be okay. But "identifier" is not prohibited. Use "code". Let's use "ID number".
+
+We must avoid "primary key". So we can say "the ID number is what makes each record's unique marker". Avoid "primary key". Also avoid "foreign key". So we can say "the medicine ID number appears in the interaction note", etc.
+
+Now we need to produce a description as a small business owner, first person, with story. Let's craft:
+
+Paragraph 1: Story: I run a little supplement shop and recently got a request from a nutritionist to track which of our herbal products might affect certain body enzymes. I realized I was scribbling notes on paper and losing track.
+
+Paragraph 2: Long rambling sentence: I need a simple way to keep a list of each medicine we carry, with its ID number, the regular name, the trade name we put on the bottle, and a yes/no flag for whether the FDA has signed off on it, plus a list of each enzyme we care about, with its ID number, the scientific name, where it’s found in the body, what product it helps make, which chromosome the gene lives on, the OMIM number that scientists use, and whether it’s linked to any porphyria condition, and then a place to jot down when we notice a medicine interacts with an enzyme, writing down the medicine’s ID number, the enzyme’s ID number, and a short description of the interaction type like inhibit or induce.
+
+Paragraph 3: Short: Basically each interaction note points to one medicine and one enzyme.
+
+Paragraph 4: Long: I think the main thing is that I can have many notes about the same medicine because we might test it with different enzymes, and likewise many notes about the same enzyme because several medicines might affect it, but each note itself only mentions one medicine ID and one enzyme ID, so it’s clear which two things are talking.
+
+Paragraph 5: Short: Not totally sure but I guess that’s all I need.
+
+Check for prohibited words: we used "ID number" okay. We used "list". We used "note". We used "interaction". Interaction is not prohibited? The prohibited word is "relationship". "Interaction" is fine. We used "type". We used "ID". We used "medicine". We used "enzyme". We used "FDA". We used "OMIM". All good.
+
+We need to ensure we didn't accidentally use "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". We avoided those.
+
+We used "each interaction note points to exactly one medicine and exactly one enzyme". That's okay. We used "many notes about the same medicine". Good.
+
+Check for "primary key": we didn't use. "foreign key": not used. "weak entity": not used. "schema": not used. "ERD": not used. "normalization": not used. "table": not used. "tuple": not used. "participation constraint": not used.
+
+We used "ID number". That's fine.
+
+We need to ensure we cover all schema facts: medicine attributes: id, name, Trade_Name, FDA_approved. We mentioned ID number, regular name, trade name, yes/no flag for FDA. Good.
+
+Enzyme attributes: id, name, Location, Product, Chromosome, OMIM, Porphyria. We mentioned ID number, scientific name, where it’s found in the body, what product it helps make, which chromosome the gene lives on, the OMIM number, and whether it’s linked to any porphyria condition. Good.
+
+Interaction attributes: enzyme_id, medicine_id, interaction_type. We mentioned medicine’s ID number, enzyme’s ID number, and a short description of the interaction type like inhibit or induce. Good.
+
+Relationship cardinalities: each interaction linked to exactly one medicine and exactly one enzyme; many interactions per medicine/enzyme. We covered that.
+
+We must not use "each X has one Y" phrase? Actually it's allowed to use. We used "each interaction note points to exactly one medicine and exactly one enzyme". That's similar.
+
+Now we need uneven paragraphs: some long rambling sentences, others 1-2 short sentences. We have paragraph 1 (story) maybe medium length. Paragraph 2 is a long rambling sentence (one long sentence). Paragraph 3 short: "Basically each interaction note points to one medicine and one enzyme." That's one sentence. Paragraph 4 long rambling sentence

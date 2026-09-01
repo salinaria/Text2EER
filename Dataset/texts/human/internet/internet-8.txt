@@ -1,0 +1,11 @@
+Alright, let me tell you about this project. We're building a system to keep track of airplanes and all the stuff they interact with. It's like being a flight controller, but for data. We need to store information about each airplane, and each one has a unique label – think of it as a serial number – so we can tell them apart. We also need to keep tabs on terminals, gates, and other operational spots, each with their own identifier and capacity – basically, how many planes can fit there.
+
+Then there are the airplane types. We're categorizing them based on their names and sizes. This helps us understand their operational requirements better. For example, a small plane will have different needs compared to a large jet.
+
+Now, here's the tricky part. We need to show how airplanes are connected to these operational spots. Each plane might be assigned to one spot, but a single spot can host multiple planes. It's like a parking lot where multiple cars can park, but each car has its own designated spot.
+
+Also, we need to show which spots are next to each other. This is important for things like emergency procedures and ground movements. We're building a system that can represent both fixed and dynamic pairings of neighboring spots.
+
+Lastly, we're creating a hierarchy to link airplanes to their types. Each plane will be classified under one type, but multiple planes can share the same type. This helps us manage resources and plan operations more efficiently.
+
+In short, we're building a comprehensive system to manage all the moving parts of aviation. It's all about keeping track of who's where, who's doing what, and how everything fits together. This will make our operations smoother and help us make better decisions.

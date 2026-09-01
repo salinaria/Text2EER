@@ -1,0 +1,5 @@
+So the main thing is we need to track trips, people, vehicles, and all the stuff that goes with them. Each trip has an ID, name, dates, and total distance. Travelers have their own ID, names, license numbers, and an address made of street, city, state, zip. Vehicles are linked to trips, with make, model, year, and license plate. Expenses are tied to trips but aren’t standalone—they’re like receipts that depend on a trip.  
+
+Trips connect to multiple locations, and each location has a place and coordinates. Accommodations are linked to locations, like hotels or rentals, with ratings. Activities at locations have names, descriptions, and costs.  
+
+Relationships: a trip has one vehicle, one driver, and multiple travelers. Travelers drive vehicles, but one vehicle can have multiple drivers over time. Trips visit multiple spots, and each spot has options for where to stay or what to do. Expenses are part of a trip, and activities happen during trips. People can join multiple activities on a trip, and activities can happen at different spots. All the IDs are unique keys. Just need to make sure everything connects logically without duplicates.

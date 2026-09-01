@@ -1,0 +1,15 @@
+I work at a clinic where we keep track of everyone who comes through the door. Each person who walks in gets their own file with a unique number, their full name, the date they were born, and their phone number. We also write down where they live, but not just a single line; we break it into street, city, state, and zip code so we always know exactly which corner of town they call home.
+
+The people who help them are the therapists. Every therapist has their own unique number, a license number that proves they are qualified, and the specific area they focus on, like anxiety or family dynamics.
+
+When a patient and a therapist agree to meet, we schedule an appointment. This appointment is not something that exists on its own; it only makes sense because it belongs to a particular patient and a particular therapist. We give each appointment its own number, record the date and time it happens, how long it lasts, and any notes about what was discussed. A patient might book several appointments with one therapist, and a therapist might see many patients, but each appointment sits between one patient and one therapist.
+
+Sometimes a patient carries a diagnosis. We label each diagnosis with a code, a name, and a description. A patient can have more than one diagnosis, but each diagnosis is tied back to that patient.
+
+We also track medications. Every medication has its own number, a name, the dosage, and the route, like whether it is a pill or an injection. A patient can be prescribed several medications, but each medication is connected to that patient.
+
+Every patient has one insurance policy. The policy has a number, the company name, and details about what is covered. One policy covers one patient, and that patient is covered by that one policy.
+
+After a session, the therapist writes a note. Each note gets a number, the date it was written, and the content. The therapist can write many notes, but each note belongs to one appointment, and that appointment is only connected to that one note.
+
+When the session ends, a bill is created. The bill has a number, the amount due, the date it was issued, and the date it was paid. The bill comes from the appointment, and it is also linked to the patient who received the care. One appointment creates one bill, and that bill is associated with one patient.

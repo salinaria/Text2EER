@@ -1,0 +1,17 @@
+When I think about how our financial platform keeps everything straight, I picture it like a big filing system with five main folders. The first folder is for customers. Each customer has their own unique number, their full name, where they live, their mobile number, whether they're male or female, their date of birth, and their email address. That's all the personal stuff we keep on file.
+
+Then there's the staff folder. Each employee gets a unique staff number, their name, and their mobile number. That's it—just the basics so we know who's working.
+
+The account folder is where we keep the login and money details. Each account has a username and password for logging in, a unique account number, how much money is in it, a limit on how much can be moved in a single transaction, and a secret word for extra security.
+
+When money moves, we record each transaction. Every transaction has its own ID, the date it happened, which account received the money, the name of the receiver, how much was sent, and whether it was a bill payment, a transfer, or something else.
+
+Payments are tracked separately. Each payment has an ID, what type of bill it was for, how much was paid, how much the biller charged, and the name of the person or company billing.
+
+Now, how these folders connect. Each customer manages exactly one account, and each account is managed by exactly one customer. It's a one-to-one pairing. Similarly, each customer logs in with exactly one account, and each account belongs to exactly one customer. Same one-to-one link.
+
+Every transaction is linked to exactly one account, and each account is linked to exactly one transaction. That's the one-to-one Make relationship for transactions.
+
+For payments, it's different. An account can have many payments, but each payment comes from exactly one account. That's the one-to-many Make relationship.
+
+Finally, staff and customers. Staff members can manage multiple customers, and customers can be managed by multiple staff members. It's a many-to-many relationship, so the connections cross and overlap.

@@ -1,0 +1,10 @@
+So, here’s what I’m thinking about when it comes to the data we’re going to store.  
+
+We’ve got a list of people called students, and for each one we save a unique student number and their name. I’m basically saying the student number is the main ID that keeps each student separate from the others.  
+In the records for the classes we keep things like a class code, the time the class meets, the section, the room number, the professor’s number, and a curriculum code. That class code is the main way we distinguish one class from another.  
+
+Now, the tricky part is that people can take a bunch of classes and each class can have a bunch of people. So whenever we add a student to a class, we create a link that says “this student is enrolled in this class.” I think that linking is what we’ll call the enroll part. Basically, each student can have many links, and each class can have many links.  
+
+Oh, and let me say the main thing is that we only allow one student number per student and one class code per class, because that keeps everything uniquely identified. And with the enroll links, we can match up the students and classes without any fuss.  
+
+Right, that’s basically the foundation. In short: students have a unique number and name, classes have a unique code plus other details, and the enroll link ties the two together, letting a student be in wrt many classes and a class be in many students.

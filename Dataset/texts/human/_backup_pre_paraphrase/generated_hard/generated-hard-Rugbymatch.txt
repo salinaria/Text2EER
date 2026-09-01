@@ -1,0 +1,9 @@
+Okay, here's how I'd approach this, keeping it conversational and straightforward:
+
+---
+
+Right, so we need to track rugby matches, teams, players, referees, and all the little details that come with them. The main thing is to keep track of who played what, when, where, and who was watching. Each match needs a unique ID, the date, location, and attendance numbers. Teams need an ID, name, and where they're from. Players need an ID, their name (broken into first and last), position on the field, and birth date. Referees need an ID, name, and years of experience.
+
+Matches are linked to teams through a relationship where each match involves two teams. Each team has players, with the flexibility to add or remove players as needed. We'll also track events like tries, penalties, and cards during the match, noting the time and any relevant details. Finally, we need to know which sponsors, if any, are linked to the matches.
+
+It’s all about linking the right people and events together in a simple way. That's the goal.

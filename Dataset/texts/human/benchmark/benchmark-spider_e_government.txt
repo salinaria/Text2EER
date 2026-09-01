@@ -1,0 +1,17 @@
+So, picture this: we’re building a system that needs to keep track of people, places, services, and how everything connects in real life—not just on paper, but the way things actually get done.  
+
+Let’s start with addresses. Every spot we care about—whether it’s a flat, a house, or even a PO box—gets its own unique identifier, and we store all the bits that help someone actually find it: street line with number and building name, town or city, postal code, state or county, and country. It’s not just data; it’s the info someone needs to knock on the right door.  
+
+Then there are services—things like tax filing, visa help, or workshop bookings. Each one has a type code, a name people recognize, and a short description so anyone can tell what it’s about. Every service gets its own unique ID, too.  
+
+Forms? Those are tied to specific services—like the actual paperwork someone fills out when signing up for one of those services. Each form has its own ID, a type code, a number for tracking, a name, and a description. And crucially, each form belongs to exactly one service, though a single service might have many different forms people can use.  
+
+People are tracked individually: first name, middle name, last name, phone, email, and where they live (though that address is a reference, not a full copy—it points to one of those addresses we already have). Organizations are similar but focus on the bigger picture: when they were formed, their official name, and their UK VAT number if applicable.  
+
+Parties—could be individuals or organizations—are who we’re actually doing business with. They have contact info: phone, email, and how they prefer to pay.  
+
+Now for the messy, real-world connections. Some individuals have been point people for certain organizations—maybe a sales rep or HR contact—so we note who’s linked to whom, plus when the contact started and ended. People also live or work at multiple addresses over time, so we track which address is active for them, when it began, when it ended, and what kind of address it was (like home or billing).  
+
+Forms get filled out by parties, and we log when they started working on it, what stage it’s in, and when it was fully done. And when someone books a service—say, a consultation or appointment—we tie that booking to the party, the service itself, the date and time of the session, and when the booking was made.  
+
+Everything’s cross-linked carefully, so no matter where someone starts—looking at a form, a service, or a person—we can trace all the paths back to see who’s involved, where they are, and what they’ve done.

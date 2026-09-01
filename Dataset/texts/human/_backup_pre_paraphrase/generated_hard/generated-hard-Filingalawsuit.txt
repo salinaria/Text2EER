@@ -1,0 +1,9 @@
+I keep a big binder for my café’s legal stuff, but flipping pages drives me nuts. I need a system that keeps everything in one place.
+
+First, I need to track every person involved. For anyone suing or being sued—plaintiffs and defendants—I want their name and full address so I can mail things. Each gets a unique ID so I don’t mix them up. Then there are the lawyers—name, bar number, firm, and their own address too. I also need to list courts by name and where they’re located.
+
+The heart of it all is lawsuits. Each case has a date it was filed, what kind of case it is, and which court it’s in. Sticking to one court per case makes sense. Inside each case, I need to record evidence pieces—what they are, when they were collected, and their type. I also need to note claims made: what’s being asked for and the dollar amount.
+
+I have to link everything properly too. Every lawsuit is filed by one plaintiff but can have many. Each case names one defendant but might have more than one. A single lawyer can represent lots of clients but one lawsuit at a time. Evidence and claims both belong to just one lawsuit but can be many. Evidence is kind of tied to the case too—no case means no evidence.
+
+That’s the whole messy puzzle. One spot for cases, one spot for people, one spot for papers—all connected the right way.

@@ -1,0 +1,7 @@
+Weneed a place to keep track of the different kinds of documents we handle, so we’ll have a simple list that shows a code for each type, a name that people recognize, and a brief note about what the type means.  
+
+Another list will hold every calendar day we care about, just the date itself and a running day number so we can do things like count working days or figure out weekends.  
+
+We also need a list of where documents can be stored, each spot gets its own code, a friendly name, and a description of what the place is like – a shelf, a room, a server, whatever.  
+
+For the people who work with the files we’ll keep a list of job roles, each with

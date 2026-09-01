@@ -1,0 +1,11 @@
+Hey there—so we’re trying to get our library system’s data setup just right, and I wanted to make sure we’re not missing anything obvious.
+
+First, the basics: we’ve got each library listed with its own ID, name, and address—so we can keep track of where everything is. Then there are books, each with their own ID, title, ISBN, and year they came out. The tricky part is authors—since they’re not a separate thing here, we’re just putting first and last names on each book record.
+
+Patrons (aka the people borrowing stuff) will have their own IDs, names, addresses, and phone numbers. And study rooms? Each one has a number, a capacity, and whether it’s free or taken at a given time.
+
+Here’s where it gets a little more tangled: when someone borrows a book, we need a record for that loan with a date they took it, when it’s due, and when they should return it. That’s a weak record—it doesn’t exist on its own, just because someone checks out a book. Same goes for study room reservations: they’re tied to a specific time and room.
+
+Librarians are straightforward—each has an ID, name, and salary—but they’re also tied to the books they manage and the patrons they help. Study rooms are part of a library, and each reservation uses one room (and vice versa).
+
+Basically, the main thing is keeping all these pieces linked clearly: who borrowed what, who manages what, and which room is booked when. Let me know if that makes sense or if we’re missing anything!

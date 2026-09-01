@@ -1,0 +1,15 @@
+Let me tell you how we keep track of our video work. Think of a video as the main thing we produce. Every video has its own unique number, a title, how long it runs, and the date it was uploaded. We don't just throw clips together; each video is built from smaller pieces called clips. A clip has its own unique number, a start time, an end time, and a source file. A video can hold many clips, but each clip belongs to exactly one video. That's how we know where everything fits.
+
+Alongside the clips, a video also carries audio tracks and text overlays. An audio track has its own unique number, a volume level, and an audio file. The video can include many audio tracks, but each one is tied to that single video. Text overlays are similar. Each one has a unique number, the actual text, the font choice, the font size, and the position on the screen. A video can have many of these, but again, each overlay belongs to just one video.
+
+Now, effects come into play. An effect has its own unique number, a name, and a description of what it does. Here's the thing: a clip can use many effects, and the same effect can be applied to many different clips. It's a two-way street.
+
+When we finish a clip, we often adjust its color. That adjustment is called a color correction. Each correction has its own unique number, a brightness setting, a contrast setting, and a saturation setting. A clip gets exactly one color correction, and that correction is applied to exactly one clip. It's a one-to-one match.
+
+The people behind this are editors. Each editor has a unique number, a name, and years of experience. An editor edits many videos, but each video is edited by just one editor. That's the relationship we follow.
+
+Editors also manage projects. A project has its own unique number, a name, the date it was created, and the date it was last modified. Each project also has a timeline defined by a start timecode and an end timecode. An editor manages many projects, but each project is managed by exactly one editor.
+
+Sometimes, we bring in freelancers. A freelancer editor is still an editor, but with an extra detail: an hourly rate. They have their own unique number and that rate. A freelancer editor can be assigned to many projects, but each project is assigned to exactly one freelancer editor.
+
+So, in short, we track videos with their clips, audio, and text; editors with their experiences and projects; effects and color corrections with their specific settings; and freelancers as a special kind of editor with an hourly rate. Everything connects back to keep the work organized.

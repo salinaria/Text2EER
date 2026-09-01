@@ -1,0 +1,17 @@
+So, let me walk through what we’re actually storing and how it all links together, but just in plain talk, nothing fancy.
+
+First off, we’ve got people who use the site – we call them customers. Each one has a unique number that we use to keep track of them. That number is what we’ll call their “customer ID.” Alongside that we keep their phone, when they signed up, their email, their full name, and the password they chose – basically the stuff that lets them log in and hit “buy now.” 
+
+Now, every customer has at least one address in the system. That address is its own little block of info with an address ID, country, street line, city, and state. The key point is a single customer can be linked to many addresses – think of a work place, a home, a vacation spot – but each address can belong to more than one customer. So it’s like a many‑to‑many connection, but from the address side, it’s one, and from the customer side, it’s many.
+
+When a customer places an order, we generate a new order ID for that purchase. The order stores the address that the package should ship to (that’s the same address type we just talked about), the total amount of the purchase, the date it was made, and a status flag that tells us if it’s pending, shipped, delivered, or cancelled. Each order belongs to exactly one customer, though a customer can have a whole pile of orders. And, each order points to one address – the shipping address for that particular order.
+
+Every customer also gets a single shopping cart. The cart has its own ID and a timestamp for when it was last updated. The big difference from orders is that a cart can hold many products, and a product can show up in many carts – so we’re talking about a many‑to‑many tie there. The cart itself is only linked to one customer, but each customer always has one cart, even if it’s empty at the moment.
+
+Products are the cool stuff we’re selling. Each product has a unique ID, a SKU that’s easy to scan, a description, a price, and the amount we’ve got in stock. We also group products into categories. A category has its own ID and a name, and every product belongs to one category, but a category can contain a lot of products.
+
+Images are another piece of the puzzle. Every product can have multiple images – like a front view, a back view, maybe a zoomed‑in detail – while each image is used by only one product. So that’s a one‑to‑many link there.
+
+Finally, we have admins. Think of them as the people who manage the catalog. Each admin has their own ID, email, name, and password. An admin can add many products – so they’re like a shop owner adding new items. They also oversee categories, so they can create or edit many categories at once.
+
+To put it all together in a nutshell: We keep track of customers and their addresses, let them place orders tied to specific addresses, give each customer a cart that can hold any number of products, and bundle those products into categories and images. Admins sit on the back end, adding products and tweaking categories. That’s basically the whole universe of data we’re dealing with.

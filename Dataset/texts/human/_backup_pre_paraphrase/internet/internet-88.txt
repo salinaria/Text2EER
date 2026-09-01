@@ -1,0 +1,13 @@
+Last semester I had a grad student — Maya, sharp as a tack — show up to her advising meeting and I had *no idea* she was even in my department. Turns out the admin assistant had her listed under Biology but she'd switched to Chem months ago. Nobody told me. I had to dig through three different spreadsheets just to find her current address so I could mail her the fellowship paperwork. Her birthplace was in there somewhere too — Springfield, Illinois, I think — but good luck finding it. That's when I realized I'm running a whole university department out of sticky notes and prayer.
+
+I need something that just works. Nothing fancy.
+
+So there's people. Every person has a last name and an age. That's it for the basics. Then some of those people are students. Not all of them, obviously. The students have a city they live in now — their current address, basically. And they have a birthplace city too, which is different sometimes. Each city has a name and a state. Simple.
+
+Grad students are students. That's the main thing. They're just... more student. They each have a professor who advises them. One advisor per grad student. The advisor is a professor. Professors belong to departments. Each department has a name and a phone number. Professors have tenure status — yes or no — plus their actual title like "Associate Professor" and some other status field I'm not totally sure but HR cares about it.
+
+Courses have titles, descriptions, and credit hours. Students enroll in courses. They also *plan* to take courses later — like a wishlist almost. Each course is taught by a professor. One professor per course, I think? Usually. And courses meet at specific times in specific rooms. Times have a day and an hour. Rooms have a number and a building name.
+
+I think that covers it. Basically I need to look up a grad student and see their advisor, their department, their current address, their birthplace, what they're enrolled in, what they're planning, and where their classes meet. Without opening five files.
+
+The main thing is it all has to link together.

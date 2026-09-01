@@ -1,0 +1,13 @@
+I run a quick‑call voting thing for our local talent show, and I’ve been told to map out how we keep everything in order. I’ll try to explain how the data fits together in plain terms.
+
+First off, we have a list that matches each 3‑digit phone prefix you see on the screen—like 212 or 310—to the state that uses that prefix. Think of it as a little lookup book. I call it the area‑code list. Each entry is the code and the state name, and no code shows up twice. That way, if someone calls from 212‑xxx‑xxxx, we know they’re calling from New York automatically.
+
+Next, there’s a squad of contestants. Each person in the show gets a number that nobody else gets—like 007 or 42. I keep a simple roster that ties that number to their real name. This keeps the numbers distinct, so if somebody reports a vote for contestant 42, everyone sees who that actually is. No one else can sneak that number onto someone else’s line.
+
+Now the heart of it: the voting log. Each time someone calls to vote, I write down a record that has a unique counter—call it a vote id. The record stores the caller’s full phone number (so we can see where it came from), the state that the phone is linked to, the contestant number they chose, and a timestamp for when the call happened. That timestamp is useful for sorting and for checking if someone tried to call in more than once. Every entry gets a new vote id, so we never mix up two calls.
+
+Talking about how these three lists talk to each other: every vote record points back to a single contestant number. The rule is simple: one vote can’t be for two contestants, but a contestant can get a lot of votes. So the vote side says “contestant” and the contestant side says “has many votes.”
+
+Similarly, every vote record is also linked to a single area code. The call’s prefix tells us which state it belongs to, and while many different calls can come from the same area code, each vote record just picks one code to look at. So a vote “belongs to” a state via that code, and the state “has many” votes.
+
+That’s basically it. We can look up who is in which state wired to a prefix, see the roster of all actors, and trace each call back to a contestant and to the state. It keeps everything tidy—no duplicate phone codes, no duplicate contestant numbers, nopositor reusing the same vote id—so the votes add up cleanly.

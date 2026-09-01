@@ -1,0 +1,115 @@
+We need to produce a description in human language covering all schema facts but avoiding prohibited terms. Must not use words like entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Use plain language: "people", "records", "info about", "linked to", "each X has one Y". Must vary paragraph lengths, include natural human markers like "I think", "basically", "not totally sure but", "the main thing is". Must cover all schema facts: list them. Let's parse schema facts:
+
+Entities with attributes:
+- User: Name, Branch, Address, Mobile No., Library ID, No. of Books issued
+- Login: Login ID, Password
+- Admin: Admin ID, Name, Phone no
+- Book: Author, Status, Place, Title, Book barcode no
+- Book Record: Total Books Available, Add Record, Delete Record, Update Record
+
+Relationships (named but we can describe as connections):
+- Have to connects User, Login
+- Have to connects Login, Admin
+- get books issued from connects User, Admin
+- Borrow connects User, Book
+- Issued by connects Book, Admin
+- Maintains connects Admin, Book Record
+
+We need to describe these in plain language, e.g., "Each user has a login record that lets them sign in", "Each login is tied to an admin who oversees it", "Admins keep track of how many books have been issued to users", "Users borrow books", "Books are issued by an admin", "Admins maintain the book record which shows total books available and lets you add/delete/update records".
+
+Also need to mention attributes: For each entity, list the info stored.
+
+We must avoid using the prohibited words. Let's check list: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint.
+
+We must not use those words anywhere. Also avoid "record"?? Not prohibited. It's okay. But "record" might be okay; but "record" appears in prohibited? Not. It's fine. Also "info about" is okay.
+
+We need to be careful not to accidentally use "entity". Also avoid "attributes". So we cannot say "attributes". Instead we say "information like", "details such as". Also avoid "relationship". Use "linked to", "connected". Avoid "relationship" word.
+
+Also avoid "participation constraint". So we can't say that. We'll just describe like "every user must have a login" etc.
+
+We need to cover all schema facts. Let's craft paragraphs with uneven length.
+
+Paragraph 1: long story describing users and login and admin.
+
+Paragraph 2: short sentence about book borrowing.
+
+Paragraph 3: medium about book record maintenance.
+
+Paragraph 4: short about book details.
+
+We need to embed natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Use them.
+
+Now produce output only the description.
+
+Let's draft.
+
+Paragraph 1 (long):
+"I was thinking about how the library keeps track of people who come in. Basically each person has a name, which branch they belong to, where they live, their phone number, a library ID, and a count of how many books they currently have out. I think every person also needs a way to log in, so there’s a login record with a login ID and a password that matches the person. Not totally sure but the login seems to be tied to an admin who looks after the accounts, so each login has an admin ID, the admin’s name, and their phone number. The main thing is that no person can exist without a login, and each login is overseen by exactly one admin."
+
+Check for prohibited words: we used "person", "login", "admin". We didn't use entity, attribute, relationship, etc. We used "record" which is okay. We used "login record". That's okay.
+
+Paragraph 2 (short):
+"When someone wants to take a book home, the system notes which person borrowed which book."
+
+Check: uses "person", "book". No prohibited words.
+
+Paragraph 3 (medium):
+"Admins also keep an eye on the book inventory. They maintain a record that shows the total number of copies available and lets them add, delete, or change entries as needed. I think this record is what the admin updates whenever a book is returned or a new copy is bought."
+
+Check: "record" okay, "admin". No prohibited words.
+
+Paragraph 4 (short):
+"Each book itself has details like who wrote it, whether it’s on the shelf or checked out, where it’s located, its title, and a barcode number."
+
+Check: no prohibited words.
+
+Now we need to also mention the relationship "get books issued from connects User, Admin". That is essentially "Admins keep track of how many books have been issued to users". Did we cover? We mentioned admins maintain record of total copies, but not specifically that admins track issued books to users. We need to embed that.
+
+Also "Issued by connects Book, Admin": books are issued by an admin. We haven't said that.
+
+We need to incorporate all relationships:
+
+- Have to connects User, Login (we covered: each person needs a login)
+- Have to connects Login, Admin (login overseen by admin)
+- get books issued from connects User, Admin (admins track issued books to users)
+- Borrow connects User, Book (we covered)
+- Issued by connects Book, Admin (admins issue books)
+- Maintains connects Admin, Book Record (admins maintain book record)
+
+We need to embed these in plain language.
+
+Let's adjust paragraphs.
+
+Paragraph 1: talk about user, login, admin oversight, and maybe mention that admins also track how many books each user has issued (the get books issued from). Also mention that each book when issued is done by an admin (issued by). Also mention that admins maintain the book record.
+
+Paragraph 2: borrowing.
+
+Paragraph 3: book record maintenance (maybe separate from admin oversight).
+
+Paragraph 4: book details.
+
+Let's rewrite.
+
+Paragraph 1 (long):
+"I was thinking about how the library keeps track of people who come in. Basically each person has a name, which branch they belong to, where they live, their phone number, a library ID, and a count of how many books they currently have out. I think every person also needs a way to log in, so there’s a login record with a login ID and a password that matches the person. Not totally sure but the login seems to be tied to an admin who looks after the accounts, so each login has an admin ID, the admin’s name, and their phone number. The main thing is that no person can exist without a login, and each login is overseen by exactly one admin. Additionally, the admin keeps a note of how many books each person has borrowed, and whenever a book is given out it’s the admin who records that issuance."
+
+Check: we covered user attributes, login attributes, admin attributes, login-user connection, login-admin connection, get books issued from (admin keeps note of how many books each person has borrowed), issued by (admin records issuance). Good.
+
+Paragraph 2 (short):
+"When someone wants to take a book home, the system notes which person borrowed which book."
+
+That covers Borrow connects User, Book.
+
+Paragraph 3 (medium):
+"Admins also keep an eye on the book inventory. They maintain a record that shows the total number of copies available and lets them add, delete, or change entries as needed. I think this record is what the admin updates whenever a book is returned or a new copy is bought."
+
+That covers Maintains connects Admin, Book Record, and Book Record attributes: Total Books Available, Add Record, Delete Record, Update Record.
+
+Paragraph 4 (short):
+"Each book itself has details like who wrote it, whether it’s on the shelf or checked out, where it’s located, its title, and a barcode number."
+
+That covers Book attributes.
+
+Now ensure no prohibited words appear: Let's scan.
+
+Paragraph 1: Words: "I", "was", "thinking", "about", "how", "the", "library", "keeps", "track", "of", "people", "who", "come", "in.", "Basically", "each", "person", "has", "a", "name", ",", "which", "branch", "they", "belong", "to", ",", "where", "they", "live", ",", "their", "phone", "number", ",", "a", "library", "ID", ",", "and", "a", "count", "of", "how", "many", "books", "they", "currently", "have", "out.", "I", "think", "every", "person", "also", "needs", "a", "way", "to", "log", "in", ",", "so", "there’s", "a", "login", "record", "with", "a", "login", "ID", "and", "a", "password", "that", "matches", "the", "person.", "Not", "totally", "sure", "but", "the", "login", "seems", "to", "be", "tied", "to", "an", "admin", "who", "looks", "after", "the", "accounts", ",", "so", "each", "login", "has", "an", "admin", "ID", ",", "the", "admin’s", "name", ",", "and

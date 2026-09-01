@@ -1,0 +1,13 @@
+Yeah so we need a system that tracks people in our training programs. First, every person gets a unique ID and a name—like when Jane Doe signs up, she’s Jane Doe #42.
+
+Students are a type of person with extra info. We need their enrollment date and what they studied before—that’s their “previous education”. So when Mark joins with a business degree in May, we write that down.
+
+Instructors are also people, but we care about their expertise, like “data science” or “project management”, and how long they’ve done it. Oh, and their full address—if Sue teaches from 123 Maple Street, Anytown 55555, we need to store that somewhere.
+
+Courses are like the classes we offer—each one has a code, like “BUS101”, a name, and how many credits it’s worth. Modules are the smaller chunks inside courses. For example, “Module 3: Financial Statements” lasts two weeks.
+
+Assignments are the homework inside modules—each has a title, when it’s due, and the max score. Submissions are what students hand in for assignments with their score and any feedback we give.
+
+We also run bootcamps—intensive programs with a start and end date. Each bootcamp offers many courses, like our “Summer Coding Bootcamp” offers “Python Basics” and “Web Dev”.
+
+Each module uses materials—videos, PDFs, links—so we need to track what goes with what. And of course, students enroll in courses, instructors teach courses, and students submit assignments with their work.

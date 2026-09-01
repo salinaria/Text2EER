@@ -1,0 +1,9 @@
+Hey there, hope you're doing well! I've been thinking about this student academic tracking thing we need, and I wanted to bounce some ideas off you. Basically, we need a way to keep track of all our students and the courses they're taking. Let me tell you what I'm picturing...
+
+So for each student, we should have their ID number, their full name, and their age. Like, if we have a student named Jane Doe, her record would say she's 20 years old and her ID is 12345. That part seems straightforward. On the course side, we need to store info about each course too—every course has its own ID code and a name. For example, "Intro to Psychology" might have the course code PSY101. Got it?
+
+Now, the main thing is connecting the students to the courses they're actually studying. I think each student can be linked to multiple courses, and each course will have a bunch of students signed up. Like, Jane might be taking Psychology, Math, and History all at once. And Psychology would have Jane plus, I don't know, 30 other students. We need to capture that connection somehow, right?
+
+I'm not totally sure how you'd set that up technically, but the idea is that we can look at any student and see all their courses, and look at any course and see everyone taking it. Maybe this helps with scheduling or tracking grades later? Oh, and speaking of grades, my cousin once told me about a system where they color-coded the course difficulty based on how many students dropped out, which sounds kind of wild but also useful? Not sure if that's relevant here though.
+
+Let me know when you might have a rough idea of how this would work. Thanks!

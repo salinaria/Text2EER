@@ -1,0 +1,18 @@
+Hey Alex,
+
+Just wanted to ping you about the little data hub we’re trying to get off the ground for the student side of things. I think the main thing is we need to keep a record for each student – you know, the national ID number, their full name, birthday, phone and where they live. Nothing fancy, just the basics so we can pull it up when we need to.
+
+When a student signs up for a course we’ll create an enrollment entry that ties back to their ID, notes the date they signed up and which course they’re joining. I’m not totally sure how you’d like the date format, but something ISO‑ish would be safe.
+
+Then there are the lectures themselves – each one gets a unique code (we call it a CC ID), a time slot, a calendar date, the subject it covers and the name of the lecturer who’s running it. It’s a bit of a juggling act because a single student can be linked to many lectures and each lecture can have many students, but each enrollment record only points to one of those “sign‑up” rows.
+
+On the subject side we’ll keep a catalog with a short code, the unit value (so people can see how many credits it’s worth) and a brief description. It’s pretty much just a lookup list that the lecture info will reference.
+
+The lecturer info is its own thing – we’ll store a lecturer ID, their name, email, phone and address. Every lecture will point to one lecturer, but a lecturer can show up in lots of lectures, which is how we’ll handle people teaching multiple classes.
+
+A quick side note: I was at the farmer’s market this morning and somehow ended up buying three different kinds of artisanal cheese. One of them was smoked gouda and it reminded me of that one time we tried to set up a demo server on a rainy Tuesday – everything melted together but somehow still tasted good. Anyway, back to the data.
+
+So, just to recap in a messy way: students → their basic details, enrollments → student ID, date, course name, lectures → CC ID, time, date, subject, lecturer name, subjects → code, units, description, lecturers → ID, name, email, phone, address. The “enrolls” link lets many students hook into many lectures via a single enrollment record, and the “lectures” link ties many subjects and many lecture slots to one lecturer. If anything sounds off or you need more nuance, shout.
+
+Catch you later,
+Sam

@@ -1,0 +1,33 @@
+Last summer I was sitting in the garage with my buddy Mike, both of us staring at a laptop screen full of spreadsheets that made absolutely no sense. We'd tried to track the whole racing season in Excel — every circuit, every driver, every pit stop — and it was a nightmare. Rows upon rows, colors everywhere, and half the time we couldn't even find which race happened at which track. I think we spent more time fixing broken formulas than actually watching the races.
+
+The main thing is, we need something that just works. Not fancy. Not complicated. Just a place where everything lives together and makes sense.
+
+So start with the tracks. Each circuit has its own ID, like a social security number but for racetracks. Then there's a short code, the real name — Monaco, Silverstone, stuff like that — plus the city and country. Latitude and longitude too, and elevation. Some even have a website URL. Basically every track gets its own card with all that info.
+
+Races are different. Each race gets an ID. Year, round number, which circuit it's at, the official race name, date, time, and a URL. One race, one circuit. But a circuit hosts lots of races over the years. That's just how it works.
+
+Drivers. Oh man, drivers. Each one has an ID, a reference code, their racing number, a three-letter code like HAM or VER. First name, last name, date of birth, nationality, and a profile URL. Simple.
+
+Then there's this status thing. Just an ID and a description. Like "Finished" or "Engine failure" or "Accident." Every result needs one of these.
+
+Seasons are easy. Just the year and a URL. One record per year.
+
+Constructors — that's the teams. Ferrari, Mercedes, Red Bull. Each gets an ID, a reference code, team name, nationality, URL.
+
+Now it gets messy. Constructor standings. Each entry has its own ID. Which race, which constructor, points, position, position as text, wins. Linked to a race and a constructor. One race, many constructor standings. One constructor, many standings across races.
+
+Results. This is the big one. Every driver's result in every race. Result ID, race, driver, constructor, car number, grid position, finish position, position text, position order, points, laps completed, total time, milliseconds, fastest lap number, rank of that fastest lap, the actual fastest lap time, speed, and which status code. Connected to one race, one driver, one constructor. But a race has tons of results. A driver has tons of results. A constructor has tons of results.
+
+Driver standings. Similar idea. Own ID. Race, driver, points, position, position text, wins. One race, many driver standings. One driver, many standings over the season.
+
+Constructor results. Different from standings. Own ID. Race, constructor, points, status. Race links to many, constructor links to many.
+
+Qualifying. Own qualify ID. Race, driver, constructor, car number, qualifying position, Q1 time, Q2 time, Q3 time. Each qualifying session belongs to one race, one driver, one constructor.
+
+Pit stops. This one's weird. Race ID and driver ID together identify it. Stop number, lap, time of day, duration, milliseconds. One race, many pit stops. One driver, many pit stops in that race.
+
+Lap times. Same deal — race and driver together. Lap number, position at end of lap, lap time, milliseconds. Every lap of every driver in every race.
+
+Not totally sure but I think that covers everything. The main thing is everything connects. Races to circuits. Results to races, drivers, constructors. Standings to races and drivers or constructors. Qualifying same. Pit stops and lap times to races and drivers.
+
+We just need it to stop being a spreadsheet nightmare.

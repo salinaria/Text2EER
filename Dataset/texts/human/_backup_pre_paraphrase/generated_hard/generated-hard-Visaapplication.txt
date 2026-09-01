@@ -1,0 +1,9 @@
+So here’s the setup we’re working with — imagine someone applying for a visa, right? Each person has a unique application ID and their full name split into first and last, plus their birthdate and nationality. And every single applicant has exactly one passport — it’s tied to them, can’t exist on its own, with its own number, issue/expiry dates, and where it came from.
+
+They fill out just one visa application form per request, and that form includes things like why they’re visiting and how long they plan to stay. The form itself also can’t stand alone — it’s weak, like the passport — and links directly back to that applicant.
+
+Each form can have multiple supporting documents — maybe a letter, a travel itinerary, etc. — each with its own ID, type, and upload date. And if they’re submitting financial proof, that goes under a separate financial document entry (also linked to the form), listing the bank and amount.
+
+Now, once the form is in, it’s handled by one visa officer at one consulate — so the processing ties those three together. And if approved, the form results in one visa, which is then granted to the applicant. Each visa has its own ID, type, validity dates, and how many times you can enter. Visa officers all work at a specific consulate and can handle multiple cases, but each consulate is a real place — city and country included.
+
+Does that cover the main threads?

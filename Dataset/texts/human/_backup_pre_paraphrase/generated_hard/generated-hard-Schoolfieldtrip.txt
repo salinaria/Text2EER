@@ -1,0 +1,7 @@
+Hey, quick heads-up on this trip-tracker thing we’re building. I think we need to nail down how all the pieces fit together, especially since we’re looping in students, teachers, and all the paperwork that comes with.
+
+Each person has their own ID and name, but we’ve got two special types: students and teachers. Students have their grade and allergy notes, teachers list what they teach and when their certs expire—plus a full address, street to zip. Then there’s the trip itself: destination, start and end dates, and each one needs a location, like the museum or park we’re hitting. Oh, and one teacher basically owns each trip—only one per trip, no sharing.
+
+We’ll need chaperones too, with their own IDs and phone numbers, and each trip can have many of them floating around (or maybe just one—let me know). Every student needs a permission slip and medical info tied to them, almost like a little folder that follows them around. We use a vehicle for the trip, and no trip should share its ride with another trip on the same day.
+
+Oh, and the permission slips and medical notes aren’t standalone—they’re kind of attached to the student, like sticky notes that can’t exist without the kid. Let me know if that all makes sense or if we need to shuffle something before we lock it down. Catch you later!

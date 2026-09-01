@@ -1,0 +1,15 @@
+Hey there — hope you’re having a good one.
+
+So we’re setting up a system to track thesis defenses, and I want to make sure the pieces fit together right. Each student has one thesis — like, Sarah’s thesis on climate trends, tied to her name and major. That thesis gets reviewed by one professor (who’s also their advisor), and that thesis gets one official defense date and location — think Friday at 2pm in Room B102.
+
+The defense isn’t just a calendar event — it has a committee, made up of professors who step in as members. Each of them has a role — chair, external, etc. — and they each write one evaluation with a score and notes. Those evaluations only exist because of a defense and a specific committee member, so they’re kind of stuck to both.
+
+All the professors — advisors and committee — live in a department (like CS or Bio), and each prof only belongs to one. Their full address? Street, city, state, zip — all bundled in, no need to split it up.
+
+Oh, and every thesis is tied to one defense, and every defense has at least one (but sometimes three or four) committee members. The system doesn’t need to track the same person twice in a committee — if Prof. Lee is on three defenses, that’s three separate entries, but she’s still one person.
+
+Basically, it’s like planning a family dinner: one main dish (thesis), one host (professor), one time/place (defense), and a few guests (committee) who each bring a side dish (evaluation).
+
+Thanks for keeping it clean and simple. Let me know if the flow makes sense!
+
+—Jesse

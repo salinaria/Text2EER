@@ -1,0 +1,11 @@
+Look, I'm not really a computer person, but I know how my business works. Basically, the main thing is that I need to keep track of my customers. I need their names, when they first started buying from us, and some general notes about them, and of course, how they usually pay. Each person needs their own unique ID number so we don't mix up two people named "John Smith."
+
+Now, the address thing is where it gets messy. See, a customer might move, or they might have a home address for shipping but a different one for billing. So, I need a way to store all the actual addresses—like the street, city, zip code, state or county, and the country—and maybe some extra details if the delivery driver needs to know about a side gate or something. I want to be able to link a customer to an address and mark if it's for billing or shipping, and I really need to know exactly when they started using that address and when they stopped. That way, if I look back at an old order from three years ago, I know where it actually went.
+
+Oh, and we also need to track how we contact them somehow.
+
+I think we should record things like the phone number and a code for what kind of channel it is—like email or SMS. I need to know when that contact info became active and if it's still being used or if it expired. One customer might have three different ways to reach them, but they're all linked back to that one person's ID.
+
+Then there are the orders. Every time someone buys something, it's a new order with its own ID, a date, the current status—you know, like "shipped" or "pending"—and some general notes. Each order belongs to just one customer. But inside that order, there are the actual items. This is the part that always confuses me, but basically, one order can have a bunch of different products. I need to know which product it is, how many they bought, and it has to link back to the specific order.
+
+As for the products, I just need a unique ID for each one and some details describing what it actually is. I guess that's it. Just make sure it all connects so I can see who bought what, where it went, and how to call them if the package gets lost.

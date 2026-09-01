@@ -1,0 +1,9 @@
+Okay, so here's the thing. We need to keep track of all this stuff for our employee insurance program. There's basically three big buckets of information we need to manage: our employees themselves, the insurance policies they end up buying, and then the dependents who get covered under those policies.
+
+Starting with the employees - that's straightforward. Every employee has a social security number, which is how we tell everyone apart. We also need to know their actual name and which parking lot they're assigned to. That's it, those are the employee details.
+
+Then there are the policies. Each policy gets its own unique ID number and we have to track how much it costs. The important thing here is that an employee can have multiple policies, but each policy is only linked to one specific employee - that's how we know who purchased it. We call that the purchaser link.
+
+Now, the dependents are a bit trickier. They don't really stand alone - they only make sense in the context of a specific policy. We track each dependent's name and age, but their name alone is only useful if we also know which policy they're connected to. So we have this beneficiary relationship that ties dependents to the policies that cover them. A policy could cover multiple dependents, but each dependent is only linked to one policy.
+
+And here's the crucial part - we can't have any dependents floating around without being connected to a policy. Every dependent has to be covered by some policy. And every policy has to have been purchased by some employee. Our system needs to make sure these connections are always in place, no loose ends.

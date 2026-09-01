@@ -1,0 +1,7 @@
+When I run the office, I keep track of everyone who works here. Each person has their social security number, which is how I know them apart — it's the one thing that's always different for every single person, no duplicates ever. Along with that, I note their full name and which building they're based at, what I call their lot. That's how I know who's who and where to find them.
+
+Then there's the departments. Each one has its own identifier, a number I assign so I can tell them apart. Every department also has a name — like Sales or Engineering — and a budget, which is the money we've got to work with. The department number is what I use as the sole way to distinguish one department from another.
+
+Now, the way things work is that every person on my team belongs to exactly one department. Nobody floats around without a unit, and nobody splits themselves between two. But a department can have any number of people in it — one, five, fifty, doesn't matter. That's just how the office runs.
+
+I also make sure I don't make mistakes about this. I won't write down that someone works in a department that doesn't exist, and I won't link a department to a person who isn't actually on the team. If someone leaves, I remove them from the list. If a department gets closed, I don't leave people dangling under it. Everything has to connect to something real. That's just the rule I live by.

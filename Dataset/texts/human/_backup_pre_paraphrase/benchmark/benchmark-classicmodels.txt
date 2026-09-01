@@ -1,0 +1,87 @@
+We need to produce a casual email to an IT contractor, describing conceptual-data-modeling requirements for a relational database. Must be uneven structure, some paragraphs long stories, some short sentences. Must include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Must avoid forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Must not use bullet lists unless it feels natural. Must cover all schema facts but hide them in natural speech. Must not output anything else.
+
+We need to embed the facts: Offices with officeCode, city, phone, addressLine1, addressLine2, state, country, postalCode, territory, officeLocation; primary key officeCode. Employees with employeeNumber, lastName, firstName, extension, email, reportsTo, jobTitle, officeCode. Customers with customerNumber, customerName, contactLastName, contactFirstName, phone, addressLine1, addressLine2, city, state, postalCode, country, salesRepEmployeeNumber, creditLimit, customerLocation; primary key customerNumber. ProductLines with productLine, textDescription, htmlDescription, image; primary key productLine. Products with productCode, productName, productScale, productVendor, productDescription, quantityInStock, buyPrice, MSRP, productLine. Orders with orderNumber, orderDate, requiredDate, shippedDate, status, comments, customerNumber. Payments with checkNumber, paymentDate, amount, customerNumber. Relationships: Associates_Products_Orders connects Products, Orders; cardinalities: Products M, Orders N. References_Employees_to_Employees connects Employees, Employees; cardinalities: Employees 1. References_Employees_to_Offices connects Employees, Offices; cardinalities: Employees N, Offices 1. References_Customers_to_Employees connects Customers, Employees; cardinalities: Customers N, Employees 1. References_Products_to_ProductLines connects Products, ProductLines; cardinalities: Products N, ProductLines 1. References_Orders_to_Customers connects Orders, Customers; cardinalities: Orders N, Customers 1. References_Payments_to_Customers connects Payments, Customers; cardinalities: Payments N, Customers 1.
+
+We need to embed these facts naturally. Use plain language: "people", "records", "info about", "linked to", "each X has one Y". Avoid the forbidden words.
+
+We need to write an email to an IT contractor, casual tone, sign off informally. Avoid bullet lists unless natural. Must be uneven paragraphs.
+
+Include small tangent.
+
+We must not use any of the forbidden words. Must not mention "entity", "attribute", etc. Must not mention "primary key" etc. So we need to refer to them indirectly: "the main identifier", "unique ID", etc. But we cannot use the word "primary key". We can say "the main identifier" or "the unique code". That's okay as long as we avoid the forbidden words. We must not use the word "relationship" either. So we need to describe connections without using that word. Use "linked to", "associated with". Also avoid "cardinality". So we can say "each office can have many employees linked to it", "an employee reports to another employee". Use "each X has one Y".
+
+Also avoid "schema", "ERD", etc.
+
+We must embed all facts. Let's list them in narrative.
+
+We can write paragraphs describing offices: "We have offices, each with a code like OFC1, located in some city, phone number, address lines, etc." Then embed the primary key: "the office code is the main identifier that we use to pick a specific office". That covers Office.
+
+Then employees: "employees have a unique employee number, their name, extension, email, job title, and they belong to an office". Also "each employee reports to another employee". Also "the office code that they belong to is how we link them". Avoid using "primary key". Use "unique identifier" maybe okay. The rule forbids "primary key" specifically, but "unique identifier" is okay. Use "the main identifier". Might be okay.
+
+Customers: "customers have a customer number, name, contact names, phone, address, etc., and they are linked to a sales rep employee". Also "credit limit, location". Avoid using the word "primary key". Use "the customer number is the main identifier".
+
+ProductLines: "product lines are identified by a code, they have a description, etc."
+
+Products: "products have a product code, name, scale, vendor, description, stock quantity, price, etc., and they belong to a product line". Also "the product code is the main identifier".
+
+Orders: "orders have an order number, date, required date, shipped date, status, comments, and reference a customer". Also "order number is the main identifier".
+
+Payments: "payments have a check number, date, amount, and reference a customer". Also "check number is the main identifier".
+
+Relationships: We need to embed them naturally: "Each product can be part of many orders, and each order can have many products linked to it". That covers Associates_Products_Orders.
+
+"Each employee may report to another employee, forming a chain". That covers References_Employees_to_Employees.
+
+"Each employee is linked to an office, and an office can have many employees linked to it". That covers References_Employees_to_Offices.
+
+"Each customer is linked to a sales rep employee, and a sales rep can handle many customers". That covers References_Customers_to_Employees.
+
+"Each product is linked to a product line, and a product line can have many products". That covers References_Products_to_ProductLines.
+
+"Each order is linked to a customer, and a customer can have many orders". That covers References_Orders_to_Customers.
+
+"Each payment is linked to a customer, and a customer can have many payments". That covers References_Payments_to_Customers.
+
+We need to include a small tangent: maybe about coffee or something.
+
+Structure uneven: some paragraphs long story, some short.
+
+Include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Use them.
+
+We must not use bullet lists unless natural. We can embed bullet-like sentences but better to avoid bullet formatting.
+
+We must sign off informally: "Cheers," or "thanks!" etc.
+
+Now produce the email.
+
+Make sure not to include any forbidden words. Let's scan: we must avoid "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Also avoid "relationship" word. Also avoid "entity". So we cannot say "customer entity". Must refer to "customers" as "people" or "customers". That's fine. "relationship" is forbidden, so we cannot use that word. Use "linked to", "associated with". Also avoid "cardinality". Use "many", "one". That's okay.
+
+We must avoid "primary key". We can say "the main identifier". That should be safe.
+
+We must avoid "foreign key". Use "linked to".
+
+We must avoid "schema". So we cannot say "the schema". Use "the design" maybe.
+
+We must avoid "ERD". Not needed.
+
+Now craft email:
+
+Start: "Hey [Name],"
+
+Then talk about the project: "I’m putting together a rough sketch of the data we need for the new system. Not totally sure but here’s what I’m thinking..."
+
+Then describe offices: "We need to keep track of offices. Each office has a code that uniquely identifies it, like OFC001. The code is the main identifier we use to pick that office. Besides the code, we store the city, phone number, address lines (two of them), state, country, postal code, the territory it belongs to, and a rough location description. That’s basically all the info we need about an office."
+
+Then employees: "We also need to store people who work here. Each employee has a number that uniquely identifies them, their name, extension, email, job title, and they belong to an office. The office code is how we link them. Also, each employee reports to another employee, so there’s a chain of who they answer to. That’s basically the hierarchy."
+
+Then customers: "Customers are stored with a number that uniquely identifies them, their name, contact names, phone, address lines, city, state, postal code, country, and a location field. They also have a credit limit and a sales rep employee number that points to the employee who handles them. So each customer is linked to a sales rep, and a sales rep can handle many customers."
+
+Then product lines: "Product lines are like categories. Each line has a code, a text description, an HTML description, and an image link. The code is the main identifier for the line."
+
+Then products: "Products are tied to a product line. Each product has a code, name, scale, vendor, description, how many we have in stock, buy price, MSRP, and the product line code that links them. So each product belongs to a line."
+
+Then orders: "Orders have a number, date, required date, shipped date, status, comments, and they reference a customer. The order number is the main identifier."
+
+Then payments: "Payments have a check number, date, amount, and they reference a customer. The check number is the main identifier."
+
+Then relationships: "Products can be part of many

@@ -1,0 +1,17 @@
+So, I need to get this freelance database designer to put together a plan for my clothing store. It's all about tracking everything that goes on. I mean everything—every customer, what they buy, what they try on. It's like a digital version of my store's life.
+
+First up are the customers. Each one gets a unique ID for me to know who's who. We also need their name and phone number, that's a given. Then, every piece of clothing in my store needs to be tagged. Each piece gets its own ID, and we need to describe it—what it looks like, the size, the color, the price. 
+
+And of course we have fitting rooms. Each room gets a number and we want to know where it's located. But we also have these mirrors in the store. Each mirror gets its own ID, and we need to know its type and dimensions. You'd be surprised how important a good mirror is for sales.
+
+Now, there's the staff. My attendants are key. Each one gets an ID, and we track their hourly rate. Their name is split into first and last names, makes it easier to keep track of everyone. These attendants are important—they manage the fitting rooms. I mean, one attendant can handle several rooms, making sure everything's tidy and available for customers.
+
+There are a few special things we need to track too. One is "outfits." An outfit is basically a special type of clothing item—think of it like a curated set. It has its own ID, and it's made up of several individual clothing items. Then there's feedback. Whenever a customer gives feedback, we need to record it. It gets its own ID, a rating, and any comments they have. And sales! Each sale gets its own ID and the date it happened. 
+
+How do all these pieces connect together? Well, when a customer comes in, they use a fitting room. One customer might use many fitting rooms, or at least try out several during a visit. And when they're trying things on, they’re in a specific fitting room, trying many different clothing items. Each time they try something on, we note that down. 
+
+Also, a customer can give feedback, and it's usually one comment per customer. But a customer can make many sales—the system should link each sale back to them. A sale itself is handled by one attendant, but that attendant can conduct many sales. And a sale can include many clothing items. 
+
+Oh, and the outfits—they are always made up of many clothing items. And in each fitting room, there are many mirrors. 
+
+The designer needs to make sure all these details are clear—especially those special outfits and the other extra stuff we track. I want to make sure they know exactly what needs to be recorded and how everything connects. It might sound complicated, but it's all about making sure we have a clear picture of what's happening in the store.

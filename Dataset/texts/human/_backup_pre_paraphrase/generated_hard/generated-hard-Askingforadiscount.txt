@@ -1,0 +1,7 @@
+Alright, so, picture this: we need a system to keep track of our customers, their discount requests, the products they check out, our employees, and even the managers overseeing everything. It's all about making sure we don't miss anything, you know? 
+
+We need to log each customer’s name and how to reach them. Then, when someone asks for a discount, we have to record the date they made the request, why they wanted it, and what products they’re asking about. Each discount has its own details, like the percentage and the actual amount, plus it’s only good for a certain time.
+
+Our employees are another piece of the puzzle. We need to know who’s on the payroll, their names, and what they do. Managers, though, are a bit different. They’re like the heads of departments, so we need to keep track of them too, but they also get a log of their decisions, especially when they approve or deny a discount request.
+
+Every step of the way, we need to link these pieces together. A customer makes a request, that request is linked to one or more products, and then the outcome of that request gets logged. It all needs to flow smoothly so we know who’s doing what and can keep things running efficiently. Basically, it’s all about staying organized so we can serve our customers better and keep our business running like clockwork.

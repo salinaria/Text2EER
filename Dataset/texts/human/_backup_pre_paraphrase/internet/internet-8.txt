@@ -1,0 +1,21 @@
+So picture the system as a big office where we keep track of all the things that move around the airport and the places they move to.  
+First thing we need to know about the airplanes: each one has its own little badge called the “Red No.” That’s just a unique number, like a social‑security‑number for a plane. It’s the only thing that tells us it’s the same aircraft when we pull its other details out.
+
+Next, we have all the spots on the airfield – the gates, the hangars, the runways, whatever you call them – and each of those places gets its own ID. No two spots share the same ID, so we can be sure we’re talking about the right gate when we say “plane 5 is parked at spot 17.” We also attach a capacity to each spot, meaning how many things it can hold at once. For a gate, that’s usually one plane, but for a terminal it could be dozens ofimachinery people or planes.
+
+Now, the airplanes themselves come in different shapes and sizes. We keep a list of all the types: “Small Twin,” “Large Jet,” “Cargo Freighter,” etc. Each type has a name and a size, and we use that name as the key that tells us which type we’re talking about. An airplane is always built from one of those types. Think of it like a shirt size badge: a plane might be a “Small Twin,” but that label can belong to a whole bunch of planes.  
+
+We also have to keep track of the physical link between an airplane and the spot it is at. Every airplane is linked to exactly one spot at any given moment. The spot can, however, end up having many airplanes over time, and even during a busy day it could host a queue of planes waiting. In the data, we just say “each airplane links to one spot,” and we let the spot know about all the planes that are in its care.
+
+There’s another kind of link, between spots themselves – this is the neighbor thing. If Gate A sits next to Gate B, those two spots are neighbors. Each spot can have many neighbors – a big terminal might be surrounded by lots of gates, runways, and service areas. But each neighbor link is simply another spot’s ID. It’s a little like saying “Gate 12 sees Gate 13 next to it.”
+
+Finally, there’s the record that ties each airplane to its type. We say “each airplane is of one type,” and that type can match up with any number of airplanes. So if we bring a new airplane in, we just look up its type from the list, attach the size, and all the other pieces of information (fuel capacity, max passengers, etc.) come along with it. 
+
+All of this is stored as simple records: a plane’s record holds its Red No, its spot ID, and its type name. A spot’s record holds its ID, its capacity, and a pointer to any airplane that’s there. A type’s record holds its name and size. The neighbor links":[]' are stored as pairs of spot IDs, showing which spots sit next to each other.
+
+In practice, you’ll see things like:  
+- “Red No 1234 comes in, we find spot ID 56, we check the spot’s capacity$template“ and it’s fine.”  
+- “Spot 56 is next to spots 55, 57, and 60,” shown by the neighbor pairs.  
+- “Red No 1234 is of type ‘Large Jet’,” so we know it has aifiers.  
+
+Basically, the system is a network of records that keeps the airplane’s badge, its current home, and its family line up. The neighbors just tie the home spots together so we can see the layout. That’s all we need to keep the board of planes and gates running smooth.

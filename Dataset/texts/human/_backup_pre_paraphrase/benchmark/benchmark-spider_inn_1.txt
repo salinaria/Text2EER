@@ -1,0 +1,76 @@
+We need to produce a casual email to an IT contractor, not a DB person, with uneven paragraphs, human markers, plain language, avoiding forbidden words. Must convey schema facts: Rooms (RoomId, roomName, beds, bedType, maxOccupancy, basePrice, decor) primary key RoomId; Reservations (Code, Room, CheckIn, CheckOut, Rate, LastName, FirstName, Adults, Kids) primary key Code; relationship linking Reservations.Room to Rooms.RoomId, many-to-one (multiple reservations to same room, each reservation linked to one room). Must not use the forbidden terms. Must use plain language like "people", "records", "info about", "linked to", "each X has one Y". Avoid words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also avoid "Room" as attribute? Actually attribute name "Room" is okay but we can't say it's a foreign key. We can describe "the reservation includes a reference to a room". Must not use "primary key". Instead we can say "each room has its own unique code" or "each reservation has its own unique code". Avoid "primary key". Use "unique identifier". Must not say "primary key". Use "unique ID". Must not say "cardinality". Must not say "relationship". Instead we can say "linked to", "each reservation points to a room". Must not say "many-to-one". We can say "lots of reservations can point to the same room, but each reservation only points to one room". Must not use "tuple". Use "record". Must avoid "schema". Use "setup" or "plan". Must avoid "ERD". Must avoid "normalization". Must avoid "participation constraint". We must embed the facts in natural speech. Also include one small tangent. Sign off informally. No bullet lists unless feels natural. Probably we won't use bullet lists.
+
+Let's craft paragraphs with varied length: a long paragraph story, then a short one or two sentences.
+
+Include markers: "I think", "basically", "not totally sure but", "the main thing is".
+
+Let's produce.
+
+Check forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Must avoid them. Also avoid "attribute". Must not use the word attribute anywhere. Must also avoid "entity". Must avoid "relationship". Must avoid "cardinality". Must avoid "primary key". Must avoid "foreign key". Must avoid "schema". Must avoid "ERD". Must avoid "normalization". Must avoid "table". Must avoid "tuple". Must avoid "participation constraint". Must also avoid "Rooms" as entity? We can say "Rooms" as a thing but not call it entity. Use "rooms" lower case maybe okay but still referencing the thing. The fact says "Entity: Rooms". We can talk about "the rooms list". Must avoid "entity". So we can say "We need a list of rooms". Avoid "Rooms" capitalized? Might be okay but we must not call it entity. Use "rooms". Avoid "Records"? That's okay. Use "records". Use "info about". Use "linked to". Use "each X has one Y".
+
+We need to describe attributes: RoomId, roomName, beds, bedType, maxOccupancy, basePrice, decor. We can't say attribute. Use "each room has an ID, a name, number of beds, type of bed, max occupancy, base price, and decor". Similarly for reservation: each reservation has a code, a link to a room, check-in date, check-out date, rate, last name, first name, number of adults, number of kids. Must not say attribute.
+
+Primary key: we can say "each room gets its own unique ID" and "each reservation gets its own unique code". Avoid "primary key". Must not say "primary key". So phrase like "the room ID is what makes each room distinct". Or "the reservation code uniquely identifies each reservation". Must avoid "primary key". Also "foreign key" not used. Use "the reservation includes a reference to the room". Must avoid "relationship". Use "linked". Must avoid "cardinality". Use description.
+
+Let's craft.
+
+Paragraph 1: Long story about needing to track rooms and reservations, mention we talked with front desk, etc. Include small tangent maybe about coffee machine.
+
+Paragraph 2: Short: basically we need each room to have its own ID etc.
+
+Paragraph 3: Another short: each reservation needs a code etc.
+
+Paragraph 4: longer: explain linking, many reservations can point to same room, each reservation only to one room.
+
+Paragraph 5: sign off informal.
+
+Make sure to not accidentally use forbidden words. Check each.
+
+Let's write.
+
+Potential forbidden words: "each" is fine. "has" fine. "info about" fine. "linked to" fine. Avoid "attribute". Avoid "entity". Avoid "relationship". Avoid "cardinality". Avoid "primary key". Avoid "foreign key". Avoid "schema". Avoid "ERD". Avoid "normalization". Avoid "table". Avoid "tuple". Avoid "participation constraint". Also avoid "weak entity". Not needed.
+
+Check for accidental "primary": we must not write "primary". So avoid that phrase. Also "key" alone maybe okay but combined "primary key" is banned. Safer to avoid "key" entirely? The word "key" appears in "RoomId" and "Code" but those are names; using them is okay as they are part of the data. The phrase "key" alone might be okay but safer to avoid. We'll avoid using the word "key" except as part of the identifiers like RoomId, Code.
+
+We must not use "primary". So we won't.
+
+Let's draft.
+
+Paragraph 1: "Hey there,
+
+Hope you’re doing well. I was just thinking about the new system we need for the hotel and wanted to run through what I’ve got in my head. Basically we need a way to keep track of every room – its own ID, a name, how many beds it has, what kind of beds, the max number of people it can hold, the base price per night, and a short note about the decor. Oh and I keep getting distracted by the espresso machine in the break room, but that’s besides the point."
+
+Check for forbidden: "Basically" okay. "need a way to keep track of every room – its own ID, a name, how many beds it has, what kind of beds, the max number of people it can hold, the base price per night, and a short note about the decor." No banned words. Good.
+
+Paragraph 2 short: "Each room’s ID is what makes it distinct, so we won’t mix them up."
+
+Check: "distinct" okay. No banned.
+
+Paragraph 3 short: "For reservations we need a separate code for each booking, plus the dates people plan to arrive and leave, the rate they’re paying, the name on the reservation, and how many adults and kids are coming."
+
+Check: no banned.
+
+Paragraph 4 longer: "Now the reservation also needs to point to which room it’s for. Think of it like attaching a sticky note that says ‘this booking belongs to room 12’. Lots of different reservations can point to the same room over time, but any single reservation only ever points to one room. So if we look at a reservation we can instantly see which room it’s linked to, and if we look at a room we can see all the reservations that have pointed to it."
+
+Check: no banned words. Avoid "point" okay. Avoid "link"? "linked to" is okay. Avoid "relationship". Good.
+
+Paragraph 5 short sign off: "Let me know if anything feels missing or if you have questions. Talk soon,  
+Alex"
+
+Check for banned: none.
+
+Now ensure we didn't accidentally use "attribute". No. "entity"? No. "relationship"? No. "cardinality"? No. "primary key"? No. "foreign key"? No. "schema"? No. "ERD"? No. "normalization"? No. "table"? No. "tuple"? No. "participation constraint"? No.
+
+We used "room" lower case; okay. "RoomId" as identifier, okay. "Code". Not using "primary". Good.
+
+We need to mention that each reservation's code is unique. We said "Each reservation needs a separate code for each booking". That implies uniqueness.
+
+Make sure we mention that each reservation includes a reference to a room (we did). Also mention that each room can have many reservations (lots of reservations can point to same room). Good.
+
+Check we covered all facts: Rooms attributes: RoomId, roomName, beds, bedType, maxOccupancy, basePrice, decor. We covered: ID, name, number of beds, type of beds, max number of people, base price per night, short note about decor. Yes.
+
+Reservations attributes: Code, Room, CheckIn, CheckOut, Rate, LastName, FirstName, Adults, Kids. We covered: separate code, link to room, dates people plan to arrive and leave, rate, name on reservation, how many adults and kids. Need to include both last name and first name. We said "the name on the reservation" but didn't split first/last. Could mention "first and last name". Let's adjust: "the first and last name on the reservation". Good.
+
+Now ensure we didn't use "attribute". No.
+
+Now final check for

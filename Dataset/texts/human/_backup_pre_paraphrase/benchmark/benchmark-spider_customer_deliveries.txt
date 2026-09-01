@@ -1,0 +1,19 @@
+So, picture this: you’re running a delivery business, and you need to keep track of all the moving parts—literally. Let’s say a customer, let’s call her Sarah, orders some products online. We need to know who she is, where she lives, and what she bought. Sarah’s info lives in our system with her name, phone number, email, payment method, and the date she signed up. Each product she orders has a name, price, and description so we don’t mix up the details.  
+
+Now, every time Sarah places an order, it starts as a *regular order*—think of it as the “initial plan” for what she wants. Each regular order has a unique ID and is linked to one customer (Sarah), but Sarah can have many regular orders over time. The regular order also connects to the products she wants, like two widgets and a gadget. Each product has its own ID, name, price, and description, so we always know what’s in the order.  
+
+But here’s the thing: sometimes the regular order doesn’t immediately turn into a real delivery. There’s an *actual order* that gets created later, which is like the “confirmed shipment.” Each actual order has its own ID, the date it was shipped, and a status (like “delivered” or “in transit”). It’s linked back to the original regular order, but one actual order can’t connect to multiple regular orders—so each shipment is tied to one plan.  
+
+Products get added to actual orders too, right? So there’s a separate record for that, linking the actual order ID to the product ID. That way, we know exactly what’s in each shipped box.  
+
+Now, Sarah’s address. People move! So we don’t just store one address per customer. Instead, we track all her addresses over time. For example, her old address in the suburbs and her new one in the city. Each address has a unique ID, street details, city, zip code, state, and country. The *customer-addresses* record keeps track of when she used which address (like “2023-01-01 to 2023-06-01”), and whether it was her home or work address.  
+
+The delivery side is its own beast. We have *delivery routes*, which are like pre-planned paths for the trucks. Each route has a name (like “Route A – North Side”) and details about the path. But routes aren’t just points on a map—they have *locations*. Each location in a route has a name (“Main St & Oak St”), an address ID (linked to the actual address details), and is tied to one specific route.  
+
+Then there’s the trucks and drivers. Every truck has a license plate number and some notes (like “has AC”), and each employee (driver) has their own ID, name, phone number, and address. When an order gets delivered, it’s assigned to a driver, a truck, and a specific location on the route. The *order deliveries* record holds all that: the actual order ID, the location it’s going to, the delivery status (like “failed” or “successful”), the driver’s employee ID, the truck’s ID, and the delivery date.  
+
+Here’s where it gets a bit tangled: deliveries are linked to actual orders (each delivery is for one actual order), and each delivery happens at one location. But a truck can be used for multiple deliveries, and a driver can handle multiple orders. The key is making sure every delivery is tracked with all the details so we don’t lose packages or mix up who’s driving where.  
+
+Oh, and one more thing: regular orders and actual orders are always connected. You can’t have an actual order without a regular order. It’s like a parent-child relationship, but we don’t use those words. Instead, think of it as every actual order being “born” from a regular order.  
+
+I think that’s the gist of it. Basically, every piece of info is linked in a way that lets us trace Sarah’s order from start to finish: her address history, the products, the driver, the truck, and the route it took to get there.

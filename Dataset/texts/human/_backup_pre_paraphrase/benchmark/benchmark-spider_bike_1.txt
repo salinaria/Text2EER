@@ -1,0 +1,9 @@
+So the stations — each one gets its own ID, a name, the exact latitude and longitude, how many docks it has, which city it sits in, and the date it was installed. I think that’s the core info we need to keep for every dock location.
+
+Then there’s the status feed. Every station can have a bunch of status snapshots over time — each snapshot tells us how many bikes are free right now, how many docks are open, and when we recorded it. Basically each snapshot points back to the station it belongs to, so a station can have many of these records.
+
+Trips are a whole other thing. Every ride gets a unique trip ID, the length of the ride, when it started and when it ended, the name and ID of the station where it began, the name and ID of the station where it finished, which bike was used, what kind of subscription the rider has, and the rider’s zip code. Not totally sure if we need anything else, but that covers the main stuff.
+
+Weather data comes in per day per zip code. For each day we store the high, average, and low temperature in Fahrenheit, the same three numbers for dew point, humidity high/average/low, sea‑level pressure high/average/low in inches, visibility high/average/low in miles, wind speed high/average and max gust in mph, total precipitation in inches, cloud cover, any weather events, and the wind direction in degrees. That’s a lot of columns, but the idea is we can join it to trips or stations by zip code.
+
+The main thing is that status records always belong to a single station, while a station can have many status records over time. Everything else just hangs off those basics.

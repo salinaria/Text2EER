@@ -1,0 +1,5 @@
+I think I need to build a system that tracks who’s on the ship and which ship they’re tied to. Each person has a unique ID, a name, and a ship they serve. I want to make sure every captain is linked to exactly one ship, but the records themselves don’t need specifics right away. I’m not sure about the details of how everything connects, but the idea is clear. 
+
+Basically, I need to remember each captain’s info and the boat they’re in. It should feel natural, like I’m organizing these details in my mind. I’m just trying to keep it simple and protected by a clear link each captain has to a ship. 
+
+The main thing is to capture this info without getting lost in complicated rules. I should keep the story flowing, not stop to explain too much. Just need to make sure everything ties together the way it should.

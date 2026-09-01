@@ -1,0 +1,13 @@
+Okay, so imagine you're running this online store. You've got people coming in, looking at all sorts of things you have for sale, and eventually, some of them decide to buy something. We need to keep track of everything that happens, right?
+
+First off, you have the customers themselves. Each one is pretty unique because they have their own email address. That's how we know who's who – no two people share the same email. We also need to remember a few other details about them, like a special viewing number, their first name, and a secret password they use to get into their account.
+
+Then there's the stuff for sale. Each item has its own special number so we can tell them apart. We keep track of what each thing is called, how much it costs, and even a little picture of it so you can see what you're getting.
+
+Now, when someone actually buys something, we make a record of it. This record gets its own special number, and we note down who bought it (using their email), which item they got (by its name), how many of them they decided to pick up, and the price they paid. This record is linked back to the customer who made the purchase. And here's an interesting thing – every time someone buys something, we also make another record that goes along with it, kind of like a receipt for the money part.
+
+That money record is special because there's only ever one of them for each purchase. It's got its own special number, matches up with the purchase, and it records the important details of the payment, like the three little numbers you find on the back of a credit card, the card number itself, which bank it came from, and again, the buyer's email to make sure everything lines up.
+
+Oh, and there's one more thing about those purchase records. Sometimes a purchase can be connected to another purchase. Like, maybe you buy something and then decide to get something that goes with it. So we make sure that connection is noted down properly, even though we don't always know exactly why they go together. It's just part of how we keep everything organized.
+
+That's pretty much the whole story of how we keep track of everything from start to finish.

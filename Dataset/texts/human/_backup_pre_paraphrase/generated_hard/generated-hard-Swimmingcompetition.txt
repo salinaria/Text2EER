@@ -1,0 +1,9 @@
+Okay, let's say we're setting up a system to keep track of everything for a small swim club. Basically, we need to keep info on swimmers, coaches, events, competitions, teams, performances, and sponsors. All of this needs to be connected somehow so we can track who's doing what and who's paying for what.
+
+Here's the breakdown of what we need to record:
+
+Each swimmer has a name, date of birth, and nationality. They can be on multiple teams and compete in multiple events, but each performance they have is unique to them. Coaches have a name and years of experience, and each coach can work with multiple swimmers, but we need to know who they're currently coaching. We need to track the competitions they're in, the teams they belong to, and any sponsorships they receive. For each competition, we'll note the location and dates, and also what events are part of that competition. Performances need a swim time and their ranking, and we'll link these to the specific events. Sponsors have a name and how much they contributed.
+
+We need to link everything together — a swimmer can be on multiple teams and in multiple events and competitions, but each performance is just for them. Each competition has one or more events, and each event can be part of multiple competitions. Sponsors can sponsor multiple competitions, but each competition only has one sponsor.
+
+This way, we can keep tabs on who's on which team, who's competing when and where, who's winning, and who's bankrolling it all. It's important because we need to know who's involved and how much everything costs to put on the swimmers and events.

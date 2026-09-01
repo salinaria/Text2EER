@@ -1,0 +1,9 @@
+Sowe've got this whole thing where we track who shows up for performances and what they actually do there. The main thing is we need to know about each person — their name obviously, where they're from, and what they do for us. Like, are they a violinist? Stage crew? The person who makes sure the coffee doesn't run out? That's the Role field basically. Each person gets their own ID number so we don't mix up the two Sarahs in viola.
+
+Performances are their own thing — date, who's hosting (sometimes it's us, sometimes it's a festival or whatever), where it happens, and how many people showed up. That last one's tricky because sometimes the box office numbers don't match what we count at the door. Not totally sure but we track both anyway. Each show gets its own ID too.
+
+Now the attendance part is where it gets messy. We need to know who was at which performance, right? But also — and this is important — how many pieces they actually played or worked on. Some folks only do the first half. Some only show up for the concerto. So we write down the person's ID, the show ID, and the number of pieces. I think each person only gets one row per show? Yeah, that sounds right. One record per person per performance.
+
+Oh and we also need to make sure the person actually exists in our people list and the show actually exists in our schedule. Can't have attendance for a ghost person or a ghost show. That's caused problems before — like last season when someone typo'd a show ID and we couldn't figure out why the numbers were off for weeks.
+
+Basically that's it. People, shows, who was where and did how much.

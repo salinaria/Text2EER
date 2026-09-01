@@ -1,0 +1,11 @@
+Running a funeral home means keeping track of a lot of moving parts, and I need the system to reflect how we actually work. For each funeral we handle, we keep a record with its own ID, the date, and the location. Every funeral honors exactly one deceased person, so we store that person's details: a unique ID, their name, birth date, death date, and cause of death.
+
+Then we list the folks who attend. Each attendee gets an ID, their name, and how they knew the deceased. A funeral can have many attendees, and each one is linked to that single funeral.
+
+Inside a funeral we also note the services, like a prayer or burial, each with its own ID, a type, and a description. These only exist as part of that funeral. For the deceased we write one obituary with its ID, the text, and when it was published; a funeral may have several such obituaries attached.
+
+We get memorial contributions from organizations, each with an ID, name, and address. For a funeral we record many contributions, each with an ID, the amount, the date received, and the one organization that gave it.
+
+Sometimes an attendee gives a eulogy. Each attendee delivers exactly one eulogy, and a funeral features many. Each eulogy has an ID, the speaker, and the text, tied to the event.
+
+Like yesterday, we set up Mr. Smith's funeral: logged his info, the attendees, the ceremony service, and his daughter's eulogy.

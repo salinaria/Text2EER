@@ -1,0 +1,166 @@
+We need to produce a casual email from a department manager to an IT contractor. Must cover all schema facts, but hide them in natural speech. Must not use forbidden words, must avoid robotic style. Use plain language. Use uneven paragraphs, some long, some short. Include natural human markers. Include a small tangent. Sign off informally. No bullet lists unless natural. Output only the prose.
+
+We must embed all listed schema facts somewhere in the email. They are:
+
+- Entity: Person; attributes: SSN, Name, Sex, Address, Birth_date
+- Entity: Employee; attributes: Salary
+- Entity: Alumns; composite Degrees: Year, Degree, Major
+- Entity: Student; attributes: Major_dept
+- Entity: Staff; attributes: Position
+- Entity: Faculty; attributes: Rank
+- Entity: Student_Assistant; attributes: Percent_time
+- Entity: Research_Assistant; attributes: Project
+- Entity: Teaching_Assistant; attributes: Course
+- Entity: Graduate_Student; attributes: Degree_program
+- Entity: Undergraduate_Student; attributes: Class
+- ISA: specialize Employee
+- ISA: specialize Student_Assistant
+
+We need to mention these concepts in natural language, like "Person" but not using "entity" word. We can refer to them as "people", "records". But Person is also a schema fact; maybe refer to "people" as "the main Person record"? But we cannot use "entity" or "attribute". We can describe attributes as "info", like SSN, name, sex, address, birth date. Use plain language.
+
+We must cover all facts somehow, but hide them inside speech, not as a list. So we need to embed them.
+
+We must not use "entity", "attribute", etc. So we need to refer to them as "people", "records", "info about", "linked to", "each X has one Y". Must not use those forbidden words.
+
+We must not use "relationship", "cardinality", "primary key", etc.
+
+We must not use "schema", "ERD", "normalization", "table", "tuple", "participation constraint". So no those words.
+
+We must produce uneven paragraphs: some long, some short.
+
+We can do something like:
+
+Paragraph 1: greeting and short informal note.
+
+Paragraph 2: a long story about past project.
+
+Paragraph 3: short sentence.
+
+Paragraph 4: another longer story.
+
+Paragraph 5: short bullet? Not needed.
+
+Include a small tangent.
+
+Then sign off informally.
+
+We need to embed all the facts:
+
+- Person: SSN, Name, Sex, Address, Birth_date
+- Employee: Salary
+- Alumns; composite Degrees: Year, Degree, Major
+- Student; attributes: Major_dept
+- Staff; attributes: Position
+- Faculty; attributes: Rank
+- Student_Assistant; attributes: Percent_time
+- Research_Assistant; attributes: Project
+- Teaching_Assistant; attributes: Course
+- Graduate_Student; attributes: Degree_program
+- Undergraduate_Student; attributes: Class
+- ISA specialization: Employee, Student_Assistant
+
+We need to embed these facts as natural language: "We also need to keep track of Person records that include SSN, name, sex, address, birth date." Something like that.
+
+But we cannot use "attribute". That's okay, we can just mention the fields: "We need to capture SSN, name, sex, address, birth date for each Person." That is fine.
+
+We need to mention "Employee" with salary: "Employee records need a salary field."
+
+We need "Alumns; composite Degrees: Year, Degree, Major" -> maybe "Alumni have a composite degree that includes the year they graduated, what degree they got, and their major." Use composite but maybe avoid "composite". Use plain language: "they have a degree that includes the year, what degree, and major." Might be okay.
+
+Student; Major_dept: "Students also need a field for their major department."
+
+Staff; Position: "Staff records also need a position."
+
+Faculty; Rank: "Faculty have a rank."
+
+Student_Assistant; Percent_time: "Student assistants have a percent time field."
+
+Research_Assistant; Project: "Research assistants have a project field."
+
+Teaching_Assistant; Course: "Teaching assistants have a course field."
+
+Graduate_Student; Degree_program: "Graduate students have a degree program."
+
+Undergraduate_Student; Class: "Undergrad students have a class."
+
+ISA: specialize Employee -> "Some people are just employees, but some are also something else." Actually ISA means "is-a". So we can say "The employee role can be specialized into staff and faculty and such." Also "Student_Assistant" specialization: "Student assistants are also a type of employee."
+
+We need to embed these naturally.
+
+All without using forbidden words.
+
+Make sure not to use "entity" or "attribute". Avoid "relationship", "cardinality". Use "linked to", "each X has one Y". Use "people", "records", "info about". Use "each person has..." etc.
+
+Now we need to produce the email text. Let's draft:
+
+Paragraph 1: "Hey Alex," maybe but it's a manager to contractor.
+
+Paragraph 2: maybe a long story about past database work.
+
+Paragraph 3: short sentence.
+
+Paragraph 4: another longer paragraph.
+
+Paragraph 5: short tangent.
+
+Paragraph 6: sign off.
+
+We need uneven structure: some paragraphs long, some short.
+
+Make sure we include all facts somewhere.
+
+Let's write:
+
+"Hey Alex,
+
+I was thinking about that old student records thing we built last year. It turned out we needed to keep a bunch of different people in the same system, and it got messy fast. For starters, there’s the basic Person record – we have to store SSN, name, sex, address, and birth date for anyone who shows up in the system. Then there’s the Employee side, where each employee needs a salary field, and some of those employees are actually faculty with a rank attached, or staff with a position listed. 
+
+A bunch of them are also students in different flavors. Undergrads are labeled as Undergraduate_Student and they have a Class field, while grad students are Graduate_Student and they carry a degree program. Then there’s the Alumns group – they have a composite degree that pulls together the year they left, what degree they earned, and their major. 
+
+Student assistants are a special kind of employee, and they also have a percent_time entry. Some of those assistants also double as Research_Assistant and they need a Project field, or as Teaching_Assistant and they need a Course field. 
+
+The main thing is we need to make sure everything is linked correctly, like each student points to a major department, and each employee can be tied to a salary, and each Person gets all that personal info. I think we should keep the Person data separate but still easy to pull into any other record that needs it.
+
+Oh, and quick tangent – I saw that new coffee place on 5th that does those crazy cold brews, thought you might like it.
+
+Let me know if you can start sketching something that covers all that."
+
+Sign off: "Cheers, [Name]" maybe.
+
+We need to keep it informal. Use markers: "I think", "basically", "not totally sure but", "the main thing is". Already used some.
+
+But we must ensure we cover all schema facts. Let's list them inside the draft:
+
+- Person: SSN, Name, Sex, Address, Birth_date -> we have that.
+
+- Employee; attributes: Salary -> we have salary.
+
+- Alumns; composite Degrees: Year, Degree, Major -> we have "Alumns group – they have a composite degree that pulls together the year they left, what degree they earned, and their major."
+
+- Student; attributes: Major_dept -> we have "each student points to a major department".
+
+- Staff; attributes: Position -> we have "staff with a position listed".
+
+- Faculty; attributes: Rank -> we have "faculty with a rank attached".
+
+- Student_Assistant; attributes: Percent_time -> we have "Student assistants ... also have a percent_time entry".
+
+- Research_Assistant; attributes: Project -> we have "Research_Assistant ... need a Project field".
+
+- Teaching_Assistant; attributes: Course -> we have "Teaching_Assistant ... need a Course field".
+
+- Graduate_Student; attributes: Degree_program -> we have "Graduate students ... carry a degree program".
+
+- Undergraduate_Student; attributes: Class -> we have "Undergrads are labeled ... they have a Class field".
+
+- ISA: specialize Employee -> we have "Student assistants are a special kind of employee". Also "some of them are employees".
+
+- ISA: specialize Student_Assistant -> maybe "they also double as Research_Assistant etc." But we need to explicitly mention that Student_Assistant is a specialization of Employee? Actually the schema says "ISA: specialize Employee" and "ISA: specialize Student_Assistant". So we need to mention that Student_Assistant is also an employee, and maybe that Employee can be specialized into other roles. We can phrase: "Student assistants are actually a kind of employee, and they also have their own assistant role."
+
+We need to embed that.
+
+We must avoid "entity". We can refer to "role". That's okay.
+
+Now ensure we don't accidentally use forbidden words: "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". We haven't used them.
+
+We must

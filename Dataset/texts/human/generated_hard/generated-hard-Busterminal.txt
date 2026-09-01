@@ -1,0 +1,15 @@
+Let me paint a picture of how this system works, like explaining a day at the bus terminal to a friend. Imagine we’re tracking everything from buses to tickets, and how they all connect.  
+
+First, every bus has a unique ID, like a fingerprint, so we can tell them apart. Each one has a model, like a Toyota or a Mercedes, and knows how many seats it has. The manufacturer is also noted, just in case someone needs to know where it came from. Now, these buses don’t just wander around—they’re assigned to specific routes. A single bus might run on multiple routes, but each route has its own schedule. Think of it like a bus being a worker who takes on different jobs, but each job (route) has a set of tasks (schedules) that need to be followed.  
+
+Now, the bus terminal itself has its own identity. Every terminal has a unique number, a name, and an address. It’s like a home base for all the buses. But buses aren’t just parked there—they’re assigned to specific terminals. A terminal might have several buses, but each bus can be at multiple terminals depending on where it’s needed.  
+
+Drivers are another piece of the puzzle. Each driver has a unique ID, a name, and a license number. Their address is split into parts—street, city, state, and zip code—because that’s how we’ve always done it. But a driver is only linked to one bus at a time, like a team captain who’s responsible for one vehicle.  
+
+Tickets are like little pieces of paper (or digital ones) that passengers buy. Each ticket has a unique number, a price, and a purchase date. But tickets aren’t standalone—they’re tied to a specific schedule. So when someone buys a ticket, it’s like booking a seat on a specific trip.  
+
+Then there’s maintenance. Every bus needs regular checkups, and each maintenance event has a description and a date. A bus might have several maintenance records, but each maintenance is tied to one bus.  
+
+Lastly, routes have origins and destinations, and they’re connected to the terminal. A terminal might handle multiple routes, but each route is only linked to one terminal.  
+
+This all weaves together like a puzzle, making sure nothing gets lost in the chaos of moving buses, schedules, and passengers.

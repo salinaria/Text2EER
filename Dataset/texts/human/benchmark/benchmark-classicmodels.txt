@@ -1,0 +1,11 @@
+I work for a company that runs out of a few different offices, and the whole operation tracks everything from who works where to what gets sold and paid for. Let me walk you through how it all hangs together.
+
+Every office has its own identifying code, and that code is what ties everything back to the right place. Each office sits in a city, a state, and a country, with a postal code to nail down the location. There are address lines for the street-level details, plus a phone number people can call. Offices also fall into territories, and they have a specific location on file. One office can have a bunch of employees working in it.
+
+Employees each have their own number, which is how we know who's who. You've got their last name, first name, an extension number, an email address, and their job title. Every employee reports to one and only one other employee, which is how we keep the chain of command clear. That creates a kind of pyramid where everyone eventually traces back up to the top. Each employee is assigned to one office, and that office can have many employees working under its roof.
+
+Customers are each given a number. We keep their full name, plus the last and first name of their main contact person. There's a phone number, street address lines, city, state, postal code, and country. Every customer is managed by one sales representative from our employee roster, and that person is the one they deal with. Customers also have a credit limit on file, and we track where they're located. One customer can place many orders.
+
+Products come in lines, like categories. Each line has a name, a written description, an HTML version of that description, and an image. Every product has its own code, a name, a scale, and a vendor. There's a product description, how many are in stock, a buy price, and an MSRP. Products belong to one product line, and a product line can hold many products.
+
+Orders carry the order date, required date, shipped date, status, and any comments. Each order is placed by one customer. Payments have a check number, a payment date, and an amount, and they're linked to a customer. Orders and products connect to each other in both directions — one order can include many products, and one product can show up in many orders.

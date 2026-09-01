@@ -1,0 +1,7 @@
+So we need to keep track of who graduates, when and where the ceremony is, who’s giving speeches, what awards they might get, and all the guests coming—plus their tickets and seats. The main thing is each ceremony has one date and place, but can have many graduates coming. Each grad has a name split into first and last, a major, and a gpa. Uh, and they’re tied to one department—like if Jane did accounting, we just label her under that department.
+
+Then there’s the guest list: each grad can bring a bunch of guests, and every guest needs a ticket with a seat number and section. The speech part is simple: each ceremony has lots of speeches, each speech has a topic and how long it runs, and one speaker gives it (the speaker has a name and title).
+
+Oh, and awards—those are a little tricky. We give out awards to grads, but not every grad gets one, and some awards might go to multiple people. So it’s like a big list where grads and awards are linked but messy.
+
+Real quick, here’s how it shows up at work: When I print the ceremony program, I need the date and location, plus every grad’s name and major under their department. When we send tickets, we make sure each guest’s name is tied to the right grad and has a seat number. And when the dean gives a speech, we just link it to the speaker so we know who’s talking about what.

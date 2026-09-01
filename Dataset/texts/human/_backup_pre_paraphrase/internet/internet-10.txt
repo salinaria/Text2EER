@@ -1,0 +1,11 @@
+So, basically, we need to track people who use the system, right? Each person has an email, which is how they log in, and then there's this view ID thing—maybe for different access levels? Their first name and a password, which is probably hashed for security. Then there are products, like items for sale. Each product has an ID, a name, a price, and an image link.  
+
+Now, when someone places an order, we need to record that. Orders have their own ID, the buyer’s email, the product name (I think this is to keep the name as it was when they bought it, in case the product changes later), the quantity, and the price at the time of purchase. Each order also links to a payment.  
+
+Payments are a bit tricky. Each payment has a product ID—maybe to link back to the order? There's also the credit card details (CCV, card number, bank info), and the email of the person paying. I guess each order has exactly one payment, and each payment is tied to one order.  
+
+Oh, and the relationships: a single user can have lots of orders, but each order is for one user. And every order needs a payment, but a payment can’t exist without an order. I think that’s the main flow—users buy products through orders, and each order has a payment with the card info.  
+
+Wait, the Order mst also includes the product name and price directly, so even if the product’s details change later, the order still shows what they paid for. That makes sense for receipts. The Payment mst has a PID, which I’m guessing is the product ID from the order, but I’m not 100% sure why it’s not just using the order ID. Maybe the payment is linked to the product rather than the order? Hmm.  
+
+Anyway, the key thing is ensuring that when someone places an order, we can trace it back to their account, the product they bought, and their payment info. I think that covers the main points. Users have many orders, orders have one payment, and payments are tied to one order. The rest is just storing the details needed for each part of the process.

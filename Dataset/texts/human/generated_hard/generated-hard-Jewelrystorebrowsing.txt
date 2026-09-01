@@ -1,0 +1,13 @@
+So, I’ve been thinking about how a jewelry shop actually runs—like, not the shiny part people see in the window, but what goes on behind the counter, in the back room, and across the digital systems that keep everything from falling apart.  
+
+Let’s say a customer walks in—maybe it’s my cousin Lisa, who’s always looking for something special for her mom. She’s got her name, sure, and an address where we send receipts, but what really matters is how we track her orders. When she decides to buy a necklace, we open an order for her—date, delivery spot, all of it. That order? It’s not just a number; it’s tied to her, and she can have more than one, like if she’s buying gifts for different people.  
+
+Inside that order, she might pick up three things: a pair of earrings, a ring, and a pendant. Each one of those shows up as a line item—so one order, several items. Each item has to tell us how many she’s taking (even if it’s just one), and what it costs at that moment. Those items link back to specific pieces we keep track of—like that rose gold pendant with the little sapphire in the middle. That piece has a description, sure, but also what it’s made of (rose gold, in this case), and what we think it’s worth right now—our best guess before it’s sold.  
+
+Oh, and those pieces? They don’t float around in a vacuum. That pendant? It belongs to our “Fine Jewelry” group—so does the ring and the earrings. We keep those groups organized with a name and a little code so we don’t mix up, say, vintage pieces with modern ones.  
+
+Now, where do these pieces come from? Ah, right—we don’t make them all ourselves. There’s a supplier in New York who sends us those sapphire pendants, another in Italy for the handmade chains. Each supplier has a name, a contact person, and we know which pieces they supply.  
+
+And when Lisa pays? That’s another step—she hands over a card, we charge the amount, log the date and method. That payment’s part of the order, not a standalone thing—it only exists because there’s an order. Same with discounts: sometimes she finds a code online for 15% off, and we apply it to the order. That code might be tied to a particular piece, or maybe just to her as a loyal customer—but either way, it’s not floating around alone; it’s always connected to something real, like the order she’s placing or the jewelry she’s eyeing.  
+
+It’s all tangled up, but in a way that makes sense: one customer, many orders; one order, many items; each item, one piece; each piece, one category, one supplier. Everything’s connected, like a necklace chain—pull one link, and you see how it holds the rest.

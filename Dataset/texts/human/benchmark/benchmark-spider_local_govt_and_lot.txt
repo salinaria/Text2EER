@@ -1,0 +1,19 @@
+I run a property management business, and honestly, keeping track of everything used to be a mess until we figured out how to organize our information. Let me walk you through how we actually work.
+
+Every person who rents from us gets their own unique number — that's our customerid — and we jot down whatever customerdetails come up, like preferences or special requests. Each building we manage is similarly labeled with a propertyid, and we note its propertytypecode, the full propertyaddress, and any otherdetails that might matter, like whether it has a garden or needs renovations.
+
+Now, the people actually living in those properties — we call them residents — each get a residentid. We track which propertyid they're in, when they datemovedin, and if they leave, when the datemovedout happens. We also keep otherdetails about them, like emergency contacts. Each resident is tied to exactly one property, but a single property can have many residents living there.
+
+The organizations that provide services to our residents — like maintenance companies or cleaning services — each have an organizationid. Sometimes they have a parentorganizationid if they're part of a larger group, plus organizationdetails about their contact info and contracts. Each service they offer gets its own serviceid, references back to the organizationid, is tagged with a servicetypecode, and includes servicedetails describing what they actually do. One organization can offer many services, but each service comes from exactly one organization.
+
+When a resident receives a service, we record that in a separate log. This log entry includes the residentid, the serviceid, the propertyid, the datemovedin for that resident, when the service was daterequested and dateprovided, and any otherdetails. Each log entry belongs to exactly one resident and exactly one service, but a resident can have many such records, and a service can be linked to many resident-service records.
+
+We also keep physical inventory — things like tools, appliances, or equipment. Each thing has a thingid, belongs to an organization via organizationid, is classified by a TypeofThingCode, relates to a servicetypecode, and includes servicedetails. Each thing is tied to a single organization, though an organization may own many things.
+
+When something happens — a visit, a repair, an issue — we log a CustomerEvent. This gets a unique CustomerEventID, references the customerid, propertyid, residentid, and thingid involved, plus the datemovedin that gives context. Each event references exactly one resident, one customer, and one thing, but any of those can be linked to many events.
+
+We can attach notes to these events — each note has a CustomerEventNoteID, links to a CustomerEventID, and records the servicetypecode, residentid, propertyid, and datemovedin.
+
+To monitor our inventory, we track condition changes over time: for each thingid, we stamp a DateandDate and record a StatusofThingCode. Similarly, we track where each thing is located at any moment using a DateandTime stamp and a LocationCode.
+
+That's basically how we keep everything straight — not with fancy database diagrams, but by making sure every piece of information has its place and connects to what matters.

@@ -1,0 +1,12 @@
+Hey, just wanted to bounce something off you real quick. We're working on setting up that database for our audiology system, and I could use your eyes on a few details. It's mostly about organizing info about our patients and the tests they get. 
+
+So, basically, we'll have a record for each patient, with a unique patient ID, their full name (broken down into first and last), birthdate, gender, and a phone number. Similarly, each audiologist will have their own unique ID too, along with their name, the clinic they're with, and their license number. 
+
+When it comes to the actual tests, each hearing test gets a test ID, the date it was done, what type of test it was, the results, and any notes. Now, some tests are more specific: some are pure tone tests that look at different frequencies and how each ear hears, and others are tympanometry tests that focus on one ear and include details like the volume in the ear canal. Both of these detailed tests are linked to the main hearing test they're part of. 
+
+We also need to track referrals—when a hearing test leads to a referral, we’ll record the referral date, the reason why, and which doctor made it. And of course, any diagnosis that comes from a test—whether it's tied directly to the test results or to the patient's overall condition—needs to be recorded with a code, description, and severity. 
+
+Let me know if any of this sounds off or if you have ideas on how to make it smoother. Thanks a ton!
+
+Best,  
+[Your Name]

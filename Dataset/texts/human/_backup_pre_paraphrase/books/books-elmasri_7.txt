@@ -1,0 +1,19 @@
+Alright, let’s walk through what we’re building for the company’s قويما files.instead, and I kurzer.
+
+Employees are the core. Each one has a unique social‑security number – think of it as that one number everyone uses to keep track of you. That SSN’s the only thing that’s guaranteed to be unique. On top of that, we capture their home address, the paycheck amount they’re making, whether they’re male or female (or whatever), and the exact date they were born. The name is split into three pieces – first name, a middle initial, and last name – so you can always pick the “full” name you want to display. I don’t know if you’ll ever need to stash someone’s full name in a single field, but for now we’ll keep them as separate columns.
+
+Now departments. They’re identified by a name and a number. The two together make up one unique identifier; you can think of a department name like a brand, while the number is a code that doubles up as a signing key. When an employee works in a department, there can be a handful or a hundred of employees tied to that same department, but each employee is tied to only one department. So pictures of a ginnies hat, a thousand employees, all wearing the same department logo – that’s what this relationship looks like.
+
+There’s a one‑to‑one link that’s a little different. One single employee will be the manager of each department. So a department has exactly one manager, and that manager is always an employee in the system. A manager’s responsibilities are basically just a note we’ll keep under the department record – no separate data needed for that.
+
+On the other side of the picture are projects. A project is tagged with a name, a number, and a location. In the database we’ll keep that information together because you can’t have two projects sharing the same name and number. Each department can have several projects under its umbrella – think of a department running a bunch of different teams. But each project belongs to only one department; you can’t have a project that’s managed by two departments.
+
+Projects get even more interesting because employees can hop onto projects, and multiple employees can be on the same project. Likewise, an employee can hop onto many different projects. So that’s a many‑to‑many dance between employees and projects.
+
+We also need to capture supervision. An employee can be the supervisor of others – so a supervisor might have a whole crew of employees reporting to them. There isn’t a strict upper bound on how many subordinates one can have, but a subordinate will only have one direct supervisor. Think of it like a pyramid: you’re at the top, andSea of people below you.
+
+Finally, there’s the dependent thing. Dependents are tied to a particular employee – the employee is their parent in the data, if you will. Each employee can have many dependents, and each dependent has a name, a sex, a birth date, and a relationship field (like “child,” “spouse,” etc.). There’s no separate ID for a dependent; we’ll use the combination of the dependent’s name and the employee’s SSN to keep things unique. The dependent’s data sits on the employee’s record, just like an extra layer of information.
+
+Basically, that’s how the pieces fit together. You have employees with their personal details, employees belonging to one department each, a unique manager per department, departments controlling several projects, projects with multiple employees assigned, supervisors with an arbitrary number of subordinates, and employees having zero or more dependents attached to them. The only thing that’s a little tricky is that dependents don’t have their own standalone key; they’re “dependent on” a parent employee, which is what keeps everything linked.
+
+That’s the big picture, and there you go: employees, departments, managers, projects, supervision, and dependents all tied together in that simple yet coherent way.

@@ -1,0 +1,17 @@
+I help run the academic side of a university, and we keep track of everyone and everything by giving each person or thing a unique number so we never mix them up. For students, that number is their student ID, and alongside it we note their last name, first name, age, whether they are male or female, what they are majoring in, who their academic advisor is, and a code for the city they live in. The student ID is the one thing that stays the same and keeps their record separate from everyone else's.
+
+For the faculty, each person gets a unique faculty ID. We also record their last name, first name, their rank, their sex, their phone number, and where their office is—the room number and the building it is in. Again, the faculty ID is the unique marker so we never confuse one professor with another.
+
+Each department has its own department number, which serves as its identifier. We keep details like which division it belongs to, the department's full name, the room where its office is, the building it is in, and the department's phone number.
+
+Courses are identified by a course ID. For every course we have the course name, how many credits it carries, who the instructor is (that is the faculty ID), what days it meets, what time it starts, and which department offers it (that is the department number).
+
+We also maintain a simple reference list that pairs each letter grade with its numerical grade point value. Each letter grade appears only once in that list.
+
+Now, the connections. When a faculty member is appointed to a department, we create a record that includes the faculty ID, the department number, and the type of appointment. This means one faculty member can be linked to several departments through separate records, and one department can have several faculty members linked to it through its own records.
+
+Each course is offered by exactly one department, but a department can offer many courses. Likewise, each course has one primary instructor, but that instructor can teach many courses.
+
+When a student declares a minor, we make a record that ties the student to the department offering that minor. A student can declare multiple minors, so they appear in several such records, and a department can oversee multiple minors, so it appears in several records as well.
+
+When a student enrolls in a course, we record the student ID, the course ID, and the grade they earned. That grade is a letter grade that we look up in our reference list to find the numerical value. A student can enroll in many courses, a course can have many students enrolled, and each letter grade in our reference list can be associated with many enrollments.

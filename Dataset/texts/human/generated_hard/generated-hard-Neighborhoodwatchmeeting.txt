@@ -1,0 +1,11 @@
+So I run this neighborhood community thing, and it all starts with the people who live here. Every resident gets their own little number, like a residentid, and we keep track of their name and where they live on the street. That's the whole base of it.
+
+But some folks take on extra duties. There are volunteers who help out, and they get a special volunteerid when they sign up. We track when they start and when their time ends, so we know how long they've been around. Then there are block captains, who get their own blockcaptainid and are tied to a specific blocknumber so we know who's watching over which stretch of sidewalk. Here's the funny part - if you're a block captain, you're automatically a volunteer too, and if you're a volunteer who becomes a block captain, it's the same person carrying both hats. One-to-one, like a matching set.
+
+When something goes wrong, someone files an incident report. Each one gets an incidentid, and we note the date, the time it happened, and a description of what went down. Any resident can report more than one thing, but each report comes from just one person. The police get involved too - officers have an officerid and a badgenumber, and they're assigned to a precinct. When they look into an incident, one officer handles one incident, but a single incident might involve several officers showing up.
+
+We also hold meetings. Each one gets a meetingid with a date, time, and location. A single meeting can cover several topics - like if we're discussing the new park and the street lights at the same gathering. Topics have their own topicid, a topic_name, and a description of what we're talking about.
+
+Residents sign up to attend meetings, and one meeting can have lots of folks showing up. Officers do this too, but it's more flexible - an officer can go to multiple meetings, and any meeting can have several officers there. And block captains? They're in charge of the residents on their block, so one captain oversees many people.
+
+It's all connected, really. The volunteers and captains are just residents doing more, the incidents come from residents and get investigated by officers, meetings bring everyone together, and the topics are what we actually discuss.

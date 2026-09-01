@@ -1,0 +1,14 @@
+Hey Sam,
+
+I was going through the HR and project stuff and wanted to touch base on a few things I think we need to get right in the system. The main thing is that we’ve got a few core "records" that need to exist: divisions, employees, projects, assignments, dependents, training info, and skills. Basically, each division is tied to a single person who manages it, and that manager can only manage one division – so it’s a one‑to‑one link. Then there’s the employs relationship, where each division employs many people, but each employee only works for one division (or at least that’s the plan). 
+
+On the project side, each division operates many projects, so a division can have loads of initiatives, while a project sits under just one division. Then we’ve got the ASSIGN piece, which is basically a bridge that lets employees hop onto multiple projects and projects bring in multiple employees – a many‑to‑many shuffle. Each employee can have several dependents, so that’s a one‑to‑many from employee to dependent. 
+
+I think the training part is a bit trickier – each employee is linked to a single skill, and that skill is only assigned to that one employee (so a one‑to‑one there). I’m not totally sure if we need a separate record for the skill itself or just embed it in the training info, but it’s definitely somewhere in the mix. 
+
+Oh, and by the way, did you see that new coffee place that opened up near the building? I’ve been meaning to stop by on my way to work. 
+
+Anyway, let me know what you think about tying all these pieces together. I’m basically looking for a way to keep the info consistent without making it a pain to update – like, when an employee moves to a new division, the old division should lose that person and the new one should pick them up, and their dependents should follow along. 
+
+Cheers,
+Alex

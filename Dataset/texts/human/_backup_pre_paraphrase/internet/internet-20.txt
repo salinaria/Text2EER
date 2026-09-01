@@ -1,0 +1,9 @@
+So um... yeah, we need to track employees, right? Like, basically each person who works here they've got this ID number - that's how we tell them all apart, I think. Oh! And then their name, obviously what they do - their position - and then the pay stuff, like how much they get and whether it's hourly or like a monthly salary thing. That's the employee side of it.
+
+Now the factories. This might be confusing but each factory is basically identified by... well, where it's located in a city. Like, there's one factory per city, so if you know the city name, you know the factory. Makes sense, right? We're not dealing with multiple locations in the same city or anything.
+
+Okay so here's where it connects. Employees - they don't just exist by themselves, they need to work somewhere. So there's this connection between an employee and a factory where they work. And like, lots of people can work at the same factory - think about it, a big plant would have tons of workers. But each person only works at one place, I believe. Unless someone'ssplitting their time but that seems messy, so probably one factory per employee.
+
+Then there's this manager thing. Every factory needs someone running it, yeah? So there's another link, but this time it's super specific - one employee is the manager for exactly one factory, and that factory has only one manager. Like, it's a one-to-one deal there. Can't have two people managing the same factory, and one manager shouldn't be splitting between different cities. That's gotta be clean, otherwise things get weird real quick.
+
+I'm pretty sure that covers what we need - the people, the places they work, who's in charge... did I miss anything?

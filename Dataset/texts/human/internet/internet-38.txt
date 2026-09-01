@@ -1,0 +1,11 @@
+I remember how my friend Jamie set up this whole system for tracking all sorts of stuff. She had to think about different folks involved, like publishers who write books – they each have a special code, a name, and even their country. Then there are vendors who get those books out there, each with their own code and contact number. Authors are also part of the picture, with a way to tell them apart, a name and even what subject they usually write about.
+
+Jamie also mentioned how each book has a code, a price and a status. Libraries that hold these books are tracked too – each library has a name, contact number and address. She even told me about members who can take out books, each with a way to identify them, a membership type, contact number, and both a first and last name along with an address that includes two state fields and a pin code.
+
+Then there were employees who process these issues, each with a unique code, name and job title. And there were administrators who oversee everything, with their own code, name and contact number.
+
+Jamie explained the connections too. She said that each publisher can be linked to many books, but each book is tied to just one publisher. The same goes for vendors – they can be connected to many books, but each book is paired with just one vendor. Authors work much the same way, each might write many books, yet each book is linked to one author.
+
+Libraries can hold many books, but each book is housed in one place. When a book is issued, it's done through an employee, and that one employee can handle many books. Libraries also have to be managed – each one is managed by exactly one administrator and each administrator can manage only one library.
+
+Members can submit requests to employees in a way that many members can talk to many employees, and administrators can assign tasks to lots of employees. All these details are tied together with unique codes and identifiers so everything stays organized.

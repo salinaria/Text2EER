@@ -1,0 +1,17 @@
+When we get a call about something happening, we start a file right away. We give it a number that we never reuse, so we can always find that specific incident again. We write down what kind of incident it is—like a break-in or a fender-bender—along with the date it happened and the exact location. That location matters because it helps us see where things tend to go wrong.
+
+Every incident involves a victim, and each victim gets their own unique number. We note their name, where they live, and how to reach them by phone. Sometimes the same person shows up as a victim in more than one incident, so we keep that number consistent across all their files.
+
+Then there's the suspect. We assign each suspect a number, and we record their name, address, and date of birth. Occasionally, a suspect goes by another name—maybe a nickname or a street alias—and we make sure to jot that down too.
+
+The officer handling the incident has their own number and badge number. We also keep their rank and full name, splitting it into first and last for clarity. The officer might be assigned to several incidents over time, but each incident has one lead officer.
+
+Witnesses are similar to victims: they get a unique number, and we record their name, address, and phone number. But witnesses also give a statement—what they saw or heard—so we include that in their file. A witness might observe multiple incidents, but each incident is observed by one witness.
+
+Evidence is tied directly to the incident. Each piece of evidence gets its own number, and we describe it, note when it was collected, and where it was collected from. Since evidence only makes sense in the context of an incident, we always link it back. An incident can have many pieces of evidence, but each piece belongs to one incident.
+
+Vehicles come up often. We record the license plate, make, model, and year. We also note who owns the vehicle, which links back to a suspect or someone else. A suspect can own multiple vehicles, but each vehicle is owned by one suspect. Suspects might use vehicles they don't own, and those vehicles can appear in different incidents, sometimes with different suspects behind the wheel.
+
+Every incident gets a case file. The case file has its own number, the date it was opened, its current status, and if it's closed, the date it was closed. Each case file covers exactly one incident, and each incident has exactly one case file.
+
+That's how we keep everything straight—so when someone asks about a suspect's history, or what evidence was found at a scene, we can pull the right pieces together without getting mixed up.

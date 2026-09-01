@@ -1,0 +1,13 @@
+Let me explain how this system works. Imagine managing a jury system where people are tracked from being potential jurors to actual jurors. Every person in the system has a unique number, their name, address, and phone number. This is like a master list of everyone who might be involved. But some people are special—those who are already on the jury list or are being considered for it.  
+
+When someone is picked to be a juror, they get extra details: their birth date, employer, and maybe other info. But they’re still tied back to their basic profile. Similarly, people who haven’t been selected yet are tracked separately. They have their own status—like whether they’re qualified or why they might not be eligible. These details are stored in a way that depends on their main profile.  
+
+Now, think about court cases. Each case has a unique ID, a name, type, and when it started. To get someone involved, they first get a summons. This has a unique number, the date it was sent, when they need to report, and where. Each summons is tied to exactly one person, like a ticket to a specific event.  
+
+Before someone can be picked, they might fill out a questionnaire. This tracks whether they completed it and when. It’s linked to one person and one questionnaire, so no one can have multiple questionnaires for the same case.  
+
+When a case needs jurors, there’s a process that evaluates potential candidates. This process has a date and method, and it’s connected to the case. It also selects multiple people from the pool of potential jurors. Once selected, they’re linked to the case and the process that made them eligible.  
+
+Tracking attendance is another layer. Each juror has a record of their presence at court dates. If they miss a date, it’s noted. This is tied to the juror and the specific court date, so no overlaps.  
+
+The whole system ensures that relationships are clear: one summons per person, one questionnaire per person, and multiple jurors per case. Everything depends on these links to keep things organized and accurate.

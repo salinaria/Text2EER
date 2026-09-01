@@ -1,0 +1,11 @@
+Hey Alex,
+
+I was thinking about the new staff tracker we need. Basically, we want a place where we can keep each person’s basics – their name, where they park (lot), and their SSN. I think the SSN is the easiest way to tell one record from another, so we’ll use that to make sure we don’t mix anyone up.
+
+Then there’s the part about family members. For each dependent we’d like to note their age and what we call them (preferred name). Not totally sure but the dependent’s preferred name seems like a good unique tag, and they can’t really exist without being tied to an employee, so we’ll need to make sure every dependent record points back to a staff member.
+
+The policy thing is just the link between the two: each employee can have many dependents listed, while each dependent is linked to just one employee. I think that covers the main thing we need to track.
+
+Oh, and I saw that the coffee machine on the third floor is finally fixed – small win for the week.
+
+Let me know

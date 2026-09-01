@@ -1,0 +1,9 @@
+So, basically, we need a way to track the Faculty Data Center. I think we just need the basics for that—like an ID, the name, which school it's tied to, and an email address. That's the main thing.
+
+Now, for the people using it... it's a bit messy. We have different kinds of users. There's the general users, and then teachers, and then the admins. Honestly, they all pretty much need the same stuff—an ID, a username, and a password to get in. I guess they're all basically "users," but we need to keep track of who is who.
+
+Anyway, the general users are just there to, you know, ask questions. So they'd be linked to the data center for things like inquiries. 
+
+Then you've got the teachers. They need more access. Like, they should be able to actually go in and modify things in the data center.
+
+And the admins... I'm not totally sure about the exact wording here, but they're the ones handling the "service" side of the data center. So they're linked to it too, just for that specific reason.

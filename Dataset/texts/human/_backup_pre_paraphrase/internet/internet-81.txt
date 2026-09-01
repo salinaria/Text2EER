@@ -1,0 +1,9 @@
+Alright, let me walk you through how we’re organizing all this stuff so people can actually find and buy things without everything getting tangled up. It’s basically like setting up a digital store where everything has its place, but not in a boring spreadsheet way. 
+
+First off, you’ve got your people—regular customers, admins, that sort of thing. Each person signs up with an email, username, password, and some contact info. Their email is basically their unique ID, so we don’t mess around with usernames changing or duplicates. It’s how we keep track of who’s who. 
+
+Now, when folks want to get creative, like uploading their own artwork or a photo for a custom T-shirt, we need a spot to stash those images. Each upload has a unique number (uid) and the actual image file. Every image they upload? It’s linked back to their account. So if you upload a cool doodle, we know it’s yours and can track it whenever you use it for a custom order. 
+
+Then there are the products themselves. Think of them like the standard items we sell—maybe a red T-shirt, a blue mug, whatever. Each product has a name, description, brand, color, price, and three images. They also fall under one or more categories, like “Summer Apparel” or “Mugs.” Categories themselves have an ID, a name, and a description, so we can organize things neatly. A single product can live in multiple categories, like how a unicorn mug fits in both “Funny Mugs” and “Animal Lover Gear.” 
+
+But here’s where it gets fun for customers who want something one-of-a-kind. Let’s say someone wants to print their dog’s face on a mug. They’d create a custom product entry, which includes a title (like “Doggo Mug”), their uploaded image, and the cost it should be sold for. This custom product is also linked to their uid so we know who made it. But here’s the kicker: they can

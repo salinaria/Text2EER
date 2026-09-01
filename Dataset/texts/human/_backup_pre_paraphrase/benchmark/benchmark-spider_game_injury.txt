@@ -1,0 +1,7 @@
+I’m gathering all the important info in one flow. Think about it like a big team trying to keep track of sports events and player actions. The stadium is the hub—it holds the details like name, how many home games it runs, and how full it gets. Games are tied to that stadium, and each game can feature one stadium. That’s the foundation.
+
+Injury records are linked directly to the games they happened in, so we can see what happened during each contest. It’s all connected in a clear chain, which helps keep things organized. 
+
+Basically, we need a clear picture of who’s playing, where they’re playing, and what's happening on the field. Not too complicated, but it does need careful setup to avoid confusion. 
+
+P.S. I should double-check if the tangent about balancing systems makes sense here.

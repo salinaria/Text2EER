@@ -1,0 +1,27 @@
+Last semester I nearly lost my mind trying to figure out which classroom had enough seats for Professor Chen's intro to psych course — turns out thirty kids showed up for a room that holds twenty. My admin assistant Brenda had scribbled the schedule on a whiteboard that got half-erased when someone leaned against it. We had two instructors accidentally booked for the same time slot in different buildings. A student cried in my office because her prerequisites weren't checked and she enrolled in advanced stats without passing the basics. That was the Tuesday I decided we needed something better than sticky notes and prayer.
+
+Basically I run a small liberal arts college — well, "run" is generous. I'm the dean of academic affairs and I have three part-time staff and a budget that makes my accountant weep. The main thing is keeping track of what's being taught, who's teaching it, where it happens, and which students are in what. Sounds simple. It's not.
+
+So here's what I need the computer to remember. Every course has a code like PSYC-101, a real name like "Introduction to Psychology," and how many credits it's worth — usually three. Each course lives inside one department. Psychology department, Biology department, that sort of thing. Departments have their own code, a proper name, which building they're housed in, and their annual budget. Which is always too small. I think we have twelve departments now? Maybe thirteen. Not totally sure but the system should handle whatever.
+
+Instructors — we call them faculty — each get an ID number, their full name, and their salary. Which I'm not supposed to see but I do anyway. Each faculty member belongs to exactly one department. Their home base. Though sometimes they teach across departments, which is a whole headache.
+
+Students get an ID, their name, and a running total of credits they've earned so far. Each student declares one major department. That's their home department. They can take classes anywhere but the major lives in one place. Some kids change majors three times. The system needs to handle that without breaking.
+
+Now sections. This is where it gets messy. A section is one specific offering of a course in one specific semester. Like PSYC-101, Section 002, Fall 2024. Each section gets its own ID number — that's the main way we look it up. It also knows which semester and which year. One course can have many sections. Intro Psych usually has six or seven every fall. But each section is tied to exactly one course. You can't have a section floating around without a course.
+
+Each section meets at a specific time slot. Mondays and Wednesdays 10 to 11:30, or Tuesdays 2 to 5, whatever. Time slots have their own ID, a start time, an end time, and which day or days. A section gets one time slot. But obviously lots of sections can use the same time slot — that's how you get conflicts.
+
+And each section meets in one classroom. Classrooms have a building name, a room number, and how many seats. Capacity. That's the number I didn't check for Professor Chen. A section gets one room. Many sections can use the same room at different times. Obviously.
+
+Faculty teach sections. One section usually has one instructor but sometimes two — team teaching. An instructor can teach multiple sections. Professor Chen teaches three sections this semester. She's tired. The system needs to know who teaches what.
+
+Students enroll in sections. Many students per section, many sections per student. That's just how registration works. The system has to track every enrollment. And it has to stop a student from signing up for a section that's full. Or that conflicts with another section they're already in. Or that they don't have the prerequisites for.
+
+Speaking of prerequisites. Some courses require other courses first. Calc II needs Calc I. The system needs to know that. A course can have multiple prerequisites. And a course can be a prerequisite for multiple other courses. It's courses pointing to other courses. Basically a chain.
+
+I think that's everything. The main thing is Brenda shouldn't have to cross-reference five spreadsheets to answer "where is PSYC-101 section 003 meeting on Wednesdays?" She should type something and get an answer. Also I need to run reports — how many students in each department, which classrooms are overbooked, which instructors are at max load. Salary reports for the budget meeting. That kind of thing.
+
+Oh and the registrar needs to pull transcripts. All the sections a student took, what grade they got, how many credits. That's probably a different screen but same data underneath.
+
+Can the computer do that?

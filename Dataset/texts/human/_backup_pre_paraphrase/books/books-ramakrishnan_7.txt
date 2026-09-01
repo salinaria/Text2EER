@@ -1,0 +1,1 @@
+The main thing is keeping track of who works and where things live. Someone’s ssn locks things down, others need names and numbers. Projects need pids, starting times, money plans. Departments hold dids, names, funds. A sponsor links all three, connecting them all together. It’s like organizing a shed—everything must stay neat.

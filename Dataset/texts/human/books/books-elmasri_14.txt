@@ -1,0 +1,15 @@
+I work at this university, and let me tell you, keeping track of everyone is a nightmare. Every single person who comes through these doors gets a Social Security Number, and that's the only thing that really identifies them uniquely—birth date, sex, full name with first name, middle initial, and last name, plus their address broken down into number, street, apartment number, city, state, and zip code. That's just the baseline for any human being connected to this place.
+
+Now, some of these people end up as faculty members, and they bring extra stuff to the table—like their rank, their office number, their phone number, and honestly the most important one, their salary. Other people come through as students, and the only real differentiator for them is their class standing. Then there's this special group of graduate students who actually started out as faculty members, and they've got this whole degrees thing going on—college they attended, what degree they got, and the year they finished. They're also what we call instructor-researchers, which means they can teach sections while doing research.
+
+Departments run the show here, each one identified by name, with a phone number and office location. Every department answers to exactly one college, but one college can have tons of departments under it. Colleges themselves are just identified by name and have a dean and an office location.
+
+When it comes to courses, each one has its own number, a name, and a description. Each course can have many sections attached to it, and each section has its own identifier, the year it runs, and which quarter. Some of those sections are happening right now, and we call those current sections differently.
+
+Research grants are another whole world—each grant has a number, a title, a funding agency, and a start date. A single faculty member can be the principal investigator on many grants, but each grant only has one PI. Meanwhile, grants can have tons of instructor-researchers supporting them, and each instructor-researcher can work on multiple grants.
+
+Faculty members can belong to many departments, and departments can have many faculty. Some faculty chair exactly one department, and those are one-to-one relationships. Faculty also serve on committees with graduate students in a many-to-many way, and they can advise many grad students, though each grad student has one advisor.
+
+Students register for many current sections, and they're also connected to many sections through their transcripts. Their majors and minors each point to exactly one department, though many students can have the same major or minor department. And courses ultimately connect back to departments, with many courses tied to one department.
+
+It's a lot to keep straight, but that's the reality of how this university actually operates.

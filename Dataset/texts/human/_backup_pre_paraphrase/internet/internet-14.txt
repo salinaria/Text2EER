@@ -1,0 +1,21 @@
+I was sitting in my office on a rainy Tuesday, trying to figure out why I keep losing track of who taught which class and which grant money went where, when a former student walked in asking for his transcript and I had to flip through a stack of papers that looked like a small forest. I thought, “There has to be a better way to keep all this info together.” The main thing is I need a system that knows about every person – their social security number, when they were born, if they’re male or female, their first, middle and last name, and where they live down to zip, state, city, street, house number and even apartment number.  
+
+Every faculty member should have a record that also says what rank they hold, what office they work out of, their phone number and how much they get paid. Some of those faculty also double‑duty as instructors or researchers, so they need a tag that says they wear that hat too.  
+
+Graduate students are a special group – I need to know what college they’re in, what degree they’re chasing and the year they expect to finish. All the regular students just need to have their class year noted.  
+
+Departments have a name, a phone line and an office location. Colleges have a name, a dean and an office too. Courses need a course number, a name and a short description. Each course can be offered in many sections, and each section has its own number, the year it’s taught and the quarter (like fall or spring).  
+
+Grants come with a number, a title, the agency that gave the money and the start date. I also want to keep track of which faculty member is the principal investigator on each grant – one faculty can have many grants, but each grant has just one PI. Some grants also have a bunch of instructors/researchers attached as supporters, and a grant can have many of those people and a researcher can be on many grants.  
+
+I think the “advisor” link should show which faculty member advises each grad student – one advisor per grad student, but a faculty member can advise lots of grad students. The “belongs” link should let me know which faculty work in which departments – folks can belong to more than one department and departments have many faculty.  
+
+When it comes to teaching, each section is taught by one instructor/researcher, but that person can teach many sections over the years. Students register for the current sections they’re taking, and that’s a many‑to‑many link – a student can be in many sections and each section has many students. I also need a transcript link that records every section a student has ever taken, again many‑to‑many.  
+
+Students also pick majors and maybe minors, so each student is linked to one department for their major and one department for a minor, while a department can have many majors and minors.  
+
+Every department lives under a college – one college houses many departments, but a department belongs to only one college. Courses sit in departments too, so a department can offer many courses, but each course is owned by one department. And each course can spawn many sections, while a section comes from a single course.  
+
+There’s also a “chairs” link – each department has one faculty chair and that chair belongs to only that department. Finally, I need a committee link that shows which faculty serve on which graduate student committees – a faculty member can be on many committees and a grad student can have many faculty on their committee.  
+
+Basically, some people are just plain folks, some are faculty, some are both students and faculty, and some wear the instructor/researcher hat on top of that. I’m not totally sure but that’s the shape of what I need, and if the system can keep all those pieces linked the way I described, I’ll finally stop digging through piles of paper every time someone asks a question.

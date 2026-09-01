@@ -1,0 +1,7 @@
+Running our sightseeing tour company, we need a simple way to keep track of folks and tours without fancy computer talk. Basically, every tourist who comes gets a unique ID, and we note their name, where they're from, and their full address with street, city, country, and zip. A tour has its own ID, name, how long it lasts, and price. We also have spots we visit: each location has an ID, name, and description, and inside each spot there are attractions like museums, each with ID, name, type, and opening hours. Each location holds many attractions, but an attraction sits in just one spot.
+
+Guides lead tours: each guide has an ID, name, certification, and contact info with phone and email. Each tour is led by exactly one guide, and that guide leads just that one tour. Each tour visits one location, though a location can be visited by many tours.
+
+Now bookings: each booking has an ID, date, and how many people. A booking is made by one tourist and is for one tour, and each tourist and each tour links to just one booking. Tourists can also book many tours directly — a tourist can sign up for multiple tours, and a tour gets many tourists.
+
+Reviews: a tourist can write several reviews, each with ID, rating, and comment, and each review is about one tour. Oh and we also need to track that reviews only exist when tied to that tourist and tour, like a comment card after the trip.

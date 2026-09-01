@@ -1,0 +1,1 @@
+I think we need something to track things carefully. Basically, people use records to manage things. The CDSCode acts as a key. School names and counties matter too. This system helps link them without messing up the flow. I think it works best here. The main thing is just keeping it simple.

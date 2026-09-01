@@ -1,0 +1,11 @@
+Last fall I was sitting in the bleachers at the district championship, freezing my butt off, trying to figure out which school had the green and gold uniforms because the program only listed them by some code number. That's when it hit me — I've been running this league newsletter for six years and I still can't keep straight which schools are which without three different spreadsheets open at once. My wife says I'm obsessed. She's probably right.
+
+Anyway. The main thing is I need one place where I can look up a school and see everything. Their actual name, obviously. Where they're located. How many kids go there. When they were founded — some of these places go back to the 1800s, which is wild. Whether they're religious or not. Boys only, girls only, coed. Day school or boarding. The year they started competing in our league. And their colors. Real colors, like "navy and gold" not some hex code.
+
+Then there's the nickname situation. You'd think the school name would be enough but no — St. Mary's has like four different campuses and they're all "the Eagles" except the one that's "the Fighting Eagles" and another that's just "Eagles." So I need nicknames separate from the real name. And the colors again because sometimes they're different from the official school colors, don't ask me why. League affiliation. Class. Division. All that changes every couple years when they realign everything.
+
+Performance history is its own headache. Each school, each year, what class they competed in — Class A, Class AA. Some years they move up, some years down. I need to track that by school year so I can actually answer when someone asks "wait, didn't Lincoln Prep win Class A three years ago?"
+
+Players. God, the players. Every kid gets an ID number. Their name. Which team they're on. Age. Position. And which school they go to — that's the link right there. One school, tons of kids. Kids graduate, new ones show up. I'm not totally sure but I think some kids transfer mid-year? That's a mess for another day.
+
+Basically each school has one main record. Then a details record. Then performance records for each year. Then piles of player records. All pointing back to that one school. I think that covers it. The colors thing still annoys me though.

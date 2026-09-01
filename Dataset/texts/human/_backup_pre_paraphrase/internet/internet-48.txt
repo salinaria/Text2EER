@@ -1,0 +1,81 @@
+We need to produce human-like prose describing the schema facts, avoiding forbidden words. Must not use: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also avoid those words exactly. Use plain language: "people", "records", "info about", "linked to", "each X has one Y". Must include all facts: Department (deptname, Office, deptCode; primary key deptname). Faculty (facID, First name, Last name, rank). Student (studentID, first name, last name, Major; primary key studentID). Class (classNo, room, schedule; primary key classNo; composite classNo: courseNo, section, deptCode). Textbook (title, publisher, year). Evaluation (date, rater, rating; primary key date, rater; WEAK ENTITY). Relationship employs connects Department, Faculty; cardinalities: Department one, Faculty many. Relationship chairs connects Department, Faculty; both one. Relationship hasMajor connects Student, Department; Student many, Department one. Relationship enroll connects Student, Class; both many. Relationship Teaches connects Faculty, Class; Faculty one, Class many. Relationship textUsed connects Faculty, Class, Textbook; Faculty one, Class many, Textbook many. Relationship isRated connects Faculty, Evaluation; Faculty one, Evaluation many.
+
+We must hide these facts inside natural speech, never as a structured list. No bullet points. Use uneven paragraphs: some long, some short. Include human markers: I think, basically, not totally sure but, the main thing is.
+
+We need to avoid the forbidden words. Let's list them: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Must not use them. Also avoid "primary key" phrase. Must not use "weak entity". So we need to talk about the Evaluation being something that depends on Faculty? Could say "each evaluation is tied to a faculty member and a date, and you can't have an evaluation without those". Avoid "weak entity". Also avoid "primary key". So we need to convey uniqueness without using that phrase. Could say "each department is identified by its name" etc. That's okay. Use "identified by". Avoid "primary key". Also avoid "foreign key". Not needed.
+
+We must avoid the word "relationship". So we cannot say "relationship employs". Instead we can say "the way departments and faculty are linked" or "the link between departments and faculty". Avoid "relationship" word. Also avoid "cardinality". Use "each department has many faculty members" etc.
+
+We also must avoid "weak entity". So we must describe Evaluation without using that phrase.
+
+We need to ensure not to accidentally use any of the forbidden words. Let's scan: "entity" appears many times; we must avoid. So we cannot use the word entity at all. Must replace with "thing", "record", "info", "item". Use "people" for faculty and students. "Department" is okay as a noun, not the word entity. "Class" is okay. "Textbook". "Evaluation". Must avoid "relationship". So we can say "link", "connection", "tie". Avoid "cardinality". Use "each", "every", "one", "many". Avoid "primary key". Use "identified by", "unique identifier". Avoid "foreign key". Not needed. Avoid "weak entity". Not used.
+
+Now produce prose with varied paragraph lengths. Include human markers: I think, basically, not totally sure but, the main thing is.
+
+Let's craft.
+
+Paragraph 1: talk about departments: each department has a name, an office location, and a code. The name is what identifies it. Maybe mention that we need to keep track of departments for faculty and students.
+
+Paragraph 2: faculty: each faculty member has an ID, first and last name, and a rank (like assistant professor, etc.). They belong to a department (employed by). Also some faculty may chair a department (one each). Not sure about chairs.
+
+Paragraph 3: students: each student has an ID, first and last name, and a major which is linked to a department. A student can enroll in many classes, and a class can have many students.
+
+Paragraph 4: classes: each class has a class number (which combines course number, section, and department code), a room, and a schedule. The class number uniquely identifies the class. Faculty teach classes (each faculty member can teach many classes, but each class is taught by one faculty member). Also classes use textbooks.
+
+Paragraph 5: textbooks: each textbook has a title, publisher, and year. They are used in classes; a class may use many textbooks, and a faculty member may be associated with those textbooks through the class they teach.
+
+Paragraph 6: evaluations: each evaluation has a date, a rater (maybe a student or peer), and a rating score. An evaluation is always tied to a specific faculty member and a date; you can't have an evaluation without those. So each faculty member can have many evaluations over time.
+
+Make sure not to use forbidden words. Let's check each paragraph for forbidden words.
+
+Paragraph 1: words: "department", "name", "office location", "code", "identifies". No forbidden. Need to avoid "entity". Not used. Good.
+
+Paragraph 2: "faculty member", "ID", "first and last name", "rank", "belongs to a department", "employed by", "chair a department". Need to avoid "relationship". Not used. Also avoid "primary key". Not used. Good.
+
+Paragraph 3: "student", "ID", "first and last name", "major", "linked to a department". "enroll in many classes", "class can have many students". Avoid "relationship". Not used. Good.
+
+Paragraph 4: "class", "class number", "combines course number, section, and department code", "room", "schedule", "uniquely identifies the class". "Faculty teach classes", "each faculty member can teach many classes", "each class is taught by one faculty member". "classes use textbooks". Avoid "relationship". Not used. Good.
+
+Paragraph 5: "textbook", "title", "publisher", "year", "used in classes", "a class may use many textbooks", "a faculty member may be associated with those textbooks". Avoid "relationship". Not used. Good.
+
+Paragraph 6: "evaluation", "date", "rater", "rating score", "tied to a specific faculty member and a date", "can't have an evaluation without those", "each faculty member can have many evaluations". Avoid "weak entity". Not used. Also avoid "primary key". Not used. Good.
+
+Make sure not to accidentally use "relationship". Also avoid "cardinality". Not used. Also avoid "participation constraint". Not used.
+
+Now include human markers and uneven paragraphs: some long, some short.
+
+Let's produce:
+
+Paragraph 1: long story about departments.
+
+Paragraph 2: short sentence maybe.
+
+Paragraph 3: long story.
+
+Paragraph 4: short.
+
+Paragraph 5: long.
+
+Paragraph 6: short.
+
+Add markers like "I think", "basically", "not totally sure but", "the main thing is".
+
+Make sure not to use the forbidden words inadvertently. Let's draft.
+
+Paragraph 1: "I think we need to keep track of each department by its name, because that’s what tells them apart. Besides the name, we also want to know where the office is and what code the department uses for things like course numbers. The name alone is enough to identify a department, so we can rely on it when we link other stuff to it."
+
+Check: "identify" okay. Not using forbidden words.
+
+Paragraph 2: short: "Basically, every faculty member gets an ID, plus their first and last name, and a rank like assistant or full professor."
+
+Paragraph 3: longer: "Students are similar: each one gets a student ID, a first and last name, and a major. The major is just a link to a department, so we know which area they’re studying. A student can sign up for many different classes, and a class can have lots of students in it."
+
+Paragraph 4: short: "Not totally sure but each class has a class number that mixes the course number, the section, and the department code, plus a room and a schedule."
+
+Paragraph 5: longer: "The main thing is that we also need to know about textbooks – title, who published them, and the year they came out. A class might use several textbooks, and since a faculty member teaches the class, they’re indirectly connected to those books. So whenever we look at a faculty member’s teaching, we can see which textbooks are involved."
+
+Paragraph 6: short: "For evaluations, we record the date, who did the rating, and the score. Each evaluation is always attached to a particular faculty member and a date, so you can’t have an evaluation without those two pieces. That means one faculty member can have many evaluations over time."
+
+Now ensure we didn't use any forbidden words: Let's scan each paragraph.
+
+Paragraph 1: words: I, think, we, need, to, keep, track, of, each, department, by, its, name, because, that’s, what, tells, them, apart, Besides, the, name, we, also, want, to, know, where, the, office, is, and, what, code, the, department, uses, for, things, like, course, numbers, The, name, alone, is, enough

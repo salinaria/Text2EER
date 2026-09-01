@@ -1,0 +1,11 @@
+So, okay, the main thing is we need to track people — customers, right? Each person gets an ID, obviously. Then we need their first name, last name, where they live, phone, email. There's other stuff too, miscellaneous details we might add later, but those are the big ones. Basically a profile for each person.
+
+Then accounts. Each account belongs to one customer, that's the link. Account has its own ID, a name — like "checking" or "savings" or whatever they call it — plus other details. Not totally sure what all goes in "other details" yet, but we'll figure it out.
+
+Cards. This is separate from accounts, I think. Each card has an ID, ties back to a customer, not an account. Card type code, the number, when it's valid from and to. Expiration stuff. And again, other card details — maybe PIN tries, or chip type, who knows.
+
+Transactions are the messy part. Every transaction gets an ID. It points to an account, always. And optionally to a card — some transactions are card-based, some aren't. So we need both links. Transaction type, date, amount, comment field. Oh, and this previous_transaction_id thing — like a chain? For reversals or adjustments maybe. Not totally sure but they want it.
+
+Each transaction belongs to one account. Many transactions per account, obviously. Same with cards — many transactions can reference the same card. But a transaction only hits one account and at most one card.
+
+I think that's the core. There's probably more but that's what I've got right now.

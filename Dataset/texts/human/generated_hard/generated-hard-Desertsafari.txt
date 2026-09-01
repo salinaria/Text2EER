@@ -1,0 +1,11 @@
+Alright, let me tell you about this project I'm working on. It’s a system used to keep track of various aspects of a safari company, and it’s definitely been an interesting challenge.
+
+At the heart of this whole thing are customers, each with their own unique details like a name, phone number, and address. Every customer gets assigned a unique identifier, which helps to keep everything organized. Then there are safaris, which are basically the main events here. Each safari has a date, start and end times, a location, and a price. They're linked to specific vehicles through a one-to-one relationship, meaning each safari is assigned one vehicle specifically for that trip.
+
+Vehicles themselves are also registered in the system, with details like the model, make, capacity, and of course, a unique vehicle identifier. Guides are another important part of the safari experience. They have their own details too, including their name, language spoken, years of experience, and salary. Each guide gets their unique ID for tracking purposes.
+
+Bookings are how customers reserve a safari, and each booking is tied to a particular customer. The system keeps track of the number of people in each booking. Emergency contacts are something we need to store as well, and they're linked to customers in a one-to-one fashion. Each contact has a name, their relationship to the customer, and a phone number.
+
+Activities are also part of the safari package, and they’re included in the safari details. Each activity has its own name, description, and duration. Finally, there are reviews. These are the feedback from customers after they’ve gone on a safari, and they’re captured in a specific way.
+
+The system ensures that all these pieces of information are correctly linked. For example, each safari is connected to one vehicle and one guide. Customers have emergency contacts and can leave reviews. The system also recognizes that guides and customers are both types of people. This helps in maintaining the structure and making sure everything is in order. Overall, it’s a bit complex, but it works well for managing all the details of our safari operations.

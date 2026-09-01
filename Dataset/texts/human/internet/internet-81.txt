@@ -1,0 +1,13 @@
+I’m building the bones of an online store where people can shop regular items and also order custom designs. First, I need a way for users to log in. Each account will need their email, a username, a password, their role in the store (like customer or designer), and a way to reach them outside the site. The email will be their main way in, so that’s what we’ll use to spot them.
+
+People will also upload images to the site. Each upload will get its own special tag so we can tell them apart, but we’ll tie every image back to who posted it. That way, one user can post lots of images, and we’ll always know whose work we’re looking at.
+
+Then there’s the product side. We’ll have regular products with names, descriptions, brands, colors, prices, and three pictures each. These products can live in more than one category, and categories can hold many products. So if someone sells a black t-shirt that’s also in the summer collection, we’ll track both connections.
+
+When someone wants to make a custom item, we’ll save the title, the image they picked, how much it costs to make, who came up with the idea, and which category it fits into. They can link as many images as they want to that custom piece, and we’ll keep track of who made it and where it belongs.
+
+When shoppers are ready to buy, they’ll add things to their cart. The cart needs to remember which product it is, how many they want, what size, and whether it’s a regular item or a custom one. When they finish shopping, we’ll turn that cart into an order. The order will need their full shipping address—city, state, zip—and a name to put on the package. One user can place many orders, and each order will show up in their history.
+
+I also need to keep track of who’s looking at what. Users can view many products and many orders, so every time they click on something, we’ll record that they saw it. If they design a custom item, we’ll make sure all the images they used stay connected to it.
+
+The tricky part is making sure everything links up right. The images in a custom product might end up in someone’s cart, which then becomes an order. And when a user checks their past orders, we’ll need to show them exactly what they bought, even if it was a one-of-a-kind piece. All these connections have to hold together so nothing gets lost along the way.

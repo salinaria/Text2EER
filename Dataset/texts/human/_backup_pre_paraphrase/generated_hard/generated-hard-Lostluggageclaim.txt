@@ -1,0 +1,9 @@
+Hey there — quick heads-up on how we’re thinking about the lost luggage system. Think of passengers first: each person has a unique ID, plus their first and last name (so we know who’s who), and a phone number to reach them. When someone checks a bag, that luggage gets its own ID, and we’ll note what it looks like (brand, color, weight, description) — and yeah, each bag belongs to just one passenger, though a person can have multiple bags.  
+
+Flights are tracked by their flight number, with info like where they’re flying from and to, plus the departure and arrival times. Every flight touches two airports — one for takeoff, one for landing — and each airport has its own ID, plus a name and code (like LAX or ORD).  
+
+Now, when a bag goes missing, someone files a claim: that gets a claim ID, date, current status, and the amount being claimed. Each claim ties to exactly one passenger and exactly one bag, and it’s handled by one airline employee. Also, each bag that’s reported lost gets its own lost report (that’s the weak entity — it can’t stand alone), with details like when and where it was spotted, plus a description. That report links to a location (like “Terminal B baggage carousel”) and ultimately ties back to the specific flight or airport where it was last seen.  
+
+Sound about right? Let me know if anything needs tweaking!  
+Cheers,  
+Alex

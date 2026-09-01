@@ -1,0 +1,18 @@
+Hey there,  
+
+So, I need to get this contractor set up to track all the computer stuff and software people use. Like, if someone has a laptop with a specific program, or maybe a desktop with a bunch of extra bits, we need to keep a loose record of it all. I’m not a database guy, so I’ll just say it’s about keeping track of gadgets and the software they run.  
+
+For example, if a computer has some software on it, that’s noted. And each computer can only have one main operating system, like Windows or Mac. But here’s where it gets fuzzy—when software says it needs certain parts to work, like a sound card or memory, we should link that too. I think. But I’m not *totally* sure how detailed that needs to be. Maybe some software just needs “more stuff” without specifying?  
+
+Oh, and desktops? They might have these weird options where you can swap parts, like changing a video card. But laptops? Probably not. Also, some computers come with extra stuff, like a mouse or a keyboard. That’s the “Sold_With” thing, I guess. But again, I’m not sure if every accessory counts or just the big ones.  
+
+There’s also this thing called Mem_Options that nobody really talks about. I think it’s related to memory but… honestly, I don’t get it. Maybe ask them to clarify?  
+
+Wait, hold on—things like keyboards and monitors are kind of separate, but they’re also kinds of accessories? Or is that not right? I’m getting confused. And laptops are a type of computer, right? But desktops are another. Also, some accessories are specific types of mice? That part feels off, but maybe that’s how it is.  
+
+Anyway, the main goal is to make sure we record what computers have and what they need. No need for perfect lists or anything. Just… a messy notes system, I suppose.  
+
+Let me know if this makes sense or if I’m missing something. I’ll probably forget half this by tomorrow.  
+
+Best,  
+[Your Name]

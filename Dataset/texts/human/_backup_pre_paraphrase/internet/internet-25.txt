@@ -1,0 +1,14 @@
+Hey Sam,
+
+So I've been talking to Dr. Patel and the nursing staff about what they actually need day-to-day, and it's a bit of a mess if I'm honest. The main thing is they want to track doctors — just their ID, first and last name, nothing fancy. Patients are similar but they also need an insurance number for billing, which makes sense I guess. 
+
+Oh, and specializations! Each doctor can have a bunch of those — like cardiology, pediatrics, whatever. Each specialization just has an ID and a description. I think a doctor can have multiple specializations but each specialization entry is tied to one doctor? Not totally sure but that's what they told me.
+
+Diagnoses are separate — they have a code and some details about the condition. Here's where it gets interesting: a patient can end up with multiple diagnoses over time, but each diagnosis record links back to one patient. At least that's how Dr. Patel explained it over coffee yesterday (she makes terrible coffee by the way, like burnt rubber).
+
+The big headache is the doctor-patient situation. A doctor sees tons of patients, obviously, but patients also bounce between different doctors depending on what's wrong. So it's not a simple one-to-one thing at all. They need to see the full history — who saw whom, when, all of it.
+
+Anyway, that's the gist. Let me know if any of this sounds off or if you need me to chase down clarification on the specialization bit. I'll be in meetings most of tomorrow but free Thursday.
+
+Cheers
+Mike

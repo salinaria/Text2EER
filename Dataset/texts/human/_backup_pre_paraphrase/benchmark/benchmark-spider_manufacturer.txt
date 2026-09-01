@@ -1,0 +1,11 @@
+I’m not totally sure I get the whole thing, but here’s basically how I see it working in our furniture wholesale place.  
+
+First, each supplier we work with is a “manufacturer” record. I think we need a unique number for each one – the Manufacturer_ID – so we can spot them quickly in our list. Along with that ID we store the year they opened (Open_Year), the company name (Name), how many factories they own (Num_of_Factories) and how many retail shops they run (Num_of_Shops). Basically, if someone asks “who’s this?” we just look up the Manufacturer_ID and the rest pops right up.  
+
+Then there’s the furniture side. Each piece of furniture – like a chair, a table, a lamp – gets its own Furniture_ID. We keep the Name of the piece, how many parts it has (Num_of_Component) and the usual market price (Market_Rate). So when we need to know what a “ Deluxe armchair” costs at retail, we just fetch the record by its Furniture_ID.  
+
+Now comes the interesting bit: the price link. This is a record we call furniture_manufacte (I think of it as a “price card”). It holds three bits of info: the Manufacturer_ID (that’s the main key for this record, so each manufacturer appears only once here), the Furniture_ID (so we know which piece it’s for), and the Price_in_Dollar (the wholesale price this manufacturer charges for that specific item). I’m not totally sure why they chose Manufacturer_ID as the key, but I guess it makes it easy to pull up the manufacturer’s details later without extra linking steps.  
+
+When a manufacturer lists a piece of furniture, they are connected through this price card. I think of it like a link: the manufacturer can have many different price cards (different chairs, tables, etc.), and each chair (or table, etc.) can appear in several price cards (because maybe other manufacturers also sell the same style at a different price). So basically, many price cards can point to one furniture record, and many price cards can point to one manufacturer record.  
+
+In practice, if I’m checking inventory, I might start with a furniture record, see its Market_Rate, then look up which manufacturers are selling it and at what price. The Manufacturer_ID in the price card lets me jump straight to that manufacturer’s info – open year, number of

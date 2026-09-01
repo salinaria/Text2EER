@@ -1,0 +1,11 @@
+Hey, let's talk about the data we need for the farmer’s market app. So, basically, we'll have records for farmers with unique IDs, their names, and addresses. Then there's the vendor side – each vendor has their own ID and stall number, and they accept certain payment methods. Oh, and vendors are kind of dependent records. We also have a special type of vendor called craft vendors who have their own ID and a specific craft type. 
+
+For the items they sell, we track produce with IDs, names, types, prices, and each farmer grows multiple types of produce. Vendors sell multiple produce items. 
+
+Then there's the customer info – each customer has an ID, name, email, and a full address broken down into street, city, state, and zip code. 
+
+When a customer makes a purchase, we record that purchase with an ID, date, and total amount. Each purchase is linked to one transaction which has an ID, the payment method used, and the amount – and these transactions are also dependent records. 
+
+A purchase can include multiple produce items from one vendor. Also, vendors are hired by farmers – one farmer can have many vendors. And craft vendors handle multiple transactions. 
+
+Did I miss anything? I think that covers the main pieces.

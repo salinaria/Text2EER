@@ -1,0 +1,7 @@
+I think we need to make sure we capture everything clearly in this day-to-day way. It’s important to track who owns what and how the system links those pieces. For example, when someone signs up, their name and SSN matter a lot, but we also need to stick to the rules about which records show up together. 
+
+The main idea is to keep track of people, companies, and vehicles all in one place. Person records should connect to a unique SSN, and that SSN ties into a driver’s license. Owners have their own names, but we need to remember which person owns which vehicle. 
+
+We also have to think about how cars and trucks differ—they might have different rules, especially with their specs and taxes. Each record should point to the right group, whether it’s a bank account, a company, or a vehicle. 
+
+In practice, this means checking every time we update a record and making sure everything stays connected properly. The goal is to have a smooth flow of info without missing any links.

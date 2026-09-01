@@ -1,0 +1,7 @@
+I think we need to map out how all these people and roles connect in a real school setting. For starters, we should have clear records about who is a parent and who is connected to a student. It’s important to track each parent’s name together with their relationship—something like “mother” or “father” in a simple list. 
+
+Each student record must also link back to the class they’re part of, which helps with attendance and scheduling. The classes need a unique ID for identification, and they should show their name and the class they belong to. Teachers should be tied to the classes they teach, and it matters here to remember their address and phone number so we can reach them if needed.
+
+Now, when it comes to subjects, every subject has a unique ID and a name. Teachers need to know which subject they teach, and students need to be connected to the topics they’re learning. The system should also show who is hires each teacher and which subjects they teach.
+
+Basically, we want to keep track of each person and their role well, so we can manage registrations, updates, and any follow-ups smoothly.

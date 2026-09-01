@@ -1,0 +1,9 @@
+So, imagine this system as a kind of digital notebook where people track their routines, and others help keep them on track. At the heart of it are the users—each with a unique number, like a secret code, to keep things organized. They also have a name, and maybe a number tied to a habit they’re working on, along with a link to a coach. 
+
+Now, habits themselves are like the things people want to stick with. Each habit has its own ID and a name, like “Drink More Water” or “Exercise Daily.” When someone actually does the habit, say, every morning, they log it. That’s a check-in. Each check-in has its own special code, and it’s connected to both the user and the habit they’re tracking, plus the date they did it. 
+
+Then there are the coaches—people who help users stay consistent. They have names, addresses, and some sort of policy about how they handle claims, like maybe insurance or support requests. Users can write comments about their check-ins, and those comments are tied to specific check-ins, users, and coaches. Each comment has its own unique code, a date, and the text of what was said. 
+
+Here’s where things get a bit tricky. A user can have multiple habits, and each habit can be followed by many users—like a group project where everyone’s working on the same goal. But a user can only have one coach, even though a coach might work with lots of people. Comments can be attached to a single check-in, but a check-in can have multiple comments, like a conversation thread. 
+
+The real magic happens when you think about how these pieces fit together. A user’s habit log might get feedback from a coach, and that feedback can spark new comments or even new check-ins. It’s like a loop where actions lead to reactions, and everyone’s connected through these invisible threads. The system makes sure nothing gets lost—every habit, every check-in, every comment has its place, even if it’s not always obvious at first glance.

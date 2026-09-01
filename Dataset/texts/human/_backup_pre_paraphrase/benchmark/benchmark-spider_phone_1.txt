@@ -1,0 +1,1 @@
+I think tracking those details is key. The system needs to know about chip models, phone info, and user details. It must link things properly but keep it simple. Basically, we track each piece carefully. Another point: make sure nothing gets missed, though it’s not clear. So, start with basics and wrap up. It’s all connected, but not complicated.

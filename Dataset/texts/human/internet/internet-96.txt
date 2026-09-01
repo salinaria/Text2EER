@@ -1,0 +1,13 @@
+Every time I deal with organizing this sports league, I need to keep track of so many things. There's a unique number I use to identify each coach, along with their full name, age, and how many years they've been coaching. I also note down any special skills or areas they're really good at. 
+
+The team setup is pretty much the same style. Each team has its own unique identifier and a team name. I also record the coach's name linked with the team and where they play their home games.
+
+Then there are the matches themselves. Each match gets its own special identification number. I need to know where the match is played, the date it happens, and which two teams are playing – one as the home team and the other as the away team. Sometimes it's like trying to wrangle cats, but I make sure every match has all this information.
+
+Players are a big part of the picture too. I assign each player a unique number and keep track of their full name and what position they play on the team. I also make sure to note which team they belong to.
+
+And of course, for every match, I need to record the score. I note down the scores for the home team and the away team, and which team won. This score information is directly linked to the match it belongs to.
+
+It's a bit like a puzzle, with each coach often managing several teams, and each of those teams having only one main coach. And those same coaches might be involved in guiding their teams through many matches. Meanwhile, every match can involve many players, and those players can participate in many different matches throughout the season. 
+
+The system really makes sure that each match has exactly one set of scores recorded, so there's no confusion about who won or what the final score was. It might sound complicated, but it all fits together to help me keep everything running smoothly for the league.

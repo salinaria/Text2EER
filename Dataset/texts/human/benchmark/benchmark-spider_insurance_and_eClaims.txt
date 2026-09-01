@@ -1,0 +1,11 @@
+Every time someone files a claim with our insurance company, it starts with a person — I mean, the actual human who bought the policy. We keep a simple file for each of them: their name, contact info, all the little details that help us recognize them when they call in, stressed out after a storm or a car accident. That file has a unique number tied to it, just so we never mix up our customers.
+
+Those customers don’t just have one policy. Some have three — home, car, even boat, weird as that sounds. Each policy gets its own ID, along with what kind it is, when it started, and when it ends. And every single one of those policies belongs to exactly one person, no exceptions.
+
+When something goes wrong and they file a claim, we log the big picture first: what kind of claim it is, whether it’s approved or pending, when they filed it, when we paid up, and how much they asked for versus what we actually gave them. That claim record is tied back to the exact policy it came from — you can’t file a claim without a policy anchoring it.
+
+Then comes the paperwork. People send in photos of damage, invoices, police reports, even doctor’s notes. Each of those documents has a type, when it was uploaded, and who on our team scanned or uploaded it. That staff member’s name is logged too — we all have our own IDs so we know who did what.
+
+But the real story isn’t just the documents — it’s the journey. Every claim goes through steps: “received,” “under review,” “approved,” “paid.” There’s a list of all possible steps, with names and descriptions for each. And for every claim, we track who handled it at each stage, when they touched it, and what decision they made. One claim might pass through ten different people over weeks, and we keep a trail of every handoff.
+
+One person can handle dozens of claims. One claim can have a dozen documents. And every policy? It’s just the starting point for all of it. We don’t just store data — we trace the whole messy, human story from the moment someone signs up, through the chaos of a claim, to the quiet nod of “we’ve got this.”

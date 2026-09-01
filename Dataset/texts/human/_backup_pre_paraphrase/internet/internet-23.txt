@@ -1,0 +1,25 @@
+I was thinking about how our little community bank works, and the first thing that comes to mind is the main office itself. Each bank has a special code that tells it apart from any other bank, and of course it also has a name that shows up on the letters and the sign outside. That code is the one thing we always use to pull up the bank’s basic info, like where it’s registered and who the big bosses are.  
+
+Every branch of that bank gets its own little number, the branch code, and we also note where it’s located – maybe on Main Street or tucked inside a mall. That branch code is what we rely on when we need to know which office a customer walked into or where an account was opened.  
+
+Now, accounts are a bit different. Each account gets its own account number, and we also mark whether it’s a checking or a savings account. That number is the hook we use to look up balances, recent transactions, and who’s allowed to move money in and out.  
+
+Loans work similarly – every loan gets a loan number, and we write down the amount that was borrowed. That number helps us track payments, interest, and when the loan is supposed to be paid off.  
+
+Our employees each have an employee ID, and we also keep track of their salary. That ID is what shows up on their pay stubs and in the schedule when we assign shifts to the tellers or the loan officers.  
+
+Customers have a customer ID, plus we store their date of birth and their home address. That ID is the piece of information we use to pull up their profile, see what accounts they own, and send them statements or birthday cards.  
+
+I think the way the bank and its branches fit together is pretty straightforward: one bank can have many branches, but each branch belongs to just one bank. So if you look at the bank’s master list, you’ll see a bunch of branch codes linked to that single bank code.  
+
+Basically, each branch can hold a lot of accounts, but any particular account lives at only one branch. That’s why when we open a new checking account we have to pick which branch will keep the paperwork.  
+
+Not totally sure but I’ve noticed that customers often have more than one account – maybe a checking for daily spending and a savings for emergencies – and sometimes an account is shared, like a joint account between spouses. So the link between customers and accounts goes both ways: a customer can be tied to several accounts, and an account can be linked to more than one customer.  
+
+The main thing is that loans are usually offered through a specific branch, and a branch can have many different loans out at the same time, while each loan traces back to just one branch where it was approved.  
+
+Customers can take out several loans over time – maybe a car loan, a home loan, a line of credit – and sometimes a loan is taken out by more than one person together, so the connection between customers and loans also works in both directions.  
+
+Our staff works in branches, and you’ll see lots of employees assigned to the same branch, but each employee clocks in at only one branch location.  
+
+Finally, each branch serves a bunch of customers, and we consider every customer to be attached to the branch where they do most of their banking, even if they occasionally visit another location for a special service.

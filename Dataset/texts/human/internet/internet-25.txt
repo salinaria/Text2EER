@@ -1,0 +1,11 @@
+So, the system needs to keep track of all the people and information involved in patient care. Let me break it down. Every doctor has a unique number, a first name, and a last name. Their number is like a secret code that helps us find their file later. Patients also have their own secret code, plus their first and last names, and a special number for insurance that helps with payments. 
+
+Doctors can have different areas of expertise, like heart care or skin problems. Each of these areas is tracked with a unique number and a description of what it covers. When a doctor sees a patient, they might note a diagnosis, which is like a label for the patient’s condition. Each diagnosis has a special code and a detailed note explaining what’s going on. 
+
+Now, here’s where things get a bit tricky. A doctor can see multiple patients, and a single patient might see several doctors. Imagine if you had a cold—maybe you see a regular doctor and then a specialist. The system needs to remember all those connections so we can look back and see who treated whom. 
+
+Doctors can also specialize in more than one area. For example, one doctor might focus on both heart health and diabetes. At the same time, a single specialty, like heart care, can be shared by many doctors. It’s like a group project where everyone contributes to the same task. 
+
+Patients, on the other hand, can collect multiple diagnoses over time. If you’ve ever had a checkup, you probably have a list of things the doctor noted, like high blood pressure or a sprained ankle. Each of these notes is tied directly to your file, so we never mix up who has what. 
+
+The key is making sure everything stays connected but flexible. If a patient moves or a doctor changes specialties, the system should still know how to find the right information without getting confused. It’s like organizing a big family tree where everyone has their own spot, but relationships can change over time.

@@ -1,0 +1,9 @@
+Okay, so we’re setting up this food stall system and I think we need a few key things tracked. First off, we’ve got customers—each one should have a unique ID, name, and phone number so we can reach them if needed. Then there’s the food stalls themselves, where we’ll keep their name and what kind of food they serve, like Thai or Italian, you know?
+
+Every stall has a menu, so each menu item needs its own ID, a name like “Pad Thai,” a short description, and a price. When someone places an order, we’ll have to log that with an order ID, the date it was placed, and the total cost. And of course, someone’s gotta pay for it, so we’ll also track the payment method, date, and amount with a payment ID.
+
+Now, the people working the stalls—employees and managers. Employees have an hourly rate, but they also live somewhere, so we should grab their street, city, state, and zip code. Managers? Just their ID and when they started. But actually, managers are kind of a special type of employee, so maybe we can tie that together.
+
+And don’t forget reviews—people can rate the food or the stall, so we’ll need a review ID, a star rating, and whatever comment they leave. Oh, and customers can write reviews, but each review is tied to one customer and one stall, right? And each order gets one payment—simple.
+
+Last thing, each stall gets employees, and each employee works at one stall. Managers? They run one stall each. And yeah, managers are employees too, so we can link that up without too much trouble. Just need to make sure all these pieces talk to each other cleanly.

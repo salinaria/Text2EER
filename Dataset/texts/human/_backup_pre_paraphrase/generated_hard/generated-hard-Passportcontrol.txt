@@ -1,0 +1,5 @@
+So hey, I was thinking about what we need to store for this border system. Basically we've got people, right? Each person has a unique ID, a name split into first, middle, last, their birth date, and which country they're from. Each person carries exactly one passport and that passport belongs to just them. That passport has its own number, when it was issued, when it expires, and the country that issued it. A country just has a code and a name. One country issues lots of passports, obviously.
+
+Now a passport can have several visas attached to it — each visa has a number, issue and expiry dates, and a type. Visas don't really exist on their own, they're tied to that passport.
+
+Then we have border crossings. Each crossing has an ID, timestamp, how they traveled, and why. A person can cross many times. Each crossing links two countries, like leaving one and entering another. An officer, with an ID, badge, and rank, manages many crossings. Every crossing also requires exactly one document check, done by an officer at that crossing — the check has its own ID, time, and outcome. One officer does many such checks. That's pretty much the gist.

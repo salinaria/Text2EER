@@ -1,0 +1,9 @@
+I remember when I first signed up for this app. They gave me a unique ID, a username, and noted the day I joined. Later, I noticed there was also a record of when I last logged in, which felt like a hidden detail they kept track of. The app had a chatbot that lived in the background, with its own ID, a name, and a version number—like how software updates. Every time someone sent a message, it got a unique number, the text they wrote, and a timestamp. But these messages didn’t exist on their own—they were part of a conversation.  
+
+Each message was tied to a purpose, like asking for help or making a request. That purpose had a name and a description, so the chatbot knew how to respond. Inside those purposes, there were specific details, like a person’s name or a date. Each of those details had its own name and type, like “date” or “location.” When the chatbot answered, it used different responses. Each response was a separate message, but they all linked back to the original purpose.  
+
+Users could rate the chatbot after a conversation. They gave a number, a comment, and the date. The date was split into year, month, day, which felt a bit odd but made sense for sorting. A rating was always connected to a specific message, like a note attached to a conversation thread.  
+
+The user, chatbot, and messages were all connected. A single user talked to one chatbot, and they had multiple messages. Each message was linked to a specific purpose, which might use different details. That purpose could have many responses. The chatbot could handle many purposes. Users could rate the chatbot through individual ratings, and each rating was based on a specific message.  
+
+There was also a way to track how intents interacted with entities, like how a request for a date might pull in a specific format. And every time a user sent a message, it influenced the chatbot’s ability to respond, creating a chain of connections that kept everything running smoothly.

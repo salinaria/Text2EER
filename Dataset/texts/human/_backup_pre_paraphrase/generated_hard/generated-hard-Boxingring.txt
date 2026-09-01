@@ -1,0 +1,17 @@
+Hey,
+
+So we're building out the data model for the boxing org, and I wanted to walk you through how everything connects. Think of it as boxers, trainers, judges, fights, and the people behind them.
+
+Each boxer has a unique ID, a name, and a weight class. They're trained by exactly one trainer, though a trainer can take on multiple boxers. Trainers have a unique ID, name, and a specialty they focus on.
+
+Fights are the centerpiece. Each fight has its own ID, a date, and a location made up of city, state, and arena. Boxers can be in multiple fights, and fights can have multiple boxers. Fights also consist of rounds, and each round just has a number and a duration. The rounds don't exist on their own; they belong to a fight.
+
+Some fights end in a knockout — those are basically a special kind of fight, so they inherit all the fight info but also track which round the knockout happened in.
+
+Judges come in too. Each judge has an ID, name, and years of experience. They judge fights in a many-to-many way — a judge can judge multiple fights and a fight can have multiple judges. There's also this three-way thing where boxers, fights, and judges all connect through evaluations.
+
+Fights get sponsored. Each fight is tied to one promotion, which handles the contact email and name. But a fight can have many sponsors, each with their own ID, name, and contribution amount. And promotions can organize multiple fights.
+
+That's the whole picture. Let me know if anything's unclear.
+
+Cheers

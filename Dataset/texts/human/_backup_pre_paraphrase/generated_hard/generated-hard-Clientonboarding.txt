@@ -1,0 +1,7 @@
+Yesterday I almost misplaced a new client's paper folder and knew we need something on the computer.
+
+I need to keep info about each client, with a unique client number, their first and last name, birth date, and address. Each client gives us many documents, like IDs or contracts, and every document has its own number, a type, the day we uploaded it, and when it expires. Clients own several accounts, and each account has its own ID, a type, an account number, and the date it was created. We also assign each client a bunch of onboarding tasks, where every task has its own task number, a name, description, due date, and status showing if it's done.
+
+Every client goes through several compliance checks, and each check has its own check number, a date, who checked it, and the result. Also, each client has exactly one risk assessment that belongs to them, with an assessment id, date, a score, and a risk level. We can't have that risk info without the client.
+
+We have employees, each with an employee number, name, and department. An employee handles many onboarding tasks for one client, and the same employee does many compliance checks. Basically, that's all I need tracked without the paper mess.

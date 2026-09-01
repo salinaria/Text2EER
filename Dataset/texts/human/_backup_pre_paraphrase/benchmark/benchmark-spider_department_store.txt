@@ -1,0 +1,19 @@
+I run asmall chain of department stores, and honestly, it’s a mess. Like, I’ve got ten locations, each with different addresses, and I need to know where each one is at a glance. But then there’s the customers—some pay by credit card, others cash, and I need to track that. Plus, we get products from different suppliers, and I’m always letting them down because I forget which supplier sent what or when. It’s not just about keeping records; it’s about knowing *who* is involved in what. I think I need a system that links everything together without making me dig through numbers.  
+
+So, for example, each store has an address, and I need to make sure that’s right. If a customer places an order, I should know their name, how they paid, and maybe even their phone number in case I have to call them. Suppliers are a pain because they send us stuff, and I need to know which supplier is responsible for each product. Like, if a vendor sends a batch of shoes, I want to record that so I don’t get confused later. But I don’t want to type a bunch of codes or stuff. Just plain info.  
+
+Customers, too—they have addresses, but sometimes they move. How do I track that without a bunch of steps? Maybe I need a way to update their address in the system. And orders—each order has items, right? So if someone buys five things, I need to list each item and link it to the order. But again, no jargon. Just “this order has these products” or “this customer placed this order.”  
+
+Staff is another thing. We have employees, and they’re assigned to departments. I need to know who’s where and when. Like, if someone moves to a different store or changes their job title, I should update that. But I’m not sure how to do that without making it complicated. Maybe just a simple way to add or change their role.  
+
+Suppliers have phone numbers and names, which is straightforward, but their addresses? Some suppliers have multiple locations, and I need to track which one is active when. That’s tricky. I think I need to record when a supplier’s address changes or when they stop supplying. But again, not in a technical way. Just “this supplier used this address from this date to that date.”  
+
+Products are the easiest part—each has a name, price, and type. But I need to know which supplier provided them and when. Like, if a product is out of stock, I should check if the supplier is still sending it. But I don’t need to know about dates in a spreadsheet; just “this product was supplied by this company, and it’s still active.”  
+
+Orders also need to be linked to customers, right? So if a customer places an order, I should see their info and the items they bought. But I don’t want to see all the codes. Just “this customer ordered these things on this date.”  
+
+Then there’s the chain itself. Each store is part of the chain, and I need to make sure each store’s info is tied to the main company. Like, if a store closes, I should update that in the system. But I don’t care about the numbers—just “this store is under our brand, and it’s still open.”  
+
+I think the main thing is that everything needs to be connected. Customers, suppliers, products, stores—all linked so I don’t have to ask five different questions to figure out what’s happening. But I’m not totally sure how to set it up without making it too complex. Maybe start with the basics: store addresses, customer details, product-supplier links, and orders. If that works, maybe add more later.  
+
+Not having a perfect system is okay. I just need something that works for my size. No fancy databases or stuff I can’t understand. Just a way to keep track of people, products, and places without losing my mind.

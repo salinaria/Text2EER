@@ -1,0 +1,9 @@
+Alright, so there’s this retail shop that’s got this happy hour thing going on, and they need a system to keep track of all the details. Let me break it down for you.
+
+Think about the shop itself. They’ve got the location, the number of staff working there, how well the place is doing financially, and even the year it first opened. Then there are the members who come in. We’re talking about their names, their membership status—like if they’re a regular, a VIP, whatever—their purchasing history, and even some basic info like their age. 
+
+Now, the happy hour events. Each event is tied to a specific shop, and this system will note down which month it happens and how many staff are needed for it. But here’s the cool part: there’s a way to link members to these events, so if you came in during a happy hour, that gets logged along with how much you spent in that period. 
+
+Interestingly, one event can only belong to one shop, but a shop can have tons of these events over time. And the same thing with members—they can show up to multiple happy hours, and each time gets tracked separately. 
+
+The goal here is to keep everything centralized for the shop’s data, so it’s all in one place. But at the same time, they want to keep an eye on how members are engaging with these events and capture those spending numbers for every interaction. Basically, it’s all about keeping track of what’s happening in the happy hour and making sure everyone knows how it’s doing—both the business side and the member side.

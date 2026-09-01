@@ -1,0 +1,9 @@
+So we've got all these people working here, right? Like, hundreds of them across different locations. Each person has their social security number — that's the main way we tell them apart, honestly. Plus their full name, obviously, and which lot they're assigned to. Lot 3, Lot 7, whatever. The SSN thing is non-negotiable, payroll would lose their minds if we didn't track it exactly.
+
+Then there's the departments. Each one has a department ID number, a name like "Shipping" or "Accounts Payable", and a budget number that finance fights over every quarter. The ID is how we keep them straight in the system.
+
+Oh and we also need to track which person works in which department. Every person belongs to exactly one department — no sharing, no floating. But a department can have tons of people. That's basically it for the main stuff.
+
+Wait, actually, there's this one guy in Receiving who swears he reports to two bosses but HR says no, pick one. So yeah, one department per person.
+
+The budget numbers change constantly by the way. Finance updates them monthly. Not totally sure if we need history on that or just current.

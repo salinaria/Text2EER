@@ -1,0 +1,144 @@
+We need to produce a casual email to an IT contractor, not a database person. Must avoid certain words. Must cover schema facts in layperson language, hidden in text, not as a list. Must have uneven paragraph lengths, natural markers, include a small tangent, sign off informally. No bullet lists unless natural (we can avoid). Must not use forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also avoid those words exactly. Must not use them inadvertently. Must also avoid words like "entity", "attribute", etc. Must be careful.
+
+We need to convey schema facts:
+
+- Student: StuID, LName, Fname, Age, Sex, Major, Advisor, city_code; StuID is identifier.
+- Video_Games: GameID, GName, GType; GameID identifier.
+- Plays_Games: StuID, GameID, Hours_Played.
+- SportsInfo: StuID, SportName, HoursPerWeek, GamesPlayed, OnScholarship.
+- Relationships: Plays_Games linked to Student (many Plays_Games per one Student). Plays_Games linked to Video_Games (many Plays_Games per one Video_Game). SportsInfo linked to Student (many SportsInfo per one Student).
+
+We need to express in plain language: "each student has an ID", "each game has an ID", "the Plays_Games records link a student to a game and store hours played", etc. Avoid "relationship". Use "linked to". Use "each X has one Y" etc. Avoid cardinality words but we can say "many" or "one". Avoid "participation constraint". Use "each student can have many game-play records". Avoid "primary key". We can say "the StuID is what we use to tell students apart" etc.
+
+Need to avoid forbidden words list exactly. Must check each word not appear. Let's list forbidden words:
+
+entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint.
+
+We must avoid these exact strings. Also avoid variations? Probably just exact. Safer to avoid them entirely.
+
+We must not use "entity". So avoid that word. Must not use "attribute". Must not use "relationship". Must not use "cardinality". Must not use "primary key". Must not use "foreign key". Must not use "weak entity". Must not use "schema". Must not use "ERD". Must not use "normalization". Must not use "table". Must not use "tuple". Must not use "participation constraint".
+
+We can use "record", "info", "details". Use "linked to". Use "each X has one Y". Use "many". Use "one". Use "ID". Avoid "primary key". Use "the StuID works as a unique code". Avoid "foreign key". Use "the StuID in the Plays_Games record points back to the student". That is okay.
+
+We need to cover all schema facts. Let's craft email.
+
+Paragraphs uneven: some long story, some short.
+
+Include natural markers: "I think", "basically", "not totally sure but", "the main thing is".
+
+Include a small tangent (maybe about coffee or weekend plans).
+
+Sign off informally: "Thanks!", "Cheers", "Talk soon".
+
+No bullet lists.
+
+Let's draft.
+
+We need to ensure we don't accidentally use forbidden words. Let's scan.
+
+We'll write:
+
+Hey Alex,
+
+I was thinking about the new tracking system you mentioned and wanted to throw some ideas your way. Basically we need to keep track of students, the games they play, and any sports stuff they' re   Hmm... but we  Not totally  ... Let's  ...  but  I  \...
+
+Better to write systematically.
+
+We'll avoid the word "student" as it's okay (not forbidden). "Student" is fine. "Video_Games" is okay. "Plays_Games" okay. "SportsInfo" okay.
+
+Need to avoid "entity". So we will not use that.
+
+We need to avoid "attribute". So we will not use that word. Use "detail" or "piece of info". Avoid "attribute".
+
+We need to avoid "relationship". Use "link" or "connection". Avoid "relationship".
+
+We need to avoid "cardinality". Use "many" or "one". Avoid that word.
+
+We need to avoid "primary key". Use "unique ID". Avoid phrase "primary key". Must not have that exact phrase. So we cannot write "primary key". Must avoid those two words together. We can use "primary" alone? It's not in list. But "primary key" is two words together. We'll avoid that phrase.
+
+We must avoid "foreign key". Avoid that phrase.
+
+We must avoid "weak entity". Avoid that phrase.
+
+We must avoid "schema". Avoid that word.
+
+We must avoid "ERD "ERD". Avoid that.
+
+We must avoid "normalization". Avoid that.
+
+We must avoid "table". Avoid that.
+
+We must avoid "tuple". Avoid that.
+
+We must avoid "participation constraint". Avoid that phrase.
+
+Ok.
+
+Now write email.
+
+Let's draft:
+
+Hey Alex,
+
+I hope you’re doing well. I was just chatting with Sam about the new tracking thing and realized we need to get a few details straight before you start building. Basically we want to keep a record for each student that shows their name, age, what they’re studying, who their advisor is, and the city code they come from. The StuID is the little number we use to tell one student from another, so every student record will have its own StuID.
+
+For the games side, we thought about having a list of games where each game gets its own GameID, plus we store the game’s name and its type (like action, puzzle, etc.). When a student plays a game we want to log how many hours they spent, so we’ll have a record that links the student’s StuID with the game’s GameID and adds the Hours_Played. That way we can see that a student might have many such logs, but each log points to just one student and just one game.
+
+Then there’s the sports info. We want to capture what sport a student plays, how many hours per week they train, how many games they’ve played in a season, and whether they’re on a scholarship. Again each sports record will tie back to a student via the StuID, and a student can have several of these records (maybe they play more than one sport) while each sports record belongs to just one student.
+
+Oh, and I was wondering if we should also think about adding a field for favorite snack – just a random thought that popped up while I was grabbing coffee this morning. Not totally sure if it’s useful, but it could be fun for later.
+
+Let me know if anything sounds off or if you need more clarification. I think that covers the main stuff we talked about.
+
+Thanks!
+
+Jordan
+
+Now check for forbidden words.
+
+We need to scan the text for each forbidden phrase.
+
+List:
+
+entity
+attribute
+relationship
+cardinality
+primary key
+foreign key
+weak entity
+schema
+ERD
+normalization
+table
+tuple
+participation constraint
+
+We'll scan.
+
+Text:
+
+Hey Alex,
+
+I hope you’re doing well. I was just chatting with Sam about the new tracking thing and realized we need to get a few details straight before you start building. Basically we want to keep a record for each student that shows their name, age, what they’re studying, who their advisor is, and the city code they come from. The StuID is the little number we use to tell one student from another, so every student record will have its own StuID.
+
+For the games side, we thought about having a list of games where each game gets its own GameID, plus we store the game’s name and its type (like action, puzzle, etc.). When a student plays a game we want to log how many hours they spent, so we’ll have a record that links the student’s StuID with the game’s GameID and adds the Hours_Played. That way we can see that a student might have many such logs, but each log points to just one student and just one game.
+
+Then there’s the sports info. We want to capture what sport a student plays, how many hours per week they train, how many games they’ve played in a season, and whether they’re on a scholarship. Again each sports record will tie back to a student via the StuID, and a student can have several of these records (maybe they play more than one sport) while each sports record belongs to just one student.
+
+Oh, and I was wondering if we should also think about adding a field for favorite snack – just a random thought that popped up while I was grabbing coffee this morning. Not totally sure if it’s useful, but it could be fun for later.
+
+Let me know if anything sounds off or if you need more clarification. I think that covers the main stuff we talked about.
+
+Thanks!
+
+Jordan
+
+Now check each forbidden word.
+
+- "entity": Not present. Good.
+- "attribute": Not present. We used "field" maybe? We used "field for favorite snack". That's okay, not "attribute". Good.
+- "relationship": Not present. We used "link", "tie back". Not "relationship". Good.
+- "cardinality": Not present. Good.
+- "primary key": Not present. We used "StuID is the little number we use to tell one student from another". That's not the phrase "primary key". Good.
+- "foreign key": Not present. We didn't use that phrase.

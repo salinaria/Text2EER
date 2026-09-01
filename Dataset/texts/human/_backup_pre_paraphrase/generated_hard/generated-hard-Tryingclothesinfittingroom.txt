@@ -1,0 +1,12 @@
+Hey there! Quick question about the retail system we're building. I need you to map out how the data connects, and I want to make sure we're thinking about this the right way.
+
+So basically, we've got customers who use fitting rooms, and each fitting room can be used by many customers over time. The room itself has a location, and each attendant manages one or more rooms. Now here's where it gets interesting - customers try on clothing items, but they do this in a specific fitting room. So it's not just customer-to-clothes, it's customer-to-clothes-to-room all at once.
+
+Then there's feedback - each customer can give one piece of feedback, which includes a rating and comments. And outfits are basically special clothing items that comprise multiple regular clothing pieces. We also have mirrors in each fitting room, and sales that attendants conduct on behalf of customers. Each sale includes multiple clothing items.
+
+The tricky part is that some of these records depend on others - like feedback depends on a customer existing first, and outfits depend on clothing items. Same with sales depending on customers.
+
+I think the main thing is making sure all these connections are clear so the system actually works when people start using it. Can you put together the schema and let me know if anything seems off?
+
+Thanks!
+Jamie

@@ -1,0 +1,14 @@
+Hey there,  
+
+Alright, so we’re setting up this system to keep track of restaurants and their stuff, right? I’m the one handling the non-database bits, but the contractor’s gonna build the actual database. Here’s the chaos I’m working with: imagine you’ve got cities, each with a county and region. Like, Portland, Oregon—city name is the main ID for that chunk. Then each restaurant has its own ID, name, what kind of food they do (pizza, sushi, etc.), a rating, and which city they’re in. I think the main thing is that a restaurant can’t just exist without a city, but a city can have tons of restaurants. Like, New York has way more places than, say, Boulder.  
+
+Now, there’s also this separate thing for addresses. Every restaurant needs a physical location—house number, street, city. But here’s where it gets tangled: the address also has to link back to the same city list we talked about. So if a restaurant moves to a new street but stays in Seattle, the city name has to match what’s already in that geographic record. I’m not totally sure if the system needs to check that automatically or if it’ll just rely on people entering the right city name. Maybe we can hash that out later.  
+
+Oh, and here’s a tangent I threw in because I’m tired: I keep thinking about how coffee machines could be part of this. Like, if a restaurant has a coffee bar, does that get logged somewhere? Probably not, but it’s fun to imagine.  
+
+So the big ask is linking all these dots without making it feel like a spreadsheet. The contractor needs to make sure that when you pick a restaurant, you automatically see its city details and address. And vice versa—if you’re browsing cities, you should be able to see all the restaurants there without having to dig through a bunch of separate files. I guess it’s like having a library where each book (restaurant) has its own category (food type) and address (location), but the shelves (cities) group them all.  
+
+Let me know if you need me to clarify anything. I’ll probably forget some details in an hour, so feel free to poke holes.  
+
+Cheers,  
+[Your Name]

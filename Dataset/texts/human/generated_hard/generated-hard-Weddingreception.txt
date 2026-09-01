@@ -1,0 +1,17 @@
+I'm helping organize a wedding, and we need a way to keep all the details straight. At the center is the couple getting married. We give each couple a unique number so we can tell them apart, then we write down the first partner's name, the second partner's name, and the wedding date. That number is the one thing we use to keep everything organized for that couple.
+
+Then there are the guests. Each guest gets their own number. We jot down their name, whether they've said if they're coming, what meal they prefer, and any food allergies they have. We want to make sure everyone is fed and nothing goes wrong.
+
+For seating, we have tables. Each table has a number, and we note how many people it can hold. That way we know if a table can fit a certain group.
+
+We also work with vendors. Each vendor has a unique number, the company name, the person we contact, their phone number, and what kind of service they offer—like catering or photography. Their address is broken into street, city, state, and zip code.
+
+Money matters are tracked through payments. Each payment has its own number, the amount, the date, the payment method, and it's tied back to the couple. A payment only makes sense if it's attached to a couple; you can't have a payment floating on its own without a couple behind it.
+
+For food, we have menus. Each menu has an ID, a name, and a description. Under each menu, we list individual food items. Each food item has its own ID, name, and description.
+
+For music, we have playlists. Each playlist has an ID and a name. Each playlist contains songs. Each song has an ID, a title, an artist, and how long it runs.
+
+Now, how it all connects. A couple invites many guests, but each guest is invited by exactly one couple. A guest sits at exactly one table, but a table can seat many guests. A couple hires many vendors, but each vendor is hired by exactly one couple. A couple makes many payments, and each payment belongs to exactly one couple. A vendor provides exactly one menu, and each menu comes from exactly one vendor. A menu contains many food items, but each food item belongs to exactly one menu. A playlist includes many songs, but each song is part of exactly one playlist.
+
+That's how we keep everything from the couple to the last song organized, without losing track of who's who, what they're eating, where they're sitting, and who's paying for what.

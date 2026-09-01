@@ -1,0 +1,9 @@
+Oh man, I’m trying to explain this like it’s a pizza order—just so you know who’s who and what’s in each box. So, we’ve got customers, obviously, and we need to keep track of their names (first and last, so we can call them properly) and where they live. Each customer gets their own little ID number, like a license plate—no two are the same.
+
+Now, products are the meat of the business. Each one has its own ID, a name, a description (so we don’t just say “thingamajig”), a price, and who makes it. But here’s the thing: some products belong to categories—like electronics or furniture—so we track that too. And every product has exactly one warranty, which is linked to it like a tag.
+
+Orders are where it gets fun. A customer can place multiple orders, but each order has its own number, date, where to ship it, and the total cost. Inside each order, there are little items—like how a pizza has toppings. Each item is a product (with how many you bought and the price at the time), and it’s tied to the order. Oh, and if a customer ever needs to make a warranty claim, we need to know which product, which warranty, and who’s making the claim—no guessing!
+
+Suppliers are the folks who make the products, so we keep their names, who to contact, and their email. It’s like knowing who made your favorite pizza—so you can order more.
+
+Basically, the main thing is: we need to know who’s who, what they bought, what’s in the order, who made it, and what’s covered under warranty. No messy spreadsheets, just clean links between everything.

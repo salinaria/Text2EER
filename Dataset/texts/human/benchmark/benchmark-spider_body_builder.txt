@@ -1,0 +1,9 @@
+I run a small bodybuilding club, and at first we kept everything in one big messy notebook. It was a disaster. So we decided to split things into two separate files, and here is how it actually works.
+
+The first file is just our member roster. Every person who shows up gets their own card. On that card we write down a number that is unique to them, so no two people share it. Then we fill in the rest of the details: their full name, how tall they are, how much they weigh, when they were born, and where they were born. That is all the personal stuff we need to keep on record.
+
+The second file is for competition results. Every time someone steps on stage, we write down a performance. Each performance gets its own separate number so we can tell them apart. Then we record the three lifts that matter: the snatch, the clean and jerk, and the total they ended up with. But here is the important part. At the top of each performance record, we write the member number from the first file. That way we always know which person that result belongs to.
+
+One person can have as many performance records as they want. They can compete once a month or ten times, and we write a new card for each one. But each performance card only ever points back to one person. You will never see a single competition result that is somehow split between two athletes or belongs to nobody at all. The member number on each performance card ties it to exactly one person, and that person can have many cards.
+
+We do it this way because it keeps everything straight. If someone changes their weight or moves to a new city, we only update the member roster. The performance history stays clean underneath it. And when we want to know how someone did across all their competitions, we just pull every card that shares their number. It is simple, it scales, and nobody gets confused about who did what.

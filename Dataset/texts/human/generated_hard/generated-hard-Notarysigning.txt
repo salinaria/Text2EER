@@ -1,0 +1,15 @@
+I’ve been thinking through how to map out a system for notary services, and it’s like putting together a puzzle with a lot of pieces. Let’s start with the people involved. There are notaries, who are like the official sign-off folks. Each notary has a unique ID number, and their name is made up of first and last names. They also have a date when their commission expires, which is like a deadline for their job.  
+
+Then there are signers—people who need to sign documents. Each signer has their own ID, name, and address. Documents themselves are tracked with a unique number, and they have a type (like a contract or a form), a creation date, and a description of what’s in them.  
+
+Now, the actual act of signing a document is called a signing. This is where things get interesting. Each signing has its own unique ID, a date and location, and a fee. But here’s the thing: a signing isn’t standalone. It’s tied to a specific document, so you can’t have a signing without knowing which document it’s for. Plus, each signing needs to be handled by a notary, which means the notary is the one who officially approves the signing.  
+
+Payments come into play here too. When someone signs a document, there’s often a payment involved. Each payment has its own ID, a date, a method (like cash or credit card), and an amount. But the payment is directly linked to the signing—it’s like the payment is for that specific signing event.  
+
+Then there are witnesses. These are people who watch the signing happen, just to make sure everything is legit. A signing can have zero or more witnesses, which means some signings might not need anyone to watch, while others might have several people there.  
+
+Lastly, there are states. Each state has its own rules for notaries, and a notary is licensed in one state. That state also has a regulator who oversees all the notaries there.  
+
+Now, here’s the tricky part: some connections are more flexible. For example, a single signing can involve multiple notaries, signers, or documents. It’s like a team effort where each person or document plays a role in the same signing event. But every connection has rules—like a notary can only be in one state at a time, or a signing must have at least one witness.  
+
+It’s all about making sure everything lines up without missing any pieces, even if some relationships are a bit tangled.

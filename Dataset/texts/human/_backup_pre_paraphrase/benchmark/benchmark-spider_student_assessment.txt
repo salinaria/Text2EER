@@ -1,0 +1,139 @@
+We need to produce requirements prose covering all schema facts, in natural language, uneven paragraphs, some long stories, some short sentences, include human markers, not use banned words. Must hide schema facts inside speech, never as a structured list. Must output only the prose, no titles, no JSON. Must not use banned words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple. Also cannot use words like "entity", "attribute", etc. Must avoid "primary key", "foreign key". Must not use "relationship". Must not use "relationship References..." etc. Must convey the facts naturally.
+
+We need to mention Addresses with its attributes and that address_id is primary key but we cannot say primary key. Must refer to "unique id" or "the address id is the main identifier". Must mention People with person_id etc. Must mention Students, Courses, People_Addresses linking people to addresses, Student_Course_Registrations linking student to course, Student_Course_Attendance linking attendance, Candidates, Candidate_Assessments linking assessments.
+
+Also need to mention the relationships with cardinalities expressed as "each X has many Y" or "one-to-many". Must avoid "relationship". Could say "people can have many addresses" etc.
+
+We must hide all schema facts inside natural speech, not as a list. Use uneven structure: some paragraphs long, some short.
+
+We need to incorporate all facts. Let's craft paragraphs.
+
+Paragraph 1: maybe a story about a student and his address.
+
+Paragraph 2: short note about courses.
+
+Paragraph 3: short note about registration.
+
+Paragraph 4: short note about attendance.
+
+Paragraph 5: mention candidates and assessments.
+
+Paragraph 6: mention linking people to addresses, etc.
+
+We must embed all attributes: address_id, line_1, line_2, city, zip_postcode, state_province_county, country; person_id, first_name, middle_name, last_name, cell_mobile_number, email_address, login_name, password; student_id, student_details; course_id, course_name, course_description, other_details; person_address_id, date_from, date_to; registration_date; date_of_attendance; candidate_id, candidate_details; qualification, assessment_date, asessment_outcome_code. Must mention these but not as a list. Could embed in sentences like "The address record stores line 1, line 2, city, zip code, state, and country, and has its own identifier." That includes attributes but not using banned words. Also mention "address_id" as unique identifier maybe "the address id is used to point to that address". That's okay.
+
+People: "Each person has a person id, first name, middle name, last name, cell or mobile number, email, login name, and password."
+
+Students: "Students have a student id and some extra student details."
+
+Courses: "Courses have a course id, a name, a description, and other fields."
+
+People_Addresses: "The link between a person and an address uses a separate record that also notes when the address started and ended."
+
+Student_Course_Registrations: "When a student signs up for a course, a registration record notes the date."
+
+Student_Course_Attendance: "Attendance is logged with a date of attendance."
+
+Candidates: "Candidates have a candidate id and some candidate details."
+
+Candidate_Assessments: "Assessments for a candidate record the qualification, the date, and the outcome code."
+
+Relationships: need to convey cardinalities but not using "relationship". Could say "A student can have many registration records, but each registration belongs to just one student." That conveys N to 1. Similarly "An address can be linked to many people, but each link points back to a single address." That conveys N to 1. Also "Each course appears in many registration records, but each registration points to just one course." And "Each registration can have many attendance records, but each attendance points to just one registration." And "Each candidate can have many assessment records, but each assessment points to a single candidate."
+
+Also need to mention the linking tables: People_Addresses linking People and Addresses; Student_Course_Registrations linking Students and Courses; Student_Course_Attendance linking to Student_Course_Registrations; Candidates linking to People; Candidate_Assessments linking to Candidates.
+
+We need to hide the names of those linking tables but we can mention them.
+
+We must not use "relationship". Could refer to "the link", "the connection".
+
+We must avoid "entity". So can't say "entity". Must refer to "record", "thing", "table"? "table" is banned. So use "record" or "list" maybe "record". That's allowed. "record" is okay.
+
+We must not use "primary key". Use "unique identifier" or "the main id".
+
+We must not use "foreign key". Use "points to" or "links back to".
+
+We must not use "schema". Avoid.
+
+We must not use "ERD". Avoid.
+
+We must not use "normalization". Avoid.
+
+We must not use "tuple". Avoid.
+
+We must not use "attribute". Avoid.
+
+We must not use "relationship". Avoid.
+
+Ok.
+
+Now produce text with uneven paragraphs. Let's draft.
+
+Paragraph 1: Long story about a student moving houses, address details, person details.
+
+Paragraph 2: Short sentence about courses.
+
+Paragraph 3: Short sentence about registration.
+
+Paragraph 4: Short sentence about attendance.
+
+Paragraph 5: Short sentence about candidates and assessments.
+
+Paragraph 6: Longer story tying everything together, mention linking records.
+
+Need to sprinkle all required facts.
+
+Let's write.
+
+Make sure not to accidentally use banned words. Avoid "entity", "attribute", "relationship", "primary key", "foreign key", "schema", "ERD", "normalization", "table", "tuple". Also avoid "relationship References..." etc. Use natural language.
+
+Check each banned word:
+
+- entity: cannot use. Use "thing" or "record". Avoid "entity".
+- attribute: cannot use. Use "field" maybe but "field" might be okay? Not banned. But "attribute" is banned. Use "details" or "info".
+- relationship: cannot use. Use "link" or "connection".
+- primary key: cannot use. Use "unique id" or "main identifier".
+- foreign key: cannot use. Use "points to" or "links back to".
+- weak entity: cannot use. Avoid.
+- schema: cannot use. Avoid.
+- ERD: avoid.
+- normalization: avoid.
+- table: avoid.
+- tuple: avoid.
+
+Also avoid "relationship References_Students_to_People". So we need to convey that but not using that phrase. Use "the link that ties a student to a person" etc.
+
+Now craft.
+
+Paragraph 1: maybe talk about a person moving, address details.
+
+Paragraph 2: about courses.
+
+Paragraph 3: about registration.
+
+Paragraph 4: about attendance.
+
+Paragraph 5: about candidates and assessments.
+
+Paragraph 6: about linking people to addresses and linking students to courses, etc.
+
+Make sure to embed all attributes in sentences.
+
+Let's draft:
+
+Paragraph 1: "I was looking at the record that stores where someone lives. It keeps the street line, an optional second line, the city, the zip code, the state or province, and the country, and it has its own identifier that we call the address id. The person who lives there is described by a person id, a first name, maybe a middle name, a last name, a cell or mobile number, an email address, a login name and a password. When that person moves, we create another record that ties the old address to the new one, and it notes the start and end dates of the stay."
+
+Need to include "person_address_id" maybe mention "the linking record that ties a person to an address also has its own id". That is person_address_id.
+
+Paragraph 2: "Each course is listed with a course id, a name, a description, and a few extra bits of info." That's courses attributes.
+
+Paragraph 3: "When a student signs up, we write a registration record that includes the student id, the course id, and the date they enrolled." That's registration.
+
+Paragraph 4: "Attendance is captured by a separate record that notes the student id, the course id and the day they actually showed up." That's attendance.
+
+Paragraph 5: "Candidates have their own identifier and a chunk of candidate details, and later we log assessments for each candidate that record the qualification, the assessment date and the result code." That's candidate and assessments.
+
+Paragraph 6: "All these bits are tied together: the student record can be linked to many registration records, but each registration belongs to just one student; the course record can appear in many registrations, but each registration points back to a single course; the attendance record always points to a single registration; the candidate record can be linked to many assessment records, but each assessment belongs to one candidate; and the address linking record connects a person to an address, with its own id and dates, and can be attached to many people, but each link goes back to one address." This covers all linking relationships.
+
+Need to ensure we mention "Students" and "People" and "Candidates". Must mention "Students" and "People" relationship: "Each student is tied to exactly one person record, but a person can be linked to many student records." That covers cardinality.
+
+Also mention "People_Addresses_to_Addresses" and "People_Addresses_to_People". Could say "the link that connects a person to an address can be attached to many people, but each link points to a single address; likewise

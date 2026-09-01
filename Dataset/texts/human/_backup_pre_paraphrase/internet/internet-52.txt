@@ -1,0 +1,5 @@
+I think I need to set up a simple way to keep track of messages and connections. It’s important to have clear info about who said what and when. I should keep records of each login, including the IP address and port that used it. That way, I can see which user is accessing the system and when. 
+
+I’m also going to need to list all the people involved in chats, their nicknames, and how friends are marked. It feels like I’m building a little webstory about daily interactions. The main thing is to make sure everything stays linked correctly—no confusion about which record belongs to whom. 
+
+I should focus on capturing each moment, linking messages to users, and noting when friendships grow. This will help me keep everything organized and avoid mistakes.

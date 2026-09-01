@@ -1,0 +1,13 @@
+I’ve been working on a system that keeps track of everything a company needs to run—people, places, products, and how they all connect. Think of it like a giant filing cabinet where every file has a unique code, a note about when it was last updated, and some extra details that matter for specific roles. For example, every person in the system, whether they’re an employee, customer, or vendor, has their own code and a timestamp showing when their info changed. Some of them also have special notes, like what kind of person they are (customer vs. employee) or details about their preferences.  
+
+Then there are the addresses. Each one has a code, a date it was last touched, and a map coordinate to pinpoint where it is. Some addresses are for billing, others for shipping, and they’re all tied back to the people or companies they belong to. If someone has multiple addresses, like a home and a business, each one gets its own category.  
+
+The regions where things happen—like states or provinces—have their own codes too. They’re linked to bigger areas, like countries, and also to sales teams. Every time a region’s info changes, there’s a note about when that happened.  
+
+There’s also a way to track how people contact each other. Emails and phone numbers are stored separately, each with their own code and a date. If someone needs to log in, their password is kept in another section, tied to their unique code.  
+
+For the people who work there, there’s more detail—when they were hired, their job title, how much they earn, and even their schedule. Their work history is tracked too, showing where they’ve been assigned over time.  
+
+Products have their own folders too. Each one has a code, a description, and details about how it’s made or sold. There are notes on pricing changes, inventory levels, and even customer reviews. Everything is connected through shared codes so you can always trace where something came from or where it went.  
+
+It’s all about making sure every piece of information has a clear trail, even if the system itself isn’t always obvious. The goal is to keep everything organized so the company can run smoothly, whether they’re selling something, making something, or just keeping track of who’s who.

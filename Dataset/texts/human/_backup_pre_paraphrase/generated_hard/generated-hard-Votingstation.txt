@@ -1,0 +1,13 @@
+Hey there, hope you're having a good week. I need your help with the election system database. Basically, we're tracking voters, voting stations, elections, candidates, ballots, votes, and voting records.
+
+Each voter has a unique ID, name, address broken into street, city, state, zip, plus date of birth and phone. They register at voting stations, where each voter is linked to exactly one station, but a station can have many voters.
+
+Voting stations have an ID, location, and capacity. Elections have an ID, name, date, and description. Each election is conducted at one station and involves many candidates. Candidates have an ID, name, and party affiliation.
+
+Elections also include many ballots, each with an ID and issue. Voters can participate in many elections.
+
+Now, votes are a bit special—they're weak records tied to a voter. Each vote has an ID, voting time, and links to a candidate. Each vote is cast by one voter, and each voter casts exactly one vote. Votes are for one candidate, and candidates can receive many votes.
+
+Finally, each voter has one voting record with an ID, date, and method.
+
+Let me know if that makes sense. Thanks!

@@ -1,0 +1,11 @@
+I need to design a system to keep track of how a chatbot interacts with users, the devices they use, and the features the chatbot has. Let’s start with the users. Each person who uses the system gets an account, and each account has a unique number, a name they go by, and the date they signed up. Over time, these users might use different devices to chat with the bot—like their phone, a computer, or a smart speaker. Each device has its own name, what operating system it runs, and it can start a chat session.
+
+When a user starts a chat, the system keeps track of the request they made. Each request is given a unique number, a timestamp, and the actual text of what they asked. The chatbot then responds with a reply, which is also saved with a unique number, a time stamp, the text of the reply, and how confident the bot is about that reply.
+
+The chatbot isn’t just a single tool—it has different features, like answering factual questions or helping with tasks. Each feature has a name and a description, and it can handle multiple requests from users. For example, one feature might be good at answering trivia, while another helps with setting reminders. 
+
+Every time a user starts a chat, the system also notes the location where the chat took place. This includes the latitude and longitude of the place and a full address, like the street, city, state, and ZIP code. This is important because sometimes the chatbot might need to know where the user is to provide better help.
+
+Finally, the system keeps a log of everything that happens. Each log entry has a unique number, a timestamp, and a description of what event took place—like whether the user asked a question or the bot provided an answer. This log is tied to each chat session and can help the developers track how the system is performing over time.
+
+So, in short, the system tracks users, their devices, the requests they make, the bot’s responses, the features it uses, the location of each chat, and a detailed log of everything. This setup ensures that every part of the interaction is captured and can be reviewed or analyzed later.

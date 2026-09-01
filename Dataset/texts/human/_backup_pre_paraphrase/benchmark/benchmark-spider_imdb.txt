@@ -1,0 +1,24 @@
+Hey Alex,
+
+I hope you’re having a good week. I’m writing because I think we need to get a bit more detail on how the media info is going to be stored here. Basically, we need a place to keep records about actors, each of whom has a unique aid, gender, name, nationality, birth city and birth year—basically the usual personal bits plus that identifier. On the flip side, copyright stuff needs its own set of records with a unique id, an msid and a cid, so we can hook everything back to the right licensing piece.
+
+When it comes to the actual productions, we’ve got movies and TV series to track. For a movie, the main record includes a mid, title, release year, title_aka and budget. A TV series is similar but also carries num_of_seasons, num_of_episodes, title_aka and budget, plus its own sid. I’m not totally sure yet how we’ll handle the title_aka, but the IDs are crucial.
+
+Now, about who’s involved: we need a cast record for each appearance, which links to an actor via aid, to a copyright via msid, and includes a role field. Each cast line points to exactly one actor (many actors can have many casts) and to exactly one copyright piece. That feels like the right way to connect people to the rights.
+
+Classification is another piece: we’ll have a record that ties a copyright to a genre, with its own id and a gid for the genre. So a copyright can have many classifications, but each classification points to one genre and one copyright.
+
+Directors have their own little record too—did, gender, name, nationality, birth city, birth year—and we’ll have a directed_by record that links a director to a copyright (again many directors to one copyright). Producers follow the same pattern: pid, gender, name, nationality, birth city, birth year, and a made_by record that hooks them to a copyright.
+
+Writers are similar: wid, gender, name, nationality, num_of_episodes, birth city, birth year, and a written_by record that connects a writer to a copyright. That way we can count episodes per writer easily.
+
+Don’t forget tags: there’s a keyword record with an id and the actual keyword string, and a tags record that connects a copyright to a keyword via kid. So each copyright can have many tags, but each tag points to one keyword and one copyright.
+
+And finally, we’ll need a record for production companies, with an id, name and country_code, just in case we need to attach that info later on.
+
+I think the main thing is making sure each of these pieces can be linked together smoothly, without losing any of the details. I’m not totally sure how the copyright records will be referenced across everything, but I’m hoping the contractor can give us a clear picture of the connections.
+
+Let me know if you need any more background or if there are any bits I’ve missed. Cheers, and thanks for hanging in there with this.
+
+Best,
+[Your Name]

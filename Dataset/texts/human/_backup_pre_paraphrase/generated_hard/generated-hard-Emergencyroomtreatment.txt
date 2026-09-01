@@ -1,0 +1,7 @@
+So, we need to track patients and their medical stuff, right? Each patient has a unique ID, name, dob, gender, and address. Their medical records are linked to them—like a history of visits or tests. Those records have their own ID, date created, and notes. But the records can’t exist without a patient, so they’re kind of dependent.  
+
+Then there’s staff—doctors, nurses, etc. They each have an ID, name, role, and department. Doctors and nurses are special types of staff, so they inherit some info but have their own details like doctor’s specialty or nurse’s rank.  
+
+Treatments, medications, diagnoses, and symptoms all need to be tracked too. A patient might have multiple diagnoses, each with a name, description, and severity. Symptoms show up too—like a patient might have a headache, which ties to a diagnosis.  
+
+Staff can treat patients, and someone might administers a treatment or medication. Also, treatments might require specific meds. It’s all connected, but not too complicated. The main thing is making sure each patient’s info is linked properly and staff roles are clear.

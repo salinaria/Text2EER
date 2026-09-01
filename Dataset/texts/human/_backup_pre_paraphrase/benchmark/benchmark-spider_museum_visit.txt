@@ -1,0 +1,15 @@
+HeyMarcus,
+
+So I've been staring at this museum visitor tracking thing all morning and my brain is fried. The main thing is we need to keep track of museums — their ID, name, how many staff they have, and what year they opened. Each museum gets its own ID, obviously.
+
+Then there's visitors. We need their ID, name, what membership level they have, and their age. Pretty straightforward. My kid actually asked me yesterday why museums even have membership levels and I had no good answer. Something about perks and gift shop discounts? Anyway.
+
+Now visits are where it gets messy. Each visit record needs to know which museum it happened at (that Museum_ID again), which visitor made it (their ID), how many tickets they bought, and how much they spent total. Here's the weird part — the visit record is keyed off the museum ID, not some separate visit number. Not totally sure but that's what the spec says. So one museum can have tons of visits, each visitor can have tons of visits, but each visit row lives under its museum.
+
+Basically every visit links to exactly one museum and exactly one visitor. A museum gets many visits. A visitor makes many visits. That's it. That's the whole thing.
+
+Oh also — the Num_of_Ticket field. Is that per person or per group? The spec doesn't say. I'll ask Karen tomorrow when she's back from vacation.
+
+Let me know if this makes sense or if I'm overcomplicating it. Probably am.
+
+— Dave

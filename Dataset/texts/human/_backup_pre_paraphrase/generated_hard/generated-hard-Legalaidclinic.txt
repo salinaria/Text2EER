@@ -1,0 +1,13 @@
+Hey, so we’re tracking clients and their legal stuff—each client has a unique ID, their name, full address (street, city, state, zip), and a phone number. Every case they have gets its own ID too, with the type, when it opened, and when it closed.  
+
+Each case is tied to one client, but a client can have multiple cases. And each case is managed by one attorney—though an attorney can handle tons of cases. Attorneys have their own ID, name, bar number, and what area they specialize in.  
+
+Then there are paralegals—these folks aren’t full attorneys but still help out on cases. Each has an ID, name, and how many years they’ve been at it. Same with volunteers—they’re not paid, but they got skills and their own ID. Both paralegals and volunteers kind of “specialize under” attorneys, like they’re versions of them.  
+
+Every case also holds documents—like briefs or filings—with their own ID, title, when they were made, and what kind of file it is. One case can have lots of docs.  
+
+We also schedule appointments—date, time, location, notes—and each one’s linked to one client and one attorney. And cases can be funded by multiple sources (like grants or donations), and each source has a name, contact person, email.  
+
+Oh, and there’s this weird one: every attorney on a case is also “representing” that client in it. So it’s not just managing the case—they’re representing the person. That part’s a little sticky, but it’s important.  
+
+We’re basically just tying people to cases, documents, appointments, and money. Keep it simple.

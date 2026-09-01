@@ -1,0 +1,11 @@
+I've been helping my city set up a registry for all the public hearings we hold, and honestly, it's gotten pretty complicated. When we schedule a hearing, we give it a unique number so we can track it, and we note the date, the time it starts, where it's held, and what we plan to cover. Each hearing can have several different discussion items on it.
+
+Then there are the citizens who show up. We keep their name and address, and give each one a unique ID so we know who's who. Sometimes a citizen represents an organization, and we need to know what organization they're with and where that organization is based.
+
+The government officials who run things have their own system too. We track them by an official ID, what title they hold, and which department they work for. Each hearing usually has several officials attending, and interestingly, the same official can be in charge of multiple different discussion topics across different hearings.
+
+Each discussion topic gets its own ID, a description of what it's about, and a status showing whether it's still open or already wrapped up. Here's where it gets interesting: a topic might have a presentation attached to it, and that presentation has its own ID, how long it runs, and a summary of what it covers. The presentation only exists as part of that topic, but once it's created, the same presentation can be shown at multiple different hearings.
+
+People also submit written comments. These comments only exist because a citizen actually wrote them about a specific topic, and each comment gets its own ID, the text of what they wrote, and when they submitted it. One citizen can only submit one comment per topic, but multiple citizens can comment on the same topic.
+
+So you've got hearings that cover topics, hearings that officials attend, officials overseeing topics, citizens representing organizations, citizens commenting on topics, topics including presentations, and hearings featuring those same presentations. It's a lot of moving parts that all need to connect properly.

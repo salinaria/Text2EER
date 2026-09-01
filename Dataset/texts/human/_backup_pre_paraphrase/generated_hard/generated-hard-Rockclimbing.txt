@@ -1,0 +1,9 @@
+I swear, the other day I slipped on a wet route and nearly took out my whole partner—thankfully no injuries, but it made me realize we need to track all this stuff better.  
+
+Each climber has a name, experience level, and a number I can pull up fast. They own gear—like harnesses or chalk bags—and each item’s got its own ID too. Routes? Yeah, every one’s got a name, difficulty, and where it is, plus it lives at one specific gym. That gym’s got its own address and ID, no mix-ups.  
+
+Now, membership—it’s tied to a climber and the gym they’re signed up at, with start and end dates. It can’t exist without the gym, so I think of it as their pass, not its own thing. Accidents are same deal—they’re linked directly to a route, and every one’s got a date, what happened, how bad it was.  
+
+Climbers team up in partnerships—two of them, with a date they started and where exactly they were climbing (lat, long). And they use techniques—like crimp or heel hook—each with a name and how-to. One climber can use lots of moves, and one move can be used by tons of people.  
+
+Same with routes—lots of climbers try the same one, and one climber scales a bunch of different routes. Every single thing ties back to someone, somewhere, and when. I just want to know who climbed what, with who, when they got hurt, and what gear they had on. That’s it.

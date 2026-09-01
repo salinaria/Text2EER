@@ -1,0 +1,125 @@
+We need to produce a plain-language description of database requirements with uneven structure, some long story paragraphs, some short one-sentence bits. Must avoid certain words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also must not use those words. Must use plain language: "people", "records", "info about", "linked to", "each X has one Y". Must include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Must cover all schema facts in natural speech, not as a structured list. Must cover:
+
+- Singer entity with attributes: Singer_ID, Name, Birth_Year, Net_Worth_Millions, Citizenship; primary key: Singer_ID (but cannot use "primary key").
+- Song entity with attributes: Song_ID, Title, Singer_ID, Sales, Highest_Position; primary key: Song_ID.
+- Relationship "References_song_to_singer" connects song to singer; cardinalities: song side N (many), singer side 1 (one). So each song is linked to exactly one singer; a singer can have many songs.
+
+We must hide these facts in natural speech. Must not use the forbidden words. Must avoid "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Also must not write like a perfect requirements doc. Use uneven structure: some paragraphs long story, some short.
+
+We need to embed the facts: Singer_ID unique identifier, Name, Birth_Year, Net_Worth_Millions, Citizenship; Song_ID unique identifier, Title, Singer_ID linking to singer, Sales, Highest_Position; each song must have a singer; a singer can have many songs; relationship is mandatory on song side (no song without a singer). Must not use "foreign key". Use plain language like "each song must point to one singer" etc.
+
+We must output only the prose, no titles, no JSON, no meta commentary.
+
+Let's craft.
+
+We need uneven paragraphs. Let's plan:
+
+Paragraph 1: long story about a music label trying to keep track of singers and their hits.
+
+Paragraph 2: short sentence like "Basically, every track needs a name."
+
+Paragraph 3: long story about how they record birth years and net worth.
+
+Paragraph 4: short one-sentence "I think we also need to know where they’re from."
+
+Paragraph 5: longer story about linking songs to singers.
+
+Paragraph 6: short: "Not totally sure but we’ll make sure a song can’t exist without a singer."
+
+Paragraph 7: longer about how a singer can have many songs.
+
+Paragraph 8: short: "The main thing is each track gets its own ID."
+
+Need to embed all facts.
+
+Make sure not to use forbidden words. Use "people", "records", "info about", "linked to", "each X has one Y". Avoid "primary key". Use "unique ID" maybe okay. But "unique ID" might be okay; not forbidden. Avoid "entity". Use "people" or "singer" directly.
+
+We must not use "attribute". Use "info about", "field". That's okay.
+
+We must not use "relationship". Use "link" or "connects". That's okay.
+
+We must not use "cardinality". Avoid that word. Use "each song has exactly one singer", "a singer can have many songs". That's okay.
+
+We must not use "primary key". Avoid that phrase. Use "unique identifier" or "ID". Use "Singer_ID" maybe okay but not as a phrase? It's a name; we can mention "Singer_ID" as part of text. That's fine.
+
+We must not use "foreign key". Avoid.
+
+We must not use "schema". Avoid.
+
+We must not use "ERD". Avoid.
+
+We must not use "normalization". Avoid.
+
+We must not use "table". Avoid.
+
+We must not use "tuple". Avoid.
+
+We must not use "participation constraint". Avoid.
+
+Ok.
+
+Now embed all facts:
+
+- Singer: Singer_ID unique identifier; Name; Birth_Year; Net_Worth_Millions; Citizenship.
+
+- Song: Song_ID unique identifier; Title; Singer_ID; Sales; Highest_Position.
+
+- Relationship: References_song_to_singer connects song to singer; cardinalities: song side N (many), singer side 1 (one). So each song linked to exactly one singer; a singer can be linked to many songs; mandatory on song side: no song without a singer.
+
+We need to hide these in natural speech.
+
+Let's draft:
+
+Paragraph 1: long story.
+
+"Picture a small indie label that’s trying to keep tabs on all the artists they’ve signed and the tracks they put out. They need a place to store each artist’s basic bio — like when they were born, where they’re from, how much money they’re rumored to have made, and of course their name. They also want to log every song they release, giving each one its own ID, the title, how many copies have sold, and what spot it hit on the charts. The tricky part is that every track has to be tied to the person who actually performed it, so the system can’t just drop a song in without knowing which artist it belongs to."
+
+Paragraph 2: short: "Basically, each track gets its own ID."
+
+Paragraph 3: story about birth year etc.
+
+"They’ll record the birth year of each musician, because that helps with marketing, and they’ll also note the net worth in millions — just a ballpark figure that the PR team likes to quote. Citizenship is another piece of info they want, mostly for visa and royalty calculations."
+
+Paragraph 4: short: "I think we also need to keep track of where each artist’s passport says they’re from."
+
+Paragraph 5: story about linking songs.
+
+"Whenever a new single drops, they’ll assign it a fresh ID, slap on the title, and then link it directly to the singer’s ID. That link is mandatory — no track can exist on its own; it always points back to one musician. A single artist can have dozens of tracks attached to them, so the system has to allow a singer to be associated with as many songs as they release."
+
+Paragraph 6: short: "Not totally sure but we’ll make sure a song can’t exist without a singer."
+
+Paragraph 7: story about many songs.
+
+"The main thing is that a singer can be linked to many songs, but each song only points to one singer. So if you look at the collection of tracks, you’ll see a long list where each entry references a single artist record."
+
+Paragraph 8: short: "Each song gets its own ID, and each artist’s ID is unique too."
+
+Make sure we embed all attributes: Song_ID, Title, Singer_ID, Sales, Highest_Position. We mentioned Song_ID, Title, Sales, Highest_Position? We mentioned "track gets its own ID", "title", "how many copies have sold", "what spot it hit on the charts". That covers Sales and Highest_Position. Also we mentioned "link directly to the singer’s ID". That's Singer_ID. Also we need to mention "Singer_ID" maybe explicitly? We can say "the singer’s ID". That's okay.
+
+We need to embed "Singer_ID" and "Song_ID" as terms? Probably yes, but not as a list. We can mention them in context.
+
+We must avoid "attribute". We are not using that word.
+
+We must avoid "relationship". We used "link", "points to". That's okay.
+
+Now check for forbidden words: "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". None used. Good.
+
+We used "ID" but not "primary key". That's fine.
+
+We used "unique identifier"? Not used. We used "unique ID"? Not used. We used "ID" but that's okay.
+
+We used "mandatory" but not "participation constraint". That's fine.
+
+We used "linked to", "points back to". That's okay.
+
+We used "each X has one Y"? We used "each song only points to one singer". That's okay.
+
+We used "each X has one Y"? Not exactly but we can include "each song has one singer". That's fine.
+
+We need to include "each X has one Y" style? The instruction says "Use plain language: "people", "records", "info about", "linked to", "each X has one Y"." So we should include something like "each song has one singer". We have that.
+
+Now ensure uneven structure: we have long paragraphs (1,3,5,7) and short ones (2,4,6,8). Good.
+
+Now check for natural human markers: "I think", "basically", "not totally sure but", "the main thing is". We have "I think we also need", "basically" appears in paragraph 2, "Not totally sure but" appears in paragraph 6, "the main thing is" appears in paragraph 7. Also "basically" appears earlier? We used "basically" in paragraph 2. Also "basically" appears in paragraph 2. Also "basically" appears maybe also in other places? Not needed.
+
+We used "basically" in paragraph 2: "Basically, each track

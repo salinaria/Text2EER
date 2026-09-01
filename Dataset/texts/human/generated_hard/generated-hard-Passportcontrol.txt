@@ -1,0 +1,13 @@
+I work in immigration, so let me walk you through how we keep track of everything. At the heart of it all are people. Each person gets a unique identifier, a personid, and we record their full name, which is really three pieces: first name, middle name, and last name. We also note their date of birth and where they're from, which ties back to a Country. Every Country has a code and a name, and that code is what links a person's nationality to a specific place in our system.
+
+Every person carries exactly one passport. That passport has its own unique number, and we track when it was issued and when it expires. The passport also tells us which country issued it, so each passport points back to one Country. On the flip side, a Country can issue many passports, but each passport comes from just one country.
+
+Inside a passport, there can be multiple visas. Each visa has a visa number, its own issue and expiry dates, and a type. A passport can hold many visas, but each visa belongs to one passport.
+
+When someone crosses a border, we log a BorderCrossing. Each crossing has a unique crossingid, a timestamp, the mode of transport used, and the reason for the crossing. Every crossing is tied to one Country—the country being entered or left. A single person can cross borders many times, so one person connects to many crossings.
+
+Immigration officers manage these crossings. Each officer has a unique officerid, a badge number, and a rank. One officer oversees many crossings.
+
+For every crossing, we require exactly one TravelDocumentCheck. This check can't exist on its own; it only makes sense in the context of a specific crossing. The check has a checkid, a check_time, and an outcome. An officer performs the check, so one officer can do many checks, but each check is linked to one crossing. That crossing, in turn, is linked to one country and one or more persons.
+
+In short, we track people, their passports, the visas inside those passports, the countries involved, the crossings themselves, the officers who oversee them, and the document checks that happen at each crossing. Everything is tied together so we can follow the flow of travel and verify that every step follows the rules.

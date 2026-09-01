@@ -1,0 +1,59 @@
+We need to produce plain prose describing the schema facts. Must avoid forbidden words and terms. Must be uneven structure: some long paragraphs, some short sentences. Include human markers. Must not use entity, attribute, relationship, etc. Must not use table, primary key, etc. Must hide those facts in everyday speech.
+
+We need to cover all schema facts:
+
+- Student: StudentID, Phone, DOB; primary key StudentID; composite Name: Fname, Lname; composite Address: No, City, Street
+
+- Exam: StudentID, Subject, Exam No.; primary key StudentID
+
+- Record Card: Record No., Subject, Name, Score
+
+- Relationship sit for connects Student, Exam; cardinalities: {'Student': 'one', 'Exam': 'many'}
+
+- Relationship record connects Exam, Record Card; cardinalities: {'Exam': 'one', 'Record Card': 'many'}
+
+We need to embed these in prose. Use plain language like "people", "records", "info", "linked to", "each X has one Y". Avoid listed terms.
+
+We must not use words like "entity", "attribute", "relationship", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Also avoid "primary key" phrase? It says NEVER use "primary key". So cannot say "primary key". Must refer to it indirectly, maybe "the unique ID that makes each record stand out". But can't use "primary key". So can say "the ID that uniquely identifies a student". That may be okay but avoid "primary key". Also avoid "foreign key". So refer to linking fields as "the ID that ties them together". Use "one" and "many" cardinalities but not "cardinality". Use "one" and "many" plainly.
+
+Need to embed composite name and address details. Must mention those composite parts.
+
+We must not write a perfect document; it's okay to have imperfections.
+
+Let's craft.
+
+Structure: maybe start with a story about a student's file. Then mention the exam piece. Then record card. Then talk about how the link works.
+
+Include short sentences like "That's the main thing." etc.
+
+Make uneven: some paragraphs long, some short.
+
+Include human markers: "I think", "basically", "not totally sure but", "the main thing is".
+
+Let's produce.
+
+We must output only the requirements prose. No titles, no JSON.
+
+Let's write:
+
+Paragraph 1: long story about a student record, introducing StudentID, Phone, DOB, Name parts, Address parts.
+
+Paragraph 2: short sentence.
+
+Paragraph 3: talk about exam info: Subject, Exam No., linking back to StudentID.
+
+Paragraph 4: talk about Record Card: Record No., Subject, Name, Score.
+
+Paragraph 5: talk about how the linking works: each student has one exam? Actually cardinalities: Student: one, Exam: many. So each student has one exam? Actually "sit for connects Student, Exam; cardinalities: {'Student': 'one', 'Exam': 'many'}". Means each student sits for one exam? Or each exam is taken by many students? Actually typical: Student to Exam many-to-many? But they gave cardinalities: Student one, Exam many. That suggests each exam is taken by many students? Hmm. They said 'Student': 'one', 'Exam': 'many'. That seems like each Exam is linked to one Student? That seems opposite. Actually they might have reversed: The relationship "sit for" connects Student and Exam; cardinalities: Student one, Exam many. So each Student has many exams? Or each Exam is taken by one Student? The mapping is ambiguous. But we must convey that each Student is linked to many Exam? Actually they said Student: one, Exam: many. Usually cardinality is per side: Student side: one, Exam side: many. That would mean each Exam is associated with one Student, and each Student can be associated with many Exam? No, that would be many on Exam side? Let's interpret: The relationship connects Student and Exam; cardinalities: {'Student': 'one', 'Exam': 'many'}. That likely means each Student is linked to one Exam? No, the mapping is ambiguous. But we can just say "each student can have many exam records, but each exam record belongs to one student". That matches typical: Student to Exam is one-to-many (one student can have many exams). But they wrote Student: one, Exam: many, which could be reversed. Actually typical notation: In a relationship, you assign cardinalities to each entity: e.g., Student ----(1,N)--- Exam meaning one student can have many exams, each exam belongs to one student. So cardinalities would be Student: 1 (actually many?) Wait typical: In 1:N, the side with 1 is the "one" side; the other side is "many". So if Student to Exam is 1:N, then Student side is 1 (each student can have many exams?) No, the "1" side is the entity that can have only one instance of the relationship per entity; the "N" side can have many. So if Student is "1" and Exam is "N", that means each Student can have only one Exam? That seems wrong. Usually you would say each Student can have many Exam records, so the relationship is Exam (N) to Student (1). So cardinalities would be Exam: many, Student: one. But they gave {'Student': 'one', 'Exam': 'many'}. That matches that each Exam is linked to one Student, and each Student can be linked to many Exams? Actually they reversed the labeling: they gave a mapping of cardinalities to each entity: Student: one, Exam: many. That would mean each Student can have only one Exam? That seems contradictory. But maybe they meant the relationship is "sit for" which connects Student and Exam; cardinalities: {'Student': 'one', 'Exam': 'many'}. That could be interpreted as each Student is associated with one Exam? No, that would be weird. Let's not get hung up; just convey the idea that each exam record is tied to one student, and each student can have many exam records? Actually they said 'Exam': 'many' meaning many exam? The mapping is ambiguous. But we can say "each exam record points back to a single student, while a student can have several exam entries". That would be: Student side many? Actually that would be many on Student side. But they said Student: one. So maybe they think each Student can have only one Exam? That seems odd. But we can just say "the link works such that each exam belongs to exactly one student, and a student can be linked to several exam records". That would be Student side many, Exam side one. But they said Student: one. Hmm.
+
+Maybe they meant the relationship "sit for" connects Student and Exam; cardinalities: {'Student': 'one', 'Exam': 'many'}. That could be read as each Student is linked to many Exam? Actually the mapping could be reversed: they gave a dict mapping each entity to its cardinality: Student: one, Exam: many. That would mean the relationship has a cardinality of "one" on the Student side and "many" on the Exam side. So each Student can have only one Exam? That doesn't make sense. But maybe they mistakenly swapped. However we must cover the fact: "Relationship sit for connects Student, Exam; cardinalities: {'Student': 'one', 'Exam': 'many'}". So we need to mention that the relationship ties a Student to many Exam? Or that each Exam is linked to one Student? Let's just phrase: "the sit‑for link says a student can be linked to many exam records, but each exam record is tied to just one student". That would be Student side many, Exam side one. But they said Student: one. So maybe we need to phrase opposite: "each student is linked to only one exam, but an exam can be linked to many students"? That seems weird. Actually maybe they think of "Exam" as the entity that can have many students (i.e., many students take the same exam). So each exam can have many students, but each student can only take one exam? That could be a rule: each student takes exactly one exam (maybe a final). Then each exam can have many students. So cardinalities: Student: one (each student takes one exam), Exam: many (each exam can have many students). That matches the dict: Student: one, Exam: many. So each student is associated with exactly one exam; each exam can have many students. That is plausible.
+
+Thus we need to convey that each student is linked to exactly one exam, and each exam can have many students.
+
+Similarly, the second relationship: record connects Exam, Record Card; cardinalities: {'Exam': 'one', 'Record Card': 'many'}. That means each exam is linked to one record card? Or each record card is linked to many exams? Actually they said Exam: one, Record Card: many. So each exam is linked to one record card, but each record card can be linked to many exams? That seems odd. But we can phrase: "the record link says each exam gets exactly one record card, while a record card can be tied to many different exams". That matches the dict: Exam: one, Record Card: many.
+
+Thus we need to embed these facts.
+
+Let's craft prose.
+
+We need to avoid "relationship", "cardinality". Use plain language: "the link between Student and Exam works such that each student only has one exam, but an exam

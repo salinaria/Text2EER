@@ -1,0 +1,7 @@
+So, um, we need to track some basic stuff for a school shop thing. Like, we have students — each student has an id number, a name, and their grade level. That's pretty straightforward. Then there's products, each with its own id, a name, description, and price. And categories, just an id and a category name. Oh, and each product belongs to one category, but a category can have lots of products. I think that's fine.
+
+Now orders: every order gets an id, a date, and total amount. A student can place many orders, but each order is from one student. An order contains several products, and a product can appear in different orders. For payment, it's tied to an order — each order uses one payment, and the payment has its own id, date, and method, but it doesn't really stand alone, kinda depends on the order. Also each order might have a discount code, one per order, with percentage and start and end dates, and that code is just for that order.
+
+Stores sell products, and both sides can have many — like a store stocks many products, product sold at many stores. Store has an id, name, and location split into street, city, zip.
+
+Oh and weirdly, product is treated as a specialized type of category. Anyway, that's the gist.

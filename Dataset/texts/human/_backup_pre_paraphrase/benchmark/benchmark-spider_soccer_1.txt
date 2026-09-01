@@ -1,0 +1,17 @@
+Hey, hope you're not too swamped! So, I've been trying to wrap my head around this database setup for the project, but since I'm not exactly a database wizard, I figured I'd lay it all out as best I can. Maybe you can just tell me if I'm way off base, but here's what I'm thinking...
+
+Anyway, I'm looking at this Player_Attributes thing, right? Basically, every record has this ID number that's unique, and then there's all these stats for players—like their overall rating now and their potential, which I guess is like their max rating if they develop? And then there's a ton of specific skills: crossing, finishing, maybe like 50+ different ones. Things like preferred foot, their work rates for attacking and defending, and then all the technical stuff like passing, dribbling, shooting. Oh, and there's also some goalkeeper stats too, like how they dive and handle the ball. Each of these records is linked to a Player, so like, if I look up Wayne Rooney, there should be a bunch of these Player_Attributes entries tied to him showing his stats over time.
+
+I think the main Player thing is simpler—just the basic info. Name, birthday, height, weight, and those FIFA and API IDs to link things up. Each Player has one row with their core details, and then multiple rows in Player_Attributes showing their performance over different dates. Makes sense?
+
+Then there's the Teams and their attributes. Teams have similar stats but for the whole squad: build-up play speed, how aggressive they are, maybe their team width, like how wide they play on the field. Each Team record is linked to multiple Team_Attributes entries, kind of like how players have their stats. And Teams are part of Leagues, right? Each league is in a Country, so the Premier League is in England, La Liga in Spain, that kind of thing. Each league just has a name and the country it's in. 
+
+Oh, and there's this sqlite_sequence table that's like a helper for the system, tracking how many records we've added. Not sure if that's important, but I figured I'd mention it.
+
+If any of that sounds totally off, let me know. I'm probably missing something obvious, but I think the relationships are: every Player_Attributes entry points back to one Player, each League is in one Country, and each Team_Attributes is for one specific Team. It's kinda like how each person has one ID but multiple records in different tables down the line.
+
+I'm not totally sure if I got all the connections right, but basically, the system needs to handle all these links so we can track players' skills over time, teams' strategies, and where leagues sit in countries. Let me know if I'm going down the wrong path here. Thanks!
+
+–[Your Name]  
+
+P.S. I tried to organize all this in my head while drinking coffee at 2 a.m., so sorry if it's a mess. Talk soon!

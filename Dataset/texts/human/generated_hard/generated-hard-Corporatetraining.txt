@@ -1,0 +1,13 @@
+So, imagine a big company with a bunch of people, courses, and training stuff. Let me break it down like a story. There are people in the company—each has a unique number, like a name tag, and their name is split into first and last. They also have a date they started working and what job they do. Then there are courses, which are like classes you take. Each course has its own ID, a title, a description of what it covers, and how long it lasts.  
+
+Now, training sessions are when people actually do the courses. Each session has its own code, a start and end date, and a place where it happens. Some people are trainers—think of them as the teachers. They have their own number and expertise, but they’re also part of the employee group, like a special kind of employee. So, a trainer is someone who’s already an employee but has extra skills.  
+
+Then there are materials used during training—like slides or handouts. Each has a unique ID, a title, a format (like PDF or video), and when it was uploaded. Departments are the groups people belong to, with their own ID, name, and location.  
+
+When people go to training, they leave feedback—like ratings and comments. Each feedback has a unique ID, the date it was given, and is linked to both the training session and the person who gave it. Certifications are proof of completing training, with a name, the organization that issued it, and when it expires.  
+
+Now, how do these things connect? Employees work in departments, so each department can have many employees, but each employee is in one department. Courses are connected to training sessions—each course can have many sessions, but each session is tied to one course. Employees can attend multiple sessions, and each session can have many attendees. Trainers lead sessions, so one trainer can run multiple sessions, but each session has one trainer. Materials are used in sessions, so each session uses one material, but a material can be used in many sessions.  
+
+Feedback comes from employees after sessions, so each session has one feedback, but an employee can give feedback on multiple sessions. Certifications are obtained by employees, so one employee can have many certifications, and one certification can be earned by multiple people. Trainers are also employees, so there’s a link between the two. And trainers can be qualified for multiple courses, or a course can have many qualified trainers.  
+
+It’s all about making sure everything fits together without overlaps or missing pieces, like a puzzle where every part has a place.

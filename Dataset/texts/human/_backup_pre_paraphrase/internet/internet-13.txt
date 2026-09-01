@@ -1,0 +1,9 @@
+Sowe've got all these vehicles we need to keep track of, right? Each one gets an ID number and a license plate — both of them together, because sometimes the same ID gets reused or whatever, I don't know, that's how the old system worked and nobody wanted to change it. Price is in there too, what we paid or what it's worth now, depends who you ask.
+
+Cars have a top speed and how many people fit inside. Trucks are different — number of axles, how many tons they can haul. My guy Dave swears the axle count matters for permits but I've never actually seen the paperwork.
+
+Now here's where it gets weird. The system says trucks and… regular vehicles?… are both kinds of cars. Which makes zero sense because a truck isn't a car. But that's what the last guy set up before he quit. There's also cabs — like taxis — that are supposed to be their own thing but they're mixed in somehow. And trips. And trip charges. Two different spellings for the same thing, "Trip charge" and "Trip Charge", both in there like they're separate. I think someone just typed it wrong twice and now we're stuck with both.
+
+Oh and we also need to track which driver took which trip, and what they charged, and whether the customer paid yet. Not totally sure but the main thing is the vehicle info has to be right first. Everything else links back to that ID and plate combo.
+
+Basically if the vehicle records are clean, the rest sort of works itself out. Mostly.

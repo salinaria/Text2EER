@@ -1,0 +1,7 @@
+I was talking to a friend who works at a school, and they mentioned how they track everything. There’s a group of people called students, and each one has a first name, last name, phone number, and email address. Same with the teachers—they have their own names, numbers, and emails. Then there are the subjects, like math or history, which each have a unique name. When students do work, they get grades, which are just letters like A or B.  
+
+The school keeps track of how teachers and subjects connect. Each subject is tied to one teacher, but a teacher might not be teaching anything right now. Teachers also have students, and each student is connected to at least one teacher. Some students might have multiple teachers if they’re taking different classes.  
+
+When it comes to grades, each one is linked to a single student, but a student can have many grades over time. If a student doesn’t have any grades yet, that’s okay too. The system makes sure everything is organized so people can find what they need without repeating info. For example, a teacher’s contact details are stored once, not every time they’re mentioned.  
+
+It’s all about making sure the right people have the right info. If someone needs to reach a student, they can use their phone or email. If a teacher needs to check a student’s progress, they look at the grades. And if a subject changes, the system updates everything linked to it. It’s like a big web of connections, but everything stays clear and simple.

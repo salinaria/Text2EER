@@ -1,0 +1,11 @@
+Let me walk you through how we keep track of things here at the school. It's a bit like running a small town, and every piece has to fit together or the whole system gets confused.
+
+First, there are the departments. Each one has a name, and that name is the only thing we use to tell them apart. You won't find two departments with the same name, because that would be a mess. And attached to each department is a chair, the person who runs the show and makes sure everything stays on track.
+
+Then there are the courses. These are the actual classes that students take. Each course has a number, and that number is its unique identifier. We use it to keep everything straight, like a social security number for the class. Along with the number, each course has a room. That's the physical space where the teaching happens, the location where students actually show up.
+
+Now, here's the tricky part. A course isn't really a standalone thing in our system. It doesn't exist in a vacuum. A course only makes sense because it's tied to a department. You can't just have a course floating out there on its own. It has to belong to a department. That's what we mean when we say a course is dependent. Its whole identity comes from being part of a department.
+
+And then there are the lab courses. These are special because they need computers. Not just any computers, but ones that are allocated specifically for that course. So when we set up a lab course, we have to make sure there's computing equipment assigned to it. It's like reserving a special workspace that only that class can use.
+
+The connection between courses and departments is called GivenBy. It's how we link them. Each course is given by exactly one department. But a department can give many courses. So it's a one-to-many relationship. One department, lots of courses. But each course only has one department behind it. That's how we keep everything organized and make sure nothing falls through the cracks.

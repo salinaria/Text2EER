@@ -1,0 +1,13 @@
+We run our office by keeping careful track of who does what, where they sit, what they use, and how they're doing. Every person who works here gets a personal file with a unique employee number, their full name, email, phone number, and a complete home address broken down into street, city, state, and zip code. That employee number is how we always find the right person, no matter how many people share the same name.
+
+Each person belongs to exactly one department, like Marketing or Engineering, and every department has its own unique department number, a name, and a physical location where people gather. A department can have many employees, but each employee only works in one department.
+
+When work needs to happen, we write it down as a task. Each task gets its own task number, a description of what needs doing, a due date, and a priority level. Every task is assigned to exactly one employee, though one employee can juggle many tasks. Each task also belongs to one project, and a project can contain many tasks. Projects themselves have a project number, a name, a start date, an end date, and a status that tells us whether something is still going, finished, or on hold.
+
+People use equipment to do their work. We keep a list of every piece of equipment, each with its own equipment number, a type like laptop or monitor, a model name, and a serial number. Each piece of equipment is associated with one employee, though one employee can use many different pieces of equipment over time.
+
+We also track how people are doing. Every performance review gets its own review number, the date it happened, the reviewer's ID, a rating, and comments. These reviews only exist as part of a person's record, and each review is tied to one employee, though an employee can have many reviews over the years.
+
+Meetings bring people together. Each meeting has a meeting number, a date and time, a duration, a platform where it happens, and an agenda. Meetings can involve many employees, and employees can attend many different meetings.
+
+Finally, people work on projects, and projects involve many people. It is a two-way connection, with both sides able to participate in multiple relationships, reflecting how collaboration actually works when people are juggling several projects at once.

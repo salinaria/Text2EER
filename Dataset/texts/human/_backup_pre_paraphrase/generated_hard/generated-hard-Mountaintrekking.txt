@@ -1,0 +1,5 @@
+So, the main thing is we need to track people going on treks, the guides, the mountains, the trails, gear, emergency contacts, trips, and reviews. Each trekker has a unique ID, name (first and last), phone, and medical notes. Guides have their own ID, license number, and years of experience. Mountains have names, height, and location. Trails are linked to mountains and have difficulty, distance, and a unique ID.  
+
+Emergency contacts are tied to trekkers—each trekker can have multiple contacts, but each contact is only for one trekker. Trips have dates, group size, a guide, and a trail. Reviews come after trips, with a rating and comment. Equipment like backpacks or tents has a cost and type.  
+
+Relationships: Trekkers join trips, guides lead trips, trips follow trails, trekkers have contacts, trips use equipment, mountains have trails, and trips get reviews. Some things are linked one-to-many, like a mountain having multiple trails or a trip using multiple gear items. Got it?

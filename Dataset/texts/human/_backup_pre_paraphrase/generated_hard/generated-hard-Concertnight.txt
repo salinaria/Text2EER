@@ -1,0 +1,5 @@
+Hey [Name], hope you’re doing well! Quick heads-up on the database setup—basically, we need to track artists, venues, tickets, and all the folks involved in concerts. Artists have a unique ID, name, and genre; venues have a name, capacity, and address. Tickets are linked to specific seats and prices, and customers buy them with their details like phone numbers.  
+
+The main thing is concerts sit between artists, venues, and staff. Each concert has one venue, but artists can perform at multiple shows. Tickets belong to a single concert, and customers can buy several tickets. Staff members manage concerts, and sponsors support them. Oh, and artists and sponsors both link to concerts, but not directly to each other.  
+
+Addresses for customers are split into street, city, state, zip. Don’t worry about the nitty-gritty—just make sure everything connects where it should. Let me know if you need clarity! Cheers.

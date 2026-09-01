@@ -1,0 +1,17 @@
+Last month, my cousin's flight got delayed because the airline messed up which planes could land at which airports. That's when I realized we need a better way to track all this stuff. Here's what I think we need to keep straight in our system.
+
+We have all these airports we fly to and from. Each airport has a code, like JFK or LAX, plus the city and state it's in, and the full name. I think that's pretty straightforward. Then there's the airplane types – like the Boeing 737 or Airbus A320. Each type has a name, the maximum seats it can hold, and who made it. This helps us know which planes we can actually send to which airports, because not every big plane can land everywhere, you know?
+
+Each individual airplane we own gets its own ID number, plus the total seats installed. That way we know exactly which plane is which, and how many seats it actually has. The main thing is, each airplane is one specific type – like we might have ten 737s but they're all the same type in our records.
+
+Now here's where it gets tricky. Every flight we operate has multiple legs – like first leg might be from New York to Chicago, next leg Chicago to Denver. Each leg has a number so we know the order. But these legs belong to a specific flight, like flight number 123. So each flight has one or more legs, and each leg is part of exactly one flight.
+
+For every leg, we need to keep track of actual flight dates – when the plane really takes off and lands. We call these leg instances maybe? Each one has a date and the number of seats still open on that day. Not totally sure but I think we also need to note which airplane is actually flying that leg on that date. 
+
+Oh! And where that specific flight on that date is going from and to. So each leg instance links back to the airport it departs from and the one it arrives at. That might be different from the original leg plan sometimes – weather detours or something.
+
+Speaking of flights, each one runs on certain days of the week – like Monday Wednesday Friday – and has the airline name. Then there are the fares people buy. Each fare has a code, the price, and any restrictions like refund rules. One flight can have multiple fares, different prices for different customers.
+
+When someone reserves a seat, that's where seats come in. Each seat on the plane gets a number, but it's tied to a specific leg instance – because seat 12A on Monday's flight is different from seat 12A on Tuesday's flight, even if it's the same plane. Each seat reservation connects to exactly one leg instance.
+
+So basically, airports and airplane types can be linked both ways – many airports can handle many types of planes. But each airplane is only one type. Each flight leg points to one departure airport and one arrival airport. Each leg instance gets one airplane assigned to it, and that airplane only handles one leg instance at a time. The departing and arriving airports for that specific instance are also tracked. This all seems connected but not too complicated once you get used to it. I think that covers what we need.

@@ -1,0 +1,9 @@
+So, imagine you’re trying to keep track of all the adventures a navy goes on. You need a way to remember each mission, like a logbook, and also know which ship was involved in each one. Let’s start with the missions. Every mission needs a unique name tag, like a number, so you can tell one mission apart from another. That’s the MissionID. But every mission also has to be tied to a specific ship, right? So you write down which ship it was, using the ship’s own unique number, called ShipID. Then there’s a code for the mission, like a special label, and the year it started. You also note where it happened—maybe the ocean near a certain country or a specific area. How fast the mission went, measured in knots, and what happened in the end—did it succeed, get canceled, or something else?  
+
+Now for the ships themselves. Each ship has its own unique ID, like a fingerprint, and a name, like "USS Liberty." They also have a type—like a destroyer or a submarine—and which country they belong to. Plus, how heavy they are, measured in tons, because that’s important for knowing how much they can carry.  
+
+Here’s the tricky part: every mission has to be connected to exactly one ship, but a single ship can be part of many missions. So if you’re writing about a mission, you always need to say which ship it was, but the same ship can show up in a bunch of different missions. It’s like how a chef can cook many dishes, but each dish is tied to one kitchen.  
+
+You also have to make sure all the details are correct. For example, the year has to be a real one, the speed has to be in knots, and the ship’s nationality has to be one of the actual countries. The unique IDs can’t be left blank, because otherwise you’d mix up missions or ships.  
+
+In the end, this whole system helps everyone know exactly what happened, which ship was where, and how everything fits together. It’s like having a map of all the adventures, with each mission and ship clearly marked.

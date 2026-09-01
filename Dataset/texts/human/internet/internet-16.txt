@@ -1,0 +1,13 @@
+We’re building a system to track people, their jobs, and the projects they work on. At the heart of it is a group called Employees. Each Employee has a unique number, like a fingerprint, that identifies them. Along with that number, we record their birth date, where they live, and their full name—split into first, middle initial, and last.  
+
+Some Employees take on specific roles. For example, a Secretary has a typing speed that’s part of their job description. A Technician has a grade that shows their skill level, and an Engineer has a type that defines what kind of work they do. There are also Managers, who are responsible for overseeing projects. Each Manager can handle multiple projects, and each project has one Manager, though I’m not sure if a project can have more than one.  
+
+Then there are two more types of Employees: Salaried and Hourly. Salaried folks get a fixed amount of money each pay period, while Hourly workers are paid based on how many hours they work. Both of these have specific details—like a salary for SalariedEmployee and a pay scale for HourlyEmployee.  
+
+There’s also something called a Tradeunion, which some HourlyEmployees belong to. This connection helps track which union members are part of the workforce.  
+
+Now, here’s where things get a bit tricky. Some roles are like branches of a larger category. For instance, Secretaries, Technicians, and Engineers are all types of Employees, but there’s also a mention of Technician, Engineer, and Employee being connected to Secretary. That part feels a bit tangled, like maybe someone tried to sort roles but ended up mixing up the hierarchy. I’ll keep it simple by focusing on the roles that make sense: Employees have different job titles, and some of those titles come with extra details.  
+
+Projects are another key part of the system. They’re linked to Managers, and each project needs a Manager to keep things running. The Tradeunion connection is more about tracking which HourlyEmployees are part of a union, which helps with payroll and benefits.  
+
+Overall, the goal is to make sure every person, their job, and the projects they’re involved in are clearly connected so we can manage everything smoothly.

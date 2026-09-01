@@ -1,0 +1,16 @@
+Hey there — quick one about the event tracking system. I think we need to capture a few key pieces of info, and I wanted to make sure we're on the same page before you start building.
+
+First, we've got people signing up — let's call them Participants. Each one has their own ID, a name (which is really first and last name combined), and a phone number. Then there are Teams, each with their own ID, a team name, and a running score. Participants belong to one team, but a team can have many participants.
+
+Teams take part in Activities — things like scavenger hunts or relay races. Each activity has its own ID, name, description, and how long it runs. Many teams can join many activities, so that's a flexible link.
+
+All of this happens at Events. Each event has an ID, date, theme, and total cost. Events include multiple activities, and each event takes place at one Location. Locations have an ID, address (street, city, zip), and capacity.
+
+We also need to track who we're buying from — Suppliers. Each has an ID, name, and contact person. Events use many suppliers. And Sponsors — each with an ID, name, and contribution amount — fund events.
+
+Finally, Awards. These are a bit special — they depend on both the team and the event to exist. Each award has an ID, name, and description. Teams win awards at events, and each award can be won by many teams at a given event.
+
+Let me know if that tracks with what you had in mind!
+
+Best,
+Jamie

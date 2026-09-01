@@ -1,0 +1,15 @@
+So here’s how things actually unfold on the ground—what I’ve seen, what’s needed, and how it all fits together without anyone needing to read a manual to figure it out.
+
+Every customer walks in with a name, sure, but also with more personal bits—maybe a middle initial tucked in there somewhere, their gender, where they’re from down to the city or province, even their country. We collect their email and phone number, and of course, their login info: something they pick as their username and a password they hope they’ll remember. That’s how we tag them uniquely—no two customers share the same ID in the system, and everything they do traces back to that one number.
+
+Now, one customer might have more than one account—like, maybe they open a savings thing and then later a checking kind of account. Each account has its own ID, gets a name (like “Primary Checking” or “Vacation Fund”), and we log the day it got opened. But again, it’s always attached to just one person.
+
+When someone decides to buy something, they place an order—again, with its own special ID, a date, and a note field where they can type whatever they want: “gift for Mom’s birthday,” or “urgent restock,” that kind of thing. That order might lead to one invoice, or maybe several—say, if they’re paying in installments or splitting across accounts. Each invoice has its own number, and it always points back to the original order.
+
+Then comes the money part: each invoice might trigger one or more financial transactions—deposits, refunds, charges—each with its own ID, linked to just one invoice and just one account. We record what type it is, when it happened, how much, and any extra notes.
+
+Products live in categories, not just loosely, but with codes that act like labels—each category has a description and a VAT rating baked in. A product belongs to one of those, and sometimes products nest under others (like “Premium Coffee Beans” under “Coffee,” which itself is under “Beverages”). Every product has a price, color, size, and name—and again, each gets its own ID.
+
+When an order gets filled, it’s made up of line items—each with its own ID, tied to the order and the product being bought. And when that order turns into an invoice, those line items get reflected again, now in invoice form, with quantity, unit price, and all the math worked out: how much VAT is due, how much total, and so on.
+
+Everything’s connected this way—orders to people, invoices to orders, transactions to both accounts and invoices, products to categories and back into orders and invoices again. No loose ends. No confusion about what belongs to what. It’s messy in real life, sure—but the system has to keep it tidy, all the same.

@@ -1,0 +1,11 @@
+Hosting a party is a lot of work, so I need a system that keeps everything straight. Here's what I think needs tracking.
+
+First, every guest gets a record with a unique guest ID, their name, and phone number. Then there are parties — each one has a unique party ID, plus the date, location, and time. Guests respond to parties through an RSVP, which ties a specific guest to a specific party and records whether they're coming. A party can have many RSVPs, and each RSVP belongs to one party. A guest can have many RSVPs too.
+
+Now for the fun part — the food. Each food item has a unique food ID, a name, and a description. A party serves multiple foods, and each food is served at only one party. Each food is made up of ingredients, and each ingredient has a unique ID, a name, and a quantity. An ingredient can't exist on its own — it only makes sense as part of a food, so it's linked directly to that food.
+
+We also need to track drinks, each with a unique drink ID, name, and type. A party offers many drinks, and each drink is offered at one party. Finally, every party has supplies it needs — things like plates or decorations — with a supply ID, name, quantity, and description. A party needs many supplies, and each supply is needed by one party.
+
+That's basically the whole picture.
+
+[Word count: ~240]

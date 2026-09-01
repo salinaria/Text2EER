@@ -1,0 +1,7 @@
+Hey [Name], quick heads-up on the arrest system setup. We need to track people, officers, evidence, and court stuff. Basically, each person has an ID, name, and address, and officers have their own ID, badge, and rank. Arrests get an ID too, along with date, location, and charge.  
+
+Evidence is tied to arrests—each piece has a description and seizure date, but it’s kind of dependent on the arrest. Same with court cases; they can’t exist without an arrest. Witnesses and vehicles link to arrests too, but in different ways.  
+
+The main thing is officers are a type of person, so their info overlaps. Arrests might involve multiple people and vehicles, and officers investigate them. Evidence and court cases are kind of "weak" because they rely on arrests.  
+
+Let me know if that makes sense or if you need more details. Cheers!

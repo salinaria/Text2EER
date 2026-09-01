@@ -1,0 +1,9 @@
+I’m trying to build a system that handles property data clearly over time. It needs to track parcels with their maps, make sure ownership info is accurate, and link additions or changes through clear connections. 
+
+For the parcels, we’ll use a special type called Parcel Geometry. This gives us each piece of land with its old and new IDs, a lot number, who owns it, and the dates when these changes happened. The main challenge is making sure we can show the history without confusion.
+
+When it comes to owners, we need to keep records of who’s in charge at different times. This means linking parcels to owners, but also noting any restrictions or rules that apply. The key here is to make sure each owner’s records are tied to the right parcel at the right time.
+
+In the system, we also want to track anyone who owns the property through ownership changes. This creates a chain of connections that shows past owners and how the property titles shifted. It’s important to make these links clear so anyone reading the data can see the flow of control.
+
+Overall, the goal is simple: have a solid foundation for parcels, with owners and restrictions, all connected in a way that makes sense in real life. The details matter, especially when it comes to keeping records accurate over time.

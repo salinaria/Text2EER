@@ -1,0 +1,7 @@
+Hey, I’ve been digging through the paperwork for this bail and appeals system and wanted to get your take before I lose my mind.
+
+For each defendant we track their name, address in chunks like street, city, state, zip, and the usual DOB stuff—pretty straightforward. Then there’s the charges: what they’re facing, how bad it is, and the statute it’s under. When a judge slaps down bail conditions, we’ll store those too, like “no contact” or “curfew.” Oh, and every hearing has a date, time, and spot in the courthouse, plus the official running the show—we just need their name and title so we know who to chase if something goes sideways.
+
+The bond is tied to one defendant and one surety—think of it as the cosigner line. If the defendant skips, we’ll know who to call because we’ve got their phone number saved. Then there’s the appeals side: when a defendant fights the ruling, we’ll log the date and why, and we’ll link it back to the original hearing so we don’t lose the thread.
+
+I think that covers the main moving parts. The hearing spits out conditions, the bond has a cosigner, and appeals are basically a second try. Let me know if this makes sense or if I’ve mixed up who’s linked to what.

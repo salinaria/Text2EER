@@ -1,0 +1,15 @@
+Last winter I helped my cousin who runs a small hotel chain put together a system to keep track of everything that happens. She was drowning in paper booking sheets, sticky notes for prices, and customers who couldn’t remember whether they’d paid or not, so we built a simple notebook for her to write everything in—but on paper that could search itself anytime she wanted.
+
+We started with the customers. For every person who stays, we jot their full name, their email, the country they came from, and two government numbers we treat like the customer’s secret handshake: one called a GId number that’s never reused across hotels, and their social security number that is always unique. We also list whatever payment method they use—Visa, PayPal, my cousin accepts friendly IOUs in a pinch.
+
+Next came the hotels themselves. Each one has a special number we made up, plus its real name, a second code called a Gid that only that hotel has, and the street address so no one confuses it with the B&B down the road.
+
+Every hotel has rooms, and each room belongs to exactly one hotel. Some rooms are twins, some are deluxe, so we group similar rooms into categories. Each category has a name made from the guest’s first and last name when they first stayed there, plus the hotel’s code so we know which hotel the category belongs to. One category can hold many rooms, but every room lives in just one category.
+
+Before someone checks in, we write down the price for that night and how many rooms of each type are still free. If tomorrow night is $125 and we have three deluxe rooms left, we note it with today’s date so the next morning the sheet automatically updates what’s available.
+
+When a guest decides to stay, we make a reservation tied to their social security number. We write which room or rooms they’ll use, then when they arrive we stamp “checked in,” and when they leave we stamp “checked out” beside their name.
+
+Every stay ends with an invoice numbered in sequence—something like H04-1247—and a brief note explaining what was charged. Each invoice is linked to exactly one customer through their social security number. Inside that invoice we can attach as many bills as we need: one for the room, one for the mini-bar raid, one for the forgotten towel fee. Each bill has its own number, the amount, the kind of charge, and the date, plus the customer’s first and last name again so we don’t mix up the Jones from room 3 with the Jones who ate breakfast Tuesday.
+
+In the back we keep a list of assumptions—things like “a bill can only live inside one invoice” and “a room category can’t float between hotels”—so if someone new takes over they’ll know how the pages fit together.

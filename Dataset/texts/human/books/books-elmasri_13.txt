@@ -1,0 +1,7 @@
+I've been working on putting together a system to keep track of all the vehicles we have in our fleet. You know, so we can get a good grasp on everything from the little cars to the big rigs. The whole thing starts with the basic vehicle information. To make sure we can easily find each one, we've got to record a unique ID and the license plate number for every single vehicle. Alongside those, we also need to note down the price of each vehicle. 
+
+Now, cars are a special category. Besides the basic vehicle details, we also need to know how fast they can go – their max speed – as well as how many people they can carry, like the number of passengers. It's important that every car we track is also recognized as part of the overall vehicle fleet, so that all the essential details about it are recorded properly.
+
+Then there are trucks, which have their own distinct needs. Trucks also fall under the car category, inheriting all those details like max speed and passenger capacity. But on top of that, we have to track specifics like the number of axles and their tonnage rating, which are crucial for understanding their hauling capacity. So, every truck is technically a car in our system, but with extra details that reflect its larger, more robust nature. It’s a bit like how a big rig is still a vehicle, but it’s also a type of car with its own unique features. 
+
+The whole setup ensures that every vehicle, whether it's a simple car or a heavy-duty truck, is accounted for properly, with all the necessary details recorded.

@@ -1,0 +1,9 @@
+Hey there,
+
+So, we’re trying to figure out how to keep track of all the basketball league stuff—teams, players, games, you know, the usual. Here’s the gist: each team has a unique ID, a name, and a home city. Players are tied to one team each, and we’ll store their full names (first and last), position, and jersey number.
+
+Every team has one head coach, and we’ll note their name and years of experience. Games happen at specific dates and locations, and each game will have a bunch of scores—like points scored in each quarter—that we’ll link back to the game. Oh, and scores are kinda dependent on games, so they’re not standalone.
+
+Players also have stats tied to games—rebounds, assists, that kind of thing. Each game can have multiple scores (like if the score changes in different quarters), but each score is made by one player. And of course, referees will be involved in games too, with their own IDs and experience.
+
+Basically, the main thing is making sure everything is connected properly: players to teams, coaches to teams, games to teams and referees, and all the game-specific details like scores and stats. Think of it like a big puzzle where every piece has to fit just right.

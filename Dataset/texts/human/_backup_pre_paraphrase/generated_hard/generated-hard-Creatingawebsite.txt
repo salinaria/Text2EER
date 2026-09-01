@@ -1,0 +1,7 @@
+Hey, so we’re building a little web platform here — think of it like a mini CMS where users sign up, create websites, add pages, and toss around comments and images. Each person gets a unique user ID, a username, a password, and we track when they joined — makes sense, right? When they create a site, that site gets its own ID, a domain name, creation date, and a short description.  
+
+Now, pages live inside websites — each page has a title, content, and the last time it was updated. Pages are kinda dependent on a website, so if the site goes away, so do its pages. Templates are reusable layouts — each has an ID, a name, and the HTML and CSS code inside. Pages use just one template, but the same template can be used by many pages.  
+
+Images are uploaded separately — each has a filename, size, upload date, plus its width and height. Pages can show multiple images, and an image might appear on several pages. Comments hang off pages — each comment has a unique ID, the actual text, and the date it was posted. And since comments don’t make sense without a page, they’re tied closely to it.  
+
+Users can have different roles — like admin or editor — each role comes with its own set of permissions. A user can be assigned one or more roles. Oh, and users can follow other users — so that’s a many-to-many self-thing. And finally, users own their websites, but a website belongs to just one owner. Got it?

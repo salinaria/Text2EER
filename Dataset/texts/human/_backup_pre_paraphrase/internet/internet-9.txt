@@ -1,0 +1,10 @@
+Hey! So, I’ve been thinking about how we’re structuring the database for this new platform, and I just need to make sure we’re all on the same page. Basically, we’re going to need to track all sorts of info about people using the system—like their usernames, passwords, what level of authority they have, their contact details, and even their profile pictures (Avatar, you know?). Oh, and each person might share a bit about themselves in an Introduction field too.  
+
+Then there are these articles—each one is basically an order record. Think of it like a sales order with a number, who it’s for (Client number), who handled it (Salesman number), when it was ordered, when it shipped, and even the invoice and total amount. Some of these articles might be linked to categories or labels, which themselves have names and frequencies (like how often they’re used or searched). Categories and labels are kind of like tags, you know?  
+
+There’s also this Name issuer thing—which seems to be a separate list of names with their own intros and covers. Each Name issuer could have multiple Sources pointing to them, like maybe different origins or versions of their content. The tricky part is how people interact with all this. Users can browse articles, like them, and even get recommendations based on categories. And they can pay attention to Name issuers, so there’s a connection between users and Name issuers there. Oh, and articles get classified by categories and also have stats tracked against labels.  
+
+Oh! Quick tangent—I just remembered when I was shopping online last week, I kept liking shoes but then it kept showing me more shoes. That’s kind of like the recommendation system we’re talking about, right? It’s all about matching what people like to other stuff they might like. Anyway, the main thing is making sure everything’s connected properly so the system doesn’t get confused. I think the relationships are mostly "many-to-many" except for the Source to Name issuer one, which is "many-to-one." Let me know if that makes sense or if you need me to clarify anything!  
+
+Cheers,  
+[Your Name]

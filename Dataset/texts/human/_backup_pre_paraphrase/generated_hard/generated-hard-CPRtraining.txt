@@ -1,0 +1,9 @@
+Hey, I was thinking about how we can organize that CPR training and certification data. So basically, we need to track people, like their ID, name, and address. Then there are CPR instructors—they're a type of person, right, so they have an ID, and we should also note their certification level. For the courses themselves, we need a course ID, the name of the course, and how long it runs. Training sessions would have a session ID, when they happen, and where.
+
+We also need to track certifications—these are kind of dependent details because they’re tied to a person and a course. So for each certification, we’d have an ID, when it was issued, and when it expires. Oh, and we should keep an eye on the AED devices used in training; each has its own ID, model, who made it, and when it was last maintained.
+
+People sometimes have emergency contacts, which also depend on them. For each, we’d need a contact ID, their full name (which, I guess, is two parts: first and last), and how they’re related. 
+
+Now, how do these connect? Well, an instructor can teach many courses, but each course is taught by one instructor. A training session covers one specific course, and that course is covered by one session. A person can have multiple emergency contacts, but each contact belongs to just one person. People attend training sessions, and sessions can have many attendees. Training sessions use AED devices, and a device can be used in multiple sessions. And finally, when someone earns a certification, it’s linked to them and to the specific course they took. 
+
+Does that cover everything?

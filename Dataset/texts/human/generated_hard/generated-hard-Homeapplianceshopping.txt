@@ -1,0 +1,11 @@
+So here’s how things shake out on the ground: when someone walks in—or clicks online—to buy an appliance, we need to know who they are, sure, so we keep track of their first name, last name, and where they actually live. That address sticks with them, whether they’re ordering a fridge or coming back for a repair.  
+
+Now, the appliances themselves—we don’t just slap a price tag on them and call it a day. Each one has a model number, a little description of what it does, and of course, how much it costs. And here’s the thing: every appliance has a warranty expiration date baked into its record, so we don’t accidentally tell someone their repair is covered when it’s not.  
+
+The appliances also belong to categories—like “laundry” or “cooking”—and each category has a clear name so we can group things meaningfully. But who actually makes these things? That’s where the manufacturer comes in: each one has a unique ID, a name (like “Whirlpool” or “Samsung”), and even where their main office sits, like Detroit or Seoul. Every single appliance is tied to exactly one manufacturer, though most manufacturers make dozens, maybe hundreds, of different models.  
+
+When someone decides to buy, we log the order with a date, the total they owe, and—importantly—the address where it’ll be shipped. That shipping address might be the same as their usual one, or totally different, like if they’re sending a gift. And right after, they’ll hand over payment: date, method (card, check, cash), and the actual amount. That payment’s tied tightly to the order—it doesn’t float loose.  
+
+Once the order’s in, we assign a delivery: when it’s scheduled, and whether it’s pending, out for delivery, or done. We also let customers leave reviews—rating the appliance and sharing comments—those get linked back to both the person who wrote it and the exact model they tried out.  
+
+Oh, and just to be clear: one customer can place many orders over time, but each order only comes from one person. Same with reviews—you write one review per appliance, but you might write several across different products. And while a manufacturer makes many appliances, each appliance only comes from one factory floor. It all loops back cleanly.

@@ -1,0 +1,5 @@
+I’m not totally sure I’ve got this all straight, but let’s walk through what we need to track in plain terms.
+
+First off, we need a place to hold all the different kinds of documents we deal with—things like invoices, proposals, lab reports, you name it. Each of those kinds gets its own record that has a short code (like “INV” or “PRO”) and a little description. Basically the code is the main thing we use to tell them apart; it’s the unique identifier for that kind of document. I think we should call that table “Document_Types”.
+
+When we actually upload a document, we create a new record that holds its own ID (that’s the unique identifier for this specific file), the code that points back to the Document_Types record (so we know if it’s an invoice or a proposal), the grant it belongs to, the date it was sent, the date we got a response, and any extra notes we want to add. Each document is linked to one grant, and a grant can have lots of

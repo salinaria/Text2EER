@@ -1,0 +1,7 @@
+I swear, the other day I found a half-dried paintbrush under my desk and realized I had no clue who made that weird abstract bird sculpture—or who even signed it up for class. Here’s what I need to track, plain and simple: every person, whether student or teacher, has a name and address, and each gets their own ID. Students have their own ID too, plus their major and when they signed up. Teachers? Same deal, but we track their department and rank.  
+
+Each art class has its own name, a little description, and a room number—no two classes share the same ID. And every artwork? It’s got a unique ID, a title, and when it was made. Now, each student makes one or more pieces of art, and each piece is tied to just one person. Classes have students in them, and each class is taught by just one teacher.  
+
+We also track which supplies—paints, canvases, all that stuff—are used in each class, and who ordered them. Every class needs certain supplies, and teachers place those orders. Oh, and critiques—those little notes after a piece is shown in class—they’re linked to the artwork, the student who made it, and the class it was shown in. That’s why critiques don’t live on their own; they’re tied to those three things.  
+
+It’s all connected: who’s in what class, who taught it, what they made, what they used, and what people said about it. I just want to pull up any piece of art and see the whole story behind it—no guessing, no lost papers.

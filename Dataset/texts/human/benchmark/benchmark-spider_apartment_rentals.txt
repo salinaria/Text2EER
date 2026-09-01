@@ -1,0 +1,13 @@
+So here’s how I imagine this system playing out in real life—like I’m walking through the process of managing apartments and bookings with a coffee in hand and a clipboard in the other.
+
+Every building in our portfolio gets its own little story: we assign each one a unique number, sure—but more than that, we give it a short name people might use casually, like “The Oakwood,” and a full formal name for official docs, plus a description that really paints the picture—what makes it special. We keep the full address handy, of course, and someone’s gotta be in charge, so each building has a named manager and a direct phone line you can actually call and get through to.
+
+Then come the apartments themselves—each one tucked inside a building, and each with its own number. We don’t just count them; we kind of describe them: type code (like studio, one-bedroom, etc.), unit number, and then all the nitty-gritty details—how many bedrooms, bathrooms, and total rooms. That way, when someone says “I want somewhere quiet with two bedrooms,” we can actually picture it.
+
+Now, every apartment usually comes with a few extras—like a gym access code, parking spot, or balcony. We don’t just list them once per building; we go room by room, and for each apartment, we write down which facilities it actually has. That means one apartment might have two things ticked off, while another down the hall has five.
+
+Guests? They’re real people—we track who they are, including their first and last names, when they were born, and their gender code (mostly for reporting, though we try not to overthink it). Each guest gets their own ID so we can tell their story across bookings.
+
+Ah, bookings—this is where things get busy. When someone reserves an apartment, we log a unique booking number, tie it to the specific apartment and guest, set a status (pending, confirmed, canceled, etc.), and mark down the exact start and end dates. One person might book the same unit twice a year, or maybe they stick with one spot for months—we let them.
+
+And finally, to keep track of whether a unit’s actually free on any given day, we log status updates. We look at both the booking and the apartment, then mark “available” or “not available” for that date. It’s like a little daily diary for each unit—what was booked, what’s open, what’s coming up.

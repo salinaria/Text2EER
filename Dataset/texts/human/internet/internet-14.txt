@@ -1,0 +1,17 @@
+So here's the deal with this university system they're setting up. It's supposed to keep track of all sorts of things—like who works here, who studies here, what classes they take, and all that academic stuff. Basically, they want to make sure everything is neatly organized for when someone needs to find out who is who or what is what. 
+
+First off, there's this basic information about every person that's involved—they have a unique number (you know, that social security thing), when they were born, whether they're male or female, and all the pieces that make up their name and where they live. Name? That's got a first name, middle initial, and last name, and where they live is like the house number, street, apartment number, city, state, and zip code. Then, there are different types of folks like faculty members. For them, we also need to know what rank they have, where their office is, what their phone number is, and how much they make.
+
+Students are another group. There's regular students who have a class level, and then there are grad students. Grad students also need to keep track of the degrees they've earned—like from where, what the degree was, and in what year. 
+
+Departments and colleges are important too. Each department has a name and also a phone number and an office location. Colleges are similar—they have a name, a dean, and their own office as well. Courses are recorded with a course number, course name, and a course description. And for the actual classes being taught? Those are called sections. Each section has a unique number, the year it’s being taught, and which quarter it falls in.
+
+Don't forget about those research grants—the money that comes in from outside. Grants need a number, a title, who's giving the money, and when the funding starts. 
+
+Now, how do all these pieces connect? Well, a single person can be both a faculty member and maybe also work on research. There's a role called an instructor-researcher that's sort of a special kind of faculty member. Also, faculty members can run departments as chairs and can be on a grad student’s committee. 
+
+Faculty members usually belong to one department, though sometimes they might be associated with more than one. And speaking of students, they can major or minor in a department. When it comes to selecting classes, students register for sections—some sections might have many students in them. And on the teaching side, an instructor-researcher can be in charge of teaching many different sections.
+
+Grants can sometimes be connected to multiple faculty members, who might be the principal investigators. Faculty members can also advise grad students. And grants can support several instructor-researchers at the same time.  
+
+So, it's like a big, interconnected web—where each piece of information about people, courses, departments, grants, and so on is stored and linked so that everything works together smoothly.

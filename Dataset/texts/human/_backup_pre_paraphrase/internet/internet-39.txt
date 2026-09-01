@@ -1,0 +1,11 @@
+Hey Sam,
+
+I was looking at the current setup and I think the main thing we need to capture is each customer’s unique ID, their name, phone number and email address—like the basic contact record for each person. Then we’ve got rooms that are basically just identified by a number, but each one needs to know whether it’s available today and what the price is for that day. Hotels themselves have an ID, a location and a name, so they’re basically like a record that holds the place’s info. On the staff side, employees have an ID, a name and a gender field. Bills are tracked by a bill ID, a date, an amount and a name (maybe the bill’s description). Oh, and there’s a daily pricing thing that says if a room is free, what the price list looks like and the date—this is the Today_price record.
+
+Now, the way these pieces fit together is a bit messy, basically. When someone checks in, they’re linked to a specific room, and I think each room can only host one guest at a time, so that’s a many‑to‑one link between customers and rooms. Then there’s the ownership thing—hotels and rooms are linked in a many‑to‑many way, because a hotel can have loads of rooms but a room number might appear in a chain of hotels. Same story with employees: they work at hotels, and each hotel can have many staff while a staff member might pop up at a few different properties. Customers can make reservations, and there can be multiple reservations per person, so that’s just a one‑to‑many from customers to reservation records. Finally, payments hook customers up with bills—each customer can have several bills, but each bill is basically tied to a single customer, so that’s another many‑to‑one link.
+
+I’m not totally sure about the exact UI flow for the price updates, but I think we should probably refresh the Today_price record at the start of each day so the availability and price list stay current. Also, I think we need to keep an eye on the check‑in/check‑out process because that’s where the room availability gets toggled.
+
+Let me know what you think, and if you need any more details about the contact fields or how the many‑to‑many links should be modeled. And no hurry—I'm basically juggling a few other projects at the moment.
+
+Cheers!

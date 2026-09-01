@@ -1,0 +1,12 @@
+Hey [Name],  
+
+Quick heads-up: I need to clarify how the maternity system’s data flows, so we’re on the same page. Let’s say we’ve got a patient’s record—each has a unique ID, name, address, and phone. That’s straightforward. Now, deliveries are tied to a specific patient, and each delivery has its own ID, date, time, method, location, and gestational age. But here’s the thing: a delivery isn’t standalone—it’s linked to a doctor (obstetrician) who might handle multiple deliveries, and a midwife who could assist in several as well.  
+
+Then there’s the baby: each delivery might result in one or more babies, with details like weight, APGAR score, and sex. Medications used during the delivery and any complications (like bleeding or preterm labor) are also tracked, each with their own ID and severity. The hospital where it all happens is another key link.  
+
+Oh, and both obstetricians and midwives are types of healthcare providers—so their roles are grouped under that umbrella.  
+
+Let me know if you need more details!  
+
+Cheers,  
+[Your Name]

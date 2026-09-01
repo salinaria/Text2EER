@@ -1,0 +1,15 @@
+I’ll tell you about how we keep track of everything for these events—it’s a little like running a big tournament where you’ve got to remember who’s playing, when things happen, and how everyone feels about it afterward.
+
+First, there’s the list of people—let’s call them participants—who sign up. For each one, we need a special code (like a participant number) to refer to them later, plus their first and last names so we know who’s who. We also track their gender and age, because sometimes those matter for how we organize things. And even though we’ve got first and last names separately, their full name is just those two put together—like if someone’s name is Alex Chen, we know that’s Alex with Chen as the family part.
+
+Then there are the sessions—think of them like blocks of time where groups of people gather. Each session has its own ID (so we can talk about it without confusion), a date and place (because you wouldn’t want to send someone to the wrong building), and a capacity (how many people it can fit). Some sessions are small, some are big, but we always know how many spots are left.
+
+Now, the matches—those are the actual games or activities where people compete or team up. Each match has its own ID, a time it happens, and a quality score (like how well it went or how fair it was). But here’s the thing: every match involves exactly two participants. So if Alex is playing against Jamie, that’s one match with two names tied to it.
+
+After a match, we want feedback. Each participant gives one rating per match they’re in, and that rating is tied to a specific criterion—like “fairness” or “teamwork.” The criterion has a description (so we know what it means) and a weight (how important it is compared to other things). A participant might rate how fair a match was, and that rating is based on one criterion, but the same criterion could be used for lots of different ratings.
+
+Then there are preferences—those are like the things participants care about, like “I like fast-paced games” or “I prefer smaller teams.” Each participant can have multiple preferences, but they’re always tied to one criterion. So if someone says they care about fairness, that’s their preference, and it’s linked to the fairness criterion.
+
+Finally, there are the organizers—the people who plan everything. Each one has their own ID and a name, and they can organize many sessions. A single session might host multiple matches, but each match only happens in one session. And every session is run by one organizer, even if they’ve got a bunch of sessions going on.
+
+The whole system is set up so that if someone attends a session, we know exactly who they are and when it happened. If a participant gives a rating, we know which match it’s for, which criterion it’s based on, and that it’s just their one rating for that match. It’s all connected in a way that makes sense when we look back later.

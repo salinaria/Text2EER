@@ -1,0 +1,11 @@
+Let me walk you through how this system works for managing prenatal care. Imagine we’re tracking a group of expectant moms and their doctors. Every mom has a unique number, like a secret code, that helps us find her records. Along with that code, we keep her name, birthday, phone number, and address details—street, city, state, and zip code.  
+
+Now, each mom might have more than one pregnancy, right? So we track each pregnancy separately. Every pregnancy has its own number, plus dates like when she probably gave birth and when she probably got pregnant. We also note how far along she is, measured in weeks. These pregnancies are like little side notes attached to the mom’s main record.  
+
+Doctors are another key part. Each doctor has their own number and a specialty, like obstetrics or genetics. They’re connected to moms through appointments. A doctor might see multiple moms, but each mom has just one doctor they work with. When a mom needs to see a doctor, we schedule a time and place. Each appointment has its own code, a date and time, and a reason—like a checkup or blood test.  
+
+During these appointments, doctors might order tests. Each test has a name, result, and what’s considered normal. They might also write prescriptions for medications, which have names, dosages, and how often to take them.  
+
+Pregnancies also involve tracking the babies. Each baby has a unique number, gender, heart rate, and weight. These babies are linked to their mom’s pregnancy. Plus, we keep records of vital signs like blood pressure, weight, and heart rate for both the mom and the babies. These vitals are tied to the pregnancy and appointments, so we can look back and see how things changed over time.  
+
+Everything is connected in a way that makes sense. If a mom’s info changes, it updates everywhere it’s needed. If a test result is out of the normal range, the system flags it. It’s all about keeping track of every detail without losing pieces of the puzzle.

@@ -1,0 +1,7 @@
+Hey, hope your week's good! I'm wrapping my head around our deposition tracking need and figured I'd describe it plainly.
+
+Take a deposition for the Baker case last month downtown. Each session has its own id, date, location, and case name. One lawyer runs it – say Regina, with her id, firm, bar number, and address of street, city, state, zip – and she can run many, but each session has just her. A witness like Joe gets an id, name, address, phone, tied to that one session though the session can have several witnesses. A court reporter, Mary with id, name, cert number, records it and only that session, and that session has only her.
+
+Questions asked there only make sense with that witness and session – each has id, text, topic. They lead to one answer with its id, text, and timestamp split into date and time; answers don't stand alone. The session includes many exhibits, each with id, description, file path, tied to that one session. An answer can point to several exhibits, each tied back to that answer.
+
+Anyway, let me know if this helps. Cheers, Alex

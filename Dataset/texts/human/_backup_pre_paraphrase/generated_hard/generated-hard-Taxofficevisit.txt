@@ -1,0 +1,9 @@
+Okay, so I’m setting up a system to keep track of taxes, people, and appointments — basically, who’s filing what, when, and with whom.  
+
+Each person (taxpayer) has their own ID, full name, address, and phone number — and that ID’s the one thing that uniquely spots them. They schedule appointments, which are tied to them and only them, but each appointment gets its own ID, plus a date, time, and status (like “scheduled” or “done”). Those appointments are always assigned to just one tax official — no splitting duties.  
+
+Now, each taxpayer can file many tax forms (one per year, or more), and each form has its own ID, a name, the year it’s for, and when it was filed. Every form includes multiple deductions — like “charitable donations” or “medical costs” — each with a description and dollar amount — and also one or more credits, like “child tax credit,” again with a name and amount.  
+
+Taxpayers can also claim dependents — kids, spouses, whoever — each with an ID, name, relationship, and birthday. And here’s the twist: those dependents only exist in the system if they’re tied to a taxpayer; they can’t stand alone.  
+
+Finally, when a form gets processed, it links back to the taxpayer who filed it and the official who handled it — all three are tied together in one go. Also, every appointment is for one taxpayer (that’s the “is_for” link), and each taxpayer can have many appointments, but each appointment only counts for one person.

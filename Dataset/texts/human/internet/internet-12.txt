@@ -1,0 +1,7 @@
+I’ve been thinking about how to keep track of all the different parts that make up a computer and what goes with them. There are these things called computers, which come in different shapes—like laptops that you carry around and desktops that sit on your desk. Each computer has software installed, which is like the programs you use, but not all software works with every computer. Some need specific parts, like a certain kind of memory or a video card. 
+
+When you build a desktop, you get to choose extra parts, like adding more memory or a better sound card. These parts are called components, and they’re grouped into categories like memory, sound cards, and video cards. Software often needs one of these components to work, so there’s a way to link them. For example, if you have a graphics program, it might require a high-end video card. 
+
+Then there are the accessories that come with a computer, like monitors, keyboards, and mice. These are usually sold together, so if you buy a computer, you might also get a monitor. But sometimes you can upgrade the memory later, which is why there’s a way to track different memory setups for the same computer. 
+
+Everything is connected in a way that helps figure out what works with what. If you’re trying to install a new program, you can check if your computer has the right components. If you’re selling computers, you can see which accessories are usually bought together. It’s all about making sure the pieces fit and people know what they’re getting.

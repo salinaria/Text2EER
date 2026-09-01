@@ -1,0 +1,13 @@
+So we need to track who's swapping out bulbs and what they're using to do it. Each person should have a unique ID and a name, basically so we can tell who did what. Then there’s the lightbulbs themselves—people need to record the bulb’s ID, how many watts it uses, what kind it is, and when they bought it.
+
+Don’t forget the sockets where bulbs go. Each socket needs its own ID, what voltage it takes, and where exactly it is in the building. And when someone actually replaces a bulb, we should link the person, the new bulb, and the socket all together so we know who swapped what and where.
+
+Then there’s ladders. Each ladder has an ID, how tall it is, and what it’s made of. But people might use the same ladder for multiple jobs, so we just need to remember who’s using which one at any time.
+
+There’s also rooms, with room IDs, names like “Conference Room B,” and types like “office” or “storage.” Sockets live inside rooms, so we need to connect sockets to the room they’re in.
+
+Tools are simple—tool ID, what tool it is, and what type it is, like “screwdriver” or “voltage tester.” People can use multiple tools for a job, so we just need to track who’s using what.
+
+Old bulbs are their own thing, too. Each old bulb has an ID, the wattage it used to have, its type, and how long it burned before dying. Sometimes a new bulb replaces an old one, so we should link those together.
+
+Does that cover everything? I think so. We just need to make sure all these pieces can talk to each other when someone’s changing a light or logging an old bulb.

@@ -1,0 +1,25 @@
+Last semester I tried to pull together a mailing for homecoming and realized I had no idea who was even still alive, let alone where they lived or what they'd studied. I had index cards in a shoebox, a spreadsheet from 2014, and three different lists the alumni office swore were current. None of them matched. People showed up who'd graduated thirty years ago and I had them down as current seniors. It was a mess.
+
+So here's what I need. Every person — student, professor, the guy who fixes the HVAC — gets a record with their social, full name, whether they're male or female, where they live now, and when they were born. That's the baseline. Everything else builds on top of that.
+
+If they work here, I need to know what we pay them. Simple as that. Salary. Done.
+
+Now some of the workers are faculty. They have ranks — assistant prof, associate, full professor, that kind of thing. Others are staff. They have positions. Like "administrative assistant" or "lab tech" or "groundskeeper." Different info for different jobs.
+
+Here's where it gets complicated. Students. Every student has a major department. But then some students are also workers. Student assistants — they work part time, so I need to track what percentage of full time they are. Like 25%, 50%, whatever.
+
+And some of those student assistants are teaching assistants. They're assigned to a specific course. Others are research assistants. They're tied to a project. A student could be both, I think. Not totally sure but it happens.
+
+Graduate students have a degree program they're in. PhD in biology, master's in history, whatever. Undergrads have a class year — freshman, sophomore, junior, senior. But a grad student is also a student, so they have a major department too. Basically they're both things at once.
+
+Oh, and alumni. Former students. For each degree they earned — because some people have two or three — I need the year, the degree itself, and the major. So one person might have a 1998 BA in English and a 2002 MA in Education. Both go on their record.
+
+Wait. Alumni can also be employees now. Like a grad who comes back to teach. So their alumni info and their employee info both exist. Same person. Linked by that social security number.
+
+Faculty are employees. Staff are employees. Student assistants are employees AND students. Teaching assistants and research assistants are types of student assistants. Graduate students are students. Undergrads are students. But a grad student is a special kind of student. And an undergrad is a different kind.
+
+The main thing is — I need to look someone up by their social and see everything. Are they a current student? What's their major? Are they also a TA? What course? Did they graduate? When? What degree? Do they work here now? What's their title? How much do we pay them?
+
+I don't care how you organize it inside the computer. Just make it so I can find things. And so nothing falls through the cracks like it did last time.
+
+That's basically it.

@@ -1,0 +1,1 @@
+I think we need to handle this. Basically, I’ll have to figure out how different parts connect. The key things are missions and ships linked together. Think of them as links between two groups. The main thing is making sure everything flows well. Not sure exactly how yet, but I’ll try.

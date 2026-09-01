@@ -1,0 +1,13 @@
+So, imagine we’re trying to keep track of every little thing that happens from the moment someone books a drama workshop all the way through to when the invoice lands in their inbox. It’s not just about who showed up—it’s about where they’re from, who’s teaching, what they’re doing, how it’s delivered, and how people pay for it.  
+
+We started by mapping out addresses—like, full, proper addresses with street lines, city, state, and any extra notes—and those get reused everywhere: clients, performers, workshop groups, and even customers all point back to one of these. Each person or group has their own ID, plus name, email, and phone number, and they all hang onto the address ID like a sticky note on a fridge.  
+
+Workshop groups are their own thing—each one has a name, contact info, and sits in a specific marketing region, like “North West” or “Greater London,” which helps us keep track of who’s responsible for what area. Stores, too, live in those regions, and each store has its own ID, address, and contact details.  
+
+When someone actually books something—whether it’s a full workshop session or just a single product order—we log the date, who’s involved, where it’s going, and what stage it’s at—like “planned,” “delivered,” or “pending.” A booking might have one client, one workshop group, one store, and possibly one or more performers assigned to it. Performers get linked directly to bookings, but only one performer per booking—that’s the rule.  
+
+Orders are similar but usually involve products instead of services, and each order can have several line items—say, three costumes and two scripts—each with its own ID and quantity. Then there are invoices, which pull together payments: which method was used (credit card? bank transfer?), what was paid for, how much, and whether it’s tied to a product line or a service.  
+
+Services themselves are tracked separately—each one has a type (like “coaching” or “costume fitting”), comes from a specific workshop group, and includes a name and description. And to tie services to bookings, we have that middle layer where a booking can include multiple services, and each service can be part of several bookings.  
+
+Invoices get even more granular, linking back to both the services used and the product line items—so if a booking included a coaching session and a bundle of props, the invoice shows both, clearly separated. All of this is anchored by those reference tables—like a list of payment options and service types—that let us tweak things without rebuilding the whole system. It’s a bit like planning a big party: you’ve got guests, a venue, a theme, a menu, and the bill—all neatly connected, so nothing falls through the cracks.

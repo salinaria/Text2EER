@@ -1,0 +1,11 @@
+Yesterday I realized we lost track of who finished which safety training. I need a system that keeps simple records for our folks. Each employee should have an ID, a first and last name, the date they were hired, and their job title. We group everyone into departments, and each department has an ID, a name, and a location. Every employee works in exactly one department, but a department has lots of people.
+
+We run courses about stuff, each with an ID, a title, a description, and how long it takes. A course can have many training sessions, and each session has an ID, a start date, an end date, and where it happens. Sessions are tied to one course. Employees can attend many sessions, and a session has many attendees.
+
+A trainer is a type of employee, each trainer matches one employee, and they have a trainer ID and their expertise. Trainers can be qualified for several courses, and a course may have several trainers. One trainer leads many sessions, and each session has one trainer running it.
+
+Each session uses several training materials, like PDFs or videos, and each material has an ID, a title, a format, and when it was uploaded. It belongs to one session.
+
+When an employee leaves feedback on a session, we record it with an ID, a rating, comments, and the date, linked to that employee and that session, and they can leave multiple notes.
+
+Employees earn certifications, each with an ID, a name, who issued it, and when it expires, and folks can have many while each cert is held by many. That's about it.

@@ -1,0 +1,17 @@
+I keep track of everyone who shows up to give blood by giving each person a unique number. That number is what I use to find them, and alongside it I note their blood type, whether they are Rh positive or negative, and their phone number. Each location where we collect blood also gets its own number, and I write down the name of the place and its address.
+
+We run donation events, and each one gets a unique event number. I record the date, where it is held, and how many people it can handle. A single person can come to many different events, but each event is just one event.
+
+When someone actually gives blood, that specific act gets its own number. I write down the date, how much was collected, and their hemoglobin level. That donation is tied directly to the person who gave it. One donation comes from one donor.
+
+From that donation, a bag is created. The bag gets its own number, and I note when it was collected and when it expires. The bag cannot exist without the donation that produced it, so it is completely dependent on that donation. One donation leads to one bag.
+
+Each bag then goes through a test. The test gets its own number, and I record the date, what kind of test it was, and the result. The test is for that specific bag, and one bag gets one test result.
+
+People who need blood are registered with their own number. I keep track of what illness they have, how urgent their case is, and their full name, which I split into first and last. One blood bank serves many recipients.
+
+Employees are registered with a number, their position, and their salary. One blood bank employs many staff members.
+
+A donor can attend many events, but each event is just one event. A donor can donate to many blood banks, but each blood bank is just one bank. A blood bag is given to one recipient, and one recipient receives one bag. The blood bank employs many employees. The donation is associated with one donor. The donation creates one bag. The bag undergoes one test.
+
+All of these connections are explicit, and every number I mentioned is the main identifier for that person, place, or thing. The donation, the bag, and the test result are weak entities because they rely on other things to exist, even though each has its own unique number.

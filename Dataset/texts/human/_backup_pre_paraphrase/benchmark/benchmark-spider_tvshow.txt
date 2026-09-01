@@ -1,0 +1,1 @@
+I think we need to manage a lot of info here. There are different things to track. The system must keep track of various groups and their details. The main thing is making sure everything is covered.

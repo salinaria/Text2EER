@@ -1,0 +1,11 @@
+I just realized I’ve been scribbling these patient notes in sticky notes and my desk looks like a tornado hit. Let’s get this straight—we need a system that actually makes sense.
+
+First, I need a place to track patients—each one has their own record with a unique ID, name, birthday, phone, and address (street, city, state, zip—all together). Then there’s me and my team: each chiropractor has their own file with their name (first and last) and license number.
+
+Now, appointments—every one has its own slot with a date, time, and room number, and it’s tied to one patient and one chiropractor. I think the main thing is that one appointment can’t belong to two people, but a patient can have multiple appointments.
+
+Each appointment also needs to show what treatments we did, what diagnoses we came up with, and how much we charged. Treatments have types, descriptions, and costs. Diagnoses have names and those weird ICD codes. Payments are tied to appointments—one payment per appointment, but multiple payments if someone pays over time.
+
+I also need to track medical history for each patient—allergies, meds, past injuries, family history—basically everything that matters for their care. And insurance—one policy per patient, with provider, policy number, and group number.
+
+Oh, and every appointment is linked to one treatment, one diagnosis, and one payment. It’s like a puzzle where everything fits together.

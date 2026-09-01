@@ -1,0 +1,17 @@
+So, basically, we’re building a system to keep track of train bookings. The main bit is a record that says “this person bought a ticket” – that’s what I call a Ticket_reservation. It has its own ticket number, dates for travel, the distance in kilometers, the train code, and the names of the stations where you start and finish. The ticket is like a container, and inside that container we can put a bunch of people, which are the Pax_Info records. Each person has an ID, a serial number for the ticket, their name, age, gender, the fare they paid, and the seat number. Every person is linked to exactly one ticket, but a ticket can have many people on it. I think that’s the main thing.
+
+Now, each person also has a Refund_rule that tells you how much you get back if you cancel, and that rule is tied to just that one person. I’m not totally sure if the rule is the same for everyone or varies, but it’s a one‑to‑one link. Pretty much the same with login details: each passenger has a set of login credentials, one username and password, again one‑to‑one.
+
+Payments are a separate thing. Each payment has an ID, type (like credit card or cash), amount, mode, date, and also references the person and the ticket. I guess each person can only have one payment record, at least in our current design. That’s another one‑to‑one link.
+
+We also need zones. A zone has an ID, a name, and a code, and then stations belong to zones. That’s a one‑to‑many relationship – a zone can have many stations in it. Each station has its own ID, a station code, a name, and a link to the zone it lives in.
+
+Trains are a big part of the picture too. A train has a code, the total distance it covers, a name, start and end times, the codes for where it starts and ends, and how often it runs. Trains can stop at many stations, and stations can be stop points for many trains – a many‑to‑many kind of thing. Then each train also has a set of classes – like economy, first, etc. So a train can have several classes, and each class can appear on many trains. The class itself has an ID, a code, a name, and the number of seats in a coach.
+
+Seat availability is linked to a particular class on a particular train. So for a given train and a given class, we store how many seats are left. That link is one class to many seat availability records – because a class can appear on many trains.
+
+There’s also the route details. Every train has a set of Via_details – basically a list of intermediate stops. Each detail has an ID, the train code, the station code where it stops, the name of that station, how far it is from the origin, and the reach time. That’s a one‑to‑one from train to the whole list, but each detail is a separate record.
+
+Now, the fare matrix is interesting. For each class, we define a train fare that says what the price is between two kilometer marks and for a certain date range. Each fare record belongs to one class and lists the distance range and the dates when it applies. The link from fare to class is one‑to‑many – a class can have many fare ranges.
+
+So, putting it all together: we have a ticket that can hold many people, each person has login info, a refund rule, and a payment. There are zones that contain stations; trains run through many stations and offer many classes; each class can be on many trains, and each train has seat counts per class. The route stops and the fare tables give more detail on timing, distance, and cost. That’s the rough picture I’m trying to paint, and I think it covers everything we need to store.

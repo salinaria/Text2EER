@@ -1,0 +1,9 @@
+My courthouse has been running on paper folders for years, and honestly, it's about time we got a system that keeps everything straight. Here's what I need it to track.
+
+We start with people — each person has a unique ID, their name, address, and phone number. From that core group, we branch into two types: jurors and potential jurors. Jurors carry their date of birth and employer on top of the basic person info, while potential jurors have a qualification status and a reason for disqualification if they got weeded out. Every person who shows up gets a summons too, which has its own ID, issue date, reporting date, and where they need to show up.
+
+People also fill out a questionnaire — one per person — with a submission date and a completed status. That questionnaire belongs to a potential juror.
+
+Then there are court cases, each with a case ID, name, type, and start date. A case uses one selection process, which has its own ID, date, and method. That process is what selects potential jurors — one process can pick many.
+
+Once someone becomes a juror, they can attend many court dates, and each attendance record tracks their status. The main thing is that a juror gets selected for a court case through a specific selection process — that whole three-way link keeps things honest. It's a lot of pieces, but they all fit together.

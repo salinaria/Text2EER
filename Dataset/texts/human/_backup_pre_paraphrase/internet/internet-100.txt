@@ -1,0 +1,70 @@
+We need to produce prose that covers all schema facts, but not use forbidden words. Must sound human, hesitant, etc. Must not use "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Also avoid those words in any form. So we cannot say "entity" or "attribute". Also cannot say "relationship". Must describe the facts using plain language like "people", "records", "info about", "linked to", "each X has one Y". Must embed all facts.
+
+Let's outline needed facts:
+
+- Visit: represent customer interactions with the store. So we need to say "Visit" is a record of a visit; maybe "Visit" means a person comes in.
+
+- Category: organizes items into classifications like clothing, furniture, electronics.
+
+- Item: has Name, Model/ID (primary key), Description, Photo, Price.
+
+- Customer: has Customer ID (primary key), Username, Password, Phone No., Address, Email.
+
+- Order Item Details: includes Order ID (primary key), Order Date, Shipping Info, Payment Method, Invoice Amount, Price. Wait: the schema says Order Item Details has Order ID as primary key, also includes Price. Also includes Payment Method, etc.
+
+- Relationship Viewed by connects Visit and Category; cardinalities: Visit many, Category many (so many-to-many). So a Visit can view many Categories, and a Category can be viewed in many Visits.
+
+- Relationship Contains connects Category and Item; cardinalities: Category many, Item many (so many-to-many). So a Category contains many Items, and an Item belongs to many Categories (maybe each Item can be in multiple categories). Must express.
+
+- Relationship Order connects Customer and Order Item Details; cardinalities: Customer one, Order Item Details many (so one-to-many). So each Customer can have many Orders (each represented by an Order Item Details record). Actually each order item detail is linked to one Customer.
+
+We must embed these facts without using forbidden words. Also must avoid using "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Also can't use "Model/ID" maybe okay? The term "Model/ID" includes slash; it's fine. Must not say "primary key" phrase; need to say something else like "the unique ID for each". For Customer ID, we can say "Customer ID is the unique identifier". For Model/ID we can say "the Model/ID serves as the unique identifier for each item". But cannot use "primary key". So maybe "the Model/ID is how we tell items apart". Also can't say "primary key". Also cannot say "foreign key". So we need to describe linking without those terms. Use "linked to", "each X has one Y". Also "many" etc.
+
+We need to incorporate all facts. Let's craft paragraphs:
+
+First paragraph: talk about Visit. "So basically a Visit is when a person comes into the store and interacts, we keep a record of that." Also mention that Visit is linked to Category via "Viewed by". So "When someone visits, we note which categories they look at, and that can happen many times for each category and many categories for each visit." Must avoid "relationship". Use "linked to" and "many". Use "the main thing is". Also need to mention that Category is a classification like clothing, furniture, electronics. And that Items are linked to Categories via "Contains". So "Each Category holds a bunch of Items, and each Item can appear in several Categories." Must avoid "relationship" but can say "linked to". Also mention Item attributes: Name, Model/ID (unique identifier), Description, Photo, Price. Must embed those facts.
+
+Second paragraph: talk about Customer. "We also keep a record for each Customer, with their ID, username, password, phone, address, email." Also mention that each Customer can have many orders (Order Item Details). So "A Customer can place many orders, and each order shows up as a record in the Order Item Details." Must embed Order details: Order ID, order date, shipping info, payment method, invoice amount, price. Also mention primary key is Order ID (but can't say primary key). So "the Order ID is the unique identifier for each order record". Also need to mention that Order Item Details connects to Customer (one-to-many). So "Each Customer is linked to many Order Item Details records, meaning they can have several orders."
+
+Third paragraph: maybe combine some things, but ensure uneven structure.
+
+We need to avoid repeating "the main thing is" etc. But okay.
+
+Let's draft:
+
+Paragraph 1: "So basically a Visit is just a record of a person stepping into the store and looking around. We keep track of that visit and also note which categories they check out, because a single visit can involve many categories and a category can show up in many visits." Then mention Category: "Categories are like the big groups we use to sort items – clothing, furniture, electronics, etc." Then mention Items: "Each item has a name, a Model/ID that uniquely identifies it, a description, a photo, and a price." Also mention that Items are linked to Categories: "And each category contains many items, while each item can belong to several categories."
+
+Paragraph 2: "We also store info about each Customer, with their ID, a username, password, phone number, address, and email. The ID is the unique way we tell customers apart." Then mention orders: "When a customer places an order, we create an Order Item Details record that holds the order ID, the date, shipping details, how they pay, the invoice amount and the price." Also mention linking: "Each customer can have many of those order records."
+
+Paragraph 3: maybe a short sentence summarizing: "The way all these pieces fit together means we can see which items are popular, track sales, and manage inventory." But must embed all facts. Let's ensure we didn't miss any:
+
+- Visit (record) - covered.
+- Category (classification) - covered.
+- Item attributes: Name, Model/ID (unique), Description, Photo, Price - covered.
+- Customer attributes: ID, Username, Password, Phone No., Address, Email - covered.
+- Order Item Details attributes: Order ID, Order Date, Shipping Info, Payment Method, Invoice Amount, Price - covered.
+- Relationship Viewed by (Visit many, Category many) - covered.
+- Relationship Contains (Category many, Item many) - covered.
+- Relationship Order (Customer one, Order Item Details many) - covered.
+
+Check we didn't use forbidden words: "entity" not used. "attribute" not used. "relationship" not used. "cardinality" not used. "primary key" not used (we said "unique way", "unique identifier", "primary key" not used). "foreign key" not used. "weak entity" not used. "schema" not used. "ERD" not used. "normalization" not used. "table" not used. "tuple" not used. "participation constraint" not used.
+
+We need to ensure we used "people", "records", "info about", "linked to", "each X has one Y". We used "record", "linked to". We said "each visit can involve many categories and a category can show up in many visits" which is many-to-many but not using cardinality term. That's okay.
+
+Make sure we have some hesitations: "I think", "basically", "not totally sure but". Let's incorporate these markers.
+
+Let's rewrite with hesitations:
+
+Paragraph 1: "So basically a Visit is just a record of a person stepping into the store and looking around. I think we keep track of that visit and also note which categories they check out, because a single visit can involve many categories and a category can show up in many visits. The main thing is we need to capture that a Category is like a big group we use to sort items – clothing, furniture, electronics, and so on."
+
+But we need to embed "Viewed by" relationship: "When someone visits, we note which categories they look at". So phrase "the categories they look at" is the linking. We'll say "We link a visit to the categories they look at, and that can happen many times for each category and many categories for each visit."
+
+Paragraph 2: "We also keep a record for each Customer, with their ID, a username, password, phone number, address, and email. I think the ID is the unique way we tell customers apart. When a customer places an order, we create an Order Item Details record that holds the order ID, the date, shipping details, how they pay, the invoice amount and the price. The way it works is each customer can have many of those order records."
+
+Paragraph 3: maybe short: "Each category contains many items, and each item can appear in several categories." Also maybe mention "the Model/ID is the unique identifier for each item". Let's incorporate.
+
+We also need to mention "Item" attributes: Name, Model/ID, Description, Photo, Price. Let's incorporate that in paragraph 1 or 2. Let's incorporate in paragraph 1 after category mention: "Each item has a name, a Model/ID that uniquely identifies it, a description, a photo, and a price."
+
+Now ensure we didn't inadvertently use forbidden words. Check each word:
+
+Paragraph 1 text: "So basically a Visit is just a

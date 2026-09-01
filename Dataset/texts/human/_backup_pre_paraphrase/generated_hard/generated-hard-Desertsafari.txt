@@ -1,0 +1,9 @@
+So, um, we need to keep track of a few things for the safari business. Basically, we have people — customers and guides are both kinds of persons, you know? Each customer has an ID number, name, phone, and address. Guides have an ID too, with first and last name, language they speak, years of experience, and salary.
+
+Then there's safaris. Each safari has its own ID, a date, start and end times, location, and price. And each safari uses exactly one vehicle — that's a car or truck with ID, model, make, capacity — and also one guide assigned to it. A safari can include many activities, like each activity has ID, name, description, duration.
+
+Now bookings: a booking record has ID, date, number of people, and it belongs to one customer, and that customer has that one booking. But also a customer can book many safaris, I think? Yeah, one customer to many safaris.
+
+Each customer also has one emergency contact — that contact has a little ID, name, their connection to the customer, phone, and sort of only exists because of the customer. And each customer gives one review, which has ID, rating, comment, and the review is for a safari, with many reviews per safari.
+
+That's, um, the main stuff. Yeah.

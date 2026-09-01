@@ -1,0 +1,7 @@
+I need to keep track of all the details for organizing these team events. Let's start with the people involved. Each participant needs a unique number, their full name, and a phone number so we can reach them. We'll also need to keep score for each team, so every team gets a unique number too, along with their team name and score.
+
+When planning the activities, we'll need to know what they're called, what they involve, and how long they take. Each event will have its own details - a date, a theme, and how much it costs. We'll also need to track where things happen, so for each location we record the full address and how many people it can hold.
+
+For the suppliers and sponsors, we'll need their names and contact information. The awards are a bit different since they belong to specific teams during a specific event, so they'll be treated as a special kind of entry that depends on an event and a team.
+
+The important thing is making sure we can connect everything properly. Each participant belongs to just one team, but teams can participate in many activities. Each event includes one or more activities and happens at exactly one location. An event can use multiple suppliers and receive funding from multiple sponsors. And finally, teams can win one or more awards during an event, with each award tied to that specific team and event combination.

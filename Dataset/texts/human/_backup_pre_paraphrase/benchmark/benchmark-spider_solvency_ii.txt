@@ -1,0 +1,9 @@
+Hey Sam,
+
+Hope you’re hanging in there and not too buried with code. I’ve been thinking about the event‑tracking side of things and the main thing is we need a pretty flexible place to stash events and everything that hangs off them. Basically each event record will have its own address info (the Address_ID) and location info (the Location_ID) – each event is linked to exactly one address and one location, but a single address or location can show up for many different events.  
+
+Each event also pulls in a finance record (Finance_ID) – I’m not totally sure about the exact shape but I think many events can point to the same finance entry, so we need to make sure that’s allowed. On the flip side, a finance entry itself is tied to one event? Actually the opposite, each finance record can be shared across several events, so we need a many‑to‑one link there.  
+
+We’ll need a place for the channel that the event uses (Channel_ID) – basically a channel record that you can reference from any event. The event itself has a type code (Event_Type_Code) just to label what kind of gathering it is.  
+
+Now for the stuff that’s many‑to‑many: products can appear in multiple events and each event can have multiple products, so we’ll need that bridge record (Product_in_Event_ID) that glues a Product_ID to an Event_ID. Each product record carries its own type code

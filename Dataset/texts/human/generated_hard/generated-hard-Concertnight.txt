@@ -1,0 +1,19 @@
+I need to set up a system to keep track of concerts, the people involved, the tickets sold, and the sponsors. Let me think about all the details that need to be captured.
+
+First, there are the artists. Each artist has a name, and they play in a specific genre, like rock or pop. Then there are the venues where concerts are held. Each venue has a name, a capacity — how many people can fit inside — and an address so we know where it is.
+
+Customers buy tickets, so I need to store information about them. That includes their name, a phone number, and their address, which is made up of a street, city, state, and zip code. Each customer gets a unique number, a customer ID, which helps us keep track of them.
+
+Staff members work at the concerts, and we need to know their names and their job titles.
+
+Sponsors are companies or organizations that help finance the concerts. Each sponsor has a name and a description of their contribution, like funding the event or providing equipment. They also get a unique ID.
+
+Now, the concerts themselves. Each concert has a date and a start time. There’s a unique ID for each event too. When an artist performs at a concert, we need to link them to that concert. An artist can perform at multiple concerts, but each concert is usually with one artist, though I guess there could be exceptions. Each concert takes place at one venue, but a venue can host many concerts.
+
+Tickets are sold to customers, and each ticket has a unique ID, a price, and a seat number. A customer can buy multiple tickets, but each ticket is for one concert. Each concert offers many tickets, so there’s a link between tickets and concerts.
+
+Staff members can manage multiple concerts, but each concert is managed by one or more staff members. Sponsors can support many concerts, and each concert can have one or more sponsors.
+
+Finally, each concert is supported by one or more artists and sponsors. This is just a way to show all the contributors to a concert.
+
+I need to make sure all this information is linked properly so that we can track everything from which artist is performing at which concert to who bought which tickets and which sponsors are helping out. This system should make it easy to find out details about concerts, the people involved, and how everything is connected.

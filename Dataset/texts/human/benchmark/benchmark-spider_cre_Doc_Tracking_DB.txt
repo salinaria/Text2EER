@@ -1,0 +1,11 @@
+I work down at the county registry office where we handle all sorts of official papers and keep track of who works here and where everything sits. We’ve got a few reference lists hanging on the wall. One is for the kinds of documents we see: each kind has a short code, a full name, and a little description, and that code is the one way we tell the kinds apart. Another list is just our calendar of days; every single date is written once, and next to it we jot a day number so we can count along. There’s also a list of places things can be kept, each with its own location code, a name like “Room 2 cabinet” or “server folder”, and a description. And we keep a list of job roles, again with a role code, a name, and a description for each.
+
+When a new document arrives, we give it its own document number that never gets reused. We write down the day it came in by picking the right date from our calendar list, we note which kind of paper it is by copying the type code from that first list, and we add its name, a description, and any other little details we think matter.
+
+Every person on staff gets a personal employee number, a name, a gender mark (we use M, F, or U if unknown), a birth date, and other notes. Each of them is assigned one of those role codes from the roles list, so we always know what job they fill.
+
+Now, a document doesn’t just sit in one spot forever. For each time a paper is placed somewhere, we tell the story of that stint: we use the document number, the location code from our places list, and the from-date and to-date taken from the calendar. A single document number can show up in many of these stints as it moves around.
+
+Sometimes a paper is marked to be destroyed. We then write up a note under that same document number: who authorized the shredding by their employee number, who actually carried it out by another employee number, the planned destruction day from the calendar, the actual destruction day also from the calendar, and any other details. Every destruction note points back to exactly one document, and we make sure the planned day is a real date on our calendar.
+
+That’s how we keep the whole life of a paper and the people handling it traceable without losing track.

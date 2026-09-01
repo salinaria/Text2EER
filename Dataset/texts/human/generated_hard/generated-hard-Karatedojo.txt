@@ -1,0 +1,9 @@
+I’ve been asked to think about how a karate dojo keeps track of all its stuff, and it’s been fun to imagine how this could work in real life. Let’s see… Each student who joins the dojo has a unique name, a birthdate, and when they joined. They also have an address where they’re located. Over time, some students earn belts to show they’ve learned enough karate stuff. Each belt has a level, a color, and a description of what skills are needed for that level. 
+
+Instructors are also important. Each one has a name, a rank, and how many years they’ve been teaching or practicing karate. They work at one specific dojo, which has its own name and where it’s located. Classes are another key part of the dojo. Each class happens on a specific day, at a certain time, and has a maximum number of students it can hold.
+
+Now, for the students who take classes. Each student can show up to multiple classes, and a class can have many different students. When a student attends a class, they leave a record of whether they were there or not. This record includes the date of the class, the student’s name, and a note on if they were present. Since students can go to many classes, there are usually several of these records for each student.
+
+When it comes to skills, each belt requires a bunch of different techniques to earn. Each technique has a name, a description, and the stance students need to learn. The dojo needs to keep track of which techniques are required for each belt level. 
+
+Overall, it’s about making sure that everything is connected in a way that makes sense. For example, each student is linked to one belt, but they can attend many classes. Each class is held in one dojo, and each class can have many students. Every class also has many attendance records. This setup helps the dojo keep track of who’s learning what and how things are running smoothly.

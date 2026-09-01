@@ -1,0 +1,5 @@
+So, we need to set up these records for customers, coupons, stores, products, and transactions. For each customer, we just need a unique ID, their name, and address. Coupons should have a code, the discount amount, when they expire, and a description. Stores will have an ID, name, and location. Products need an ID, name, and price. 
+
+Transactions will have an ID, the date, and the total amount. Now, line items are a bit different—they belong to a transaction and have an ID, quantity, and unit price. Then there are payments, each with an ID, date, method, and amount. The payment method is a combination of the payment type and an account number. We also need coupon categories with an ID and name. 
+
+Customers make many transactions, each with one customer. Each transaction has many line items. Each line item refers to one product and each product is linked to one line item. Transactions can apply many coupons, and each coupon can be used in many transactions. Each transaction includes one payment. Products and stores sell each other in a many-to-many way. Finally, coupons belong to a category, and each category has many coupons.

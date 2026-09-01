@@ -1,0 +1,15 @@
+I’m kind of tryingto figure out how to track all the people and stuff in this system. Like, there are people—employees, right? Each one has a unique number, their name, gender, address, the date they were born, and when they started working here. I think that’s the main thing for them. Then there are departments, which are like groups or teams. Each department has a number, a name, and where it’s located. I guess the number is the main way to recognize them. But I’m not totally sure how the numbers work exactly, like if they’re just random or if there’s a pattern.  
+
+Then there are these dependents. I think that means like family members or people linked to an employee? Each dependent has a name, gender, and their relationship to the employee, like parent or spouse. But I’m not super clear on how that connects. Maybe it’s just a list of people tied to an employee? I guess it’s not a separate group on its own, like it can’t exist without the employee. That part feels a bit fuzzy.  
+
+Projects are another thing. Each project has a number, a name, and a location. The number is probably how you identify them. Then there are these connections between people and things. For example, employees work in departments. Like, each employee is part of a department. But there’s also this manager thing—some employees manage departments. I think that’s a specific relationship where one person oversees a department.  
+
+Also, employees work on projects. They track how many hours they spend on each project. So if someone is working on a project, they log those hours. And departments have projects too. Like, a department might be responsible for certain projects. I’m not sure if that’s a direct link or just a way to organize things.  
+
+There’s also this dependent relationship where a dependent is connected to an employee. So if an employee has a dependent, that’s recorded. But I don’t know if the dependent has their own details or if it’s just a note. Maybe it’s just a way to link them without needing a separate record.  
+
+I think the main goal is to have all this info stored so we can look up people, departments, projects, and how they’re related. But I’m still a bit lost on how all the numbers and links work together. Maybe the manager relationship is important because it shows who’s in charge of a department. And the hours on projects—maybe that’s for billing or tracking work?  
+
+I guess the key is making sure that when someone is linked to a department or project, it’s clear. Like, if an employee is in a department, that’s one link. If they manage a department, that’s another. And if they work on a project, that’s a different connection. It’s a lot to keep track of, but I think the system needs to handle all these relationships without getting confusing.  
+
+Not sure if I covered everything, but I think that’s the general idea. Maybe the dependents part is the trickiest because it’s a weak thing—like it depends on the employee existing. And the projects and departments having numbers as their main ID. I hope that’s enough to get started, but I might need to ask more questions later.

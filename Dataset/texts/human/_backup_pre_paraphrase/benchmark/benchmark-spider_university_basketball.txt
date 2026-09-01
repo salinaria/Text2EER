@@ -1,0 +1,95 @@
+We need to produce prose describing the schema facts in plain language, with uneven structure, human markers, avoid forbidden words. Must cover all schema facts: basketball_match entity with many attributes and primary key Team_ID; university entity with attributes and primary key School_ID; relationship References_basketball_match_to_university connecting basketball_match to university; cardinalities: basketball_match many, university one (i.e., each university has many matches, each match references one university). Must hide them in natural speech, not as list. Must not use forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also avoid "primary key", "foreign key". But we can refer to "unique identifier" maybe? The rule says NEVER use these words/phrases: "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". So we cannot say "primary key". But we can describe that School_ID uniquely identifies a university, maybe "the School_ID is how you tell one university apart". That might be okay because we aren't using the phrase "primary key". The rule says never use the phrase "primary key". So we can avoid that phrase. Similarly cannot use "foreign key". So we can say "the School_ID is linked to the basketball_match". That's okay.
+
+We must not use "entity". So we cannot say "entity". Must use plain language like "people", "records", "info about". So we can refer to "a record for a basketball match" or "the basketball match record". Must not use "attribute". So we cannot list attributes as such; we need to embed them in narrative.
+
+We must not use "relationship". So we cannot say "relationship". Must say "link" or "connects". But we cannot use the word "relationship". So we need to avoid that word. Use "relation"? That might be considered synonym but maybe okay? The rule says NEVER use these words/phrases: "relationship". So we cannot use that exact word. So we must avoid "relationship". Use "link" or "connects". Use "ties". Use "ties to". Use "is linked to". That's okay.
+
+We must not use "cardinality". So we cannot say "cardinality". We can say "each basketball match points to one university, and a university can have many matches". That conveys cardinalities without using the word.
+
+We must not use "primary key". So we cannot say that phrase. We can say "the School_ID is unique for each university" or "no two universities share the same School_ID". That's okay.
+
+We must not use "foreign key". So we cannot say that phrase. We can just say "the School_ID in a match points to a university".
+
+We must not use "schema", "ERD", "normalization", "table", "tuple", "participation constraint". So avoid those.
+
+We must produce uneven structure: some long story paragraphs, some short 1-2 sentence sentences.
+
+Include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Use them.
+
+We must output only the requirements prose. No titles, no JSON, no meta-commentary.
+
+We must cover all schema facts: basketball_match attributes: Team_ID, School_ID, Team_Name, ACC_Regular_Season, ACC_Percent, ACC_Home, ACC_Road, All_Games, All_Games_Percent, All_Home, All_Road, All_Neutral. And the primary key: Team_ID. Also university attributes: School_ID, School, Location, Founded, Affiliation, Enrollment, Nickname, Primary_conference. And the relationship: References_basketball_match_to_university connects basketball_match, university; cardinalities: basketball_match N, university 1.
+
+We need to embed these facts in natural speech, not as a list. So we can talk about how each match has a team name, a reference to the university via School_ID, etc. Mention the various stats like ACC_Regular_Season etc. Use plain language.
+
+We need to avoid using the forbidden words. Let's check each forbidden word: "entity" - avoid. "attribute" - avoid. "relationship" - avoid. "cardinality" - avoid. "primary key" - avoid. "foreign key" - avoid. "weak entity" - avoid. "schema" - avoid. "ERD" - avoid. "normalization" - avoid. "table" - avoid. "tuple" - avoid. "participation constraint" - avoid.
+
+We can use "record" maybe? That's okay. "record" is not forbidden. Use "info about". Use "people". Use "linked". Use "connects". Use "has one" etc.
+
+We must not use "primary key". So we cannot say "primary key". But we can say "the School_ID uniquely identifies a university". That's okay.
+
+We must not use "foreign key". So we can say "the School_ID in a match points to a university". That's okay.
+
+We must not use "relationship". So we can say "the link that ties a match to a university". Or "the way a match is tied to a university". That's okay.
+
+We must not use "entity". So we cannot say "entity". Use "record" or "thing". Use "a basketball match record". Use "a university record". That's okay.
+
+We must not use "attribute". So we cannot say "attribute". Use "info about". Use "fields". But "field" might be okay? Not forbidden. Use "piece of info". Use "detail". Use "piece". Use "info about".
+
+We must not use "relationship". So we cannot say "relationship". Use "link". Use "connection". Use "ties". Use "connects". Use "relates". But "relates" might be okay. Use "connects".
+
+We must not use "cardinality". So we cannot say "cardinality". Use "each match points to one university, and a university can have many matches". That's okay.
+
+We must not use "primary key". So we cannot say that phrase. Use "unique identifier". That's okay.
+
+We must not use "foreign key". So we cannot say that phrase. Use "the School_ID that ties a match to a university". That's okay.
+
+We must not use "schema". So we cannot say that. Use "the way we set up the info". That's okay.
+
+We must not use "ERD". So avoid.
+
+We must not use "normalization". So avoid.
+
+We must not use "table". So avoid.
+
+We must not use "tuple". So avoid.
+
+We must not use "participation constraint". So avoid.
+
+We must produce uneven structure: some long story paragraphs, some short 1-2 sentence sentences.
+
+We must include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Use them.
+
+We must output only the requirements prose. No titles, no JSON, no meta-commentary.
+
+Alright, let's craft.
+
+We can start with a short intro: "So, imagine we are keeping track of college basketball..." Then a long story about how they track matches and universities. Then short sentences like "Each match has a unique ID." Then some more narrative.
+
+We need to embed all attributes: Team_ID, School_ID, Team_Name, ACC_Regular_Season, ACC_Percent, ACC_Home, ACC_Road, All_Games, All_Games_Percent, All_Home, All_Road, All_Neutral. Also university attributes: School_ID, School, Location, Founded, Affiliation, Enrollment, Nickname, Primary_conference.
+
+We need to mention that School_ID uniquely identifies a university; that each match references that School_ID; that a university can have many matches; that each match belongs to exactly one university.
+
+We need to embed the relationship: "References_basketball_match_to_university connects basketball_match, university". So we can say "there's a link that ties each match to the university it belongs to". And cardinalities: "basketball_match N, university 1" meaning many matches per university, one university per match. So we can say "a university can have lots of matches, but each match belongs to just one university". That's the cardinalities.
+
+We must not use the word "relationship". So we can say "the link that ties". That's okay.
+
+We must not use "entity". So we can say "the record for a basketball match" and "the record for a university". That's okay.
+
+We must not use "attribute". So we can say "the match record holds a bunch of info like Team_Name, School_ID, etc." That's okay.
+
+We must not use "primary key". So we can say "Team_ID is the unique number that distinguishes each match". And "School_ID is the unique number that distinguishes each university". That's okay.
+
+We must not use "foreign key". So we can say "the School_ID in a match points to the university it belongs to". That's okay.
+
+We must not use "schema". So we can say "the way we set up the info". That's okay.
+
+We must not use "ERD". So avoid.
+
+We must not use "normalization". So avoid.
+
+We must not use "table". So avoid.
+
+We must not use "tuple". So avoid.
+
+We must not use "participation constraint

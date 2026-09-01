@@ -1,0 +1,15 @@
+I started this because I run a tiny local poll for community projects, and honestly, it’s a mess. I used to just write down names and votes on paper, but then people started forgetting to bring their lists, and I’d mix up who voted for who. Now I’m thinking, maybe I need a computer to keep track of everyone. But I don’t know how to make that happen. I just need a way to store all this stuff without it falling apart.  
+
+So here’s the thing: I need to record each candidate’s details. Like, their name, where they’re from (Poll_Source), when the poll was done (Date), and how many people said they support, consider, oppose, or aren’t sure. But I don’t just want that. I also need to know about the people who voted. Their names, gender, birth dates, how tall they are, and their weight. I mean, why weight? Well, I’m not sure, but I thought maybe it could be funny if we tracked it.  
+
+The tricky part is linking them. Each person has to be tied to one candidate, right? But a candidate might have lots of people linked to them. Like, if 50 people voted for Candidate A, that candidate needs to have all 50 records. But if I just list everyone, it’ll be a whole lot of notes. I don’t want to have to go through all that every time.  
+
+I think the main thing is that each candidate has their own ID number, and each person has their own ID too. But I don’t know if that’s important. Maybe it is? I guess it helps avoid mixing up who voted for whom. But I’m not totally sure.  
+
+Another thing: the poll source. That’s where the poll was done, like a community center or online. I need that for each candidate. And the dates. I don’t want to mix up polls from different times. But I’m not great at dates. Maybe I should just let the system handle that.  
+
+Wait, what about the rates? Support, consider, oppose, unsure. Those need to be percentages for each candidate. But how do I calculate that? Do I need to add them up? I think I’ll have to, but I don’t want to get confused. Maybe the system can do that math.  
+
+I also need to make sure no one is counted twice. Like, if Person X voted for Candidate A and then again for Candidate B, that’s a problem. But I don’t know if that’s possible. Maybe the system should check that. But I’m not tech-savvy enough to figure that out.  
+
+In short, I need a way to store all this info so I don’t have to keep redoing it. I want it simple, but I also want it to work. I’m not sure if I’m asking for too much, but I don’t want to lose track of anything. Maybe I should just write it down and hope the computer doesn’t break.

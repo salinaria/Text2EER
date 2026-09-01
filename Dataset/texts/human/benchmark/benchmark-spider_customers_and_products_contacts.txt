@@ -1,0 +1,15 @@
+When I think about how our business actually keeps track of people, it all starts with where they live. Every physical location gets its own little tag so we never mix them up, and on that tag we write the street line, the city, the zip code, the state or province, and the country. That's the whole address file.
+
+Then there's the stuff we sell. Every single item we can ship out has its own tag, a code that tells us what kind of thing it is, the name we give it, and the price we charge. Each one is unique, so we never confuse a widget with a gadget.
+
+The people who buy from us get a profile too. We give each one a personal number, a payment method code, their full name, the address we use for them, the phone they call us from, and their email. That's the core customer record.
+
+Sometimes a customer wants someone else on the line, so we keep a separate list of secondary contacts. Each of those people has their own tag, a link back to the customer they belong to, whether they're male, female, or another, their first and last name, and the phone number we should reach them at.
+
+But people move. So we don't just keep one address; we keep a diary of every time a customer switched where they lived. Each entry in that diary ties one customer to one address, and it has a start date and an end date so we can see exactly when that address was active. The diary can hold many entries for the same address over the years, and many entries for the same customer, but each entry points back to exactly one address and exactly one customer.
+
+When a customer decides to buy something, we write down an order. That order gets its own tag, the customer who placed it, the date, and a status code that tells us where it is in the process. One customer can place many orders, but each order belongs to just one customer.
+
+Inside each order, we break it into line items. Each line item has its own tag, points back to the order it came from, points to the product being bought, and records how many of that product we're sending. One order can have many line items, but each line item belongs to exactly one order. And each line item points to exactly one product, while that same product can show up in many different orders.
+
+That's how we keep the whole story straight, from where someone lives to what they buy and who we talk to about it.

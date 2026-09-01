@@ -1,0 +1,15 @@
+Hey Alex — hope your week’s off to a good start! Quick heads-up: I need your help untangling how we store research reports in the system, and I think you’ll appreciate how straightforward it actually is.  
+
+Each report gets its own ID, a title, and the day it was turned in — simple enough. Reports are written by one or more authors (each with full name + where they work), and every author can show up on multiple reports.  
+
+Reports are split into sections — those are kind of dependent on the report itself (so if the report goes, the sections go too). Each section has a number and some text content.  
+
+Now, reports talk about topics, and each topic can pop up across many reports. Topics also have keywords attached — think of keywords like tags, but they belong to topics, not directly to reports.  
+
+Authors cite references in their sections, and those references are standalone (with citation text and pub date). A section can cite many refs, and a ref can be cited in many sections — easy back-and-forth.  
+
+Lastly, reports often get funding, and that funding can come from multiple sources — and sometimes, a single funder supports multiple authors on the same report. Reports also get direct keyword tags (like “machine learning” or “climate change”), separate from topic-linked ones.  
+
+Pretty clean once you map it out, right? Let me know if you want to walk through any part — coffee’s on me.  
+Cheers,  
+Sam

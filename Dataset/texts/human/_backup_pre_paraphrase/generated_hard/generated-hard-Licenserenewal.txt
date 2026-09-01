@@ -1,0 +1,12 @@
+Hi there,  
+Hope all’s well! I’ve got a bit to run by you about our licensing system. There’s a lot to track, like license holders, their actual licenses, renewal apps, and even those continuing education courses. I’ll keep it quick.  
+
+Basically, each license holder has a unique license number and their full name. Then their licenses are unique too, each with an ID, issue date, expiration, and type. A single holder can have multiple licenses.  
+
+When it comes to addresses, a holder can have multiple addresses. Renewal applications are directly tied to a license – one license has one app, and those apps themselves are tied to a payment. Renewal apps also show which holder requests it and which courses they’ve taken. Speaking of courses, they’re unique by course ID, have credits, and can meet requirements for multiple licenses.  
+
+Payment info is kept with each renewal app. And finally, any violations are logged against a holder.  
+
+Let me know if this makes sense and if you spot anything I missed. Talk soon!  
+Best,  
+[Your Name]

@@ -1,0 +1,11 @@
+Hey there, hope you're doing well.
+
+We've got a little pet store project brewing and could use your help whipping up a simple data layout. Think of it like organizing all our papers and forms so nothing gets lost in the shuffle.
+
+Every customer gets a unique ID and we'll need their name, address (broken into street, city, state, zip), and phone number. Each pet they bring in gets its own ID too, plus name, species, breed, and birthday. Products on the shelves need IDs, names, descriptions, prices, and how many we have left.
+
+When someone makes a purchase, we'll log it with an ID, date, and total. Every vet visit gets tracked the same way—ID, date, and what we did. Employees need IDs, names, job titles, and salaries. Then there's the vaccine side of things—each shot has its own ID, the vaccine name, when we gave it, and when they're due back.
+
+So here's the rough sketch: Customers own pets. Customers make purchases, and those purchases include products. Pets receive visits, and every visit and vaccine is tied to one vet. Employees process purchases and conduct visits—think of them as the folks handling the money and showing pets around. Vets are a special kind of employee, so we’ll keep that straight too.
+
+Could you sketch this out in a way that keeps everything connected without too much fuss? Let me know if something’s unclear or if you’d rather meet to walk through it. Cheers!

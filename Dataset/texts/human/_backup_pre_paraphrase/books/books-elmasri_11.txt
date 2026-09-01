@@ -1,0 +1,6 @@
+I think we need to make sure everything stays connected to the real-world flow of data. It’s important to capture how each piece ties to the next, especially when dealing with those different vehicle types. I’m figuring that out as we go.  
+
+Not totally clear on the exact nuts and bolts yet, but the core should cover inventory details, staff roles, and customer info. The key is keeping it clear and connected. I’ll make sure to weave in those examples naturally so it feels like a conversation.  
+
+The main thing is to keep the schema simple enough to follow, while still showing how each record links to the others. Just don’t forget to mention those relationships when they matter.  
+Let me know if you want me to dive deeper into any part.

@@ -1,0 +1,11 @@
+Okay, so here's how I see it in my head. Imagine you're trying to keep track of everything that happens when someone sues another person. Think of it like a big filing cabinet where every piece of paper tells a part of the story.
+
+First, you need to know who's involved. There's the person bringing the lawsuit – let's just call them the plaintiff. We need to keep a record of their unique identifier, their name, and where they live. Then there's the person or company being sued, the defendant. They also get their own unique identifier, name, and address on file.
+
+Next, the lawsuit itself. Every lawsuit gets a special number, a filing date, what kind of case it is, and which jurisdiction it falls under. Also, each lawsuit needs to be linked to the court where it will be heard. Each court has its own identifier, name, and location.
+
+Now, keeping track of legal representatives is important too. Each lawyer or firm has their own unique identifier, their name, their bar number, and the firm they work for. And you have to remember their full address – the street, city, state, and zip code. For each lawsuit, the plaintiff might have one or more legal representatives, and the same goes for the defendant.
+
+Then there are the details that make up the lawsuit. Every lawsuit can have multiple claims – you know, the specific reasons someone is suing and the amount they're asking for. Each claim gets its own number and description. And of course, lawsuits often involve evidence. Each piece of evidence gets a number, a description of what it is, when it was collected, and what type of evidence it is.
+
+What's interesting is that the claims and evidence are so tied to a particular lawsuit that they don't really stand alone. They're part of the bigger picture of that lawsuit. So we make sure everything connects properly – who's suing whom, which court is handling it, who's representing each side, and all the claims and evidence that go with it. It's all about making sure every detail is captured and linked correctly.

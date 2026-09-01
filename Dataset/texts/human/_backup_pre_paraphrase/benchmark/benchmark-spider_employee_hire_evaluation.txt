@@ -1,0 +1,5 @@
+I think we need to keep things simple here. We’re talking about tracking people, jobs, and evaluations in a way that makes sense for daily work. For example, each employee has a unique ID, name, age, and city—this helps us know who’s working where.
+
+When it comes to shops, the main details are how many products there are, who owns the shop, and who the manager is. But we also need to note the hiring info in a clear way. Essentially, every time someone joins, we link their ID to the shop they’re hired at. We should also catch each hiring date and whether they’re full-time.
+
+The key is making sure we can link each employee to their shop and track the details like start date and job type. It’s important because, each time a record is updated, we need to reflect that change correctly. I’m not sure about every technical detail, but the main thing is to keep everything connected and easy to follow.

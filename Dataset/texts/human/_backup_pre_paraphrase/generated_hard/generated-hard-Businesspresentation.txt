@@ -1,0 +1,6 @@
+Hey [Name], hope you’re well! I need a database setup to track presentations, presenters, attendees, topics, slides, questions, and sponsors. Let me explain the basics. Each presentation has a unique ID, title, date, and length. Presenters have their own ID, name, job title, and address details. Attendees are logged with their email and name. Topics are separate entries with descriptions.  
+
+Slides are tied to specific presentations and numbered, but they can’t exist without a presentation. Same with questions—each is linked to a presentation and the person asking. Sponsors are listed separately but can be connected to multiple presentations.  
+
+The main links are: one presentation can have many presenters, attendees, topics, slides, and questions. Sponsors might pop up in multiple events. Questions are tied to one presentation and one attendee. Got it? Let me know if you need clarifications. Cheers!  
+[Your Name]

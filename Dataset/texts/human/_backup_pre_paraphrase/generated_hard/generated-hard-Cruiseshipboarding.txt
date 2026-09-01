@@ -1,0 +1,7 @@
+So we run a cruise line, and I need a system to keep track of who's sailing where. Here's what matters. We need to store passenger info — their first and last name, passport number, and an ID for each person. When someone books a trip, that creates a Booking record with its own ID, the date they booked, and the total price. Each passenger can make multiple bookings, but each booking belongs to just one passenger.
+
+Now, each booking reserves exactly one cabin. A cabin has a number, a type, and a price, but here's the thing — a cabin can't exist on its own. It has to belong to a specific ship, and the cabin's identity is really its number plus the ship it's on. So we track which ship each cabin is located on. Each ship has an ID, a name, and its capacity.
+
+Each ship follows exactly one itinerary at a time, and an itinerary has a start date and end date. That itinerary can include visits to multiple ports — each port has a code, a name, and a country.
+
+We also need to track our people. Employees have an ID and a job title, and each employee works on one ship, though a ship has many employees. Oh, and entertainers are basically employees too — they have their own ID and a speciality, like juggler or pianist, but they're still employees. So that's the whole picture, I think.

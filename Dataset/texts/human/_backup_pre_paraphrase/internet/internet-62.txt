@@ -1,0 +1,114 @@
+We need to output prose describing requirements in natural language, human style, uneven, with markers like "I think", "basically", etc. Must avoid forbidden terms. Must cover all schema facts. Must be hidden inside natural speech, not as list.
+
+Forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also avoid using "primary key" etc. Must not use those words. Must use plain language: "people", "records", "info about", "linked to", "each X has one Y". Also must avoid "entity" etc.
+
+We need to talk about Customer (email_id, address, password, last_name, first_name, username) and that email_id is the main identifier, but we can't say "primary key". We can say "the email id is how they’re identified" or "they use the email id to uniquely identify a record". That's okay.
+
+We must mention Online Shopping entity. Category entity with category_id, category_name. Payment entity with payment_id, amount, payment_type. Products entity with p_id, p_price, p_name, p_model. Cart entity. Cart Item entity with cart_id, total_cost, quantity. Relationships: belongs to connects Customer, Online Shopping; has1 connects Online Shopping, Category; has connects Category, Products; does connects Customer, Payment; buys connects Customer, Products; done for connects Payment, Cart; added to connects Products, Cart Item; made of connects Cart, Cart Item.
+
+We must not use forbidden words. Must avoid "relationship" word. Use "links", "connects", "belongs to", "has". That is okay.
+
+We must not use "entity". Use "thing" or "record". But "entity" is forbidden. So we cannot say "entity". Must refer to "a Customer record", "an Online Shopping thing". Avoid "entity". Also cannot say "attribute". So we can say "info like email id". Use plain language.
+
+We need uneven structure: some long paragraphs, some short sentences.
+
+Include natural human markers like "I think", "basically", "not totally sure but", "the main thing is". Use those.
+
+We must output only the requirements prose, no titles, no JSON, no meta-commentary.
+
+We must hide all facts inside natural speech, not as list. So we need to embed each fact in narrative sentences.
+
+We must not use "primary key" phrase. We can say "the email id is what they use to single out a Customer". That's okay.
+
+We need to avoid "relationship" word. Use "links", "belongs to", "connects". That's okay.
+
+We need to avoid "cardinality". Use plain language: "each Customer is linked to one Online Shopping", etc.
+
+We need to avoid "belongs to connects Customer, Online Shopping". That is a relationship description. We can say "Each Customer is tied to one Online Shopping thing, but many Customers can be tied to the same Online Shopping". That conveys belongs-to.
+
+We need to hide all facts.
+
+Let's craft a paragraph: start with introduction. Then talk about Customer details. Then talk about Online Shopping linking to Category. Then Category linking to Products. Then Cart and Cart Item. Then Payment linking to Cart. Then Product buying. Then Cart Item added to Cart. Then Payment done for Cart.
+
+Make sure to mention each attribute: email_id, address, password, last_name, first_name, username. Also category_id, category_name. payment_id, amount, payment_type. p_id, p_price, p_name, p_model. cart_id, total_cost, quantity. Also mention "primary key" indirectly.
+
+We must avoid "primary key". So we can say "the email id is how they uniquely identify a Customer". That's fine.
+
+We must avoid "entity". So we can say "a Customer", "an Online Shopping". That's okay; "entity" is a noun but we can refer to "a Customer" as a thing. That's allowed? The rule says NEVER use these words/phrases: "entity". So we cannot write the word "entity". So we must not write the word "entity". So we must avoid writing "entity". We can refer to "Customer" directly, but not "entity". That's fine. So we can say "Customer" as a noun. That's okay. But we must not use the word "entity". So we can say "the Customer record". That's okay.
+
+We must avoid "attribute". So we cannot say "attributes". We can say "info like". So we can say "they have info such as email id". That's okay.
+
+We must avoid "relationship". So we cannot use that word. Use "links", "connects", "belongs to". That's fine.
+
+We must avoid "schema", "ERD", etc. So no those words.
+
+Now produce prose.
+
+Make uneven: maybe first paragraph longer, then short sentences.
+
+Include markers: "I think", "basically", "not totally sure but", "the main thing is". Use them.
+
+Let's draft:
+
+Paragraph 1: "So, picture a Customer record. I think they need to keep track of a bunch of stuff about each person who shops, like their email id, which they use to single them out, plus their address, password, first and last name, and a username they go by. Not totally sure but I guess the email id is the main way they tell one Customer apart from another."
+
+Paragraph 2: short: "They also need a separate thing called Online Shopping." That's short.
+
+Paragraph 3: longer: talk about Online Shopping linking to Category: "Basically, each Online Shopping thing can be broken down into Categories, and each Category has its own id and a name. The Category id is what they use to tell one Category apart, and you can have many Categories under the same Online Shopping thing."
+
+Paragraph 4: talk about Category linking to Products: "Each Category links to a bunch of Products, and each Product has its own id, price, name and model. The product id is what they use to differentiate them."
+
+Paragraph 5: talk about Cart: "There’s also a Cart thing that holds the items a Customer wants to buy. The Cart itself has an id, and it also keeps a total cost and a quantity for each item."
+
+Paragraph 6: talk about Cart Item and added to: "Each Cart Item lives inside a Cart, and they keep track of the quantity and the cost. The Cart Item is linked to the Product it refers to, so the Product knows which Cart Item uses it."
+
+Paragraph 7: talk about Payment: "When the Customer checks out, they make a Payment. The Payment record has an id, an amount, and a type of payment they used. The Payment is tied to the Cart, and you can think of it as being ‘done for’ that Cart."
+
+Paragraph 8: talk about buying: "The Customer also ‘buys’ Products, which just means they connect the Product to their Cart in some way."
+
+Paragraph 9: maybe short: "The main thing is that everything is linked together so you can trace a purchase from the Customer all the way through the Cart and Payment."
+
+We must ensure we covered all relationships: belongs to connects Customer, Online Shopping; has1 connects Online Shopping, Category; has connects Category, Products; does connects Customer, Payment; buys connects Customer, Products; done for connects Payment, Cart; added to connects Products, Cart Item; made of connects Cart, Cart Item.
+
+We need to embed these connections in prose.
+
+Let's incorporate them:
+
+- "Each Customer is tied to one Online Shopping thing" (belongs to)
+- "An Online Shopping thing can have many Categories linked to it" (has1)
+- "Each Category links to a bunch of Products" (has)
+- "Each Product is used in a Cart Item" (added to)
+- "Each Cart Item lives inside a Cart" (made of)
+- "A Customer also makes a Payment" (does)
+- "The Payment is ‘done for’ a Cart" (done for)
+- "A Customer buys Products" (buys)
+
+We must avoid using the word "relationship". Use "linked", "connected", "belongs to", etc.
+
+Now produce final prose with uneven structure.
+
+Make sure no forbidden words appear. Let's scan for "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple". We must not include them. Also avoid "primary key". Use "main way they single them out". That's okay.
+
+Check for "entity": we must not write the word "entity". In my draft, I wrote "Customer record", "Online Shopping thing", "Category", "Product". That's fine. I didn't write "entity". I wrote "Customer record". That's okay.
+
+Check for "attribute": I wrote "info such as". That's fine.
+
+Check for "relationship": I wrote "linked", "ties", "belongs to". That's okay, but we must not use the word "relationship". I used "linked". That's fine.
+
+Check for "primary key": I said "the email id is what they use to single them out". That's okay, no "primary key". I said "the Category id is what they use to tell one Category apart". That's okay.
+
+Check for "foreign key": not used.
+
+Check for "weak entity": not used.
+
+Check for "schema": not used.
+
+Check for "ERD": not used.
+
+Check for "normalization": not used.
+
+Check for "table": not used.
+
+Check for "tuple": not used.
+
+Now produce final answer

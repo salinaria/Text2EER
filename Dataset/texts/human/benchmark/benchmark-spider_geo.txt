@@ -1,0 +1,9 @@
+I’ve been thinking about how to track all the details about places and what’s in them. Like, imagine a state—say, California. It has a name, and you need to know its population, how big it is, which country it’s in, its capital, and how crowded it is. Then there are the cities inside it. Each city has its own name, population, country, and the state it’s part of. But here’s the thing: every city is tied to just one state, even if that state has a bunch of cities.  
+
+Then there are the borders. Someone has to note where the edges are, like the line between California and Nevada. Each border has a description and is linked to the state it’s part of. A state might have several borders, but each border is only for one state.  
+
+What about the highest and lowest spots? Like, a state might have a mountain peak that’s 10,000 feet up and a valley that’s 200 feet below sea level. Those details are stored in a separate list, tied to the state’s name. If needed, a state could have more than one entry here, but usually, it’s just one pair of numbers.  
+
+Then there are the natural features. A lake has a name, size, country, and state. A mountain has a name, height, country, and state. A river has a name, length, country, and state. Each of these is linked to exactly one state, but a state can have many rivers, lakes, and mountains.  
+
+It all connects back to the state. Every city, border, lake, mountain, river, and elevation record is linked to a specific state. But the state isn’t tied to just one thing—it can have dozens of cities, multiple borders, a few lakes, a river or two, and its own high and low points. The idea is to keep everything organized so you can look up a state’s details and find all the bits that belong to it, or check a river’s length and see which state it’s in. It’s like building a map where every piece has a home.

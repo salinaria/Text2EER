@@ -1,0 +1,11 @@
+Okay, so I need to outline the data we're tracking for our gardening system. Let me start with the basics. We need to track gardeners, their names, experience years, and their addresses – that's street, city, and zip. Gardeners manage certain garden beds, and those beds have their own details like location, soil type, and area.
+
+Then there are the plants themselves. Each plant has an ID, common name, scientific name, sunlight needs, and watering frequency. Plants are grown in the garden beds, and each plant might require specific fertilizers. Fertilizers will have their own ID, name, npk ratio, and how often they're applied.
+
+Tools are also important – each tool has an ID, name, type, and condition, and gardeners can use multiple tools.
+
+Now pests – we'll track the pest name, a description, and how much damage they can cause. When a plant is affected by a pest, that's an infestation. Infestations have a date detected and severity, but they're tied to a plant and a pest, so they don't really stand on their own.
+
+When an infestation happens, we also need to record treatments – the type of treatment and date it was applied. Again, treatments are linked to an infestation.
+
+Finally, we also track vegetables, which are really just a special type of plant. Each vegetable has a harvest time, and we need to record when a gardener harvests it. That's basically everything I can think of right now.

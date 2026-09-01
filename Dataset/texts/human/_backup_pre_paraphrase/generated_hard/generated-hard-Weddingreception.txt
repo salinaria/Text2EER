@@ -1,0 +1,12 @@
+Hey there — hope you’re having a good one. So we’re putting together the wedding hub, and I thought I’d just walk you through the basics so we’re both on the same page.  
+
+Each couple has their own record — their names, the big date, and a unique ID. From there, every guest gets their own profile: name, whether they’re coming, and what they’d like to eat. Each guest sits at one table (numbered, with room limits), and we track who’s invited by linking them back to the couple.  
+
+We’ve got vendors lined up — cake people, DJs, florists — each with their own ID, who they are, and their full address (street, city, all that). The couple hires as many as they need, and each vendor brings exactly one menu. That menu? It’s made up of a bunch of food items — think “truffle risotto” or “vegan spring rolls” — and each item shows up only once in the list.  
+
+Payments? Those are tied to the couple — each one’s got an amount, date, how it was paid, and links right back to them. Also, the couple picks a playlist (name it whatever they want!) and loads it with songs — each track has a title and artist, and the same song can be on more than one playlist if they’re feeling nostalgic.  
+
+Basically, everything’s stitched together so nothing gets lost. You’ve got the whole story from “I do” to the last dance.  
+
+Thanks for making this feel human.  
+— Jules

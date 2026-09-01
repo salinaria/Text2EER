@@ -1,0 +1,7 @@
+So, um, we need to keep info about folks living here. Basically each person — we call them a resident — has a unique id number, a name, and where they live. And, uh, some residents are also volunteers; they get their own volunteer id, plus a start and end date for when they helped out. Some others are block captains, which is another type of resident, each with a captain id and the block number they cover.
+
+Now, each volunteer is paired with exactly one block captain, and that captain is paired with just that one volunteer — kind of a one-to-one thing, I guess. Captains also manage a bunch of regular residents, like each captain looks after many people, but a resident has just one captain.
+
+Then we have incidents — each gets its own id, date, time, and a description. A resident reports an incident, and, well, they can report several, but every incident comes from one resident. Incidents get investigated by a police officer — each officer has a badge number, precinct, and an officer id — and one officer can handle many incidents, but each incident has just one officer on it.
+
+Meetings have an id, date, time, location. A meeting can cover many topics, each topic has an id, name, description, and belongs to one meeting. Lots of residents attend a meeting, and we note the one meeting each resident went to. Officers can also show up at many meetings, and meetings have many officers. Yeah, that's the gist.

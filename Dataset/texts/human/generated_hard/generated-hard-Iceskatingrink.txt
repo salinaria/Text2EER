@@ -1,0 +1,11 @@
+Let me tell you about how we manage this ice-skating school. Imagine every skater has a unique number, like a student ID, so we can track their progress. Their name is split into first and last, and we also note when they were born and maybe their phone number for emergencies. Each lesson has its own code, and we record when it happens, how long it lasts, and where it’s held—like a specific rink with a name and address. 
+
+Now, skaters sometimes need to rent skates. For that, we have a system where each rental has a date it starts and when it’s returned, plus a fee. But the rental is tied to the skater and the type of skate they’re using. Skaters also have memberships that come with start and end dates, and we track what kind of membership they have. 
+
+Instructors are special—they’re skaters with extra experience, and they teach lessons. Each lesson is connected to one instructor, but an instructor can teach many lessons. Lessons happen at one rink, and that rink has a limit on how many people can be there at once. 
+
+Skaters can join competitions, and each competition has a name and date. They might perform routines, which are choreographed by someone who specializes in routines. A routine has a name and a duration, and it’s linked to both the competition it’s performed at and the skater who does it. 
+
+Some skaters become instructors, which means they’re part of two groups: skaters and instructors. When a skater rents skates, that rental is a separate record that depends on both the skater and the skate type. We also need to track how long lessons and routines last, because timing is important for scheduling. 
+
+Every skater must have a membership, and every lesson has to be at a rink. If you think about it, it’s like organizing a big event with lots of moving parts—people, places, equipment, and time. We make sure all the pieces fit together so the school runs smoothly.

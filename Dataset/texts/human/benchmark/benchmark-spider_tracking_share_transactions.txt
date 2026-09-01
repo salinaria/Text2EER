@@ -1,0 +1,13 @@
+Alright, let me break this down for you. Imagine I’m telling you about a system I’ve been working on, one that keeps track of people’s investments and the transactions they make. It’s a bit technical, but I’ll try to make it as relatable as possible.
+
+So, there are these investors—people who put their money into different lots or assets. Each investor has a unique ID, and I keep a record of their details in something I call InvestorDetails. Think of it as a personal file for each investor. Now, each lot—whether it’s a piece of land, a stock, or whatever—gets linked to one investor. That’s done using the investor’s ID. Lots also have their own unique ID and a description of their details, stored in something called lotdetails.
+
+Then there are transactions. These are basically any financial movement—sales, purchases, whatever. Every transaction has its own ID, and it can involve an investor, a type of transaction, a date, an amount, how many shares are involved, and any other relevant details. The type of transaction is stored in a separate list, which I call RefTransactionTypes. This list has its own unique codes and descriptions. For example, "Buy" or "Sell" with a corresponding code like BTN or SEL, along with a full description.
+
+Now, sales and purchases are treated as separate entities. Each has its own unique ID and a description. Think of them as subtypes of transactions. For example, a sale might have a salestransactionid and salesdetails, while a purchase has a purchasetransactionid and purchasedetails. Each of these is then linked back to the main transaction they belong to.
+
+Here’s where it gets interesting. A single transaction can involve multiple lots. To keep track of this, there’s a separate table or log that connects each transaction to the lots involved. This log has its own unique identifiers for both the transaction and the lot. It also links each lot back to the investor who owns it. This way, I can trace back from any lot to the investor who holds it, ensuring everything stays organized.
+
+Throughout all of this, the system has to maintain integrity. That means if I look up an investor, I should always be able to find their details. Same with transactions and lots. Every link has to make sense, and the system has to make sure that if I follow the connections, I don’t end up with broken links or missing information.
+
+It’s a bit like keeping a detailed ledger, but with more layers. Each piece of information has its place, and everything is interconnected in a way that makes it easy to follow. The goal is to make sure that no matter how you look at it, the data stays consistent and accurate.

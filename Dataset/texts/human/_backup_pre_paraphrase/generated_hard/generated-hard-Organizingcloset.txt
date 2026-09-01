@@ -1,0 +1,9 @@
+Hey, so I’m trying to set up a simple way to track what I own and what outfits I can put together—kinda like a digital closet, but smarter. Each piece of clothing has its own ID, and I need to know what it is, its color, and its size. I also wanna know what type of thing it is—like, is it a sweater or jeans?—so each item connects to one clothing type, but one type can have tons of items.  
+
+Oh, and materials matter—I need to know if it’s cotton, wool, etc.—and each item can be made of just one material, but that material might show up in a bunch of items. Color’s similar: each item has one color, but the same color (like midnight blue) can be on five different things.  
+
+I store everything in one of my closets—each closet has a name and size, and every item lives in just one. Outfits? Yeah, I make those too—like “Date Night Outfit” or “Workweek Uniform”—and each outfit is made up of several items, but each item can be in more than one outfit.  
+
+I also wanna know what season each item’s good for—like, this coat’s for winter, but I wear this shirt all year. Same goes for outfits: one outfit might be meant for summer, another for winter, but some outfits work any time. And yeah, colors have their own little details—name plus the hex code in case I wanna match something online.  
+
+Basically, I just want to open the app and know what I’ve got, what goes with what, and when I can wear it. Short, simple, no fuss.

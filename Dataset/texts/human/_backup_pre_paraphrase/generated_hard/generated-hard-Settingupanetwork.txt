@@ -1,0 +1,15 @@
+Hey there — hope you’re having a decent day!
+
+So, we’re tracking all the devices on our networks — like servers and switches — each with its own ID, name, and MAC address. Each device lives in one specific spot (building + room), and each has its own config settings (when it was applied, what type, etc.), and one device can have many configs over time.
+
+Now, every network has a name and IP range, and it’s tied to one firewall that protects it — no sharing, no exceptions. That firewall? It’s basically a fancy kind of device with its own ruleset version and logging settings. Think of it as a device with extra security chops.
+
+Users get accounts (username is the key, with a hash and status), and they can manage multiple devices across different networks — but each user’s access level is tied to one security group, like “Admin” or “Read-Only.” And here’s the cool part: a user can only access a network if they’re explicitly allowed on it. So one network can grant access to lots of people, but each person only gets in on the networks they’re cleared for.
+
+Oh, and we’re storing security questions too — each user has one question and answer combo attached to their account. Nothing wild, just the basics to reset stuff if needed.
+
+Basically, everything’s linked like a puzzle: devices live in locations, are controlled by configs, protected by firewalls, managed by users via groups, and only reachable through authorized networks.
+
+Thanks for keeping this running smoothly — you’re a lifesaver.
+
+— Sam

@@ -1,0 +1,7 @@
+So the other day I'm trying to figure out how to keep track of all my instructors and the courses they're teaching. I run this small business where we offer different classes each semester, and it's getting messy. Right now I'm using spreadsheets, but I can't remember who's teaching what when, or if someone can even teach a certain course. I think I need a better way to organize this.
+
+Basically, every instructor has a last name, and I guess that's how we tell them apart because no two people have the same one. Each semester we run classes has a name like Fall or Spring and a year, so that combo tells us exactly which term we're talking about. And each course has a number, like CS101 or Math202, which makes it easy to identify.
+
+When an instructor teaches during a semester, that's one thing. But when they actually offer a course, that's linked to both the instructor and the semester. Oh, and some instructors can teach certain courses, but not all – like maybe one person is certified for advanced topics but not beginner ones. Each course can be offered in different semesters too, so we know when it's available.
+
+I'm not totally sure how all this connects, but the main thing is I need to know who's teaching what, when, and whether they're qualified. It's a headache when the info gets mixed up.

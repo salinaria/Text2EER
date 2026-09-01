@@ -1,0 +1,115 @@
+We need to write a description that covers all schema facts but hidden in natural language, no technical terms. Must avoid forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint.
+
+We must use plain language: people, records, info about, linked to, each X has one Y.
+
+Structure uneven: some paragraphs long stories, others 1-2 short sentences.
+
+Include natural human markers: "I think", "basically", "not totally sure but", "the main thing is".
+
+We must not use the forbidden words. Must be careful not to accidentally use "entity", "attribute", etc. Also avoid "primary key". Must not say "primary key". Also avoid "relationship". Avoid "cardinality". Avoid "tuple". Avoid "normalization". Avoid "schema". Avoid "ERD". Avoid "weak entity". Avoid "foreign key". So we need to talk about schools, budgets, endowments, linking them.
+
+We need to describe that each school has an ID, name, location, mascot, enrollment, IHSAA class, IHSAA football class, county. Budget records are per school per year, with budgeted amount, percent of overall budget, invested amount, percent invested, budget invested percent. Endowment records have an endowment ID, linked to a school, donor name, amount.
+
+We need to mention that each budget belongs to one school (so each budget record is linked to a school) and many budgets can belong to same school. Same for endowments.
+
+We must not say "primary key", but can say "each school has its own ID number that we use to tell them apart". Similarly for budget: each budget record has school ID and year combined? Actually primary key is School_id only? That seems odd: they said primary key: School_id for budget, meaning each school has at most one budget? But they also have Year attribute. But we follow the facts: each budget record is identified by school ID (so one budget per school). But we can just say each school has a budget record for each year? Hmm but we must not violate facts. The facts say primary key: School_id for budget (so each school appears at most once in budget). However they also have Year attribute; maybe they assume one budget per school per year but primary key is school_id? That is inconsistent but we just need to mention the info. We'll describe that each school's budget info includes the year, amount, etc. We'll not mention primary key.
+
+We also need to mention that endowment has its own ID.
+
+We'll produce uneven paragraphs: some long narrative about a school's budgeting process, some short sentences about donor tracking.
+
+Make sure not to use forbidden words.
+
+Let's draft.
+
+Check for forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also avoid "primary". So we cannot say "primary key". Also avoid "foreign". So avoid "foreign key". Also avoid "relationship". Avoid "cardinality". Avoid "normalization". Avoid "schema". Avoid "ERD". Avoid "weak entity". Avoid "table". Avoid "tuple". Avoid "participation". Must also avoid "entity". So we must not use the word "entity". Also avoid "attributes". So we cannot say "attributes". Use "info about" or "details". Also avoid "relationship". Use "linked to" or "connected".
+
+We also must avoid "primary". So can't say "primary". Also can't say "key". So we must avoid "key". So we cannot use the word "key" at all. That is tough because we may need to convey uniqueness. We can say "each school has its own ID number that we use to tell them apart". That avoids "key". Also we can say "the school ID is what we use to match records". Avoid "primary". Also avoid "foreign". So we cannot say "foreign key". We'll say "the budget record includes the school ID to link it to the school". That's fine.
+
+We also must avoid "record"? The word "record" is not forbidden. It's okay.
+
+We also must avoid "tuple". So we won't use that.
+
+Now produce uneven paragraphs: some long, some short.
+
+Let's write.
+
+Paragraph 1: Long story about a school's admin talking about tracking school info.
+
+Paragraph 2: Short sentence about budget.
+
+Paragraph 3: Long story about endowment donations.
+
+Paragraph 4: Short sentence about linking.
+
+Make sure we cover all schema facts.
+
+List facts:
+
+- School: School_id, School_name, Location, Mascot, Enrollment, IHSAA_Class, IHSAA_Football_Class, County; primary key: School_id.
+
+- budget: School_id, Year, Budgeted, total_budget_percent_budgeted, Invested, total_budget_percent_invested, Budget_invested_percent; primary key: School_id.
+
+- endowment: endowment_id, School_id, donator_name, amount; primary key: endowment_id.
+
+- Relationship References_budget_to_School: budget N, School 1.
+
+- Relationship References_endowment_to_School: endowment N, School 1.
+
+We need to convey that each school can have many budget records? Actually if primary key is School_id only, then one budget per school. But we also have Year attribute, so maybe they intend each school per year but primary key wrong. We'll just say each school's budget info includes the year and amounts, and we use the school ID to match it to the school. We'll not specify cardinality.
+
+We'll say: "Each school gets its own budget file for each year, and we keep the school ID in that file so we know which school it belongs to." That implies many budgets per school (since each year). That's okay.
+
+For endowment: each donation gets its own ID, includes school ID to know which school it's for.
+
+We must not use the word "relationship". So we say "we link the budget to the school by putting the school ID in the budget record". Similarly for endowment.
+
+Now produce final output.
+
+Check for any forbidden words inadvertently: "entity" not used. "attribute" not used. "relationship" not used. "cardinality" not used. "primary key" not used. "foreign key" not used. "weak entity" not used. "schema" not used. "ERD" not used. "normalization" not used. "table" not used. "tuple" not used. "participation constraint" not used.
+
+Also avoid "primary". So we must not have the word "primary". Ensure we don't accidentally write "primary". We'll avoid.
+
+Also avoid "key". So we cannot use the word "key". Must avoid "key". So we cannot say "school ID" because that contains "ID" but not "key". That's fine. "ID" is okay. "key" is separate word. So we must not have the word "key". Let's check: we may inadvertently write "school ID". That's fine. "ID" is not "key". The phrase "school ID" includes "ID". Not "key". Good.
+
+But we need to avoid "primary". So not "primary". Also avoid "foreign". So not "foreign".
+
+Now produce text.
+
+We need to include natural human markers: "I think", "basically", "not totally sure but", "the main thing is".
+
+We'll sprinkle those.
+
+Now write.
+
+Paragraph 1 (long): talk about school info.
+
+Paragraph 2 (short): maybe one sentence about budget.
+
+Paragraph 3 (long): talk about endowment.
+
+Paragraph 4 (short): about linking.
+
+But we need uneven: some long, some short. We'll do: long, short, long, short.
+
+Let's craft.
+
+Check for forbidden words again.
+
+We'll write:
+
+"So, the way we keep track of each school is by giving it a number that nobody else has, and then we write down the name, where it’s located, what mascot they use, how many kids are enrolled, the IHSAA class for sports, the football class, and which county it sits in. I think that covers everything we need to know about the school itself."
+
+That's long.
+
+Now short: "Each year we make a budget file for the school, and we stick the school’s number in that file so we know whose money it is."
+
+Now long: "When people donate money to support the school, we create a separate record for each gift. That record gets its own gift number, we note who gave the money, how much they gave, and we also put the school’s number on it so we can see which school the donation is meant for. Not totally sure but we also might want to track if the donation is meant for a specific program, but for now the basics are the donor name and the amount."
+
+Now short: "By putting the school number in both the budget and donation files, we can easily pull together all the money info for any school whenever we need to."
+
+Check for forbidden words: "entity"? no. "attribute"? no. "relationship"? no. "cardinality"? no. "primary key"? no. "foreign key"? no. "weak entity"? no. "schema"? no. "ERD"? no. "normalization"? no. "table"? no. "tuple"? no. "participation constraint"? no.
+
+Check for "primary": we didn't use. Check for "key": we didn't use the word "key". We used "number". Good.
+
+Check for "ID": we used

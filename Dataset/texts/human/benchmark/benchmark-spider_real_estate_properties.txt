@@ -1,0 +1,13 @@
+So, imagine you’re organizing a really detailed catalog of houses, apartments, and other kinds of real estate. Each listing needs to have all the important details, but also the ability to add extra stuff that’s not always the same for every property. Let’s break it down.  
+
+First, there’s a list of categories for features. Think of it like a checklist—things like “roof type,” “yard design,” or “kitchen appliances.” Each category has a unique code and a name, so you can quickly reference them. For example, “architectural” might include things like “vaulted ceilings,” while “landscaping” could cover “fenced garden.” These categories are stored in one place, so you can reuse them across different properties.  
+
+Next, there’s a main table for properties. Every property has a unique ID, like a name tag, and details like the address, number of rooms, and dates when it was listed or sold. But here’s the tricky part: prices. Each property has three price points—the seller’s asking price, the buyer’s offer, and the final agreed price. That’s like tracking a conversation between two people trying to reach a deal.  
+
+Now, for features. Some are fixed—like “apartment-specific” features (e.g., “elevator”) or “house-specific” ones (e.g., “basement”). These are stored in separate columns, each with up to three options. But properties can have all sorts of other features that don’t fit into these categories. That’s where the flexible part comes in: a special section for notes, like “smart home system” or “renovated bathroom.”  
+
+Here’s where things get interesting. If a property has a feature that’s not in the fixed list, it gets added to a separate list. Each of these features is linked back to its category, so you can always find what kind of feature it is. And if a property has multiple features, they’re connected through a kind of bridge table. This bridge keeps track of which property has which feature, and even adds extra notes if needed.  
+
+The rules? Every feature has to belong to one category, but a category can have many features. Each property must have one type (like “apartment” or “commercial space”), but a type can describe many properties. The bridge table can have multiple entries for a single property, but each feature can only be attached to one property at a time. It’s like a dynamic puzzle where pieces can be reused but can only fit in one spot at once.  
+
+This setup keeps everything organized without getting too rigid, so you can add new features or categories as needed while keeping the data clear and consistent.

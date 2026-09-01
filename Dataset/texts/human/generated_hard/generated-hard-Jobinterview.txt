@@ -1,0 +1,17 @@
+When we bring people into our company, everything starts with a candidate, and we keep a file for each one that includes their unique number, their first and last name, their email, their phone number, and their full address—which isn't just one line but breaks down into street, city, state, and zip code. That unique number is what ties everything together for them.
+
+Interviewers are the people on our side who do the talking. Each interviewer has their own unique number, first and last name, email, their job title, and the department they work in.
+
+An interview is a scheduled meeting. It has its own unique number, the date it happens, the start and end times, where it takes place, and a space for overall feedback.
+
+Questions are what get asked during those interviews. Each question has its own number, the actual text of the question, what topic it covers, and what we expect the right answer to be.
+
+Skills are things like coding or leadership. Each skill has its own number, a name for it, and a description of what that skill means.
+
+Evaluations are how we record how a candidate did on a specific question during a specific interview. An evaluation ties together the candidate, the interview, and the question, and also includes a rating and a comment. The combination of those three IDs is what makes each evaluation unique—it doesn't stand on its own without them.
+
+Jobs are the openings we're hiring for. Each job has its own number, a title, a description of the work, and a salary range that has both a minimum and a maximum amount.
+
+Applications are what candidates submit when they want a job. Each application has its own number, links back to the candidate and the job, records when it was submitted, and has a status like pending or accepted. The application ID is what identifies it, but it only makes sense in the context of a candidate and a job.
+
+Now, how it all connects: a candidate can apply to many jobs, but each application belongs to one candidate. A job can receive many applications, but each application is for one job. An interviewer can conduct many interviews, but each interview is led by one interviewer. A candidate can attend many interviews, but each interview is for one candidate. An interview includes many questions, but each question appears in one interview. When we evaluate a candidate on a question during an interview, that's a one-to-one-one connection: one interview, one question, and one candidate. A candidate can have many skills, and a skill can be possessed by many candidates. A job can require many skills, and a skill can be required by many jobs. Finally, one application can trigger many interviews, but each interview is triggered by one application.

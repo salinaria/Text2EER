@@ -1,0 +1,7 @@
+Hey, so I’m thinking we need to track who’s using what, when, and how the assistant responds—kinda like a digital diary of interactions. Each person has a unique ID, a username, and when they signed up. They can own several devices—like a phone, tablet, or smart speaker—each with its own name and OS. Every time someone makes a request, it gets logged with a timestamp and what they actually said, and each request only gets one reply back, with the text and how confident the system was in it.  
+
+We also track which features got used—like “translate” or “remind me”—and link those to the requests. Oh, and location matters: each request comes from a place, with street, city, state, zip, plus latitude and longitude. It’s not just the device—it’s the person, at a place, making the request.  
+
+Every single request also creates one log entry—like “request received” or “timeout”—and that log is tied to the response it led to, so we can see if the reply matched what the system logged. And yeah, the log has its own ID and timestamp, but it doesn’t exist on its own—it’s always tied to the request.  
+
+Basically, if someone says something on their iPhone at home, we know who they are, where they were, what device they used, what feature kicked in, what they said, how we replied, and what we logged about the whole thing. That’s the whole story.

@@ -1,0 +1,13 @@
+I think the whole thing starts with the campuses themselves. Each campus has its own little ID that nobody else shares, and that ID is the main way we tell them apart. Besides the ID you also write down the campus name, where it sits, which county it’s in, and the year that particular snapshot was taken. So you end up with a record that looks something like “Campus A, downtown, San Diego County, 2023”.
+
+The campus‑fee info is linked straight to that campus ID. For every year you record how much the mandatory fee is, and that fee amount is tied to the campus it belongs to. There can be many fee lines for the same campus over the years, but each line points back to just one campus.
+
+When it comes to degrees awarded, the record is keyed by the year and the campus. That means you note how many degrees were handed out each year for each campus, and the year itself acts as the main identifier for that piece of info.
+
+Discipline enrollments are a bit more detailed. You capture the campus, the specific discipline, the year, and then break it down into undergraduate and graduate headcounts. The campus part is the main identifier, so you can have many discipline rows for the same campus across different years and fields.
+
+Enrollments overall are tracked by campus and year too, and you log the total headcount and the full‑time‑equivalent numbers. Again the campus is the anchor that ties those numbers to a specific school.
+
+Faculty counts follow the same pattern: you note how many instructional staff each campus had for a given year, and that campus identifier ties the whole faculty line to the right school.
+
+All of those separate records – fees, degrees, discipline enrollments, overall enrollments, and faculty – are each linked back to the campus they belong to. The way it works is that you can have many entries for the same campus (one per year or per discipline), but each entry points to just one campus. That’s basically how the whole picture stays connected without any messy overlaps.

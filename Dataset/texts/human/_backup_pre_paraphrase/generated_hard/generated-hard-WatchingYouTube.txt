@@ -1,0 +1,7 @@
+Oh man, I just spent 20 minutes trying to remember which of my 500 videos I put in that playlist for my road trip montage—now I’m stuck scrolling through the whole thing.
+
+Okay, so basically I need a system that keeps track of who’s who and what’s what on my video site. First, there are users—each one has their own login name and when they joined. Then every video gets its own ID, title, when it was uploaded, and how long it is. Some users have their own channels, and each channel has a name, when it started, and how many subscribers it has right now.
+
+Playlists are where I (or users) can group videos together, and each playlist has a name, when it was made, and when it was last updated. Comments are tricky because they’re tied to both users and videos—every comment has its own ID, the text, when it was posted, and how many upvotes or downvotes it got.
+
+Here’s the weird part: some videos get recommended to users based on some algorithm (like "You might like this because..."), and those algorithms have their own names and versions. Ads also get mixed into videos, and each ad has its own name and length. I think the main thing is that I need to know who uploaded what, who subscribed to what channel, who made which playlist, and what videos are in those playlists. Plus, which videos have comments, which videos have ads, and which recommendations are being shown to which users. It’s like a puzzle, but for the internet.

@@ -1,0 +1,13 @@
+Hey there, hope you're doing well!
+
+So, we need a simple setup to track our appliance sales and service stuff. Each customer should have a unique ID, first and last name, and an address so we know who we’re talking to. That’s straightforward—just one record per customer.
+
+For the appliances, we’ll want an ID, model number, a quick description, and a price tag. That way we know what we’re selling and for how much. And to keep things organized, each appliance should belong to a category—like refrigerators or ovens—so we can group them nicely. Each category just needs a name, nothing fancy.
+
+Manufacturers are next; they’ll have an ID and a name, plus maybe a headquarters location if we want to keep that handy. Simple enough.
+
+When someone places an order, we’ll need an order ID, date, the shipping address, and the total cost. Each order should link to just one customer but can include multiple appliances. And since every order needs to be paid for, each one will also have a payment record—date, method, and amount. Payments and deliveries are tied directly to one order each, so we don’t lose track.
+
+Customers can leave a review for a specific appliance, including a rating, comment, and date. And of course, each review is tied to one customer and one appliance.
+
+Does that cover what you need for the first pass? Let me know if anything’s missing or if you want to tweak how it’s all connected. Thanks!

@@ -1,0 +1,15 @@
+So last month, I lost my luggage on a business trip—again—and spent three days on hold with the insurance company trying to get them to find my claim. The rep kept asking for my policy number, then my claim number, then some document reference I didn't even know existed. I ended up emailing the same photo of my boarding pass three times because nobody could tell me if they actually got it. That's when I realized we need a better way to track all this stuff.
+
+Basically, I run a small insurance agency, and we handle lots of claims. Each customer has their own file with their info—we just need a unique number for each person, plus all their contact details and whatever else we need to know. Then there's our staff, every employee gets their own ID and their personal info stored separately. 
+
+When someone buys a policy from us, we link it to their customer file. One customer might have multiple policies over the years, but each policy belongs to just one customer. Every policy has its own ID, the customer it's for, the type of coverage (like auto or home), and the start and end dates. 
+
+Now, when a claim comes in, we create a main record for it. This has its own ID, the status (pending, approved, denied), the type of claim, which policy it's tied to, when it was filed, when it got settled, and the dollar amounts—what they asked for and what we actually paid. 
+
+Any documents related to a claim go into their own section. Each document gets linked to the specific claim it belongs to and the staff member who uploaded it. There could be tons of documents for one claim—photos, police reports, repair estimates—but each document is only for one claim and was created by one staff person.
+
+For the processing side, each claim moves through stages. Like, first it's "received," then "under review," then "decision made." Every stage has a name and description, and they connect in a chain—you can only go from one stage to the next. 
+
+And every time someone works on a claim—whether they approve it, deny it, or ask for more info—we log that too. Each processing record ties back to the claim, the staff who handled it, the outcome code, and which stage it was at. One claim might get touched by several different people, but each action is tied to one specific staff member and one specific claim.
+
+The main thing is making sure nothing gets lost in the shuffle. We need to see at a glance which claims are stuck, which staff member is handling what, and whether we have all the documents we need. Not totally sure about all the technical details, but I know we can't keep doing business like this—too much slips through the cracks.

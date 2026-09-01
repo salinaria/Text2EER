@@ -1,0 +1,9 @@
+Hey there — hope this finds you well! I need to chat with you about this travel planning system we're setting up. Basically, it tracks who's traveling where, what they do, and what it costs. 
+
+Each traveler gets a unique ID, and we'll store their name and nationality. The traveler_id is what we'll hang everything off of for them. Then, each trip they take will also have its own unique trip ID, plus the dates and a little description. The key thing here is that one traveler can go on many trips, but each trip is tied to one person.
+
+Countries they visit will each have a unique code, their name, and currency. Each trip will link to the countries on its itinerary. Accommodations and activities booked on a trip will each have their own unique IDs. Similarly, each trip can have multiple expenses, with dates and amounts, and each expense links back to that specific trip.
+
+Visas are a bit different — they don't have their own unique ID upfront. Instead, they're defined by who's going where. So a traveler heading to a particular country will have a visa record for that combo, with dates and type. Expenses are also tied to a traveler specifically, so we'll need to track which person incurred each cost, along with other details like date and amount.
+
+Give me a shout if any of this sounds off or you need more details!

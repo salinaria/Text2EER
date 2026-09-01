@@ -1,0 +1,103 @@
+We need to output only prose, meeting strict style rules. No robotic phrasing, no listed structured items. Must cover all schema facts: Entity musical with attributes Musical_ID, Name, Year, Award, Category, Nominee, Result; primary key Musical_ID. Entity actor with attributes Actor_ID, Name, Musical_ID, Character, Duration, age; primary key Actor_ID. Relationship References_actor_to_actor connects actor, actor; cardinalities: {'actor': '1'}.
+
+We must hide these facts within natural speech, not as a list. Use plain language, human markers, uneven structure: some long paragraphs, some short sentences. No use of banned words. Must not use "entity", "attribute", "relationship", "primary key", etc. Must not use "schema", "ERD", "normalization", "table", "tuple". Must not list bullet points. Must embed facts in narrative.
+
+We need to mention Musical_ID, Name, Year, Award, Category, Nominee, Result as parts of info about musical. Also Actor_ID, Name, Musical_ID, Character, Duration, age for actor. Must mention that each actor has one Musical_ID? Actually primary key Actor_ID, and they have Musical_ID attribute linking to musical? That seems like each actor is linked to a musical (maybe role). Also the relationship References_actor_to_actor connects actor to actor with cardinality 1 for actor? That means each actor is linked to exactly one other actor? Or each actor has exactly one outgoing reference? The cardinalities given: {'actor': '1'}. Probably meaning each actor has exactly one reference (maybe to another actor). We'll just convey that each actor is linked to exactly one other actor via this reference relationship.
+
+We need to avoid robotic style. Use human markers: "I think", "basically", "not totally sure but", "the main thing is". Use uneven paragraphs: some long, some short.
+
+We need to output only the requirements prose. No titles, no JSON.
+
+Let's craft:
+
+Paragraph 1: long story about the musical info, describing what they track.
+
+Paragraph 2: short sentence about the actor info.
+
+Paragraph 3: short about linking actors.
+
+Paragraph 4: maybe another short.
+
+Make sure we embed all attributes.
+
+We must not use banned words. So cannot say "primary key". But we can say "unique identifier" maybe? That might be okay but avoid "key". The rule says NEVER use these words: "entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint". So we cannot say "primary key". We can say "unique ID" or "the ID that makes each record distinct"? Might be okay as long as not using the word "primary key". Use plain language: "each musical has its own ID number that can't be duplicated". That conveys primary key without using the banned word.
+
+Similarly "foreign key" is banned; we can say "a musical ID stored in the actor record that points to the musical". That's okay.
+
+We need to mention "Relationship References_actor_to_actor connects actor, actor; cardinalities: {'actor': '1'}". We can say "there's a reference that links one actor to another, and each actor only points to one other actor". That's cardinality.
+
+We must not use "relationship" word. So we can say "the way actors are linked". That's okay.
+
+We must not use "entity". So we say "the musical record" or "the actor record". That's okay.
+
+We must not use "attribute". So we can say "the info about" etc.
+
+Let's write.
+
+Structure: uneven: maybe 4 paragraphs, varying length.
+
+Paragraph 1: long story about musical info.
+
+Paragraph 2: short about actor info.
+
+Paragraph 3: short about linking.
+
+Paragraph 4: maybe a short concluding.
+
+Make sure we cover all attributes: Musical_ID, Name, Year, Award, Category, Nominee, Result; Actor_ID, Name, Musical_ID, Character, Duration, age.
+
+We must not list them as bullet. Just embed.
+
+Let's draft:
+
+Paragraph 1: "Imagine you have a collection of shows that people can watch. Each show gets its own number, like 101, 102, and that number never repeats. Along with that number you keep the title, the year it came out, whether it won any prize, what kind of prize category it falls into, who was nominated for it, and finally whether it took home the award or just got a nod. All of that sits together in the record for that show."
+
+Paragraph 2: "Then there are the people who perform in those shows. Every performer also has a unique number, and their name is stored alongside the show they were part of, the role they played, how long they were on stage, and their age at the time."
+
+Paragraph 3: "The way the performers are linked is a bit odd: there's a reference that ties one performer to another, and each performer only points to a single other performer in that chain."
+
+Paragraph 4: "So you can see how the show info and the performer info are connected, with each performer tied to exactly one show and each show having its own identifier that never clashes."
+
+Check banned words: Did I use "unique identifier"? That's okay. "primary key"? Not used. "entity"? Not used. "attribute"? Not used. "relationship"? Not used. "cardinality"? Not used. "schema"? Not used. "ERD"? Not used. "normalization"? Not used. "table"? Not used. "tuple"? Not used. "participation constraint"? Not used. Good.
+
+We used "record", "info", "linked". That's okay.
+
+We used "each performer only points to a single other performer". That conveys cardinality 1.
+
+We need to ensure we mention "Musical_ID" maybe as "the show's ID". But we need to mention the attribute names? Not required to mention the exact attribute names? The schema facts include attribute names, but we can embed them as part of description without using the word "attribute". We can mention "Musical_ID" as "the ID number". But maybe we should explicitly mention "Musical_ID" as part of the text? The instruction: "Cover ALL schema facts below, but hide them inside natural speech — never as a structured list." So we need to include the attribute names somewhere in the text? Probably yes, but we can embed them as part of the narrative, like "the Musical_ID field stores the number". But we must not use the word "attribute". So we can say "the Musical_ID is just the show's own number". That includes the term "Musical_ID". That's okay.
+
+Similarly "Name", "Year", "Award", "Category", "Nominee", "Result". We can mention them as part of the description: "you also keep the Name, the Year, the Award, the Category, the Nominee, and the Result". That includes those words. That's fine.
+
+For actor: "Actor_ID", "Name", "Musical_ID", "Character", "Duration", "age". We can mention them: "the Actor_ID, the Name, the Musical_ID, the Character they played, the Duration they stayed, and their age". That includes those words.
+
+Make sure we don't use banned words. "Name" is okay. "Year" okay. "Award" okay. "Category" okay. "Nominee" okay. "Result" okay. "Actor_ID" includes "ID". That's fine. "Musical_ID" includes "ID". That's fine. "Character" okay. "Duration" okay. "age" okay.
+
+We must not use "primary key". So we can say "the number that is unique". That's okay.
+
+Now incorporate uneven structure: maybe first paragraph long, second short, third short, fourth short.
+
+Let's rewrite with those specifics.
+
+Paragraph 1 (long): talk about musical record, mention Musical_ID, Name, Year, Award, Category, Nominee, Result.
+
+Paragraph 2 (short): talk about actor record, mention Actor_ID, Name, Musical_ID, Character, Duration, age.
+
+Paragraph 3 (short): talk about linking actors, mention the reference relationship and cardinality 1.
+
+Paragraph 4 (short): maybe a concluding note.
+
+Make sure we embed the terms.
+
+Let's draft:
+
+Paragraph 1: "Picture a library of shows. Each one gets its own number, the Musical_ID, that never repeats. Alongside that you write down the Name, the Year it premiered, whether it snagged an Award, the Category it falls into, the Nominee list, and finally the Result — did it win or just get a nod? All of that lives together in the show’s record."
+
+Paragraph 2: "Then there are the people who step onto the stage. Every performer has their own Actor_ID, a Name, and they’re tied to a specific show via the Musical_ID stored in their entry. You also note the Character they played, how long they stayed on, and their age at the time."
+
+Paragraph 3: "The connection between performers is a one‑way reference that points from one actor to another, and each actor only points to a single other actor."
+
+Paragraph 4: "So you can trace a show’s details and see who was involved, with each performer linked to exactly one show and each show’s ID staying unique."
+
+Check for banned words: "one‑way reference" uses "reference" which is okay? The banned list includes "relationship". "reference" is not banned. Good. "each actor only points to a single other actor" conveys cardinality 1.
+
+We used "unique" but not "

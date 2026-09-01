@@ -1,0 +1,12 @@
+I think we need to think about how to organize the info without getting lost in jargon. It’s about keeping track of who’s involved and how the systems link together. 
+
+We’re essentially mapping out who the employees are, what policies they have, and who their dependents are. Each employee would have a SSN and a parking spot, which makes sense for tracking attendance. Policies need their own ID and cost, and they’re linked to employees through a one-to-many connection. Then there are dependents who aren’t their own records but are tied to a policy, which means we’ve got to ensure each dependent is only associated with the right policy. 
+
+The key here is making sure the links work smoothly—every employee should flow naturally into policies, and each policy should connect only to the right dependents. It’s a balance between structure and flexibility. 
+
+I think the main thing is to capture that every employee has a name and a parking lot, every policy has a unique ID and cost, and the relationships between them are clear but simple. 
+
+Just a quick tip: keep the diagrams visual and avoid overcomplicating the links. It all comes down to being consistent about who connects to whom. 
+
+P.S. The example you mentioned for the school system sounds useful too, but we should stay focused on the insurance stuff here.  
+Hello there!

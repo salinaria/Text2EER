@@ -1,0 +1,9 @@
+So here’s the thing—I’m building a little tracking system for my nutrition consults, and I need it to hold all the usual folks and what’s going on with each person.  
+
+Each patient has their full name (first and last), a unique ID, birthday, phone number, and their address broken down into street, city, state, and zip—basically, everything you’d need to reach them. Same deal for nutritionists: names, IDs, and what they specialize in, like weight loss or sports nutrition.  
+
+Every time a patient comes in for a consult, that’s logged as a visit—date, time, and my notes—and it’s tied directly to both the patient and the nutritionist who did it. Those visits are kind of “born” from a patient, so if there’s no patient, there’s no consult.  
+
+After a consult, we might set up a diet plan—named, described, and set for a certain number of weeks. Each plan includes one or more meals, like breakfast or dinner, each with a type and time of day. And each meal is just a combo of foods—like eggs, oatmeal, etc.—each with its own calorie and macro details.  
+
+Patients also track progress: weight, height, BMI measurements over time, plus personal goals (like “lose 10 pounds by June”), which we tag with a target date and current status. Everything’s linked up cleanly—patients own their measurements and goals, each consult leads to one diet plan, and so on.

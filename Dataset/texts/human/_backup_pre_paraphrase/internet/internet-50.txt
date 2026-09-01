@@ -1,0 +1,15 @@
+So we've got professors, right? Each one has tenure status — like, are they tenured or on track or what — plus their salary, and which department they belong to. DepartmentA, we call it internally. Not totally sure why it's "A" but that's what the old system says. The main thing is we need to know all three for every professor.
+
+Students are simpler. GPA, obviously. And their department — DepartmentB, different from the prof one. Sometimes a student's department doesn't match their advisor's department, which causes headaches during registration but whatever.
+
+Courses just have a rating. One to five stars, basically. That's it for the course itself.
+
+Now the connections. Every student has an advisor — one professor who advises them. Advises, we call it. Some professors have like twenty advisees, others have none. It varies.
+
+Professors teach courses. Teaches relationship. A course can have multiple professors sometimes, like team-taught seminars. But usually just one.
+
+Oh and we also need to track which students are TAs for which courses. TAs. That's separate from taking the course. A student can TA a course they're not even enrolled in, technically.
+
+And then Takes — students taking courses. Standard enrollment. Each student takes multiple courses, each course has multiple students. You know how it works.
+
+I think that covers it? Basically professors, students, courses, and the four ways they connect. Advises, Teaches, TAs, Takes.

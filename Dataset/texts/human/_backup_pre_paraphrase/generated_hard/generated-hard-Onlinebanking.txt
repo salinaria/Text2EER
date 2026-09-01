@@ -1,0 +1,11 @@
+Okay, so here's what we need to track. First, our customers - each one has a unique ID, their first and last name, date of birth, and a full address with street, city, state, and zip code. Then there are accounts, each with its own account number, type, current balance, and opening date. Each customer can own multiple accounts, but each account belongs to just one customer.
+
+Now, transactions are tricky - they don't really exist on their own, they're tied to a specific account. Each transaction has an ID, date, type, amount, and description. One account can have many transactions.
+
+We also have loans - each with a loan ID, amount, interest rate, and term. Customers apply for loans, and one customer can have multiple loans.
+
+Branches are important too - each has an ID, name, and full address. Branches manage accounts, and one branch handles many accounts. Each branch employs staff - employees have an ID, first and last name, position, and salary. One branch employs many people.
+
+When a transaction happens, it involves a customer, an employee who processed it, and the transaction itself. The employee is the one who actually handled it, while the customer is the one it's about.
+
+Finally, each account can have one card linked to it - cards have a card number, type, expiry date, and CVV. That's basically everything we need to keep track of.

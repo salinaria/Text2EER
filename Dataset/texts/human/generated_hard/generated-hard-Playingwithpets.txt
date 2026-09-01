@@ -1,0 +1,15 @@
+So I’ve been thinking about how we’d keep track of all the pets, people, and services that go along with them — like, imagine you’re running a little pet care spot where folks bring their animals for checkups, toys, training, and so on. You’d need a solid way to remember who’s who, what belongs to whom, and how everything ties together.  
+
+Let’s start with people: every person gets their own unique number, plus their full name and a full address — street, city, state, zip — all bundled together neatly. Pets come next: each one’s got its own ID, plus a name, breed, and birthdate. Toys? Each has an ID, a name, and what it’s made of — like rubber or fleece or something. Vets are similar: ID, name, and area they specialize in, like dentistry or surgery.  
+
+Then there’s appointments — these only really make sense in context of a specific pet, vet, and reason. You wouldn’t have an appointment just hanging out on its own; it’s always for a pet, with a vet, and about something — say, a checkup or vaccines. Each appointment gets its own ID, with the date, time, and why it’s happening.  
+
+Species helps us keep track of broader groups — like dogs versus cats versus hamsters — each species has its ID, name, and average lifespan. Tricks are fun: every trick has an ID, a name (like “sit” or “shake”), and how hard it is to teach.  
+
+Now for how it all connects: a person can have more than one pet, but a pet only belongs to one person. Every pet is one species, and a species can include many pets. Pets can share toys — a chew bone might get passed around, and a particular squeaky ball might be loved by several animals.  
+
+Each pet has one regular vet and one upcoming appointment (or past ones, if we’re looking back), and each appointment is tied to just one vet and one pet. A vet can have lots of appointments, but each one belongs to just one vet.  
+
+Teaching is a three-way thing: a person teaches a trick to a pet — and while one person can teach many tricks to many pets, the way it’s set up, each specific teaching moment ties just one person, one trick, and one pet together. And finally, pets can learn multiple tricks, and tricks can be learned by many pets — like “roll over” could be known by several dogs.  
+
+Everything’s built to hold those real-world connections — no loose ends, no ambiguity, just clear, working links between all the moving parts.

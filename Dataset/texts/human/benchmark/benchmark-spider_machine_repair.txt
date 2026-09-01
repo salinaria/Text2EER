@@ -1,0 +1,7 @@
+Alright, let me tell you about how we keep track of all this stuff so things run smoothly.
+
+You know how we have these big systems where we need to keep track of things like when we fix equipment or what machines we’ve got? Well, it’s all part of making sure everything works together without any hiccups. Imagine trying to plan a party without knowing who’s available or what’s on the guest list. It’d be chaos, right? That’s why we’ve got to keep all this information organized.
+
+So, we use a system that keeps track of all the repairs, the machines, and the people doing the fixing. Every time we fix something, we make sure we note down when it happened, what machine was fixed, and who did it. Same with the machines we have—we keep track of when they were bought, what kind they are, and which team is responsible for them. And for the technicians, we note down their names, which team they’re on, and how long they’ve been doing this job.
+
+This system is super important because it helps us figure out quick answers. Like, if we want to know which machines are in good shape or which technicians are available for a new job, we can get that info fast. It’s also super flexible. If we need to add more machines or new types of repairs later, our system can handle it without breaking anything. It’s all about making sure everything stays on track, no matter what life throws at us.

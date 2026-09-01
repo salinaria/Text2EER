@@ -1,0 +1,7 @@
+I think we need a little system to keep track of the gymnasts and the people behind them. Picture a coach who wants to log each routine score across the six apparatus. For every gymnast there is a numeric score for floor, pommel horse, rings, vault, parallel bars and horizontal bar, plus a total that adds them up. That whole lot is stored under a label Gymnast_ID, which is the little code that makes each gymnast stand out. The ID is what ties the score sheet to the person’s profile.  
+
+On the other side we keep a simple record for each person that holds their name, age, height and where they’re from. That record gets its own identifier People_ID, which works the same way as the gymnast ID but for the human side.  
+
+What ties them together is a link that says each gymnast is attached to exactly one person, but a single person can have many gymnasts under their belt. So a coach might have several gymnasts, all sharing the same hometown info, but each gymnast has its own set of apparatus scores.  
+
+The main thing is you can look up a person and see all the scores attached. Not totally sure but that’s basically how it works.

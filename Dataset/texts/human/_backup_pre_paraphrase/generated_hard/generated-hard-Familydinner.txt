@@ -1,0 +1,9 @@
+Okay, so, we need to set up a system for tracking a social dining event where people are both hosts and guests. The main goal is to manage who is attending, what they need to eat, and who is responsible for preparing the meals.
+
+First off, we need to keep track of everyone involved. That means we need a way to record each person’s details, like their name and birthdate. Then, we’ll have specific roles for guests and hosts. Each guest will have an RSVP status, and each host will need to provide their address. 
+
+Next, we need to manage the dishes. Each dish should have a name and a reference to its recipe. We also need to consider the ingredients used in each dish, especially since we’ll have to account for dietary restrictions. So, each dish will be linked to its ingredients, and we’ll need to track any allergens involved.
+
+Finally, we need to organize the seating and any dietary needs. We’ll create a seating arrangement for each table, specifying how many people can sit there. Each guest will be assigned to a table, and we’ll also track any dietary restrictions they have. Hosts will be responsible for organizing the seating, linking each host to their assigned seating arrangement.
+
+Essentially, we need a way to connect everyone involved, their dietary needs, the meals being prepared, and the organization of the event. That should cover it.

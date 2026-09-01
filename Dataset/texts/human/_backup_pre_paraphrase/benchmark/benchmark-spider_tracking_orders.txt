@@ -1,0 +1,13 @@
+Wekeep a list of customers, and each one gets a special number that tells them apart, plus their name and any extra notes we want to store. That number is the main way we look a customer up later.
+
+Invoices work similarly – every invoice has its own number, a date, and a field for any extra comments. The invoice number is what we use to find that specific invoice quickly.
+
+When someone places an order we create a record with its own order number, we note which customer it came from by copying their customer number, we record the status (like “pending” or “shipped”), the date the order was placed, and a place for any details about what they wanted. Each order is tied to exactly one customer, but a customer can have as many orders as they need.
+
+Products also get their own identifier – a product number – together with a name and a description field. That number is the key we use whenever we need to refer to a particular item in our catalog.
+
+Inside an order we break things down into order items. Each line gets its own item number, it stores the product number it refers to, the order number it belongs to, a status for that line, and any extra notes about the quantity or special requests. So every order item points to one product and lives inside one order, while a product can show up in many different order items and an order can contain many of those line items.
+
+When we ship something out we create a shipment record. It has its own shipment number, it links to the order it’s fulfilling by storing the order number, and it also links to the invoice by storing the invoice number. We keep a tracking number, the date the shipment went out, and a field for any other shipment details. Each shipment is attached to one order and one invoice, but an order can have many shipments going out over time and an invoice can cover several shipments as well.
+
+Finally we have shipment items, which are the pieces inside each shipment. Each shipment item gets a link to the shipment it’s in (by the shipment number) and a link to the original order line it’s fulfilling (by the order‑item number). That way a shipment can contain many shipment items, and a single order line can be split across multiple shipment items if we send it in separate packages.

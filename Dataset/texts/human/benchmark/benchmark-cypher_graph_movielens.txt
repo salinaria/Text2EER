@@ -1,0 +1,9 @@
+When I plan movie nights with friends, I quickly learn that keeping everything straight matters. I start by giving each person a unique membership number, something like a library card number that only belongs to them. That number is what I call their userId. Paired with their actual name, it keeps me from mixing up two friends who happen to share a name. The number is the anchor; without it, the name alone could lead me astray.
+
+For the films themselves, I do the same thing. Every movie gets its own identifier, which I think of as its movieId. Alongside that, I note the title everyone knows it by and the year it first came out. If two movies share a title, the movieId keeps them distinct. So the movieId becomes the definitive tag, the thing that guarantees I'm pointing to the right film even when the names overlap.
+
+These two groups—people and movies—each have their own set of details that fit them specifically. People carry identity markers; movies carry storytelling markers. I don't blend them. The separation keeps my little system from turning into a tangled mess.
+
+The way I link people to movies is simple: I note when someone adds a film to their watchlist or rates it. Those links aren't random. They depend on the unique numbers I assigned earlier. If I ever change a name, the number stays, so the connections don't break. That stability is what lets me add more friends or more films without everything collapsing into confusion.
+
+Looking ahead, I want this setup to grow. If ten friends become fifty, or if my movie list expands from a few dozen to hundreds, the same structure should still hold. The unique numbers keep each entry coherent, and the connections between people and films stay clear. That's why I built it this way: to make sure the system stays organized, reliable, and ready to handle whatever comes next without losing its footing.

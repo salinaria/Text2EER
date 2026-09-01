@@ -1,0 +1,15 @@
+Hey, so I’m trying to map out how all this surfing stuff connects, and honestly, it’s messier than a tide pool after a storm.  
+
+Each surfer’s got an ID, a name, and how long they’ve been riding—like, beginner to pro. They own one or more boards, and each board has its own ID, type (shortboard, longboard), length, and volume—no two are exactly alike.  
+
+Sessions happen at places with names and GPS coords, and each session’s gotta have a start and end time plus how many waves were ridden. Those waves? Each has its own ID, height, and whether it’s a barrel or a choppy mess.  
+
+Now, tricks—like a floater or a cutback—each have a name and difficulty level, and they’re tied to sessions. One session can have lots of tricks, but each trick only shows up in one session.  
+
+Surfers sign up for competitions, and each comp has a name and date. And every competition needs a few judges—each with their own ID, name, experience, and full address street to zip.  
+
+Oh, and sponsors! Surfers can have more than one, and sponsors can back multiple riders—kinda like a web.  
+
+Also, judges? They’re basically surfers with more experience—we don’t need to duplicate their name or ID, just tag them as a special kind of surfer.  
+
+And yeah, every session needs to be at one location, and tied to exactly one wave type. Simple enough? Maybe. But the pieces all link up.

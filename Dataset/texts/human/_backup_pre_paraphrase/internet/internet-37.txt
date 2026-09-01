@@ -1,0 +1,137 @@
+We need to output only prose meeting style rules. Must include all schema facts, but hide them in natural speech. No forbidden words. Must not use "entity", "attribute", "relationship", etc. Must describe plain language like "people", "records", "info about", "linked to", "each X has one Y". No bullet lists. Must have uneven structure: some long paragraphs, some 1-2 short sentences. Include markers like "I think", "basically", "not totally sure but", "the main thing is". Must cover all facts: Categ, Community, User, Actor, Learning category, Sub_LC, Medium, Process, M_Type, P_Type, A_Type, relationships and cardinalities, ISA specializations.
+
+We must embed them naturally. Avoid using "relationship", "entity", "attribute". Use plain language. Use "link", "belongs", "consists of", "has", etc maybe okay. But must not use the forbidden words. "relationship" is forbidden. So cannot say "relationship". Must use synonyms like "link", "connects", "belongs". The instructions say use plain language: "linked to", "each X has one Y". So we can say "each Categ belongs to one Community" but "belongs" is okay? It's not forbidden. "relationship" is forbidden. So we can say "link" or "belongs". Use "belongs" as verb.
+
+We must include cardinalities: many, one, many etc. Must embed them naturally.
+
+We need to cover all facts: list of entities, each of them, and the relationships with cardinalities, and ISA specializations.
+
+We must not use "entity", "attribute", "relationship". So we cannot say "relationship". Must use "link", "connects", "belongs", "is part of", etc. Avoid the word "relationship". Also cannot say "cardinality". Must embed cardinalities as words like "many", "one". That's okay.
+
+We must not use "primary key" etc. Not needed.
+
+We must not use "schema", "ERD", "normalization", "table", "tuple". Avoid those.
+
+We must output only the requirements prose, no titles, no JSON.
+
+We must include markers: "I think", "basically", "not totally sure but", "the main thing is". Use them.
+
+We must vary paragraph length.
+
+Let's craft a paragraph describing a real-world story: maybe about a community center that tracks groups, people, courses, etc.
+
+We need to embed all entities: Categ, Community, User, Actor, Learning category, Sub_LC, Medium, Process, M_Type, P_Type, A_Type.
+
+We need to embed the ISA specializations: "specialize P_Type", "Categ specialize Learning category", "A_Type specialize ..." Actually the facts: "ISA: specialize P_Type", "ISA: Categ specialize Learning category", "ISA: specialize A_Type", "ISA: ...". The last one incomplete? It says "ISA:  specialize A_Type". Probably means A_Type specialize something? Might be "Actor specialize A_Type"? Actually "ISA:  specialize A_Type" maybe means A_Type specialization? Might be "Actor specialize A_Type"? But we can just mention that some types specialize others.
+
+We can say "some Process types are actually a kind of P_Type" etc.
+
+We need to embed the relationships:
+
+- belong connects Categ, Community; cardinalities: {'Categ': 'many', 'Community': 'one'}
+
+Interpretation: Many Categ belong to one Community? Actually cardinalities: Categ many, Community one. That suggests each Community has many Categ, each Categ belongs to exactly one Community. So we can say "Each Community hosts a bunch of Categ, but each Categ is tied to just one Community."
+
+- belong connects Community, User; cardinalities: {'Community': 'many', 'User': 'many'}
+
+So many Communities can have many Users? Actually cardinalities: Community many, User many. That suggests many-to-many: a User can belong to many Communities, and a Community can have many Users.
+
+- belong connects Community, Actor; cardinalities: {'Community': 'one', 'Actor': 'many'}
+
+So each Actor belongs to exactly one Community? Or each Community has one Actor? Actually cardinalities: Community one, Actor many. That suggests each Actor belongs to exactly one Community? Wait cardinalities mapping unclear. Probably each Community has many Actors? But mapping says Community one, Actor many. Might be each Actor belongs to one Community, and a Community can have many Actors. So we can say "Each Actor is linked to just one Community, while a Community can have many Actors."
+
+- consist connects Learning category, Sub_LC; cardinalities: {'Learning category': 'one', 'Sub_LC': 'many'}
+
+So each Learning category has many Sub_LC, but each Sub_LC belongs to exactly one Learning category.
+
+- consist connects Medium, Medium; cardinalities: {'Medium': 'many'}
+
+This is weird: maybe each Medium can be linked to many Medium? Might be self-referential? Could be each Medium consists of many Medium? Might be "Medium consists of many Medium" meaning many sub-mediums? We'll just say "Each Medium can be broken down into many smaller Medium types."
+
+- rank connects Community, User; cardinalities: {'Community': 'many', 'User': 'many'}
+
+Probably similar to belong? Might be rank indicates some ordering? We'll just say "Communities and Users are ranked against each other in many ways."
+
+- belong connects Medium, Process; cardinalities: {'Medium': 'many', 'Process': 'many'}
+
+So many Medium are linked to many Processes.
+
+- has connects Medium, M_Type; cardinalities: {'Medium': 'one', 'M_Type': 'many'}
+
+So each Medium has exactly one M_Type, but each M_Type can be linked to many Medium.
+
+- has connects Process, P_Type; cardinalities: {'Process': 'one', 'P_Type': 'many'}
+
+Similarly each Process has exactly one P_Type, but each P_Type can be linked to many Processes.
+
+- perform connects Actor, Process; cardinalities: {'Actor': 'many', 'Process': 'many'}
+
+Many Actors can perform many Processes.
+
+- has connects Actor, A_Type; cardinalities: {'Actor': 'one', 'A_Type': 'many'}
+
+Each Actor has exactly one A_Type, but each A_Type can be linked to many Actors.
+
+- affected by connects Process, Actor; cardinalities: {'Process': 'many', 'Actor': 'many'}
+
+Many Processes are affected by many Actors.
+
+- address connects Actor; cardinalities: {'Actor': 'many'}
+
+Actors have addresses? Actually "address connects Actor; cardinalities: {'Actor': 'many'}" maybe each Actor has many addresses? Or each address links to many Actors. We'll just mention addresses.
+
+- consist connects (blank) - maybe ignore.
+
+- ISA: specialize P_Type
+
+So P_Type can be specialized.
+
+- ISA: Categ specialize Learning category
+
+Categ is a kind of Learning category.
+
+- ISA: specialize A_Type
+
+A_Type can be specialized.
+
+- ISA: specialize M_Type
+
+M_Type can be specialized.
+
+We must embed all these in natural speech, not as list.
+
+We must not use the forbidden words. Avoid "relationship". Use "link", "belongs", "consists of", "has", "perform", "affected by", "address". Use "many", "one". Use markers.
+
+Make uneven paragraphs: maybe a long paragraph describing story, then short sentences.
+
+Let's draft.
+
+Paragraph 1: story: "I was trying to set up a little system for our community art workshop, and I realized I needed to keep track of a bunch of things..."
+
+Paragraph 2: short: "Each group belongs to one community."
+
+Paragraph 3: longer: talk about categories and learning categories, etc.
+
+We must embed all facts.
+
+Let's write.
+
+Be careful not to use "relationship". Use "link", "belongs", "consists of", "has". Avoid "relationship". Use "link". That's allowed? Not forbidden. It's not in the banned list. So okay.
+
+Also avoid "entity". Not needed.
+
+Let's produce.
+
+Check for any forbidden words: "relationship" is banned. Must not use it. Also "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple". So cannot use "relationship". Must avoid that word. Use "link" or "belongs". Use "link" maybe okay. But "link" might be okay. Use "belongs". Use "connects". Use "has". Avoid "relationship". Also avoid "relationship" in any form. So no "relationship". Also avoid "entity". So cannot say "entity". Must not say "entity". So we cannot refer to "Categ" as an entity; just mention "Categ". That's okay.
+
+But we must not say "relationship". So we must not write "relationship". Use "link" or "belongs". The phrase "relationship belong" is in the facts; we can say "Categ belongs to Community". That avoids the word "relationship". Good.
+
+Also cannot use "cardinality". So we must not mention that word. Just say "many" or "one". That's fine.
+
+Now produce text.
+
+Make sure we embed all facts:
+
+- Categ belongs to Community; many Categ, one Community.
+- Community and User belong to each other many-to-many.
+- Community and Actor belong: Community one, Actor many (

@@ -1,0 +1,114 @@
+We need to produce a prose description, first person, small business owner describing what they need tracked in a computer system. Need to cover all schema facts, but hidden in natural speech, not using prohibited words. Must avoid: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Use plain language: people, records, info about, linked to, each X has one Y.
+
+Need to be uneven paragraphs: some long, some short 1-2 sentences. Include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Must not sound like a perfect requirements doc; imperfection okay.
+
+We need to mention the facts: players with player_id, first_name, last_name, hand, birth_date, country_code (primary key player_id). Matches with many attributes: best_of, draw_size, loser_age, loser_entry, loser_hand, loser_ht, loser_id, loser_ioc, loser_name, loser_rank, loser_rank_points, loser_seed, match_num, minutes, round, score, surface, tourney_date, tourney_id, tourney_level, tourney_name, winner_age, winner_entry, winner_hand, winner_ht, winner_id, winner_ioc, winner_name, winner_rank, winner_rank_points, winner_seed, year. Rankings with ranking_date, ranking, player_id, ranking_points, tours. Relationship: matches linked to players (each match references two players? Actually references matches to players: matches N to players 1). Rankings N to players 1.
+
+We need to describe these in layperson language. For example: "We need to keep a list of each player, with an ID number, first and last name, whether they're left or right handed, birth date, and what country they're from." For matches: "Each match we record things like how many sets are needed to win, the draw size, the age and other details of the loser and winner, their IDs, names, rankings, points, seed, the match number, how long it lasted, what round it was, the score, the surface type, the date, tournament ID, level, name, and the year." For rankings: "We also need to track each player's ranking over time: the date of the ranking, their position, points, and which tour they were on." And linking: "Each match is tied to the two players who played it, and each ranking record belongs to a single player."
+
+We must avoid prohibited words. Must not use "entity". Use "list", "record". Must not use "attribute". Use "detail", "piece of info". Must not use "relationship". Use "linked to", "connected". Must not use "primary key". Use "main ID", "ID number". Must not use "foreign key". Not needed if we avoid. Must not use "cardinality". Use "many matches can belong to one player". Must not use "participation constraint". Avoid. Must not use "schema". Avoid.
+
+We need uneven paragraphs: some long rambling sentences, some short 1-2 sentences.
+
+Add human markers: "I think", "basically", "not totally sure but", "the main thing is". Also maybe "you know", "like". Ensure we don't accidentally use prohibited words.
+
+Let's craft.
+
+Paragraph 1: short story: opening with real-world story why need this. Maybe: "Last summer I was trying to keep track of my local tennis league on paper and it got messy." Use first person.
+
+Paragraph 2: long rambling sentence describing players.
+
+Paragraph 3: short 1-2 sentences about something else.
+
+Paragraph 4: long rambling about matches.
+
+Paragraph 5: short about rankings.
+
+Paragraph 6: long about linking.
+
+Add some imperfection: maybe repeat, forget something then remember.
+
+Make sure we include all schema facts.
+
+Let's list all needed facts and ensure we mention each:
+
+Players:
+- player_id (main ID)
+- first_name
+- last_name
+- hand (left/right)
+- birth_date
+- country_code
+
+Matches attributes list (a lot). Must mention each attribute name in plain language. Might be tedious but we need to cover them. We can say "we need to record things like best_of, draw_size, loser_age, loser_entry, loser_hand, loser_ht, loser_id, loser_ioc, loser_name, loser_rank, loser_rank_points, loser_seed, match_num, minutes, round, score, surface, tourney_date, tourney_id, tourney_level, tourney_name, winner_age, winner_entry, winner_hand, winner_ht, winner_id, winner_ioc, winner_name, winner_rank, winner_rank_points, winner_seed, year". That's basically listing them; but we need to avoid using the word "attribute". That's okay; we just list them as "details". We can say "we need to capture the match number, how many sets are needed to win, the draw size, the age and other info about the loser and winner, their IDs, names, rankings, points, seeds, how long the match lasted, what round it was, the final score, the court surface, the date, tournament ID, level, name, and the year." This covers many but not all explicitly. We need to cover all listed attributes. Let's check each:
+
+- best_of: we said "how many sets are needed to win" (best_of)
+- draw_size: we said "draw size"
+- loser_age: we said "age ... of the loser"
+- loser_entry: we didn't mention entry. Need to mention loser_entry.
+- loser_hand: we said "hand" for loser
+- loser_ht: we didn't mention height (ht). Need to mention loser height.
+- loser_id: we said "their IDs" (includes loser_id)
+- loser_ioc: we didn't mention ioc (country code). Need to mention loser_ioc.
+- loser_name: we said "names" (includes loser_name)
+- loser_rank: we said "rankings" (includes loser_rank)
+- loser_rank_points: we said "points" (includes loser_rank_points)
+- loser_seed: we said "seed" (includes loser_seed)
+- match_num: we said "match number"
+- minutes: we said "how long the match lasted" (minutes)
+- round: we said "what round it was"
+- score: we said "final score"
+- surface: we said "court surface"
+- tourney_date: we said "date"
+- tourney_id: we said "tournament ID"
+- tourney_level: we said "level"
+- tourney_name: we said "name"
+- winner_age: we said "age ... of the winner"
+- winner_entry: not mentioned; need winner_entry.
+- winner_hand: we said "hand" for winner
+- winner_ht: not mentioned; need winner height.
+- winner_id: we said "their IDs"
+- winner_ioc: not mentioned; need winner_ioc.
+- winner_name: we said "names"
+- winner_rank: we said "rankings"
+- winner_rank_points: we said "points"
+- winner_seed: we said "seed"
+- year: we said "year"
+
+We missed loser_entry, loser_ht, loser_ioc, winner_entry, winner_ht, winner_ioc. Also maybe need to mention loser_entry and winner_entry (maybe qualification entry). Also need to mention loser_ht and winner_ht (height). Also loser_ioc and winner_ioc (country code). Let's incorporate those.
+
+We can say: "We also need to note how each player got into the tournament (entry type), their height, and their country code." That covers entry, ht, ioc for both loser and winner.
+
+Also need to mention loser_entry and winner_entry explicitly? We can say "entry type" covers.
+
+Now rankings attributes: ranking_date, ranking, player_id, ranking_points, tours. We'll mention date, position, points, tour.
+
+Now relationships: each match linked to two players (the loser and winner). Each ranking record linked to a player.
+
+We need to avoid prohibited words: "relationship". Use "linked to". "each match has two players linked to it". "each ranking record belongs to a player".
+
+Now produce uneven paragraphs: Let's design:
+
+Paragraph 1: short story (2-3 sentences). Maybe one long, one short.
+
+Paragraph 2: long rambling about players (cover all player attributes).
+
+Paragraph 3: short 1-2 sentences about something else (maybe about needing to store match info).
+
+Paragraph 4: long rambling about matches (cover all match attributes).
+
+Paragraph 5: short 1-2 sentences about rankings.
+
+Paragraph 6: long rambling about linking matches and rankings to players.
+
+Add human markers throughout.
+
+Make sure not to accidentally use prohibited words like "entity", "attribute", "relationship", "cardinality", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Also avoid "primary key". Use "main ID". Avoid "foreign key". Not needed.
+
+Let's draft.
+
+Check each paragraph for prohibited words.
+
+Paragraph 1: "Last summer I was trying to keep track of my local tennis league on paper and it got messy. I think I need a simple computer system to store all the info so I don’t lose anything." No prohibited words.
+
+Paragraph 2: long rambling about players: need to mention player_id, first_name, last_name, hand, birth_date, country_code. Use plain language: "Each player should have a main ID number, their

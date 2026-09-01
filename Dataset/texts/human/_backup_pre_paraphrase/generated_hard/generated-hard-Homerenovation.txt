@@ -1,0 +1,9 @@
+So, the system tracks stuff for a construction business. Let me break it down. Homeowners have a unique ID, name, and phone number. Each homeowner can have multiple projects. Contractors have their own ID, company name, and license number. Some contractors are subcontractors, which are like specialized helpers—they get an extra field for their specialty.  
+
+Projects are the main thing. Each project has an ID, a description, start and end dates, and a cost estimate. A project includes rooms (like a living room or kitchen) and materials (paint, wood, etc.). Rooms have names and dimensions, materials have prices per unit.  
+
+Tasks are part of a project too—like installing flooring or wiring. Each task has an estimated and actual hours. Payments go to contractors, and they can get multiple payments over time.  
+
+Now, contractors manage projects, and subcontractors help with specific tasks. Homeowners and contractors negotiate projects, and subcontractors get hired for specific jobs. Oh, and tasks and payments are like side notes—they depend on projects to make sense.  
+
+So, if I need to track a new project, I’d link it to the homeowner, assign contractors, list rooms and materials, and note tasks. Payments come in as the project progresses. Got it?

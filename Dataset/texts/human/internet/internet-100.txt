@@ -1,0 +1,11 @@
+I help run a thrift store, and we've been trying to figure out how to keep everything straight digitally. The first thing I realized is that we need to track when people actually come in and browse. Each time someone walks through the door or browses online, that's a visit, and we want to capture what they were looking at.
+
+That's where categories come in. We sort everything into groups like clothing, furniture, electronics, and so on. The tricky part is that this isn't a one-way street. A single visit can touch lots of different categories, and each category can show up in lots of different visits. It's a real mesh of connections, and that's exactly how we want it to work.
+
+Then there are the items themselves. Every piece of clothing, every lamp, every old record player has a name, a description, a photo we take, and a price tag. But what really makes each thing unique is its model or ID number. That's the one thing we can't duplicate, because without it we'd have no way to tell two similar-looking items apart. Items also don't belong to just one category the way you might expect. A vintage dress could be both clothing and accessories. So categories contain items in a many-to-many way.
+
+Now for the people. Our customers each have a unique customer ID that we use to keep them straight, along with their username, password, phone number, address, and email. These details matter because we need to reach them and make sure orders go to the right place.
+
+When a customer decides to buy something, we capture all of that in what I call order item details. Every order gets its own order ID so we can track it, and we also log the order date, shipping info, payment method, invoice amount, and the price. The customer-to-order relationship works differently from the browsing stuff. Each customer can place many orders over time, but each order belongs to exactly one customer. It's a clean one-to-many link that keeps our books honest.
+
+It's a lot to keep in your head, but once we got it mapped out, everything finally clicked into place.

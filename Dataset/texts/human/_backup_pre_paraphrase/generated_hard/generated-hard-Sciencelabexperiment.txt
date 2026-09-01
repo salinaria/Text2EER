@@ -1,0 +1,7 @@
+Hey [Name], just a quick check-in on the database setup. We need to track experiments, each with a unique ID, title, and notes. Equipment like microscopes have their own ID, plus name, model, and maker. Scientists have IDs, names, and a special field for their address—street, city, state, zip. Samples get an ID too, with type, description, and when they were grabbed.  
+
+Procedures are a bit tricky—they have a step number and a description, but they can’t exist without an experiment. Same with data points; they’re tied to a specific procedure. Publications need a title, journal, and date, all linked to the scientist who wrote them.  
+
+Experiments connect to equipment (1-to-many), scientists (1-to-many), and samples (1-to-many). Each experiment also has a list of procedures, and each procedure generates data points. Oh, and scientists can co-author publications, which might tie back to multiple experiments.  
+
+Let me know if any of this feels off. Cheers!

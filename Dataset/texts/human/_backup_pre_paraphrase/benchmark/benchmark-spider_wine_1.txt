@@ -1,0 +1,14 @@
+Hey Alex,
+
+Hope you’re doing well over there. I’m jumping into the wine‑tracking side of our project and I think we’ve got the basics covered, but I want to make sure I’ve covered everything you’d expect. Basically we have three little “records” we’re juggling: grapes, appellations, and wines. For the grapes record, we need an ID field that’s basically the unique handle for each grape variety, plus the name of the grape and its color. That ID is the thing that points to it everywhere else we need it.
+
+Then there’s the appellations record. Think of it as a “place” record with a No field that’s the main identifier—think of it like a zip code for the region. Alongside that we store the appelation name, the county, state, area, and an isAVA flag to mark whether it’s an officially recognized viticultural area. The No field makes sure each record can be uniquely referenced.
+
+Now the wines record is the biggest one. It has a No field that’s its own unique number, then we store the grape it’s made from (that’s a reference to the grapes record), the winery name, the appellation (which ties back to the appellations record), the state, the wine name, vintage year, price, score, cases per batch, and a drink field that tells us if it’s meant to be enjoyed now or aged. The main thing is that each wine is linked to exactly one grape and exactly one appellation, while a single grape or appellation can show up on many different wines.
+
+I think that covers the fundamentals, but I’m not totally sure about the drink field—if we should make it a yes/no or a scale. Let me know if that feels off or if I’m missing any other bits you need. By the way, while I was sorting through the IDs I was thinking about how we could name the grape varieties after coffee blends—just a random thought, maybe we could have a “Latte” grape or something? Anyway, back to the data.
+
+Let me know what you think, and if there’s anything else you need clarified. Appreciate the help on this.
+
+Cheers,
+Jordan

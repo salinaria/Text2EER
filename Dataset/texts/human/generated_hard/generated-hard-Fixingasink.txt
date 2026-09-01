@@ -1,0 +1,11 @@
+So I run a little plumbing service, and honestly, keeping track of everything used to be a nightmare. I'd have cards everywhere, receipts lost, no idea who was working on what. So I've been thinking about how to organize it all properly, and it really comes down to the people and the jobs.
+
+First, there's the homeowner side. Every person who calls me needs to be in my system with their own unique number, their name, and where they live. That's the basic starting point. Then there's me and my crew. Each plumber gets their own ID, their license number, and since people have first and last names, I need to track both parts. Same goes for any assistants I hire - they get an ID and I need to know what I'm paying them per hour.
+
+Now, the actual work happens through service requests. When someone calls about a leak, I create a request with its own tracking number, the date they called, what the problem is, and roughly what it might cost. Each request is tied to one homeowner and handled by one plumber, though obviously each homeowner can have multiple requests over time, and each plumber juggles many jobs.
+
+Here's where it gets specific - every service request is about a particular sink. Not just any sink, but a specific one with its own ID, model number, and who made it. That sink only shows up in one request at a time. Then there are the parts I use. Each part has its own number, what it is, how much it costs me, and how many I have in stock. A single request might need several different parts, and the same type of part could show up across multiple requests.
+
+When the work is done, I create an invoice. It's tied directly to that service request - it wouldn't exist without one. The invoice has its own number, the date I sent it, and the total amount due. Each invoice comes from one plumber, and each plumber can issue many invoices over time.
+
+I also track my tools. Each one has an ID and a name, and each tool is used by one plumber, though a plumber naturally uses many tools. And of course, the people I work with - plumbers and assistants - they're all just people, different roles the same way someone can be both a friend and a coworker. It's all connected, and I need to keep track of how everything relates to everything else.

@@ -1,0 +1,13 @@
+I work for a company that’s got a few different departments, like sales, engineering, and support. Each department has its own name and purpose, and we call those DIVISIONS. Now, each division is run by exactly one person who’s in charge — that’s the manages part. And that person only runs that one division; they aren’t juggling two at once. So it’s a tight one-to-one link between a manager and the division they oversee.
+
+Inside each division, there are a bunch of employees. That’s the employs relationship: one division can have many employees, but each employee belongs to only one division. It’s like a family tree where the division is the parent and the staff are the kids.
+
+Then there’s the work itself. The company runs various PROJECTS — think of them as big initiatives or campaigns. Each project is tied to one division that operates it. So one division might be responsible for several projects, but each project belongs to just that one division. That’s the operates link: one division to many projects.
+
+Now, employees don’t just stick to one project. They can be assigned to multiple projects, and each project can have multiple employees working on it. That’s where ASSIGN comes in — it’s like a bridge that connects people to tasks. An employee might be on project A and project B, and project A might have five different people on it. So it’s a many-to-many situation, and ASSIGN keeps track of all those pairings.
+
+Employees also have families, and we need to know about their dependents — spouses, kids, maybe even parents. That’s the DEPENDENT entity. Each employee can have multiple dependents listed, but each dependent is linked to one employee. So again, one-to-many: one employee, many dependents.
+
+Finally, there’s training. Our company offers various SKILL programs — like leadership, coding, or safety courses. When an employee completes a training, we record it in TRAINING. And here’s the thing: each employee has exactly one training record, and that record covers one skill. It’s a one-to-one link — one employee, one skill, one training entry. It’s not that they can’t learn more; it’s just that each certification is tracked separately.
+
+So, in short, we’ve got divisions, employees, projects, assignments, dependents, training, and skills, all tied together in these specific ways. The managers run one division each, divisions have many employees and many projects, employees can be on many projects, each employee has multiple dependents, and each employee’s training is tied to one skill. That’s how we keep everything straight.

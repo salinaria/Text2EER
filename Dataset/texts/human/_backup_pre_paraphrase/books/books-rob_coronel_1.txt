@@ -1,0 +1,119 @@
+We need to output a human-sounding description of schema facts hidden in natural speech, obeying strict rules. Must avoid forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Must use plain language like "people", "records", "info about", "linked to", "each X has one Y". Must be uneven paragraphs, some long, some short. Include markers like "I think", "basically", "not totally sure but", "the main thing is". Must cover all schema facts:
+
+- Entity: COURSE
+- Entity: PROFESSOR
+- Entity: CLASS
+- Entity: CONTRIBUTOR
+- Entity: RECIPIENT
+- Entity: FUND
+- Relationship prerequisite connects COURSE, COURSE
+- Relationship teaches connects PROFESSOR, CLASS
+- Relationship CFR connects CONTRIBUTOR, RECIPIENT, FUND
+
+We need to describe them in plain language, hidden in natural speech. Also need to avoid using forbidden words. Must not list them directly, but we can mention them indirectly: "COURSE", "PROFESSOR", etc. That's okay; naming them is allowed, but cannot use the forbidden words to refer to them conceptually. We can just say "a COURSE", "a PROFESSOR", etc. Avoid using "entity". Use "people", "records". Also must use "relationship" is forbidden! Indeed "relationship" is prohibited. So we cannot use that word either. Must describe connections without using "relationship". Use "linked to", "connected", "has a link". That is okay.
+
+We must not use "relationship", "relationships". Must avoid that word entirely. Also cannot use "relationship prerequisite", but we can say "a prerequisite link between COURSE and COURSE". Must avoid "relationship teaches". So we can say "the teaches link connects a PROFESSOR to a CLASS". Must avoid "relationship CFR". So we can say "the CFR link connects CONTRIBUTOR, RECIPIENT, and FUND". Use "CFR" maybe as an abbreviation but we can say "the CFR connection".
+
+We must not use "cardinality". So we can describe "each X has one Y" etc.
+
+We must not use "primary key", "foreign key". So we can just talk about "each thing has a unique ID" maybe, but don't use those terms. That's okay.
+
+We must not use "entity". So we cannot refer to "entity". So we must describe them as "things", "records", "people". Use "people", "records", "info about". Could say "there's info about a COURSE", etc.
+
+We must not use "schema", "ERD", "normalization", "table", "tuple". So avoid those.
+
+We must structure uneven: some long paragraphs, some short.
+
+Include natural markers: "I think", "basically", "not totally sure but", "the main thing is". Use them.
+
+We must output only the prose, no titles, no JSON. No meta commentary.
+
+We must hide the schema facts inside natural speech. So we need to mention COURSE, PROFESSOR, CLASS, CONTRIBUTOR, RECIPIENT, FUND, and the three connections: prerequisite between COURSE and COURSE, teaches link between PROFESSOR and CLASS, CFR link connecting CONTRIBUTOR, RECIPIENT, FUND.
+
+We must not use "relationship" but can say "link", "connection". Use "prerequisite link" maybe okay? The phrase "relationship prerequisite" is forbidden, but we can say "prerequisite link". That seems okay.
+
+We must avoid using "relationship" word at all. So we must not say "relationship". Use "link" or "connects". That is okay.
+
+We must also avoid "prerequisite" maybe okay; it's not forbidden. The phrase "relationship prerequisite" is forbidden but "prerequisite" alone is okay. Use "prerequisite link".
+
+We must avoid "teaches" maybe okay, but we must not use "relationship teaches". So we can say "the teaches link". That's okay.
+
+We must avoid "CFR". It's okay to mention "CFR". Not forbidden.
+
+We must avoid "link" maybe okay; not forbidden.
+
+We must avoid "entity". So we cannot refer to "entity". But naming the things is allowed.
+
+We must avoid "attribute". So cannot talk about attributes. Use plain language.
+
+We must avoid "key". So cannot mention "key". So we can talk about "each one has its own ID" maybe okay but "key" is forbidden. So avoid that word. Use "unique ID" maybe okay, but "key" is forbidden. So avoid "key". Use "unique ID" is okay? "ID" maybe okay but "key" is not used. "Unique ID" includes "ID" which is okay. But "key" is a forbidden word. So avoid "key". Use "identifier". That's okay.
+
+We must avoid "primary key", "foreign key". So we can't mention those. Use "unique identifier". That's okay.
+
+We must avoid "foreign key". So avoid "foreign". Might be okay to mention "foreign"? Not explicitly forbidden, but better avoid any mention of "key". Use "linked to". So we can say "linked to another record". That's okay.
+
+We must avoid "relationship". So we can't say "relationship". Use "link". That's okay.
+
+We must avoid "participation constraint". That phrase includes "constraint". That word might be okay? Not listed as forbidden. But "constraint" maybe okay. However "participation constraint" is forbidden phrase? The rule says "participation constraint" is forbidden. So we must avoid that phrase exactly. We can avoid using "constraint". So we can just describe without that phrase.
+
+We must avoid "schema". So cannot mention "schema". Use "system" maybe.
+
+We must avoid "ERD". So cannot mention that.
+
+We must avoid "normalization". So cannot mention that.
+
+We must avoid "table". So cannot mention that.
+
+We must avoid "tuple". So cannot mention that.
+
+We must avoid "entity". So cannot mention that.
+
+We must avoid "attribute". So cannot mention that.
+
+We must avoid "relationship". So cannot mention that.
+
+We must avoid "cardinality". So cannot mention that.
+
+We must avoid "primary key", "foreign key", "weak entity". So avoid those words.
+
+We must avoid "schema" etc.
+
+Now produce the prose.
+
+We need to include markers like "I think", "basically", "not totally sure but", "the main thing is". Use them.
+
+Structure uneven: long paragraph, then short sentences.
+
+Let's draft:
+
+Start with a short intro: "I think we’re trying to map out how these pieces fit together." Then a long paragraph describing the entities and connections in a story.
+
+We need to mention each entity: COURSE, PROFESSOR, CLASS, CONTRIBUTOR, RECIPIENT, FUND. Use plain language: "a COURSE", "a PROFESSOR", "a CLASS", "a CONTRIBUTOR", "a RECIPIENT", "a FUND". Use "info about" maybe.
+
+We need to describe the prerequisite link between COURSE and COURSE. Could say "there’s a kind of prerequisite link that ties one COURSE to another COURSE". Avoid using "relationship". Use "link". That's okay.
+
+We need to describe the teaches link connects PROFESSOR to CLASS. Could say "the teaches link ties a PROFESSOR to a CLASS". Good.
+
+We need to describe the CFR link connects CONTRIBUTOR, RECIPIENT, and FUND. Could say "the CFR link ties a CONTRIBUTOR, a RECIPIENT, and a FUND together". Use "ties ... together".
+
+We must hide them in natural speech, not as a list. So we can embed them in sentences.
+
+We must not use "relationship". So we can say "the link" or "the connection". Use "link" maybe okay.
+
+We must avoid "relationship prerequisite". So we can say "prerequisite link". That phrase includes "prerequisite" which is okay. But "prerequisite link" is okay.
+
+We must avoid "relationship teaches". So we can say "teaches link". That phrase includes "relationship"? No. So it's okay.
+
+We must avoid "relationship CFR". So we can say "CFR link". That's okay.
+
+Now ensure we don't accidentally use any forbidden words.
+
+Check the forbidden list: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint.
+
+We must not use any of those words. Let's scan our draft for any of them.
+
+We will write:
+
+Paragraph 1: "I think we’re trying to map out how these pieces fit together." That's okay.
+
+Paragraph 2: Long story: "There’s a COURSE that people can sign up for, and each COURSE has a unique identifier so you know which one it is. Then there’s a PROFESSOR who can be linked to a CLASS, and that link is called teaches – basically the PROFESSOR ends up teaching that CLASS. Another thing is a prerequisite link that connects one COURSE to another COURSE, kind of like saying you need to finish one before you can take

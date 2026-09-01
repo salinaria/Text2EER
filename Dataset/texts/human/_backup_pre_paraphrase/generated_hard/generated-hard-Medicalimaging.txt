@@ -1,0 +1,7 @@
+So, the database needs to track patients, their scans, and the docs radiologists make. Let me break it down. Patients have a unique ID, name, birthdate, gender, and address split into street, city, state, zip. Each study (like a CT scan) has its own ID, date, description, and links to one patient. Radiologists get their own ID, name, and specialty.  
+
+Studies are connected to series — think of series as groups of images from the same scan. Each series has images with their own ID, date, type, and size. Those images are linked to equipment, so we know which machine took them.  
+
+Now, reports are made by radiologists for specific studies. Each report has a date and text, and it includes findings — like "lung nodule" — which are linked to the report. Findings also have a severity level.  
+
+Oh, and every study has one radiologist doing it, and a study can have many series. Each series can have multiple images. Equipment is used by many images, but each image is tied to one machine. Got it? The main thing is making sure all these pieces connect without missing links.

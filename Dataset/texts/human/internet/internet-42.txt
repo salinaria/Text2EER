@@ -1,0 +1,9 @@
+So here’s how things actually work on the ground: when a seller adds something to the catalog—say, a pair of vintage headphones—I make sure each item gets its own unique ID, a name, a category, a description, a price tag, and even a little picture so customers know what they’re getting. That all lives together in one place, and it’s the foundation for everything else.
+
+Now, whenever stock changes—like when we get a new shipment or sell a few units—we log it with the product’s ID, how many are in hand, and the date it happened. That way, if someone orders three of those headphones, we can double-check there’s still enough on hand before confirming the sale.
+
+When an order goes out, it’s not just about the item and the customer—it’s also about who’s delivering it and when. Each delivery gets its own ID, tied to the product being shipped, the date it left our hands, and the customer’s name. And since orders often include multiple items, they pull in details from both the product and the delivery, so we always know what went out, to whom, and how it was paid for.
+
+Invoices tie back to both the order and the customer—they show unit price, total, quantity, and the date things were billed. Customers keep track of their own profiles too, with their contact info, registration date, and a history of past invoices and orders. We even store their passwords and email addresses securely, so they can log back in and pick up where they left off.
+
+On the staff side, authorized people—like warehouse managers or customer service reps—have their own profiles, with names, IDs, and the companies they’re linked to. These folks need to be able to update product details, adjust stock, or handle deliveries, so their access gets mapped to the right products and shipments. It’s not about who can do what in a rigid sense—it’s about making sure the right person has the right info at the right time, without things getting tangled or lost in the shuffle.

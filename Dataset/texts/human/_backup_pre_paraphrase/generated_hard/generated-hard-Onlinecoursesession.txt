@@ -1,0 +1,11 @@
+Oh man, I just spent 20 minutes trying to remember which student turned in their midterm late—and now I’m stuck digging through sticky notes.
+
+Here’s the deal. I need to track every course we offer, like the course ID (so it’s unique), the name, a quick blurb, and how many credits it’s worth. Each course is taught by an instructor—so I need their ID, full name (split into first and last), email, and which department they’re in. That way, if someone asks who’s teaching “Intro to Spreadsheets,” I can pull it up instantly.
+
+Then there are sessions—like individual classes or workshops. Each session has its own ID, when it starts and ends, how many spots are left, and where it’s held. But here’s the thing: a single course can have lots of sessions, but each session only belongs to one course.
+
+Now, students—each has their own ID, name, major, and when they enrolled. When a student signs up for a session, I need to know which student it is, which session they’re in, and which enrollment record (with a grade) ties it all together. Basically, one student can be in many sessions, but each session only has one enrollment record per student.
+
+Assignments are tricky too. Each course can have multiple assignments, but they’re all linked to that one course. Then there are student submissions—each assignment can have many submissions, but each submission is tied to one assignment, one student, and has a score and feedback.
+
+I think the main thing is keeping all these pieces connected without getting lost. If a student’s missing an assignment, I want to see which course it’s for, who taught it, and when they were supposed to turn it in.

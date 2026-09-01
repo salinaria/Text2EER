@@ -1,0 +1,21 @@
+I've been helping the registrar's office sort out how we keep track of everything here, and honestly it's a lot to hold in your head all at once. Let me walk you through it the way I understand it now.
+
+Every student who walks through our doors gets a unique ID number that's how we know who they are. On top of that we keep their name, their mailing address, and a password they use to get into the student portal. That's the whole student profile.
+
+Faculty are set up the same way — each one has a unique ID, a name, an address, a password, and then a department code that tells us which department they belong to.
+
+Now courses are different. Every course we offer gets a course code that acts as its identifier, and alongside that we record the department it lives under, what the course is actually called, and how many credit hours it's worth.
+
+Then there's the class level, which is where things get more specific. A class is really just a particular section of a course running in a particular semester and year. So the combination of section number, semester, and year is what makes a class unique — you can't have two sections with the same number in the same semester and year. Each class also has a time it meets, a current enrollment count, a maximum number of students allowed, and the textbook everyone has to buy.
+
+Here's the thing about courses and classes — every class has to be a real instance of exactly one course. They're locked together one-to-one. A course can have many classes offering it, but each class belongs to one and only one course.
+
+Classes also need a physical place to happen. We track each classroom by its ID and how many seats it has. A class must be scheduled in at least one classroom, but a single classroom can host many different classes over the course of a semester.
+
+Every class needs an instructor too. A faculty member can teach many different classes, but each class is taught by exactly one faculty member.
+
+Students and classes have their own complicated relationship — a student can be enrolled in many classes and a class can have many students, with a transcript tracking every single enrollment.
+
+And courses can require other courses. One course might need several prerequisites, and another course can serve as a prerequisite for many others. It's a web of dependencies.
+
+The whole system has to hold together — every class must have its course, its instructor, and its room, and students can stack up however many enrollments they want.

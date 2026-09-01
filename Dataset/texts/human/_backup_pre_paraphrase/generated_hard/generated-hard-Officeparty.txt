@@ -1,0 +1,7 @@
+The new summer party is coming up fast and I need a way to keep things straight. We’ve got all the regulars plus new hires, so I have to know who belongs where and what they’re bringing.
+
+I need to track each employee—who they are, their job, salary, and where they live. That address is actually four pieces together: street, city, state, and zip. Then there’s the departments—each has a name, a spot in the building, and a unique code. The party itself gets its own record: date, what we’re calling it, and some kind of theme.
+
+Food and drinks will be ordered from a few vendors, so we’ll keep each vendor’s name and who to call there. We’ll also list every dish and drink with a short description. Guests are invited through staff, so I need to note who sent the invite and who RSVP’d. Some guests might not be official, so they don’t have their own big ID, just the note on the invite.
+
+The trickiest part is attendance—who showed, who didn’t, and who marked it down. The person who made the list should be recorded too. Everything is tied to the party: the department running it, the vendors we hire, the food we order, and the people who come. I just need one system that ties it all together without me drowning in sticky notes.

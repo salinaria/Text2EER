@@ -1,0 +1,11 @@
+When I run our little production house, I keep a notebook for every person who walks through the door. Each actor has a unique file number, and in it we jot down whether they're male or female, their full name, where they're from by nationality, the city where they were born, and the year that happened. Directors and producers get the same treatment: a special number, gender, name, nationality, birth city, and birth year. Writers are similar, but we also count how many episodes they've penned so we know their track record.
+
+Every project we greenlight gets its own folder. A movie folder holds the title, the year it came out, any alternative titles we use, and the budget we were handed. A television series folder adds on the number of seasons and the total episodes, plus the same title and budget details.
+
+The magic is in the connections. When we cast a film, we write down which actor plays which role, and that slip of paper links the movie to the actor. We do the same for directors and producers: a director is tied to a movie through a directed-by note, and a producer is tied through a made-by note. Writers attach to a project via a written-by slip. All these notes are just paper, but they keep everyone straight.
+
+Now, the legal side. Every project has a copyright record that tells us who owns what. That copyright sheet is linked to the cast list, to the genre classification, to the director and producer notes, and even to the tags we stick on it. It's like a hub that connects all the pieces.
+
+We also sort projects by genre—comedy, drama, whatever—and that classification links the project to a specific genre label. Keywords and tags let us add extra labels for easy searching, and those tags tie back to the copyright hub too.
+
+In the end, everything is woven together: one copyright can cover many cast members, one director can helm many movies, one writer can pen many series. The whole system just makes sure we can trace who did what, who owns what, and how to find anything when we need it.

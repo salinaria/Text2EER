@@ -1,0 +1,11 @@
+I was telling my neighbor about this little online spot we're putting together where folks in the community can publish their stories and pictures. It started when I thought about how each person who joins needs a way to be known. So everyone gets a private number that marks who they are, a handle they pick to go by, a note about whether they're a man or woman or something else, and a personal mailbox where alerts land. That's the basic footprint of a member.
+
+Now, when one of these members sits down to write something, they create a story that gets its own number, a title they choose, the actual text, and a link to what kind of write-up it is. The kinds of write-ups live in their own separate list, each with a number and a plain name like "poem" or "news". The person who wrote the piece is kept as the author. From that single member account, someone can put out as many stories as they want, and they can also toss up many photos. Each photo gets its own number, a name for the image, the person who uploaded it, and the path where the file sits on the server.
+
+Then there's the friend list. I keep track of my pals by storing, for each entry, a number, my own username, and the name of the friend. So from my one username I end up with many such buddy entries.
+
+When people read, they leave remarks. Every remark has its number, what was said, which story it sits under, and who said it. I can sit and look over many of these remarks from my one account, and any other members on the site can see those remarks too — each remark can be viewed by lots of those other members, and those members in turn see many remarks.
+
+Private notes work similarly. If I send a closed message, we record its number, the text, who sent it, and who it's for. I can open many such notes from my side, and these notes are also kept so other registered members could get at them; many notes can go to many of those other folks. Lots of stories get read by many of those other members as well. And when I pick a category for my story, I'm just one person choosing from many topic types available.
+
+At the end, I asked the developer to sketch a simple picture of how all these bits link up, with a few sentences on what they assumed while building it.

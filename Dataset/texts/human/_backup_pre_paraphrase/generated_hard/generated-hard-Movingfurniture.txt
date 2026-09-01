@@ -1,0 +1,7 @@
+Okay, so here’s how I picture it — we’ve got customers, each with their own ID, name, address, and phone number. Every time someone books a move, we create a move record with a unique ID, date, pick-up and drop-off spots, and what we think it’ll cost. Each move is tied to just one customer — that’s the one who called us.
+
+For every move, we assign one truck — we track its ID, license plate, and how much it can haul. We also assign a crew — multiple employees can work a move, each with their own ID, name, title, and hourly rate. And each move can have tons of items: a couch, a box of books, whatever. Each item has its own ID, what it is, how heavy, and how much it’s worth.
+
+Now, some items are furniture — like a dresser or a bed — so we tag those with their type, wood or metal, and size. We don’t track them alone, only when they’re part of a move. Same with packing materials — bubble wrap, tape, boxes — we log what we used, how much, and how much it cost, but only because it’s wrapped around an item.
+
+Every move leads to exactly one payment — date, amount, cash or card — no splits, no partials. And every item gets wrapped in lots of packing stuff — one item might use three rolls of tape and two boxes. Everything’s linked so we can say, “Hey, move #456 used truck D7X2, had three employees, packed 12 items, and got paid $890.” Simple. Clean. No guesswork.

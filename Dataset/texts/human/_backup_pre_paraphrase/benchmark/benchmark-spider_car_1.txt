@@ -1,0 +1,159 @@
+We need to produce a requirements prose covering all schema facts in plain language, using natural human markers, uneven structure: some long paragraphs, some short sentences. Avoid forbidden words list: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also avoid using them as phrases, even partially? Probably avoid entirely. So we must not write "primary key", "foreign key", etc. Also avoid "entity", "attribute", etc. Must not use those words anywhere. Must not use "relationship" either. Must not use "relationship" word. Must not use "entity". Must not use "attribute". Must not use "relationship". Must not use "cardinality". Must not use "primary key". Must not use "foreign key". Must not use "weak entity". Must not use "schema". Must not use "ERD". Must not use "normalization". Must not use "table". Must not use "tuple". Must not use "participation constraint". Also avoid "entity" as part of any other word? Probably just the word itself. So we can use "thing" or "record". Use "people" etc.
+
+We need to embed all schema facts: continents with ContId and Continent; countries with CountryId, CountryName, Continent; car_makers with Id, Maker, FullName, Country; model_list with ModelId, Maker, Model; car_names with MakeId, Model, Make; cars_data with Id, MPG, Cylinders, Edispl, Horsepower, Weight, Accelerate, Year; and relationships: References_countries_to_continents connects countries to continents with many countries per continent, each continent only one; References_car_makers_to_countries connects car_makers to countries with many car makers per country? Actually many car_makers per country, each country one? Wait cardinalities: {'car_makers': 'N', 'countries': '1'} meaning many car_makers reference a single country? Actually many car_makers per country? That seems odd; but we just need to convey that each car_maker belongs to one country, and a country can have many car_makers. Similarly model_list to car_makers: many model_list per car_maker? Actually cardinalities: {'model_list': 'N', 'car_makers': '1'} meaning many model_list per car_maker, each car_maker one? Actually that seems reversed; but we just need to describe link.
+
+car_names to model_list: many car_names per model_list, each model_list one.
+
+cars_data to car_names: many cars_data per car_names, each car_names one.
+
+We need to embed these facts naturally, not as list.
+
+We must not use "relationship" word. So we can say "links", "connects", "relates", "ties". Use "each X has one Y" phrasing.
+
+We need uneven structure: some long paragraphs, some short short sentences.
+
+Include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Use them.
+
+We must output only the prose, no titles, no JSON, no meta-commentary.
+
+We must not use robot style; must sound human.
+
+We must cover all facts.
+
+Let's craft.
+
+We can start with a long paragraph describing continents and countries linking.
+
+Then short sentences like "And that's pretty much it." etc.
+
+Make sure we embed all attributes.
+
+We must not use "primary key". So we can say "the ID that uniquely identifies a continent is called ContId". That's okay, but we must not use the phrase "primary key". We can say "the ID that uniquely identifies" is okay. But "primary key" phrase is forbidden. So avoid that phrase. Use "unique identifier" maybe.
+
+We must avoid "attribute". So we can refer to "fields" or "info". Use "the data about a continent includes ContId and Continent". That's okay.
+
+We must avoid "relationship". So we can say "the link between countries and continents". Use "the link that ties a country to its continent". That's okay.
+
+We must avoid "cardinality". So we can say "there can be many countries linked to a single continent, but a continent only ties to one itself". That conveys many-to-one.
+
+We must avoid "entity". So we can say "the group of continents", "the group of countries". Use "thing" maybe.
+
+We must avoid "model". Actually "model_list" is a thing; we can just refer to "the list of models". That's okay.
+
+We must avoid "car_makers". That's fine.
+
+We must embed all attributes: ContId, Continent; CountryId, CountryName, Continent; Id, Maker, FullName, Country; ModelId, Maker, Model; MakeId, Model, Make; Id, MPG, Cylinders, Edispl, Horsepower, Weight, Accelerate, Year.
+
+We must embed them in natural speech.
+
+Let's draft.
+
+Paragraph 1: talk about continents and countries linking.
+
+Paragraph 2: talk about car makers and their country.
+
+Paragraph 3: talk about model list and how many per maker.
+
+Paragraph 4: talk about car names linking to models.
+
+Paragraph 5: talk about cars_data linking to car names and the fields.
+
+Include short sentences.
+
+Include human markers.
+
+Make sure we don't accidentally use forbidden words.
+
+Check each forbidden word list:
+
+- entity -> not allowed. Avoid "entity". Use "thing" or "group". Avoid "entity" itself.
+
+- attribute -> avoid.
+
+- relationship -> avoid.
+
+- cardinality -> avoid.
+
+- primary key -> avoid phrase "primary key". Could use "the ID that uniquely identifies". That phrase includes "key"? Not exactly. "key" maybe okay? The rule says "primary key" phrase, not just "key". So we can use "key"? Possibly safe but better avoid "key". Use "ID". So "the ID that uniquely identifies a continent is called ContId". That includes "ID" but not "primary key". That's okay.
+
+- foreign key -> avoid phrase "foreign key". Use "reference" maybe.
+
+- weak entity -> avoid.
+
+- schema -> avoid.
+
+- ERD -> avoid.
+
+- normalization -> avoid.
+
+- table -> avoid.
+
+- tuple -> avoid.
+
+- participation constraint -> avoid.
+
+Also avoid "relationship" word. Use "link" or "connects".
+
+We must also avoid "entity" word anywhere. So cannot say "the entity continents". Must say "the group of continents" or "the continents thing". Use "the continents". That's okay; "entity" is not used.
+
+Check for "entity" substring: "different". Contains "ent". But the word "entity" must not appear. So avoid writing "entity". Use "thing" or just "the continents". That's fine.
+
+Similarly avoid "attribute". Use "field" or "info about". So we must not write "attribute". Use "the data includes".
+
+Also avoid "relationship". Use "link" or "connects".
+
+Also avoid "cardinality". Use "many" etc.
+
+Also avoid "primary key". Use "ID that uniquely identifies". That's okay.
+
+Also avoid "foreign key". Use "points to" or "linked to". That's okay.
+
+Also avoid "weak entity". Not relevant.
+
+Also avoid "schema". Not relevant.
+
+Also avoid "ERD". Not relevant.
+
+Also avoid "normalization". Not relevant.
+
+Also avoid "table". Not relevant.
+
+Also avoid "tuple". Not relevant.
+
+Also avoid "participation constraint". Not relevant.
+
+Now produce text.
+
+Make sure we embed all facts.
+
+Let's write.
+
+Paragraph 1: talk about continents and countries.
+
+Paragraph 2: talk about car makers and countries.
+
+Paragraph 3: talk about model list and link to car makers.
+
+Paragraph 4: talk about car names and link to model list.
+
+Paragraph 5: talk about cars_data and link to car names and fields.
+
+Include short sentences like "That's basically it." etc.
+
+Include human markers: "I think", "basically", "not totally sure but", "the main thing is".
+
+Make uneven: some long paragraphs, some short.
+
+Let's draft.
+
+Paragraph 1 (long):
+
+"I think the first piece is about continents. Each continent has an ID that we call ContId, and the name of the continent itself is stored as Continent. So you have something like 'Africa' with ContId 1, 'Europe' with ContId 2, and so on. Countries are tied to a continent, and each country also has its own ID, called CountryId, and a name, CountryName. The continent that a country belongs to is recorded again as Continent, so you can see at a glance which big region it sits in. The link that connects a country to its continent can have many countries pointing to the same continent, but a continent only points back to itself – there’s just one continent for that link."
+
+But we must avoid "link that connects a country to its continent can have many countries pointing to the same continent, but a continent only points back to itself – there’s just one continent for that link." That includes "points back to itself" maybe okay. But we used "link". That's okay. Avoid "relationship". Use "link". That's fine.
+
+But we used "the link that connects a country to its continent". That's okay.
+
+Now paragraph 2: talk about car makers and their country.
+
+"Next up are the car makers. Each maker has an ID called Id, a short name Maker, a fuller name FullName, and the country they are based in, which we store as Country. So you might see a record for 'Toy

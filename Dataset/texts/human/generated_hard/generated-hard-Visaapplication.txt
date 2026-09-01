@@ -1,0 +1,13 @@
+Here’s the story.  
+
+I’m dealing with this system for keeping track of people applying for visas. It’s all about people—applicants—who fill out forms. Each person has a unique number, like a file number, and some basic info: their first name, last name, date they were born, and where they’re from. They also have a passport, which is super important. Every passport has a number, when it was given out, when it expires, and the country that issued it. The passport isn’t an independent thing—it belongs to the person who applied for the visa.  
+
+Then there’s the visa application itself. Each person submits one form, which gets its own unique number. On the form, they have to say why they’re visiting, how long they plan to stay, and when they actually submitted it. Sometimes, they add extra documents to back up their request—letters, maybe birth certificates, or anything else that helps prove their case. Each of these extra documents has its own number and type, and they’re all tied to the main application form.  
+
+Financial proof is also required. That means they have to show they have enough money to cover their trip. These financial documents are linked to the application form too, but they’re treated separately.  
+
+The application all goes through a specific consulate—the place where visas are actually processed. Each consulate has its own address and country. At each consulate, there are multiple people who handle these applications, each with their own unique number, name, and job title. Every application ends up in the hands of exactly one person for processing, and it’s done at exactly one consulate.  
+
+Finally, if the application is approved, it results in a visa. This visa has its own unique number, what kind of visa it is, when it was given out, when it expires, and how many times the person can enter the country. Each visa is given to just one person.  
+
+It’s all connected in a system, but it’s not as complicated as it sounds. Just people, documents, and a few key places and people doing the work.

@@ -1,0 +1,13 @@
+Alright, let's break this down in a way that makes sense without all the jargon. Imagine you're managing a big office building, and you need to keep track of all sorts of things to make sure everything runs smoothly, especially in case of emergencies. That's where we come in.
+
+First off, there are employees. Each person working here has a unique number, a name, their job title, and which department they belong to. It's helpful to know who's who and who does what.
+
+Then there are drills. We need to keep track of when and where these safety drills happen. Each drill has its own unique number, a type of drill, the date and time it's scheduled for, and where it takes place. This is all connected to assembly points, which are specific locations within the building where people gather during a drill. Each assembly point has its own unique number and a description of where it is, plus how many people it can hold.
+
+We also need to keep track of evacuation routes. These are the paths people take to get out of the building safely. Each route has a unique number, a start point and an end point, and how long it typically takes to get from one end to the other. These routes are connected to specific floors in the building.
+
+When something happens during a drill, we file an incident report. These reports capture what happened, when it was reported, and who was affected. They're filed by the employees who were involved in the drill. Each report has its own unique number.
+
+Floors in the building are another thing we need to keep track of. Each floor has a unique number and a layout of where things are. Every floor is part of a building, and each building has a unique number and a name. It's located at a specific address, which includes the street, city, state, and zip code.
+
+The key here is to make sure all this information is connected in a way that makes sense. For example, knowing which employees participated in which drills, where the drills took place, and how the evacuation routes connect to each other. It's all about having a clear picture so that everyone knows what to do in case of an emergency.

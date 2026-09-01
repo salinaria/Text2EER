@@ -1,0 +1,13 @@
+Iopened a little shop last year, and I kept losing track of who ordered what and where they lived. I had sticky notes everywhere, and sometimes I shipped to the wrong address. I think I need a simple computer thing to keep all that info straight.
+
+Basically, I want to store addresses.
+
+Each address record should have its own number (like address_id) so I can tell them apart, plus the street number and building name, the city, the zip or postcode, the state or province, and the country. That way when I look up a customer I can see exactly where they live.
+
+And I need to know about the products I sell.
+
+For each product I want a unique code (product_id), a type code that tells me if it's a cake, bread, or pastry, the name I give it, and the price I charge. That’s all the info I need to show on my website or receipt.
+
+Customers are the next piece.
+
+Every customer gets their own number (customer_id). I also want to keep track of how they pay (maybe credit card or cash), a customer number they use for loyalty, their full name, the address they usually get ship

@@ -1,0 +1,5 @@
+Wewere trying to figure out how to store information about historic naval clashes, the vessels that went down, and the people who were hurt or killed. I think the first step is to decide what kinds of records we need and how they connect to each other.
+
+Each battle gets its own unique id, plus a name, the date it happened, the Bulgarian commander’s name, the Latin commander’s name, and a short note about the result – like who won or if it was a draw.
+
+Ships

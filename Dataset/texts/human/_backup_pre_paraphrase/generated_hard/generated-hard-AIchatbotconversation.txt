@@ -1,0 +1,5 @@
+So, the main thing is, we need to track users, chatbots, and their interactions. Each user has a unique ID, a username, and when they signed up. Chatbots are similar—each has an ID, a name, and a version number. Messages are linked to both users and chatbots, and each message has text and a timestamp. But wait, messages are sort of dependent on other things, like they’re tied to a specific intent. Intents have their own ID, name, and description. 
+
+Then there are entities, which are like the things mentioned in messages. They have an ID, name, and type. Responses are tied to intents, so each intent can have multiple responses. Ratings are weak too—users rate chatbots, and each rating has a value and comment, plus a date split into year, month, day. 
+
+Oh, and relationships: users interact with chatbots through messages, which trigger specific intents. Intents can use multiple entities and provide multiple responses. Chatbots can have multiple intents. Ratings are connected to both users and chatbots, and messages can be linked to ratings too. Got it. Need to make sure all these links are clear without sounding too technical.

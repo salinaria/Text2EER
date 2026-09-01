@@ -1,0 +1,13 @@
+So, imagine you're part of a team that handles emergencies—like when someone gets hurt and needs help right away. The system we’re building keeps track of everything that happens during these moments. Let me walk you through how it works.  
+
+Every person who comes in gets a unique ID, like a fingerprint, to make sure we can find their file later. We note their name, when they were born, and any medical stuff they’ve had before. This helps the team know what to watch out for. When an emergency happens, we log it with a special number, the place it happened, and what exactly went down. That way, everyone knows exactly what’s going on.  
+
+The people who help during these emergencies—like the first responders—have their own details. They have a unique ID too, along with their name, how trained they are, and their contact info. Their address is broken into parts: street, city, and ZIP code. It’s like a puzzle piece that fits with other parts of the system.  
+
+When someone gets hurt, we record their injuries. Each injury has a type, how bad it is, and where it happened on their body. But here’s the thing: the system also tracks their vital signs—like blood pressure, heart rate, and temperature. These signs are linked to both the patient and the first aider who checked them. They’re like a snapshot of their health at a specific moment, and the time it was taken is the key to finding that snapshot later.  
+
+Medications are another part of the mix. Each has a unique ID, a name, how much to give, and how it’s administered. Treatments are connected to these meds, so if someone needs multiple drugs, the system knows.  
+
+And when an emergency happens, there’s a timeline: when help was called, when the team arrived, and how long the whole process took. That’s all tied to the incident, like a clock that marks the start and finish of each event.  
+
+Everything connects in a way that makes sure the right info is always there. For example, one incident might involve several people, and each person might have their own set of vital signs checked by different first responders. The system keeps track of all that without getting confused. It’s like having a map that shows how all these pieces fit together, even if the connections aren’t obvious at first.

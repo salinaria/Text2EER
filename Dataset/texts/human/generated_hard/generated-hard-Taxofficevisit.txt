@@ -1,0 +1,11 @@
+When I think about how we manage tax stuff, it’s like keeping track of a bunch of people, their stuff, and how it all connects. Every person who files taxes has a unique number, like a special code, that helps us find their records. That number is their main identifier, and we also note their name, where they live, and their phone number.  
+
+Now, these people schedule meetings with tax experts. Each meeting has its own code, and it’s linked to the person who scheduled it. But the meetings themselves aren’t standalone—they depend on the person, like how a note depends on the book it’s attached to. Each meeting has a date, time, and status (like “pending” or “done”), and it’s assigned to one specific tax expert. The tax experts have their own unique code, their full name (split into first and last), and their job title.  
+
+People also submit forms to the government. Each form has its own code, a name, the year it’s for, and when it was filed. A single person can have multiple forms, like how someone might have different bills for different years. These forms can include extra details, like deductions or credits. Deductions are like things you subtract from your income, and each has a description and a number. Credits are similar but act like a discount, with their own name and amount.  
+
+Some people also list dependents—like kids or relatives—who are tied to their account. These dependents have their own code, name, relationship to the taxpayer (like “son” or “sibling”), and birthdate. They’re connected to the taxpayer, but they’re not standalone; they rely on the taxpayer’s account.  
+
+When a form is processed, it’s linked to both the taxpayer and the tax expert who handled it. That means each form has one taxpayer and one expert tied to it. Appointments are also tied to a specific taxpayer, reinforcing who the meeting is for.  
+
+Everything is structured so there’s no confusion—each code or name is unique where it needs to be, and the connections between things are clear. It’s like a big puzzle where every piece has its place, and we make sure no piece is missing or duplicated.

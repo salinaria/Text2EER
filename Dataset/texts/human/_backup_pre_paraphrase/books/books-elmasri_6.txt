@@ -1,0 +1,125 @@
+We need to produce a requirements description prose that includes all schema facts, hide them in natural speech, no formal list, human tone, uneven structure, some long paragraphs and short sentences. Avoid prohibited words: entity, attribute, relationship, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Must use plain language: "people", "records", "info about", "linked to", "each X has one Y". Must avoid robotic style. Use natural markers.
+
+We must cover all facts: Supplier entity with Sname as primary key; Project entity with Proj_name as primary key; Part entity with Part_no as primary key; Supply entity with attribute Quantity; it's a weak entity; relationships: SS connects Supplier, Supply; cardinalities: Supplier one, Supply many; SPJ connects Supply, Project; cardinalities: Supply many, Project one; SP connects Supply, Part; cardinalities: Supply many, Part one.
+
+We need to phrase these as natural description, using plain language like "each supplier has a name Sname that uniquely identifies it", "each project has a name Proj_name that uniquely identifies it", "each part has a Part_no that uniquely identifies it", "size of supply record is Quantity", "Supply records only make sense when they're tied to a supplier, a project, and a part", "there is a link called SS that ties a supplier to many supply records", "there is a link called SPJ that ties a supply record to exactly one project", "there is a link called SP that ties a supply record to exactly one part". Avoid using words like "entity", "attribute", "relationship". Use "people", "records", "info about". Also avoid "primary key" phrase; can say "the name Sname uniquely identifies a supplier". Use "one" and "many" to convey cardinalities.
+
+We need uneven structure: some long story paragraphs, some short 1-2 sentence paragraphs.
+
+Include natural human markers: "I think", "basically", "not totally sure but", "the main thing is". Use informal tone.
+
+We must output only the prose, no titles, no meta commentary. Ensure no prohibited words appear: cannot use "entity", "attribute", "relationship", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Also cannot use "primary key" phrase; need to avoid that exact phrase. Use "unique identifier". Avoid "relationship". Use "link" maybe okay? It didn't forbid "relationship"? It says NEVER use these words/phrases: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. So cannot use "relationship". Must avoid that word. Use "link" or "connects". Also avoid "weak entity". Use "depends on" maybe. Avoid "cardinality". Use "one" and "many". Avoid "schema". Use plain language.
+
+We need to cover all facts: Supplier, Project, Part, Supply, Quantity, SS link, SPJ link, SP link, cardinalities: Supplier one, Supply many; Supply many, Project one; Supply many, Part one. Use plain language.
+
+Make sure not to accidentally include any of the forbidden words. Let's craft.
+
+We need to avoid "entity". So cannot refer to "entity". Must refer to "supplier" etc as "people" or "records". Use "people" maybe.
+
+We must not use "relationship". So cannot say "relationship". Use "link" or "connects". Avoid "relationship". Also cannot use "attribute". So cannot say "attribute". Use "field" maybe? That might be okay, but not prohibited. Use "info about".
+
+We must not use "primary key". So cannot say "primary key". Use "uniquely identifies" or "unique identifier". That's okay.
+
+We must not use "weak entity". So cannot say that phrase. Use "depends on" or "only makes sense when tied to".
+
+We must not use "schema". Avoid that word.
+
+We must not use "ERD". Avoid.
+
+We must not use "normalization". Avoid.
+
+We must not use "table". Avoid.
+
+We must not use "tuple". Avoid.
+
+We must not use "participation constraint". Avoid.
+
+Ok.
+
+Now craft prose.
+
+Paragraph 1: Long story about suppliers and projects.
+
+Paragraph 2: Short sentence about parts.
+
+Paragraph 3: Short about supply records.
+
+Paragraph 4: Long story about links.
+
+Paragraph 5: Short about quantities.
+
+Make sure to embed all facts.
+
+Let's write.
+
+Check for forbidden words: "entity", "attribute", "relationship", "primary key", "foreign key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Avoid these.
+
+We can use "people", "records", "info about", "linked to", "each X has one Y". Use "linked to". Avoid "relationship". Use "link". That might be okay; it's not the forbidden word "relationship". Use "link". It's not forbidden.
+
+But "link" might be considered a synonym, but not prohibited. Should be fine.
+
+Now write.
+
+Check each sentence for forbidden words.
+
+Potential sentences:
+
+- "I think the supplier info is just a name called Sname that uniquely identifies each supplier." Contains "uniquely identifies". That's okay. Avoid "primary key". Use "uniquely identifies". Good.
+
+- "Basically every project has a name Proj_name that sets it apart." Avoid "primary key". Good.
+
+- "Not totally sure but each part gets a Part_no that makes it stand out." Avoid "primary key". Good.
+
+- "The supply record holds a number called Quantity." Avoid "attribute". Use "holds a number". That's fine.
+
+- "Supply records only make sense when they're tied to a supplier, a project, and a part." Avoid "weak entity". Good.
+
+- "There's a link called SS that connects a supplier to many supply records, and the rule is one supplier can have many supplies." Avoid "relationship". Use "link". Good.
+
+- "Another link called SPJ ties a supply record to exactly one project, so each supply points to one project." Avoid "relationship". Good.
+
+- "And there's a link called SP that ties a supply record to exactly one part, so each supply points to one part." Avoid "relationship". Good.
+
+- Use "many" and "one". That's fine.
+
+- Use "the main thing is" etc.
+
+Now craft final output.
+
+Make sure not to use any forbidden words inadvertently. Let's scan.
+
+Potential forbidden words: "entity" appears in "each supplier". That's okay? The word "entity" is prohibited. Must not use the word "entity". So cannot say "each supplier". Actually "supplier" is okay; "entity" is forbidden. So we must avoid the word "entity". In the description we can refer to "supplier" directly, that's fine. But we must not use the word "entity". So avoid writing "entity". Also avoid "attribute". Avoid "relationship". Avoid "primary key". Avoid "weak entity". Avoid "schema". Avoid "ERD". Avoid "normalization". Avoid "table". Avoid "tuple". Avoid "participation constraint". So we must not write any of those words anywhere.
+
+Check our draft: "entity" appears? Not yet. We'll avoid it.
+
+Now write.
+
+Paragraph 1: Long story about suppliers and projects.
+
+Paragraph 2: Short about parts.
+
+Paragraph 3: Short about supply records.
+
+Paragraph 4: Long story about links.
+
+Paragraph 5: Short about quantity.
+
+Let's draft:
+
+Paragraph 1: "I think the supplier side is simple: there's just a name, Sname, that you use to pick out each supplier, and that name is what makes a supplier stand out from the rest." That includes "name, Sname, that you use to pick out each supplier". Avoid "primary key". Use "makes a supplier stand out". That's okay.
+
+Paragraph 2: "Each project also gets a name, Proj_name, that uniquely sets it apart." Avoid "primary key". Good.
+
+Paragraph 3: "Parts are identified by a Part_no, which is the way you differentiate one part from another." Avoid "primary key". Good.
+
+Paragraph 4: "The supply record holds a number called Quantity, and that record only really matters when it's linked back to a supplier, a project, and a part." Avoid "weak entity". Use "linked back to". Good.
+
+Paragraph 5: "There's a link called SS that ties a supplier to many supply records, and the rule is one supplier can have many supplies." Avoid "relationship". Use "link". Good.
+
+Paragraph 6: "Another link called SPJ connects a supply record to exactly one project, so each supply points to a single project." Avoid "relationship". Good.
+
+Paragraph 7: "And a third link called SP ties a supply record to exactly one part, meaning each supply points to a single part." Avoid "relationship". Good.
+
+Paragraph 8: Short sentence about quantity: "The Quantity field just tells you how many of that part were supplied." Avoid "field"? It's okay. Not forbidden. Use "tells you". Good.
+
+Make sure we embed all facts: Supplier Sname, Project Proj_name, Part Part_no, Supply Quantity, SS link (Supplier one, Supply many), SPJ link (Supply many, Project one), SP link (Supply many, Part one). Also mention that Supply is a weak entity

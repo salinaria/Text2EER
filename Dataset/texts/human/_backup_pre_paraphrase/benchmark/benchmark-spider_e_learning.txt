@@ -1,0 +1,17 @@
+I was sitting in my little bakery on a rainy Tuesday, trying to figure out why my online cooking class platform kept showing the wrong teacher for a course, and it hit me—nothing works unless the system knows who’s who, what they teach, and who’s signed up. I think the main thing is to keep a simple list of the people who create or lead the classes, another for the learners, and then tie everything together with the subjects and the courses themselves.
+
+So, for the folks who write the recipes or lead the live demos, I need a place that keeps each person’s unique number, a code that says whether they’re an author or a tutor, their login name and password, and then their full name split into first, middle and last, plus whether they’re male or female and their street address. That’s the core info about the course creators and tutors.
+
+Then there are the students – I need a separate list that gives each student a unique number, when they first signed up, the last time they logged in, their own login name and password, and again their first, middle and last names. It’s basically the same kind of personal stuff, just for the learners.
+
+Next, I have the subjects – think of them as the big buckets like “Baking”, “Grilling”, “Pastry Arts”. Each one just needs its own ID and a name, nothing fancy.
+
+Courses sit on top of that. Every course gets its own ID, a link back to the author or tutor who made it, a link to the subject it belongs to, plus a name and a description so people know what they’re signing up for. I’m not totally sure but each course can have many students and many subjects could have many courses, but each course only points to one subject and one creator.
+
+When a student decides to join a class, I need a record that says “this student (by their number) is enrolled in this course (by its number)”, with a unique enrollment number, the date they signed up, and eventually the date they finish. That way I can track who’s still in progress and who’s done.
+
+After they finish, they’ll take quizzes or practical tests. For each test I need to know which enrollment it belongs to, the date the test was taken, and the result they got. Each test ties back to one enrollment, but an enrollment can have many tests.
+
+All these bits have to be linked: the courses point to the subjects, the courses also point to the creators/tutors, the enrollments point to both the students and the courses, and the tests point back to the enrollments. In other words, if you look at a course you can see which subject it’s under and who made it, and if you look at a student’s enrollment you can see what course they’re in and any test scores attached.
+
+That’s about it. Just keep the numbers straight, the dates, the names, and make sure each piece knows which other piece it belongs to. Simple enough, right?

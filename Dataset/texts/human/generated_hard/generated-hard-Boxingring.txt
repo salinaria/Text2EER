@@ -1,0 +1,13 @@
+So I work for this boxing organization, and honestly, keeping everything organized is no small feat. Let me walk you through how we track things, because it's actually pretty intricate.
+
+Every boxer who steps into the ring gets assigned a unique number when they sign up with us. That number is their identifier, and alongside it we keep their name and what weight class they compete in—like heavyweight or middleweight. Each boxer is trained by exactly one trainer, but here's the thing: those trainers aren't solo acts. A single trainer can be coaching multiple boxers at once, so you'll see the same trainer's name showing up across several fighters' records. Each trainer has their own unique ID number, their name, and what specialty they focus on, whether that's footwork or power punching.
+
+Now, fights are the main event, and each one gets a fight number. We record the date it happens and where it takes place—which means we need the city, the state, and the specific arena where the action unfolds. Boxers can fight multiple times over the years, and each fight features multiple boxers, so the relationship between boxers and fights goes both ways.
+
+Here's where it gets interesting: every fight is broken down into rounds. Each round has its own number and a set duration. The rounds don't exist on their own—they're tied directly to a specific fight. You can't just have a round floating around; it belongs to a fight.
+
+We also have judges who evaluate the bouts. Each judge has an ID, a name, and years of experience. Multiple judges can oversee a single fight, and each judge can work multiple fights. But here's the key part: when a judge scores a fight, they're actually scoring it for a specific boxer within that fight. It's not just about the fight overall—it's about how that boxer performed in that particular matchup.
+
+Every fight is sponsored, and sponsors can support multiple fights. Each sponsor has an ID, a name, and the amount they contribute financially. But here's the catch: every fight is promoted by exactly one promotion company, and each promotion can organize multiple fights. The promotion company's got an ID, a name, and a contact email. So when we track sponsorship, we're really tracking three things together—the fight, the sponsor, and the promotion that organized it.
+
+And then there are knockouts, which are a special kind of fight. They have their own ID and we note which round the knockout happened in. They're fundamentally fights, just with that extra detail about when the fight ended.

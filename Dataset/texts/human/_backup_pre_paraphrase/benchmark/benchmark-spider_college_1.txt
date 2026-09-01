@@ -1,0 +1,17 @@
+Look, I'm not a computer person. I run the registrar's office at State University, have for twenty-two years. The main thing is we need to keep track of everything without it turning into a mess like the old paper system.
+
+So every class gets a code — like ENG-101-001 or whatever — and that's how we find it. Each one has a section number, meets at a certain time in a certain room. Professor Martinez teaches three sections of Calculus I this semester, all in Building 4. Her employee number is on the class record so we know who's teaching what. Oh and every class links to a course — the course is the template, like "Calculus I" with its description and credit hours (four credits, by the way). The class is the actual happening, Mondays at 9.
+
+Courses belong to departments. Math department, English department, you know. Each department has a code, a name, which school it's in (Arts & Sciences, Engineering, that sort of thing). There's a department chair — that's an employee number too — plus the office address and phone extension down the hall.
+
+Employees... everyone who works here has a number. Last name, first name, middle initial. Job code tells you if they're faculty, staff, admin. Hire date, date of birth. Simple.
+
+Now students. Each gets a student number. Names, DOB, how many credit hours they've earned, what year they are (freshman, sophomore...), GPA. Whether they transferred in. Their major department — that's a department code. Phone number. And an advisor, which is a professor's employee number.
+
+Professors are employees but with extra stuff. Office number, office phone extension, highest degree they've got. They belong to a department too.
+
+Enrollment is just: this student, in this class, got this grade. That's it. Student can be in lots of classes. Class has lots of students.
+
+The department chair thing — each department has one chair who's an employee. But an employee might not chair anything. Most don't.
+
+I think that's everything. Basically. Not totally sure but that's how it works day to day.

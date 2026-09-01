@@ -1,0 +1,9 @@
+Hey, so we’re tracking people—like students and teachers—and each has a unique ID, name, and address. Students and teachers are just special kinds of people, so they inherit that stuff. Each student also has their own ID, major, and GPA, while teachers have their own ID, department, and rank—wait, their name’s split into first and last name, just fyi.  
+
+We’ve got courses—each with an ID, name, and how many credits they’re worth. Every course has multiple lectures, and each lecture has a date, start and end time, and its own ID. Lectures happen in rooms—room number, building, capacity—and each lecture only happens in one room.  
+
+Oh, and each lecture is taught by exactly one teacher. Students sign up for courses—multiple students per course, and a student can take many courses. Also, each course has one advisor teacher, just so we know who to blame if things go sideways.  
+
+Attendance is tied to both the student and the lecture—so each record says who showed up and whether they were there, late, or absent. It’s not its own thing, really—it lives because of the student and lecture.  
+
+And yeah, all the lectures, students, teachers, rooms—they’re all linked together like puzzle pieces. No loose ends. Just need to make sure when a student enrolls, the system knows which lectures they’re actually showing up to. That’s basically it.

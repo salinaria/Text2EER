@@ -1,0 +1,7 @@
+Hey Alex — quick heads-up on the visiting system bits. So, we’ve got visitors (each with a unique ID, plus names, DOB, address, and how they know the prisoner), and prisoners (also unique IDs, names, DOB, crime details, and sentence length). Every visit needs to be tied to exactly one prisoner and one visitor, but a visitor can book multiple visits over time — that’s the ARRANGES bit. Each visit also has its own ID, date, start/end times, and duration (and since it depends on the others, it’s sort of a “helper” record — we call it weak, but you know the drill).  
+
+Visits happen in specific visiting rooms — each room has a number, capacity, and location, and each visit slots into just one room. A guard has to supervise each visit (though one guard can watch multiple visits, especially back-to-back), and every visit needs formal approval first — that’s the REQUIRES link. Approval’s own record has an ID, when it was greenlit, and any notes.  
+
+Oh, and items! Prisoners can receive multiple items (like books or snacks), and each item has an ID, description, and quantity. A visitor submits the approval request, and they might do that more than once. Hope that helps — keep me posted on where you land!  
+Cheers,  
+Sam

@@ -1,0 +1,16 @@
+Hey there,
+
+I’ve been thinking about how we’re going to keep track of the gadgets we roll out and the little shops that hand them out. Basically, each gadget gets its own little ID tag – we call it Device_ID – and that’s what we’ll use to single it out. Besides the ID, we need to jot down the model name (they just call it Device), which carrier it’s tied to or sold through (Carrier), the version of the package it ships with (Package_Version), the list of apps that come pre‑installed (Applications), and the software platform it runs on (Software_Platform). I think that covers the main bits of info we’ll need for every device.
+
+Then there are the shops themselves. Each one has a Shop_ID that’s unique, a name (Shop_Name), where it’s located (Location), and when it first opened – we capture both the full date (Open_Date) and just the year (Open_Year) for reports. It’s a bit of a mouthful, but those details help us see which shops are newer or older and where they sit.
+
+Now the stock part – that’s where the linking comes in. We’ll have a record that ties a shop to a device and tells us how many of that device are sitting on the shelf. It points to a shop using the Shop_ID and points to a device using the Device_ID. What’s interesting is that a single stock line only ever connects to one device, but a device can show up in many different stock lines across various shops. At the same time, a shop can have many stock lines pointing at different devices, so the flow works both ways in a kind of “many‑to‑one” way that keeps everything tidy.
+
+Oh, and while we’re at it, I’m pretty sure we’ll need a quick way to pull up which shops opened in a given year – just a filter on the Open_Year field – which could be handy for budgeting talks.
+
+Not totally sure about every little detail yet, but the main thing is to have a solid backbone that lets us match each shop with the devices it’s holding and keep the counts straight.
+
+Anyway, hope that gives you a good starting point. Let me know if anything looks off or if you need more chatter about the specifics.
+
+Cheers,
+Mia

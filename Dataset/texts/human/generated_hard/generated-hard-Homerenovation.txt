@@ -1,0 +1,9 @@
+I was helping a friend plan a home renovation and realized how much goes into keeping track of everything. There’s the person who owns the house, like my friend Sarah, who has a unique ID so everyone knows it’s her project. She’s got a phone number and name, obviously, but the system uses that ID to make sure there’s no mix-up. Then there’s the contractor, like the guy who came to measure the kitchen. He has his own ID, company name, and license number, which is important because you want to know who’s legally allowed to do the work.  
+
+Each project starts with a description, like “kitchen upgrade,” and has a start and end date. The end date helps figure out how long the project will take, which is basically the duration. The contractor might handle multiple projects at once, but each project is tied to one homeowner.  
+
+Inside the project, there are rooms—like the living room or bathroom—that each have their own ID and size. The project also needs materials, like tiles or lumber, which have their own names and prices. The contractor might hire subcontractors, like a plumber or electrician, who have their own specialties. Those subcontractors are part of the contractor’s team but have their own unique IDs.  
+
+Tasks are the actual work steps, like “installing cabinets,” and each has an estimated time to finish. Payments come in as the work progresses, and the contractor gets paid for each project. The homeowner and contractor negotiate the details, and the subcontractors do the specific tasks assigned to them. Everything connects back to the project, which is the central piece holding it all together.  
+
+If you think about it, the system makes sure every part of the process is linked. The contractor manages the project, the project includes rooms and materials, and the subcontractors do the hands-on work. It’s like a puzzle where each piece has a specific role, and the rules ensure nothing falls through the cracks.

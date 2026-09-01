@@ -1,0 +1,15 @@
+When I run a lab, everything starts with a study. We give each one a unique number so we can keep track, along with a title and a longer description of what we're trying to figure out. That study is the anchor for everything else.
+
+First, we gather the gear. Every piece of equipment gets its own tag—a number we use to look it up—plus its name, the model, and who built it. One study needs several different tools, and each tool can be used across many studies.
+
+Then there are the people. Each scientist gets a unique ID, a name, and a note about their specialty. We also keep their full address: street, city, state, and zip code. A single study is worked on by several scientists, and any one scientist can join many studies over time.
+
+We also collect samples. Each sample has a unique ID, what kind it is, a description, and the date we got it. One study draws on multiple samples, and each sample can be used in different studies.
+
+Now, the actual steps we follow. We call those procedures, and they don't exist on their own—they only make sense as part of a specific study. Each procedure has an ID, a step number, and a description of what to do. To pin down exactly which step we mean, we use both the procedure ID and the step number together. One study contains several procedures, and each procedure can have many steps.
+
+When we carry out a procedure, we record measurements. Those data points have their own ID, a value, and the units we used. A data point is just a number floating around unless it's tied to a particular procedure. One procedure generates many data points, but each data point belongs to only one procedure.
+
+Finally, when the work is done, we write up findings. Each publication gets a unique ID, a title, the journal it appears in, and the date it came out. Scientists can author many publications, and any publication can have several authors. Also, a single study can lead to multiple publications, and those publications often involve several scientists working together. So the link between study, scientist, and publication is a three-way tie: many studies, many scientists, many publications can all be connected.
+
+In short, every piece of information is tracked, everything is linked back to the study that started it, and the chain of dependencies runs from study to equipment, people, samples, procedures, and measurements, ending with the publications that report it all.

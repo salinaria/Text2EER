@@ -1,0 +1,13 @@
+I got hired to help a small hotel chain keep track of everything—who’s staying, what rooms cost, who’s working, and who owes what. The first thing I had to figure out was who a “customer” even is, so we can talk about them properly. Each person who walks in gets a unique number so we don’t mix them up, plus their real name, a phone number where we can call them, and an email if they’re the type to get messages instead of phone calls. That covers who we’re dealing with.
+
+Then there are the actual rooms. We just call them by the number on the door, nothing fancy. Every hotel in the chain has its own list of rooms like that.
+
+The hotels themselves have their own labels—each one has an ID so we know which location we’re talking about, where it actually sits in the city, and what it’s called on the sign out front.
+
+The people who work there also need IDs, names, and whether they’re men, women, or identify differently—so we can keep schedules straight and not mix up who’s supposed to be at which front desk or cleaning which hallway.
+
+Every bill gets a number too, plus the date it was made, how much money changed hands, and the name printed at the top so we know whose tab it belongs to.
+
+And the rooms have their own price tags that change every single day. Some days a room costs more, some days it’s empty and we can’t rent it, and we keep a little record that says what the going rate was on that date.
+
+You walk into the lobby and check in with a clerk, who writes down that you’ve claimed room 305 for three nights. When you leave, someone else checks you out. That moment ties you to that room. If you come back next month and book the same room online, we link that reservation back to your customer profile. Later, when you pay, we tie that payment to the bill that was built from your stay. Meanwhile, the cleaning staff comes from whatever hotel needs hands that day, and sometimes they rotate between locations, so one employee might end up working at two or three different buildings in the same week. And every hotel owns a bunch of rooms, so if we need to shuffle things around—say, send someone from the downtown branch to the beachfront one for the season—we can still make that happen.

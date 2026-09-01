@@ -1,0 +1,11 @@
+So we're building a system to track all our projects and resources. Basically, we've got employees, each with their own details like ID, name, address broken down into street, city, state, zip, and phone number. Projects will have their own ID, name, start and end dates, and budget. Each project is managed by one employee, but an employee can manage multiple projects.
+
+Tasks are work items linked to both employees and projects. Each task has an ID, description, due date, and status. An employee can be assigned to multiple tasks, and each task belongs to one project.
+
+Equipment and software are used by employees. We track equipment like laptops or tools, each with an ID, type, manufacturer, model, and purchase date. Employees use equipment, so each employee can use multiple pieces of equipment. Similarly, software licenses are tracked with an ID, name, version, license type, and expiration date. Employees utilize software, so each employee can use multiple software items.
+
+Meetings involve multiple employees. Meetings have an ID, date and time, location, and agenda. Employees attend meetings, and multiple employees can attend the same meeting, so it's a many-to-many relationship.
+
+Clients are associated one-to-one with projects. Clients have an ID, company name, contact person, email, and phone. Each project is associated with one client, and each client is associated with one project.
+
+Documents, like reports or files, have an ID, title, upload date, and file type. Each project contains multiple documents, and each document is linked to one employee.

@@ -1,0 +1,7 @@
+So, the main thing is: we need to track all the stuff that happens during brainstorming sessions. Let me break it down. Teams are the main players—each has a unique ID, name, and when they were created. They run multiple sessions. Each session has an ID, date, time, and how long it lasted, and it’s tied to one topic. Topics themselves have an ID, name, and description.  
+
+Participants are the people in the sessions—they have IDs, names, roles, and addresses (street, city, zip). Every session has lots of participants. Ideas are what people come up with during sessions. They’re linked to a participant or a topic, and each idea has a unique ID, description, and when it was made. Oh, and ideas are kind of like “weak” because they depend on someone or something else.  
+
+When people vote on ideas, each vote gets a unique ID, the value (like yes/no), and a timestamp. Sessions also generate action items—those have descriptions, due dates, and status (like done or pending).  
+
+In daily work, if a team runs a session, we need to link it to the topic, track who was there, note the ideas, and follow up on actions. If someone suggests an idea, we need to tie it to their name and the topic it’s about. Voting? Each vote has to be connected to the right person, idea, and session. Got it?

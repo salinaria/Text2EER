@@ -1,0 +1,17 @@
+I ran into a mess at the back office yesterday. A student had a class schedule printed that matched two different departments, and the system I use just couldn't make sense of it. I need a way to keep every person, every piece of info, and every link tidy. 드디어 we figure it out.
+
+First, each department in the system is just a name – no other extra bits. That's a simple record: department name.
+
+We also have students. Each student’s record must have a social‑security number, a class level (freshman, sophomore, etc.), and a name. And each student belongs to one department. So if a student says they’re in the science department, they’re only linked to that department; no student can be in two departments at once.
+
+Instructors are similar. They have their own SSN, a name, a rank (like assistant, associate, full), and a salary. Like students, each instructor belongs to one department. The system needs to know which department the instructor works in, but not the other way around.
+
+Courses are a little different. They have a name (like “Intro to Biology”) and healed number (like 101). Each course is affiliated with one department – the department that teaches it. A department can have many courses.
+
+Now onto sections. Think of a section as a specific instance of a course: “Intro to Biology – Spring 2025 – Section 2.” A section has its own number, the year, and the quarter. Every section belongs to a single ösüş course. The course may have many of those sections over time, but each section is only tied to one course.
+
+We also have to track who teaches what. Each section has one instructor. An instructor can teach many sections, but no section has more than one instructor. That makes it a bit easier to see who’s in charge of a class.
+
+Finally, students enroll in sections. Every student can sign up for many sections, and each section can have many students. There’s no limit on how many sections a student can take, or how many students can take a section. Every enrollment record connects a student to a section.
+
+The main thing is making sure the system knows those links: a student to a department, an instructor to a department, a course to a department, a section to a course, an instructor to a section, and a student to a section. I think that will keep the chaos at bay.

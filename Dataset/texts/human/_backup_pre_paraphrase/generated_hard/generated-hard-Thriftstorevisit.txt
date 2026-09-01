@@ -1,0 +1,11 @@
+Okay, so here's how I see this. I need a system to keep track of everything related to my small business. Basically, I deal with customers, donations, items for sale, categories, transactions, employees, discounts, and payments. Each of these things needs to be logged somewhere, right?
+
+We start with customers. I need to record their names, first and last, and their phone numbers. That's our main customer record. Then, donations. Each donation needs a date and an estimated value. I don’t need a unique ID for each donor, just for each donation.
+
+Items are a bit different. They’re like a weak entity, meaning they don’t stand alone. Each item needs a description, condition, and price. They also belong to categories, like “Electronics” or “Clothing”. Categories have their own IDs and names.
+
+Transactions are pretty straightforward. Each transaction has a date and a total amount. We also have employees, each with their own details and hourly wage.
+
+Then there are discounts, which have a percentage, a start and end date. And finally, payments, which have a method and amount. Each transaction can have multiple items, and each item can be part of multiple transactions. Similarly, each donation is linked to an item, and items can be part of multiple donations. Discounts and payments are each linked to a transaction.
+
+It’s all about making sure I can track what’s coming in and going out, who’s buying or donating, and how much everything is worth. I need a system that’s simple enough for me to use but detailed enough to give me the information I need without a headache.

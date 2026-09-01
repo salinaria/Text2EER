@@ -1,0 +1,13 @@
+I started noticing how messy tracking orders and customers got when we kept everything in spreadsheets and sticky notes. So I thought, what if I had one place where I could see a customer’s name, where they live, what they’ve ordered, when it shipped, and whether they paid? That’s when it clicked—I needed something more organized than paper shuffling.
+
+The first thing I needed was a way to keep every customer straight without mixing them up. Each one gets their own unique number, like a library card, so I never confuse Janet Smith from Janet Smythe. I keep their first and last names separate, but when I need to greet them in an email I mash them together into a full name so it looks personal. And since I send packages, I have to store their shipping address too, just the street, city, and zip so the labels print right.
+
+Customers add things to a cart while they shop, so I made a little companion list that only belongs to them. It’s like a mini notepad that lives next to their name—every time they pick a product I drop it in there with its price tag. They might end up tossing half the items before checkout, but that’s fine; the cart grows or shrinks as they decide.
+
+When they’re ready they turn that cart into a real order. I stamp it with today’s date, add up all the prices, and write the same address they gave me before so the box goes where it should. One order might sit alone or fifty might pile up that same afternoon—doesn’t matter, each keeps its own serial number so I can find it later.
+
+Every order has to be paid for somehow. I jot down which card they used, how much I took, and the exact time so if they call asking about a charge I can look it up. Once the money clears I hand the order to the delivery team; they print their own label with the delivery date so I know roughly when the customer will open the box.
+
+Sometimes folks have a coupon that gives them ten percent off or something. I keep a list of those codes with their rules and expiry dates. When an order comes in I can type in the code and the total automatically drops by the right amount, but only one code per order—no stacking coupons on the same package.
+
+All these pieces have to talk to each other without falling apart. The customer’s number tags along on the order so I remember who it’s for. The order’s number rides along on each item line so I see every product in one glance. The payment’s number sticks to that same order so there’s never any doubt which money paid for what. And the shipping label I hand the courier also carries the order’s number so I can follow the package the whole way to the door.

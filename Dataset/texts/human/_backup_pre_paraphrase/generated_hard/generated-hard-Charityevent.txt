@@ -1,0 +1,16 @@
+Hey there!
+
+So we're building out a database for our charity event management system, and I think I have a decent handle on what we need. Let me walk through the pieces.
+
+The main entity is CharityEvent - each event has its own unique ID, a name, date, location, and fundraising goal. Then we've got Donors who give to these events. Each donor has an ID, name, phone number, and a full address broken down into street, city, state, and zip code.
+
+We also need to track Volunteers - they have their own ID, name, email, phone, and availability. And Sponsors, who are companies with a company name, contact person, contact email, and the type of contribution they're making.
+
+Now for the weaker entities - Items that get donated (with descriptions, estimated values, and donation dates) and Tasks that need completing (with descriptions, assignment and due dates, plus status). These are kind of dependent on the bigger picture.
+
+The relationships are pretty straightforward: each CharityEvent can receive donations from multiple Donors, employ multiple Volunteers, and be sponsored by multiple Sponsors. Donors can donate multiple Items to multiple CharityEvents, Items get featured in Auctions, Volunteers complete Tasks, and CharityEvents require multiple Tasks to happen.
+
+I think that covers everything. Let me know if you have questions!
+
+Best,
+Alex

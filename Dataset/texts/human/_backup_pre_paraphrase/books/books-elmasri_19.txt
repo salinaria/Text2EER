@@ -1,0 +1,7 @@
+I was thinking about how we keep track of ships and where they go. Each ship has a name that tells it apart from every other ship, and we also record who owns it. Whenever a ship moves, we jot down its longitude and latitude along with the exact date and time of that reading – the timestamp is what makes each movement record unique. Those movement records only make sense when there’s a ship to attach them to, so a ship can have many of these position logs while each log belongs to just one ship.
+
+I think the next piece is about classifying ships. Every ship gets a type code that tells us its category, and along with that we store how much weight it can carry and what its hull looks like. The type code itself is enough to identify a particular ship type, and many ships can share the same type while a type describes many different ships.
+
+Now, ports are a bit trickier. A port is identified by its name, and that name alone distinguishes one port from another. But a port doesn’t exist on its own – it only has meaning when we know which state or country it’s in, and which body of water it sits on. So we keep the state or country’s name and the continent it’s on, and the sea, ocean, or lake’s name, each of those uniquely identifying its own kind. A port can be linked to exactly one state or country, and exactly one sea/ocean/lake, while a state or country can have many ports and a body of water can border many ports.
+
+When a

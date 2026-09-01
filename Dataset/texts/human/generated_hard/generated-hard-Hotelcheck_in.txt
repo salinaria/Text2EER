@@ -1,0 +1,21 @@
+I work with a hospitality management system that tracks everything from guest stays to staff assignments and service offerings. Let me walk you through how it all pieces together, because the way we organize information matters more than any technical diagram.
+
+First, guests. Every person who books with us gets a unique identifier we call guestid. Along with that, we keep their name, phone number, and a full address broken down into street, city, state, and zip code. That way, when someone calls or writes in, we know exactly who we're talking to.
+
+Then there are rooms. Each room has a number that serves as its unique identifier. We also track the room type, how many people can stay there, and the nightly rate. Rooms don't just sit empty—they get assigned to reservations, and each reservation claims exactly one room. In fact, at any given time, a room is tied to just one reservation. It's a one-to-one link; no sharing, no ambiguity.
+
+Reservations themselves are the heart of the operation. Each booking gets a reservationid, and we record the check-in date, check-out date, and the number of guests. The reservation also points back to the room it covers. A single guest can make many reservations over time, but each reservation belongs to one guest. That's the Makes relationship.
+
+Payments come into play next. They're tied directly to reservations, and we treat them as dependent records—they only exist because a reservation exists. Each payment has its own paymentid, along with the payment date, method (like credit card or cash), and the amount. It links to exactly one reservation, and each reservation has exactly one payment associated with it. That's the IsFor connection.
+
+Staff members are identified by a staffid, and we store their name and position. A staff member can handle many reservations, but each reservation is handled by one staff member. That's the Handles relationship.
+
+Services, like spa treatments or minibar items, have a serviceid, a description, and a price. Reservations can avail many services, and each service can be availed by many reservations. It's a many-to-many relationship called Availed.
+
+Invoices are another dependent record. They're created for each reservation and also link to a guest. Each invoice has an invoiceid, issue date, and total amount. A reservation includes exactly one invoice, and that invoice can include many services. At the same time, a guest has exactly one invoice. So invoices sit at the intersection of reservations and guests.
+
+Loyalty programs have a programid, program name, and discount rate. Each guest is a member of exactly one loyalty program, and each program can have many guests. That's the MemberOf link.
+
+Finally, guest reviews. They're tied to guests, with a reviewid, rating, and comment. A guest can write many reviews, but each review comes from one guest. That's the Writes relationship.
+
+All of this together keeps the system organized, whether it's tracking who stayed where, what they paid, what services they used, or how they felt about the experience.

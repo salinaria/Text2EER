@@ -1,0 +1,8 @@
+Hey [Name], hope you’re having a good week! Quick heads-up on the team tracking project—let’s chat about how the data flows. We’ve got Teams with unique IDs and names, and each Person (like Developers or Managers) has their own ID and full name. Developers and Managers are special types of People, but they can’t exist without a Person record.  
+
+Each Team has one Manager, but Developers are linked to a Team too. Standup Meetings happen on specific dates and times, and each meeting includes multiple Update Items—like tasks or updates. Those Items might have Blockers, which need a resolution. Managers handle resolving Blockers, and each Update Item can have one or more Blockers.  
+
+Everything ties back to the Team, so no record lives in isolation. Just wanted to make sure we’re aligned on how these pieces connect. Let me know if you need clarity on any part!  
+
+Cheers,  
+[Your Name]

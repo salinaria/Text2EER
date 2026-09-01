@@ -1,0 +1,15 @@
+Alright, let me tell you about this project. So, we're setting up a system to keep track of all the details for a training program. It's like organizing everything for a big event, but instead of a party, it's a learning program. We need to keep track of people involved, the courses they take, the assignments they do, and all the materials they use. It sounds simple, but there's a lot to manage.
+
+First, there are these individuals—people—who are part of the program. Each person has a name and a way to reach them by phone. Some of these people are students, and others are instructors. Students have a start date for when they join and some background information about their education. Instructors have their own expertise and how long they've been teaching. They also have an address, which is made up of a street, city, and zip code.
+
+Then there are the courses. Each course has a code, a name, and a number of credits you can earn. There are also modules within these courses, each with its own name and how long it takes to complete. And each module can have assignments that students need to do. Assignments have a title, a due date, and a maximum score.
+
+Students submit their work for these assignments, and each submission has a date, a score, and feedback. Some submissions might be weak, meaning they need improvement.
+
+The bootcamps themselves are another thing to track. Each bootcamp has a name, a start date, and an end date. They can offer multiple courses, and these courses can be part of different bootcamps.
+
+Finally, there are materials that modules use. These materials can be of different types and have content that students need to access.
+
+So, we need a system that connects all these things. Students can enroll in multiple courses, and each course can have many students. Instructors teach courses, and each course is taught by one instructor, but an instructor can teach many courses. Modules are part of courses, and each module can have many assignments. Students submit assignments for each one, and each submission is tracked. Bootcamps offer courses, and modules use materials.
+
+It's a lot to keep track of, but with the right system, everything stays organized and easy to find. And the best part? When you need to know who's enrolled in what or what materials are needed for a module, you can figure it all out quickly. That's the goal—making sure we have all the details covered and easy to access.

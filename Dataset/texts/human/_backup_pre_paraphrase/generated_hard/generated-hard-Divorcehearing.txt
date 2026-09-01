@@ -1,0 +1,9 @@
+I run a small family law practice, so we juggle clients, kids, assets, and court stuff constantly. The main thing is tracking who’s who and what’s tied to each case.
+
+Start with who’s involved: every person—whether a client, lawyer, or judge—gets a unique ID, name, and address. Clients also have a birth date and job status, plus a proper address broken into street, city, zip, that stuff. Kids are part of this too; each child links to one parent and has their own birth date and ID.
+
+Then there’s what happens in court. Hearings have dates, times, and locations, and they’re where judges preside and lawyers show up for their clients. Each hearing ties to one judge but can involve many lawyers and clients. Every hearing also has documents filed, and those documents can pile up.
+
+We also track what people own. Clients can have assets like the house or car. When a couple divorces, that hearing decides who gets what asset, so we need to link that hearing to multiple assets. Finally, the kids aren’t forgotten—each hearing where child custody is discussed is tied to one kid.
+
+Day-to-day, if a client calls about splitting up, I pop open their file, see their assets, check the hearing date, and pull up the documents we filed. If a new baby’s born to a client, we drop their name and birth date into the system under that parent. It’s all about keeping those connections straight without drowning in paperwork.

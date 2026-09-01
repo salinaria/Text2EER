@@ -1,0 +1,18 @@
+Heythere,
+
+I hope you’re doing okay. I wanted to run through the stuff we need to track for the video shop so you can get a feel for what the new system should hold. Basically we’re keeping tabs on people who rent movies, the movies themselves, the folks who act in them, the categories they fall into, and all the little pieces that connect everything—like where the stores are, who works there, and how we handle payments.
+
+So for each person who rents, we have a record with their own number, the store they usually go to, first and last name, email, a link to where they live, a flag that says if they’re currently active, when they were first added, when the record was last touched, and another active flag just in case. Their address record holds the street line, a second line if needed, the district, the city it’s in, a postal code, phone number, and when it was last updated. Each address points to exactly one city, and each city points to exactly one country—so we can trace a customer’s location all the way up to the country level.
+
+Moving on to the movies, each film gets its own number, a title, a description, the year it came out, which language it’s in, an optional original language, how long you can keep it, what it costs to rent, its length, replacement cost, rating, when it was last updated, any special features, and a big text block for search. Every film is linked to exactly one language record (which just has a language name and an update timestamp). Actors and categories are similar: actors have an ID, first and last name, and an update timestamp; categories have an ID, a name, and an update timestamp. To connect actors to films we have a linking note that stores the actor ID, the film ID, and when that link was last updated—each such note points to one actor and one film. The same idea works for categories: a linking note with film ID, category ID, and an update timestamp, pointing to one film and one category.
+
+Inventory is where we track the physical copies. Each copy gets its own ID, tells us which film it is, which store it sits in, and when it was last updated—so each copy points to one film and one store. Stores themselves have an ID, the staff member who manages them, an address link, and an update timestamp—each store points to exactly one address. Staff records are like customer records but with a few extra bits: an ID, first and last name, address link, email, which store they belong to, a username, a password, a picture, an active flag, and an update timestamp—each staff member points to one address and one store.
+
+Now the fun part: payments. We split payments into monthly tables (January through June) just to keep things tidy. Each payment record—whether it’s in the main table or one of the month‑specific ones—has its own number, the customer who paid, the staff member who handled it, the rental it’s for, the amount, and the date it happened. Each of those monthly tables links to exactly one customer, one rental, and one staff member. Rentals themselves have an ID, the date it started, which inventory copy was used, the customer renting it, the date it was returned (if it’s back), the staff member who checked it out, and an update timestamp—each rental points to one customer, one inventory copy, and one staff member.
+
+Oh, and before I forget—this week I’m trying out a new coffee place near the office; their oat milk latte is surprisingly good. Totally unrelated but thought I’d mention it.
+
+Let me know if anything’s unclear or if you need more details on any piece. Talk soon!
+
+Cheers,
+Jenna

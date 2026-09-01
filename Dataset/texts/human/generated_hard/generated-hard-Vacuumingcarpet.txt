@@ -1,0 +1,11 @@
+I run a floor care service, and I need to keep track of everything. Each carpet I clean has a unique tag, like a serial number, and I note what it's made of, its dimensions, and when I last worked on it. These carpets live in rooms, each with its own name, floor type, and size. A room can hold many carpets, but each carpet is only in one room.
+
+For vacuums, I track each one by its serial number, model, brand, and when I bought it. When I go clean a carpet, I record that as a session, with a session number, date, and start and end times. These sessions only exist when I actually do the work. Each session is for one carpet and uses one vacuum. The person doing the cleaning has a username, password, and role, plus a first and last name. They can do many sessions, but each session is done by one person.
+
+Cleaning solutions are identified by a solution ID, with name, manufacturer, and type. Some solutions work with multiple vacuums, and some vacuums work with multiple solutions, so I need to keep track of which combinations are approved. During a session, I might use a solution, but it's optional.
+
+Vacuums need maintenance, so I log when they need servicing. Each vacuum can have multiple maintenance logs, but each log is for one vacuum. These logs only exist when I write them down.
+
+I make sure carpets aren't vacuumed repeatedly in one session, and vacuums aren't shared across concurrent sessions. Users, solutions, and maintenance logs are reusable resources that can be involved in multiple operations.
+
+I need to design a diagram that shows all this: the rooms and carpets, the vacuums and sessions, the users and solutions, and the maintenance logs. The diagram should emphasize the workflow of cleaning sessions, equipment management, and room-carpet relationships. If I deviate from the obvious requirements, I should justify why.

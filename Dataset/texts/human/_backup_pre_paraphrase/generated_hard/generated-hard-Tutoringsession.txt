@@ -1,0 +1,10 @@
+Hey [Name], hope you're doing well! I need to hash out the tutoring center’s database setup with you. Let me run through the basics.  
+
+We’ve got students with unique IDs, names, emails, and majors. Tutors have their own IDs, first/last names, expertise, and hourly rates. Courses are tracked by ID, name, description, and credits. Now, tutoring sessions are a bit tricky—they’re like temporary records linked to a specific tutor and student, with dates, times, and locations. Each session also has a payment tied to it, and maybe a topic covered during the session.  
+
+Students can enroll in multiple courses, and tutors can specialize in several. Reviews come from students or tutors, rating their experience. Admins manage tutors, and each has their own ID, name, and email.  
+
+The main thing is making sure everything links up: sessions connect to tutors and students, payments to sessions, and reviews to both sides. Let me know if any part feels off—this is a rough draft, but I’d love your take!  
+
+Thanks for the help!  
+[Your Name]

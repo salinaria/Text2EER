@@ -1,0 +1,17 @@
+Hey Alex,
+
+Hope you’re doing well. I’ve been sketching out how we’re going to keep all of the people and stuff in the system, and I wanted to run through the basics with you so we’re on arbeit.
+
+First off, each doctor that works here has a one‑of‑a‑kind employee ID that we’ll use everywhere. We’ll also keep their name, their job title, and for paperwork purposes, the social‑security number that only we need to see. That ID is the one thing that will let us find them later no matter what.
+
+The departments are a bit simpler. Every department gets its own floor number and a name, plus the name of the person that runs the show. That department ID is the unique thing that pulls all of the guys in that room together.
+
+Now, we’re going to link doctors to departments with a little table that says which department a doctor belongs to. Because we only want one “main” department for each doctor, we’ll add a flag that says whether it’s their primary place. The doctor’s ID is the only thingweiter that appears there, so it’s easy to check that a doctor isn’t accidentally in two places at once. If pudieraල්ල though, a doctor could be in more than one department, but the primary flag keeps the focus on the main one.
+
+For the set of procedures we run, we’ll assign each procedure a short code that’s never reused. That code, together with the name of the procedure and how much it costs, is all we need for billing and to show up in the doctor’s training list.
+
+Training is another thing we track. A doctor might be certified for a whole bunch of procedures. We’ll store the doctor’s ID, the code of the procedure, the date the certificate was issued, and when it expires. By only letting one of those records exist per doctor, we keep the sheet nice and tidy.
+
+Patients are the big ones. A patient is identified by their social‑security number and for the rest of the fields we’ll keep their name, home address, phone number, which insurance they’re on, and the doctor that’s their primary (PCP). That SSN is the key that makes sure every record points to the right person.
+
+Nurses are a little like doctors in that they get/resources ID numbers that never repeat. We’ll keep their name

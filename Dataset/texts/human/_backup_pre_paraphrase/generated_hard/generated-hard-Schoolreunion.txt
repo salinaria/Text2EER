@@ -1,0 +1,7 @@
+I need to track alumni, events, and donations for our association. Let me break it down: every person has a unique ID, first and last name, and phone number. Their full name is just first and last stuck together. Some people are alumni—they have a graduation year and job now. Others are faculty with a department and title. Guests are linked to an alumnus, like family or friends.  
+
+Events have names, dates, and locations. Donations are linked to an alumnus and an event—each donation has an amount and date. Awards are separate, with names and IDs.  
+
+Alumni can attend multiple events, and faculty can too. Each alumnus can bring multiple guests. An alumnus can make multiple donations, and each donation is tied to one event. Events can also get donations from different people. Awards can be given to many alumni, and one award can be given to many people too.  
+
+The main thing is making sure everyone’s info is linked properly without getting tangled. I just want to know who did what, when, and how it all connects.

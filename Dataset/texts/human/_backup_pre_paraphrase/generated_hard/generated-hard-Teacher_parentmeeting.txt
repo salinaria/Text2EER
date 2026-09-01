@@ -1,0 +1,9 @@
+So, basically, we need to track all the people involved in parent-teacher stuff, yeah? Each person—parents, teachers, principals—should have an ID, a name, and a phone number. Parents also need an address, so we can tell where they live. Teachers should have a title and what subject they teach. Principals get experience, I guess, uh, years or something.
+
+Then there’s the meetings. Each meeting needs an ID, date, time, where it’s happening, and what topics are covered. But meetings aren’t just standalone—they’re connected to parents and students who attend them, so like, a parent and their kid go to a meeting. Teachers schedule meetings, so each meeting’s tied to one teacher but a teacher can have lots of meetings. Principals conduct them, so one principal can handle many meetings too.
+
+Students have IDs and grades, but grades are kinda separate—each student gets a grade with a date. Teachers assign those grades, and teachers also record behavioral stuff for students through behavioral records. So a teacher can write up many records for one student, and a principal doesn’t come into that, just conducts meetings.
+
+Wait, grades are weak? I think that means they don’t exist without a student, but I’m not sure how to model that simply. Maybe just make sure each grade’s linked to one student so we know which kid it belongs to.
+
+Oh, and parents, teachers, principals—they all come from the same “person” base. So a person can be any of those three roles, but they each have a little extra info on top of the basic person stuff. Does that make sense?

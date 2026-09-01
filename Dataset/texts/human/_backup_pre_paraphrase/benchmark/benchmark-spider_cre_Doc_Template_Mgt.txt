@@ -1,0 +1,14 @@
+Heythere,
+
+I’m reaching out because we need to get the new template‑tracking piece built for the docs team. I think the main thing is to keep it simple so folks can find the right template, see what version it is, and know when it’s good to use. Basically each template type gets its own code and a short description – that code is what we’ll use to tell the types apart, and one type can be used by lots of different templates. Each template then gets its own ID, a version number, the type code so we know which type it belongs to, a start and end date for when it’s active, and a big text field for the actual template content. I’m not totally sure but we might also want to store a little note about who last edited it, just in case.
+
+Now for the documents side – every document we create from a template should have its own ID, the ID of the template it came from, a name, a description, and a catch‑all field for any extra details we might want to tack on later. One template can spawn many documents, but each document points back to just one template so we always know its source.
+
+Paragraphs are the next level down – each paragraph gets its own ID, the ID of the document it lives in, the paragraph text itself, and another other‑details field for things like styling hints or comments. A document can hold loads of paragraphs, but each paragraph is tied to exactly one document, which keeps everything tidy.
+
+Oh, and while I’m thinking about it – did you see the new espresso machine in the break room? It’s been a lifesaver during these long meetings.
+
+Let me know if anything’s unclear or if you need more examples. Catch you later!
+
+Thanks,
+Alex

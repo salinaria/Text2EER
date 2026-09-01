@@ -1,0 +1,13 @@
+So, picture this: I’m trying to keep track of all the runners I know—some of them friends, some people I’ve met at races—and each one has their own story. Their names, when they were born, whether they’re male or female, where they live, and which country they’re from—all that stuff gets logged so we don’t mix anyone up. Every runner gets a unique number, kind of like their ID badge, just so we can pull up their file fast when needed.
+
+Then there are marathons—big events we organize—or sometimes partner with local groups to run. Each marathon has its own name, like “City Light Run” or “Oceanfront 26.2,” a date stamped on the calendar, and a specific start-and-end point somewhere. Again, each gets its own unique marker so there’s no confusion between, say, the spring and fall versions of the same race.
+
+Sponsors come into play because someone’s gotta foot part of the bill—local businesses, big brands, even a few family foundations. We keep their name, who to talk to, and that unique sponsor tag on file. They don’t just help once, and marathons don’t just attract one sponsor, so it’s kind of a back-and-forth thing.
+
+Races happen inside marathons—like, a marathon might host a 5K, a 10K, and the full 26.2-mile run, all at the same time but with different distances and start times. Each race has its own start and end clock, plus a placement marker, since that’s how we know who finished when. These races can’t stand alone—they only exist because a marathon does.
+
+Charities are important too. We help runners pick one to raise money for, and we log the charity’s name and what they do. A runner might support one charity, but different runners can back the same group—sometimes through different marathons.
+
+Registration is how runners sign up. Each registration has a date, a fee, and it’s always tied to one marathon. But a runner might do several registrations over time—different years, different events—so it’s not one-and-done.
+
+Training plans? Oh yeah, everyone’s got their own pace, their own goals. We assign plans—like “Couch to 5K” or “Marathon in 16 Weeks”—and each plan has a description and how long it lasts. Every runner sticks to one plan at a time, and each plan’s built for just one person.

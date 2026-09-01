@@ -1,0 +1,9 @@
+Hey Sam,
+
+I’ve been wrestling with the data model for the health system and wanted to run a few thoughts by you. The main thing is that each doctor record needs a unique Doctor_ID and a name that we can break down into first, middle, and last pieces—so we can store a full name but still pull out the parts when we need them. For patients, we need a patient ID, a date of birth, and an address that splits into town/city and locality, basically giving us a clean way to reach anyone when we need to send something or follow up. Medicines need a code, a price, and a quantity so we can keep track of stock and billing.  
+
+The treats link basically means one doctor can be linked to many patients, so each doctor may have a roster of folks they see regularly. The bill link is a bit more tangled because a patient can be billed for several different medicines, and each medicine can show up in multiple bills, so we need to make sure the connection is flexible enough to handle many‑to‑many scenarios. I’m not totally sure but I think we should design it so that when we pull a patient’s record, we can easily see which medicines they’ve been billed for without extra joins causing slowdowns.  
+
+On a side note, I caught a great podcast about quantum computing while mowing the lawn yesterday—wild how many qubits they can cram in now. Anyway, let me know what you think or if any of these details need tweaking.  
+
+Cheers!

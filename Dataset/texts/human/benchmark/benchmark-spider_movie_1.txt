@@ -1,0 +1,9 @@
+So here’s how I imagine the whole movie rating setup playing out in real life—no tech jargon, just how things actually get tracked. Picture this: every movie out there has its own little story file. You’d want to know the basics—what it’s called, when it came out, and who directed it. And yeah, each movie needs something like a personal ID number, just so there’s no mix-up between, say, two movies with the same title but different years or directors.  
+
+Then there’s the people doing the reviewing—folks who sit down, watch a film, and hand out stars. Each reviewer gets their own quiet little corner in the system, identified by a unique name and a personal ID. I’m thinking of it like a signer’s initials on a contract—just enough to tie the feedback to the right person without digging up their whole life story.  
+
+Now, the ratings themselves—that’s where the real action happens. When someone hands in a rating, it’s not just a number of stars; it also includes when they gave it. A five-star masterpiece today might’ve gotten a meh two stars back in the day, so the timing matters. And each rating is like a bridge—it has to connect clearly to just one reviewer and just one movie. You can’t have a rating floating around with no clear origin or target.  
+
+But here’s the fun part: one reviewer might end up reviewing dozens of movies over the years, and a single movie could gather ratings from all kinds of people—some nice, some not so much. So each rating is a one-on-one handshake between a movie and a reviewer, but both sides are free to shake hands with lots of others.  
+
+I’d want to keep all this tucked away in a way that’s clean and intuitive—no cross-eyed searching through overlapping piles. Think of it like a photo album where each page has a photo (the movie), a name tag (the reviewer), and a sticky note with the rating and date. You can flip back and see who said what, and when, and about which film—no guessing, no duplicates, no lost notes.

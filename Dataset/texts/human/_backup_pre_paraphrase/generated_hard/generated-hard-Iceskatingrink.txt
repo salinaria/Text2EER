@@ -1,0 +1,5 @@
+Okay, so I need to figure out how to keep track of everything for my ice-skating school. Let me start by thinking about what I actually do. I’ve got skaters, obviously, each with their own details like name, birthdate, and how to reach them on the phone. Then there are the instructors who teach the lessons. Each lesson has a date, time, and how long it lasts.
+
+We use different ice rinks, so I need to note which rink is hosting which lesson. Oh, and we rent out skates, which have sizes, brands, and types. Rentals must have a start and end date, plus a fee. Memberships are another thing—each member has a start and end date and a type.
+
+Competitions are scheduled, so we need to keep track of those too, along with the routines. Choreographers design those routines, and the skaters perform them. I guess I need to link everything together somehow, but I have no idea how. Maybe each lesson is taught by one instructor and held at one rink. A skater can have multiple lessons and rentals, and they can perform multiple routines. Hmm, this seems a bit complicated, but I guess that’s just how it works. I need to make sure I don’t miss anything when I set up the system.

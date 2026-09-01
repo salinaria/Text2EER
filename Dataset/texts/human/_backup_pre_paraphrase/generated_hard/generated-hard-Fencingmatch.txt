@@ -1,0 +1,11 @@
+So here’s the thing: we’re building a system to run fencing tournaments, and it needs to keep track of everyone and everything that happens—fencers, matches, weapons, even where it all takes place.  
+
+Each fencer has a unique ID, their name, and a rating (like beginner to expert), and they use one weapon—like foil, épée, or sabre—but that weapon could be used by multiple fencers, so it’s many-to-one on the weapon side.  
+
+A bout is a match: it’s got its own ID, a number (like Bout 3), and a touch limit (usually 5 or 15). Each bout must have exactly two fencers, and it’s scored with touches—each touch gets a timestamp and a yes/no on whether it counted. Touches only exist because of a bout, so they’re kind of dependent, like little footnotes to the match.  
+
+Tournaments bring it all together—they’re named, happen at a venue (like “Downtown Fencing Club, 8 strips”), and run over a start and end date. A tournament hosts many fencers, hires several referees, and each bout is officiated by just one referee.  
+
+Referees have IDs, full names (first and last), and certifications (Level 1, 2, etc.). Teams have names and divisions, and each team can include many fencers—but a fencer only belongs to one team at a time.  
+
+Venues just store address and how many strips they’ve got. Everything’s neatly tied together: tournaments happen at one venue, bouts link to refs and fencers, and touches belong to a single bout. Simple, but tight!

@@ -1,0 +1,11 @@
+So, I've been thinking about how we need to set this all up, and basically, we need to track the people working at the airport first. For each worker, we need their ID—that's the main thing to keep them straight—and then just their name, how old they are, how we pay them, their job role, and which airport they're at. But it gets a little messy because one worker might be linked to several different stores, and those stores also belong to an airport. Actually, wait, an airport can have lots of workers, and a worker can work at multiple airports too, I think. 
+
+Wait, I should mention the airports themselves. We need to know the airport's name—which is how we'll identify it, really—the ID code, and what city it's in. And then there are the stores inside the airports. Each store has a name that's unique, its location, what kind of store it is, and what they're actually selling. So, one airport will have many stores, but a store only belongs to one airport. 
+
+Oh, and for the actual flights... okay, so a flight is identified by the flight number, and we need to know when it leaves and which airports it's flying between. Like, the departure and arrival airports. So, one flight goes between two airports, but an airport will obviously have tons of flights going in and out.
+
+Now, for the money side of things. We need to track tickets. Each ticket has an order number, the passenger's name, the price, what class they're flying in, and which flight it's for. And then we have booking agents. They'll have an ID, their own name, and the company they work for. Basically, an agent can book a lot of different tickets, and one ticket is linked to one agent. 
+
+Actually, looking at it again, there's this thing with suppliers. We need to track suppliers by their ID and their type. But here's the weird part—we have these specific types of suppliers that are actually just flight companies or booking agents. So, a flight company has its own name and an ID, and they're basically a type of supplier. 
+
+And I guess we need to account for how things are bought... like, a supplier provides things for a flight, and that ends up being tied to a specific ticket. So, a single ticket is linked to one flight, but a supplier and a flight can be part of many different ticket transactions. I'm not totally sure if I explained that right, but yeah, that's the gist of it.

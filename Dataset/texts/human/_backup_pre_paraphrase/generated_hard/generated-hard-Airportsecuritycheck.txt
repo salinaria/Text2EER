@@ -1,0 +1,15 @@
+Okay, so we’re talking about the airport security check system—basically how we track who’s flying, what they’re carrying, and what’s happening during security.
+
+First, we need to know about passengers—each one has a unique ID, name, address, and phone number. Then there are flights, each with a number, departure and arrival airports, and times. Simple stuff.
+
+Now, items—like bags or whatever passengers bring. Some are carry-ons (hand luggage), some are checked bags. Carry-ons have a unique ID, size, and if they’re fragile. Checked bags have tracking numbers, weights, and dimensions. Both are types of items, but they’re a little different.
+
+Security checks happen at specific points in the airport, with a specific officer doing the check. Each check has a time and location. Officers have IDs, names, and badge numbers—basically, who’s who.
+
+Here’s where it gets connected. Passengers book flights—one passenger can be on many flights, but each flight has many passengers. Passengers carry items—one passenger can have multiple items, and each item is tied to one flight.
+
+During security, an officer conducts checks, and each check involves a passenger and their items. If something weird happens—like a suspicious item—there’s an incident tied to that check.
+
+Checked bags are linked to flights—each flight has multiple checked bags. Carry-ons are owned by passengers—one passenger can have multiple carry-ons.
+
+So, basically, we need to track who’s flying, what they’re carrying, who’s doing the checks, and what happens during those checks. And if anything goes wrong, we need to log it all together.

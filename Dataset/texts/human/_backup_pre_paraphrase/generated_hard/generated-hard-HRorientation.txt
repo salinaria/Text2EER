@@ -1,0 +1,13 @@
+Okay, so here’s the lowdown on what we need to track—no jargon, just real stuff we deal with every day.  
+
+Each employee has their own ID, first and last name, job title, and when they started. They’re linked to one department—like Sales or Ops—where each dept has its own ID, name, and location.  
+
+We run orientation sessions—each with its own ID, date, time, and room—and every session covers several topics, like “Benefits 101” or “IT Security,” each with a name, description, and how long it takes.  
+
+Every session is led by one trainer—who also has their own ID, name, and specialty like “HR Compliance”—and they belong to one department too. After each session, employees fill out a feedback form (just one per session!) with their rating and comments—those forms don’t exist without a session, so they’re tied directly to it.  
+
+Oh, and each employee picks one benefits package—like Bronze, Gold, whatever—so we know what perks they’re getting.  
+
+Also, each employee can attend multiple sessions over time, and each session? Yeah, lots of folks show up.  
+
+We track all this so we don’t lose track of who’s been trained, who gave feedback, who’s got which benefits, and which trainer’s good at what. Simple. Clean. No magic—just people, dates, and stuff they actually do.

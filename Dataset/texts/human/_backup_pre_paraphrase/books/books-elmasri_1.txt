@@ -1,0 +1,5 @@
+I’m trying to think about what actually needs to be tracked here. It sounds like we should keep a clear picture of who’s working with which company and what happened. Basically, we want to remember each candidate and the company they’re connected to, along with any interviews that took place. The system should make sure everything links properly—like a client meeting (Candidate) with a place to work (Company) and a scheduled time (Interview). If someone applies to a job, there should be a connection to a specific offer, too. 
+
+The main point is to capture each detail without getting too technical. We should note how each record is tied together through keys and relationships. It’s important to remember that every interview is linked to a company and date, and each job offer ties back to an interview. Not many things need strict rules, but consistency is key. 
+
+I think "the main thing is" to make sure these connections stay clear in the system. It’s all about tracking these links properly, one record at a time.

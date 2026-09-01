@@ -1,0 +1,19 @@
+I run a clinic, and we keep track of everything in a system. Let me walk you through how we organize things, because it matters a lot when you're trying to manage care.
+
+First, every patient gets a unique number—patientid—and we split their name into firstname and lastname. We also jot down their dateofbirth, gender, and phonenumber. That's who walks through our doors.
+
+Doctors are similar: each has a doctorid, we record their firstname and lastname, and we note their specialization. So we know who handles what.
+
+When someone books a visit, we create an appointment with its own appointmentid. We log the date, time, and roomnumber. Each appointment belongs to exactly one patient, but a patient can have many appointments over time. That's the Schedules connection.
+
+Doctors are linked to appointments too. Each appointment is conducted by one doctor, but a doctor can conduct many appointments. That's how we track who saw whom and when.
+
+Now, tests. We document each medical test with a testid, testname, normalrange, and testdate. When a test is done, we generate a test result. Each result has a resultvalue, the units it's measured in, and an interpretation—like whether it's high, low, or normal. We also flag it with an abnormalflag to catch anything unusual. Every result ties back to one specific test, but a single test can have multiple results over time.
+
+Insurance is next. Patients can have multiple insurance providers. Each provider has a providerid, providername, and address. One patient can be linked to many providers, but each provider is associated with just one patient in our records.
+
+Prescriptions come from doctors writing for patients. Each prescription gets a prescriptionid, records the drugname, dosage, frequency, and startdate and enddate. A prescription is tied to one doctor and one patient, but a patient can have many prescriptions, and a doctor can write many prescriptions.
+
+Payments are simpler: each payment has a paymentid, paymentdate, paymentamount, and payment_method. Payments are linked to patients—one patient can have many payments, but each payment belongs to one patient.
+
+All this hangs together: appointments request tests, tests produce results, doctors write prescriptions, and patients make payments. Nothing exists in isolation.

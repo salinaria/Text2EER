@@ -1,0 +1,13 @@
+Hey,
+
+Quick question about the new database structure we're building. I think we need to track databases with a unique ID, a name, and when they were created. Each database belongs to a user account, which has its own ID, username, password, and an access level.
+
+Here's where it gets interesting — administrators are basically a special kind of user. They have their own admin ID and security clearance, but they still have a regular user account underneath. Each admin can manage multiple databases, and each database can hold lots of tables. Tables have their own ID, a name, and a creation date. Each table is made up of columns, and columns have an ID, a name, a data type, and a flag for whether they allow nulls. Tables can also have indexes to speed things up, each with an ID, a name, and a type.
+
+The permission side is a bit nuanced. When a user gets access to a table, we're really granting a specific privilege on a specific object type, and that grant gets tied to a date. So each grant links one user to one table, but a user can have many grants across different tables.
+
+Oh, and admins can also optimize tables — one admin can work on as many tables as needed.
+
+Let me know if this all lines up with what you had in mind.
+
+Thanks!

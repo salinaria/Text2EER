@@ -1,0 +1,89 @@
+We need to produce requirements prose, covering all schema facts in plain language, using allowed words only. Avoid any of the forbidden words. Must include the facts:
+
+- Employees: ssn, name, lot; primary key ssn. So we need to say each employee is uniquely identified by ssn, and also has name and lot (maybe lot number). We must not use "primary key". So maybe "ssn is the unique number we use to pick a person". Not use "primary key". Also cannot say "entity". So we must describe "Employees" as a group of people. Use "people", "records", "info about". Also cannot use "relationship". So we must describe the covers relationship as something like "a link that connects employees, dependents, and policies". But cannot use "relationship". The rule says never use "relationship". But we need to describe the covers link. Maybe say "the Covers thing ties an employee, a dependent, and a policy together". But "relationship" is forbidden. So we must avoid that term entirely. Use "linked to" maybe? But "linked to" could be considered a relationship phrase, but it's okay as long as we don't use the word "relationship". We can say "it connects". That's fine.
+
+- Dependents: pname, age; primary key pname; WEAK ENTITY. So we need to say each dependent is identified by name (pname) but that name only makes sense when we know which employee they belong to. So we need to say dependent records only exist because they belong to a specific employee. That's the weak entity concept. Must avoid "weak entity". So we say "the dependent's info only matters when we know which employee they are linked to". Also cannot use "entity". So describe as "people who are dependents". Use "dependents are only recorded as part of an employee's info". Also cannot use "primary key". So say "the dependent's name is the unique way we know them, but only while they are attached to a certain employee". Also cannot use "attribute". So we need to describe attributes as "info about". Eg "each dependent has a name and an age". That's fine.
+
+- Policies: policyid, cost; primary key policyid. So each policy has a unique id and a cost.
+
+- Relationship Covers connects Employees, Dependents, Policies. So we need to describe that the Covers link ties an employee, a dependent, and a policy, indicating the policy covers that dependent. Must avoid "relationship". So we can say "the Covers link shows that a particular policy applies to a particular employee's dependent". Or "the Covers connection ties an employee, a dependent, and a policy together".
+
+We must also incorporate the examples: "I think", "basically", "not totally sure but", "the main thing is". Use natural human markers. Also structure uneven: some long paragraphs, some short.
+
+We need to embed all facts, not list them. So we need a narrative that mentions employees, ssn, name, lot, dependents, pname, age, policyid, cost, covers linking them.
+
+We also need to avoid any of the forbidden words: entity, attribute, relationship, cardinality, primary key, foreign key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. Also avoid "primary key", "foreign key", "weak entity", "entity", "attribute", "relationship", "cardinality", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Also we cannot use "unique" maybe? Not forbidden. But "primary key" is forbidden, we can't say that phrase. But we can say "the ssn is the number that uniquely identifies an employee". That's okay.
+
+We also must not use "linked to"? That's okay. Not a forbidden word. "linked" is okay.
+
+We need to ensure we don't accidentally use "primary key". We'll avoid that phrase entirely. Use "unique identifier" or "the number that sets them apart". Also avoid "foreign key". Not needed.
+
+We must not use "entity". So avoid that word. Also avoid "attribute". Also avoid "relationship". Also avoid "primary key". Also avoid "foreign key". Also avoid "weak entity". Also avoid "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Also avoid "attribute". Also avoid "entity". Also avoid "relationship". Also avoid "primary key". Also avoid "foreign key". Also avoid "weak entity". Also avoid "entity". Also avoid "attribute". Also avoid "relationship". Also avoid "cardinality". Also avoid "participation constraint". Also avoid "schema". Also avoid "ERD". Also avoid "normalization". Also avoid "table". Also avoid "tuple". Also avoid "participation constraint". Also avoid "primary key". Also avoid "foreign key". Also avoid "weak entity". Also avoid "entity". Also avoid "attribute". Also avoid "relationship". Also avoid "cardinality". Also avoid "participation constraint". Also avoid "schema". Also avoid "ERD". Also avoid "normalization". Also avoid "table". Also avoid "tuple". Also avoid "participation constraint".
+
+Check for any such words: we must be careful not to accidentally include "entity". The word "entity" is forbidden. So we can't say "employee entity". Use "employee" directly. But "employee" is okay, but the word "entity" is not allowed. So we must not write "employee entity". We can say "employee" but not "employee entity". Also "dependents" is fine. "Policies" fine. "Covers" fine.
+
+Also we need to avoid "primary key". So we can't say "primary key". Instead say "the ssn is the unique number we use to pick an employee". That's okay.
+
+Also avoid "attribute". So we can't say "attributes". Instead say "info about", "details", "things like". Use "ssn", "name", "lot" as pieces of info.
+
+Also avoid "relationship". So we can't say "relationship Covers". Instead say "the Covers thing" or "the covers link". Must avoid the word "relationship". So maybe "the Covers connection". But "connection" might be okay. Let's think: "the Covers connection ties an employee, a dependent, and a policy". That seems fine.
+
+Now need to write prose with uneven structure: long story paragraphs, short statements.
+
+Include natural markers: "I think", "basically", "not totally sure but", "the main thing is". Use them.
+
+Let's draft:
+
+Paragraph 1: start with employees. Talk about ssn, name, lot. Use "I think" etc.
+
+Paragraph 2: talk about dependents, pname, age, how they only exist because of employee. Use "the main thing is".
+
+Paragraph 3: talk about policies, policyid, cost.
+
+Paragraph 4: talk about Covers linking them together. Use short sentence maybe.
+
+Make sure we embed all facts:
+
+- Employees: ssn, name, lot. Unique ssn.
+
+- Dependents: pname, age. Name is unique identifier (primary key). But we can't say primary key. So we can say "the dependent's name is how we know them, and that name only makes sense when we know which employee they belong to". That covers weak entity concept.
+
+- Policies: policyid, cost. Unique policyid.
+
+- Covers connects employees, dependents, policies.
+
+Let's write:
+
+"At our office we keep a list of employees. Each employee has a social security number that we use to pick them out, plus a name and a lot number that tells us which location they work at. The ssn is the number that lets us find the right person every time, so it's the unique way we identify them."
+
+Maybe also mention that we basically have a record for each employee.
+
+Next paragraph about dependents:
+
+"For each employee we also keep track of the people who depend on them, like spouses or kids. A dependent record shows a name (pname) and an age, and the name is the way we tell one dependent from another, but only while they're attached to that specific employee. In other words, a dependent's info only exists because they belong to an employee, and we can't really talk about a dependent without knowing which employee they are linked to."
+
+Make sure to avoid "entity". Use "people". Avoid "attribute". Use "info". Good.
+
+Next policies:
+
+"Then there are the insurance policies we offer. Every policy gets its own policyid, which is the unique number that sets it apart, and we also record how much it costs. So each policy has a cost attached to it."
+
+Now the covers connection:
+
+"The Covers link ties an employee, one of that employee's dependents, and a policy together, showing that the policy covers that particular dependent. It's the way we connect the three pieces of info so we know which policy applies to which dependent under which employee."
+
+We need to ensure we didn't use any forbidden words. Let's scan:
+
+- "entity": not used. "employee" fine. "dependent" fine. "policy" fine.
+
+- "attribute": not used. We used "info", "details". Good.
+
+- "relationship": not used. We used "link" and "connection". That's fine.
+
+- "primary key": not used. We said "unique number", "unique identifier". Good.
+
+- "foreign key": not used.
+
+- "weak entity": not used. We said "dependents only exist because they belong to an employee". That's okay.
+
+- "schema": not

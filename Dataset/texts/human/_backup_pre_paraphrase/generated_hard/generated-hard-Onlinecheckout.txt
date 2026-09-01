@@ -1,0 +1,13 @@
+So, the system tracks customers, their orders, products, payments, and more. Let me break it down:  
+
+Customers have a unique ID, first and last name, and a shipping address. We use first and last name together to identify them, but the ID is the main key. Each customer can have one shopping cart, which is like a temporary list of items they’re thinking about buying. The cart has an ID and a creation date.  
+
+When they’re ready to buy, the cart becomes an order. Each order has an ID, a date, total amount, and shipping address. Orders include multiple items—each item has a product ID, quantity, and price. Products themselves have names, descriptions, prices, and unique IDs.  
+
+Payments are linked to orders: each order has one payment method and amount. Shipping details are tied to orders too—like the shipping date, method, and delivery date.  
+
+We also track discounts: each order can have one coupon code with a percentage off and an expiry date.  
+
+Oh, and products can be in multiple carts or orders. The system needs to know which items are in which carts and orders.  
+
+So basically, it’s all about linking people, their purchases, and the details that go with each step—like tracking a cart before checkout or applying a discount.

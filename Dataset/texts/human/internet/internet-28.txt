@@ -1,0 +1,11 @@
+So here’s how things play out on our end: imagine a regular person—let’s call them a customer—who comes into the store or places an order online. Every customer has a special number we call CNR—basically their unique fingerprint in the system—and they also have a personal price tag attached, maybe based on their loyalty or membership level.  
+
+Now, when one of those customers decides to buy something, they create an order. Each order has its own unique ID—ONR—and the exact date it was put in, ODate. That’s how we track which order came when.  
+
+Then there’s the actual stuff people buy—the articles. Each one has its own ANR, a name, and its own price. You know, like “Blue Hoodie” or “Wireless Earbuds,” along with how much they cost at the moment.  
+
+Here’s where it gets a little messy in real life: one customer can place all sorts of orders over time—maybe they buy once, maybe ten times. So each order is tied to exactly one person, but that same person can show up across many orders. That’s how we keep track of who bought what, when.  
+
+Now, for the items themselves—here’s the fun part. An order can include lots of different articles, sure. But here’s the twist: the same article can appear in multiple orders. Like, if someone buys a coffee maker this week and another person buys the exact same model next month, that coffee maker’s ANR pops up in both orders. It’s not copy-pasted or duplicated—it’s the same item record being referenced across different orders. That’s why we can’t just tuck the article details directly into the order; we need a way to link them flexibly, without repeating data.  
+
+And that’s how we end up with this natural web: customers spin off orders, and orders pull in articles from a shared pool—kind of like how a recipe book might list ingredients that show up in dozens of dishes, but each dish is its own thing. Everything’s tied together by those unique IDs—CNR, ONR, ANR—so we never lose track of who’s who or what’s what, even when things get tangled.

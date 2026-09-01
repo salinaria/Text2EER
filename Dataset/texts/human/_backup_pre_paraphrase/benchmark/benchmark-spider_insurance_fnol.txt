@@ -1,0 +1,13 @@
+Sowe've got customers, right? Each one gets a Customer_ID and a name — that's straightforward. I think the main thing is they can have multiple policies over time.
+
+Then there's this Available_Policies list. Each policy has a Policy_ID, a type code, and a phone number attached. Not totally sure why the phone lives there but that's what we have.
+
+Now, Customers_Policies — this is where it gets interesting. It's basically a record of when someone opens and closes a policy. So you've got the Customer_ID, the Policy_ID, Date_Opened, Date_Closed. Each row ties one customer to one policy for a specific period. A customer can show up multiple times here, obviously. But each row only points to one policy from that Available_Policies list.
+
+Okay, then something happens — a loss. First Notification of Loss, FNOL. Gets its own FNOL_ID. It links back to a specific customer-policy combo from Customers_Policies, and also to a Service — like, what kind of service they need. Services have a Service_ID and name.
+
+From there, a Claim gets created. Claim_ID, points to the FNOL, has an Effective_Date. One FNOL can spawn multiple claims, I guess? Or at least that's how it's set up.
+
+And finally Settlements. Settlement_ID, links to a Claim, has its own Effective_Date and an Amount. A claim can have multiple settlements over time.
+
+Basically it's a chain: Customer → their policy record → FNOL → Claim → Settlement. With Services hanging off the FNOL. Does that track?

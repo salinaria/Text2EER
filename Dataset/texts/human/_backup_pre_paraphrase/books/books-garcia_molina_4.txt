@@ -1,0 +1,125 @@
+We need to produce an email style casual, human-written, with uneven paragraphs, some long stories, some short 1-2 sentences. Must avoid prohibited words. Must cover schema facts: Courses with Number, Room, primary key Number, weak entity. Lab Courses with Computer allocation attribute, specializing Courses. Depts with Name, Chair, primary key Name. Relationship GivenBy connects Courses, Depts; cardinalities: Courses many, Depts one. Also every Course must be given by a department (participation constraint). Lab Courses cannot exist without being associated with a department through GivenBy relationship. Also Lab Courses inherits Number and Room from Courses. Primary key for Courses is Number, also part of primary key for Lab Courses (since weak entity). Also we need to mention each Lab Course is also a Course.
+
+We need to embed these facts in plain language: people, records, info about, linked to, each X has one Y.
+
+No bullet lists unless natural. Avoid prohibited words: entity, attribute, relationship, cardinality, primary key, weak entity, schema, ERD, normalization, table, tuple, participation constraint. So we cannot use those words. Must describe them without using those exact terms. Eg say "Each course has a number and a room" instead of attribute. For primary key: "the number uniquely identifies each course". For weak entity: we can say "lab courses don't stand on their own; they need a regular course to exist". Or "lab courses rely on a course for their identity". Must avoid saying weak entity. Similarly avoid "relationship" and "cardinality". Use "linked to", "each X has one Y". Also avoid "participation constraint". Instead say "every course must be linked to a department". Avoid "ISA". Instead say "lab courses are a type of course". Also avoid "specializes". Use "lab courses are a kind of course".
+
+We must not use the words exactly: "entity", "attribute", "relationship", "cardinality", "primary key", "weak entity", "schema", "ERD", "normalization", "table", "tuple", "participation constraint". Also avoid "givenby"? It's okay. Avoid "GivenBy"? Might be okay but we can phrase as "linked to". Must not use "GivenBy" capitalized? Not prohibited but we can just say "linked to".
+
+We need to produce email to IT contractor. Casual, sign off informally. Include one small tangent. Eg mention coffee or weekend plans.
+
+Structure uneven: some paragraphs long stories, some 1-2 short sentences.
+
+We need to cover all schema facts.
+
+Let's craft:
+
+Paragraph 1: greeting, mention needing help with some data stuff for the course scheduling system, casual.
+
+Paragraph 2: long story describing courses, labs, depts.
+
+Paragraph 3: short sentence maybe about needing to ensure uniqueness.
+
+Paragraph 4: another short sentence about labs needing computers.
+
+Paragraph 5: tangent about weekend.
+
+Paragraph 6: sign off.
+
+Make sure we don't use prohibited words.
+
+Check each sentence for prohibited words.
+
+Let's draft.
+
+We must avoid "entity". So we will not use that word.
+
+We must avoid "attribute". So we will not use that.
+
+We must avoid "relationship". So we will not use that.
+
+We must avoid "cardinality". So not use.
+
+We must avoid "primary key". So not use.
+
+We must avoid "weak entity". So not use.
+
+We must avoid "schema". So not use.
+
+We must avoid "ERD". Not use.
+
+We must avoid "normalization". Not use.
+
+We must avoid "table". Not use.
+
+We must avoid "tuple". Not use.
+
+We must avoid "participation constraint". Not use.
+
+We must avoid "GivenBy"? Not prohibited but we can avoid using that term; we can say "linked to".
+
+We must avoid "ISA". Not use.
+
+Let's craft.
+
+Paragraph 1: "Hey Alex, hope you're doing well. I was thinking about the little project we talked about last week – the one where we need to get the course info straight for the new scheduler. I’m not totally sure but I’ve got a rough idea of how things should hang together."
+
+Paragraph 2 (long story): "So each course gets a number and a room where it meets. The number is what makes one course different from another, so if you know the number you know exactly which course it is. Labs are a bit special – they are still courses, but they also have a field for which computer is set aside for the lab sessions. Because a lab is just a course with that extra computer detail, it can’t exist on its own; it always points back to a regular course through its number. Departments have a name and a person who chairs them, and the name alone tells you which department it is. Every course needs to be linked to a department, and a department can have many courses linked to it. Labs follow the same rule – they must be linked to a department through the course they belong to."
+
+Paragraph 3 (short): "Just make sure the number field stays unique for courses."
+
+Paragraph 4 (short): "And labs need to store which computer they get."
+
+Paragraph 5 (tangent): "By the way, did you catch the game last night? I was hoping to grab a beer after work but ended up binge‑watching a cooking show instead."
+
+Paragraph 6 (sign off): "Let me know if anything sounds off or if you need more details. Talk soon, -Jordan"
+
+Check for prohibited words: "entity" not present. "attribute" not present. "relationship" not present. "cardinality" not present. "primary key" not present. "weak entity" not present. "schema" not present. "ERD" not present? Not present. "normalization" not present. "table" not present. "tuple" not present. "participation constraint" not present. "GivenBy" not used. "ISA" not used.
+
+Check each sentence for any inadvertently using prohibited words like "linked to" is okay. "each X has one Y" style? We used "every course needs to be linked to a department". Good.
+
+Check for "primary key": we avoided. Check for "weak entity": we avoided. Check for "cardinality": avoided. Check for "participation constraint": avoided. Check for "entity": none.
+
+Check for "attribute": none.
+
+Check for "relationship": none.
+
+Check for "table": none.
+
+Check for "tuple": none.
+
+Check for "schema": none.
+
+Check for "ERD": none.
+
+Check for "normalization": none.
+
+Now check for any other prohibited words: "primary key" appears? Not. "weak entity"? Not.
+
+Check for "GivenBy": not used.
+
+Check for "ISA": not used.
+
+All good.
+
+Now ensure we covered all schema facts:
+
+- Courses: Number, Room; number uniquely identifies course. (We said each course gets a number and a room; the number is what makes one course different from another, so if you know the number you know exactly which course it is.) Good.
+
+- Lab Courses: Computer allocation attribute. (We said they also have a field for which computer is set aside for the lab sessions.) Good.
+
+- Depts: Name, Chair; name uniquely identifies dept. (We said departments have a name and a person who chairs them, and the name alone tells you which department it is.) Good.
+
+- Relationship GivenBy connects Courses, Depts; cardinalities: Courses many, Depts one. (We said every course needs to be linked to a department, and a department can have many courses linked to it.) That captures many courses to one department.
+
+- Participation constraint: every course must be linked to a department. (We said every course needs to be linked to a department.) Good.
+
+- Lab Courses specialize Courses (ISA). (We said labs are still courses, but they also have a field... Because a lab is just a course with that extra computer detail, it can’t exist on its own; it always points back to a regular course through its number.) That captures specialization and weak entity nature.
+
+- Weak entity aspect: Lab Courses can't exist without a course; we said it can’t exist on its own; always points back to a regular course through its number. Good.
+
+- Primary key for Courses is Number, also part of primary key for Lab Courses. We didn't explicitly say that the number is part of the lab's key, but we implied that lab inherits the number from course and uses it as part of its identity. Could we add a sentence about that? Maybe in paragraph 2: "Because a lab is just a course with that extra computer detail, it can’t exist on its own; it always points back to a regular course through its number, and that number together with the computer allocation identifies the lab." That covers that the number is part of lab's identifier.
+
+Let's adjust paragraph 2 to include that nuance.
+
+Paragraph 2 revised: "So each course gets a number and a room where it meets. The number is what makes one course different from another, so if you know the number you know exactly which course it is. Labs are a bit special – they are still courses, but they also have a field for which computer is set aside for the lab sessions. Because a lab is just a course with that extra computer detail, it can’t exist on its own; it always points back to a regular course through its number, and that number together with the computer allocation identifies the lab. Departments have a name and a person who chairs them, and the name alone tells you which department it is. Every course needs to be linked to a department, and a department can have many courses linked to it. Labs follow the same rule – they must be linked to a

@@ -1,0 +1,9 @@
+Okay, so here’s the deal — we’re tracking all the holiday chaos, right? Every person who’s doing something gets a little record with their name, address, and a unique ID. Each holiday — like Christmas or Diwali — has its own ID, name, and date. No duplicates, easy.
+
+Now, decorations? We log every tinsel strand and inflatable snowman with a ID, what it is, a description, and how much it cost. Each one belongs to a theme — say “Winter Wonderland” — and that theme ties to the holiday. So if Christmas uses “Cozy Fireside,” then all those lights and wreaths follow that vibe.
+
+We also track where stuff goes — like the big tree in the front lobby or the garland over the café door — each spot has a type and a note. And someone has to set it all up. So we make a “setup date” record — not its own thing, just tied to who did it and when — and link every decoration to that setup. Like, Sarah set up the lights on Dec 12? Great, that’s one arrangement, and each light goes with it.
+
+Gifts? Yep — each one has a name, what it is, and a guess at value. And we tie who gave it, to whom, and for which holiday. Same with events — holiday dinners, carol sings — they’re all linked to the holiday they’re part of.
+
+And finally, every person who sets up decorations? They’re linked to their own setup jobs. So we know who’s doing what, when, and why. Basically, we just want to avoid showing up to Christmas with snowmen in a beach theme.

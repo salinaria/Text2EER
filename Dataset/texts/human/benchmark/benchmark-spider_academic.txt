@@ -1,0 +1,13 @@
+I’ve been working on a system to keep track of all the research stuff we handle—papers, authors, conferences, journals, and the topics they cover. It’s like a big map connecting everything. Let me walk you through how it works.  
+
+We start with the people involved. Every researcher has a unique code, like a secret ID number, and we also note their name, their website, and the organization they’re tied to. That organization has its own code, too, along with details like where it’s based and its website. So if a researcher is part of a university, we know exactly which one by their code.  
+
+Next, the topics—like "climate science" or "artificial intelligence"—are called domains. Each domain has a unique code and a name. We also link these domains to other things. For example, a domain might connect to a researcher, meaning that researcher specializes in that area. Or it might connect to a conference or journal, showing that event or publication is part of that field.  
+
+Publications are central here. Each paper has its own code, and we track details like the title, year it was written, how many times it’s been cited, and where it was published—either a conference or a journal. If a paper is linked to a conference, we note that connection. Same with a journal.  
+
+Keywords are like tags for papers. Each keyword has a code and a name, and we connect them to both papers and domains. So a paper about climate change might have keywords like "global warming" or "carbon emissions," and those keywords are tied to the domain of environmental science.  
+
+Then there are the connections between people and their work. A researcher might have multiple papers, and each paper can be cited by others. We track who wrote what and who cited what, making sure everything links back to the right people and papers.  
+
+It’s all about making sure nothing gets lost in the mix. If a paper is linked to a conference, we know exactly which one. If a researcher is associated with a domain, we can see which ones. It’s like having a giant, organized library where every book, author, and category is clearly connected.

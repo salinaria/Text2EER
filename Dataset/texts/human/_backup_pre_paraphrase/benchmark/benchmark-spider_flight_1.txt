@@ -1,0 +1,9 @@
+So, like, we need to keep track of flights, right? Each flight has a number—like FL123 or whatever—and then where it's going, where it's coming from, how far it travels, when it leaves and arrives, the price of the ticket, and also which aircraft is assigned to it. I think the flight number is super important because that's how you find a specific flight.  
+
+Then there's the aircraft themselves. Every plane has an ID, a name—like "Sunshine One" or something—and also the maximum distance it can fly. That way, we can match the right plane to the right flight based on how far apart the cities are.  
+
+Now, employees. We’ve got pilots and whatever staff they need. Each employee has their own ID, their name, and their salary. But here’s the thing: not every employee can fly every plane. So we have these certificates. A certificate is basically proof that an employee is qualified to work with a specific aircraft. Each certificate links one employee to one plane, and I think the employee’s ID is the main way we track it.  
+
+The connections between all this: every flight uses one aircraft, but an aircraft might be used in lots of different flights. Same with certificates—each certificate is tied to one aircraft and one employee, but an employee might have multiple certificates for different planes.  
+
+I’m not totally sure if I got all the details right, but the main thing is making sure flights, planes, people, and their qualifications all stay linked properly. Like, if someone tries to book a flight on a plane their pilot isn’t certified for, the system should catch it.

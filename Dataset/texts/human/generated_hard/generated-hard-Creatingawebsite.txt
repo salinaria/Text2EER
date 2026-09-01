@@ -1,0 +1,13 @@
+So, picture this: I’m helping build a site where people sign up, create their own corners of the web, drop in pages, throw up some images, and let others comment—kind of like a community hub where everyone gets to tinker. When someone joins, they get a profile with their handle, a password they pick, and the date they signed up gets logged—that’s how we know who’s been around longest.  
+
+Each person can claim a website—just one per owner, though they’re free to build as many as they like. Every site has its own address, a name like “my-cool-blog dot com,” the day it popped into existence, and a little blurb describing what it’s about. Under each site live pages—those can’t stand alone, really; they need a site to hang off of. A page has a title, some text, and we track when it was last touched-up.  
+
+Now, those pages don’t just spring up from thin air—they’re built using templates, which are like blueprints. Each template has a name, plus the HTML and CSS that make it look right. Think of them as reusable skins: one template might be a clean blog layout, another a portfolio grid. And while a page sticks to just one template, the same template can be reused over and over.  
+
+Images live on their own, too—each gets a filename, size, upload date, and we stash the resolution details (how wide and tall it is) tucked inside the file info. A page can pull in as many images as it wants, and the same image might appear across several different pages—no problem there.  
+
+People leave comments on pages, and those comments are always tied to one page—though a single page might gather a whole bunch of feedback from different folks. And each comment is linked to just one user who wrote it, while a user can comment on many pages.  
+
+Roles come into play behind the scenes: admins, moderators, contributors—each has a name and a set of permissions. Users can wear multiple hats, so one person might be both a moderator and a writer, while a role like “editor” might be assigned to several people.  
+
+Oh—and users can follow each other, too. It’s mutual in the sense that if Alice follows Bob, Bob now has a follower, but he doesn’t have to follow back. It’s all about who’s keeping an eye on whose updates.

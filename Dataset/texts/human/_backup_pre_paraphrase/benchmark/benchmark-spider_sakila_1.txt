@@ -1,0 +1,33 @@
+Okay, so I was looking through the database setup for this movie rental place we're building, and basically it's all about connecting the right pieces of info so people can actually find and rent films, and track everything. Let me try to walk you through what I think is the main structure here. 
+
+Starting with the basics: we've got actors, right? Each actor has their own unique ID number, which is how we keep track of them. They have a first name and last name, and then there's a timestamp for when their info was last updated. So, like, if their name changes or something, we log that. The key thing here is that each actor is uniquely identified by that actor_id, which is important so we don't have duplicates.
+
+Then there are addresses. Every address has its own ID too, plus the actual street address, maybe an address2 field if it's an apartment or something, the district, the city, and so on. Oh, and it's linked to a city, which itself is linked to a country. So basically, every address points to a city, and each city is part of a country. That way, if someone moves, we can just track their old address without losing the city or country info. 
+
+Speaking of cities and countries, those are their own little sections. Cities have an ID, the city name, and a country ID, which tells us which country they're in. Countries just have an ID, the country name, and a last update timestamp. So it's like a hierarchy: country has cities, cities have addresses, and addresses connect to customers or staff.
+
+Now, customers. Each customer has an ID, their name, email, and they're linked to a store where they usually rent from. Their address is also connected here, so we know where they live. Plus, there's an active flag—basically like a yes/no for whether they're currently able to rent—and a create_date for when their account was made. Everything has a last update too, which makes sense for keeping records straight.
+
+Films are a big chunk of this. Each film has a bunch of details: title, description, release year, language (and an original language too), rental duration, rate they're charging, length, replacement cost, rating, special features, and a last update. The language part is tricky because each film is in one language, but we might also note the original language if it's a dub or something. 
+
+Then there are these junction tables, like film_actor and film_category. These are just connecting tables so we can say "this film has these actors" or "this film belongs to these categories." Each of those has a film ID and something else (actor ID or category ID), plus a last update. The film_actor table lets us list multiple actors per film, and the same with film_category for genres.
+
+Inventory is another key one—it tracks which copy of a film is at which store. Each inventory record has an ID, the film ID, the store ID, and when it was last updated. That way, when someone wants to rent a film, we can check which stores actually have copies available.
+
+Payments are how we track money. Every payment has an ID, links back to a customer, a staff member who processed it, the rental it's tied to, the amount, when it happened, and a last update. So if someone pays for a rental, we know exactly who paid, who took the money, and which rental it's for.
+
+Rentals themselves are pretty straightforward: rental ID, when they rented it, which inventory item, which customer, when they return it, and which staff member handled it. The rental is linked to the specific film copy (inventory), the customer, and the staff who processed the transaction. That way, we can track what's out and when it's due.
+
+Staff are similar to customers in some ways—they have an ID, name, address, email, and they're linked to a store. They also have a username and password for logging in, and an active flag. Each staff member belongs to one store, and each store has a manager who's one of its staff. So the store's manager_staff_id points to a staff record, which creates that link.
+
+And then stores have an address and a manager. Each store is at one address, and the manager is a staff member there. So when you look at a store, you can see where it is and who's running it.
+
+Oh, and languages have their own table too. Just an ID, name, and last update. But we use that to link back to films so we know what language they're in.
+
+I think the main thing here is all these connections between records. Like, when a customer rents a film, it links to their customer record, the specific film copy in inventory, the staff who helped them, and then the payment ties it all together. It keeps everything traceable so we know who did what and when.
+
+Wait, but there's one thing I'm not totally sure about—the film_text thing. It looks like it's just duplicating some film info but with a title and description. Maybe that's for search purposes? Like, if you need to search by just title and description without all the other details? Probably an optimization for queries.
+
+And the film_actor's primary key is actor_id, which seems off. Normally, junction tables have composite keys, like actor_id and film_id together. But maybe that's how the data is structured here? I'll note that, but not sure if it's something we need to change or just document as-is.
+
+Overall, the system is designed so that each piece of data points to the next logically. Addresses point to cities, cities to countries, customers to stores and addresses, films to languages and categories, and so on. It’s like a web of links that makes it easy to pull up everything related to a single rental or customer without jumping around too much.

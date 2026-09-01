@@ -1,0 +1,27 @@
+So I need to describe this ATM system we're building... let me think how to explain this. Basically we're tracking all the machines, the people who look after them, and what happens when customers use them.
+
+Each ATM has its own ID number - that's how we tell them apart. We also store where each machine lives, what bank owns it, which branch location it's at, and we give it a name too. Like "Main Street Branch ATM" or whatever. The main thing is we know exactly which machine is which.
+
+Now for the people side - we've got technicians who fix and maintain the machines. Each tech has their own ID, their name, where they live, and a phone number to call them. Then there's operators - these are different people who actually run the machines day to day. They just have an ID and a name, nothing fancy.
+
+The cards themselves... each one has a unique number on it. We track what type of card it is - credit, debit, whatever. There's that CVV code on the back, the current balance sitting in the account, which bank issued it, and when it expires. Pretty standard card stuff.
+
+For customers... hmm, each person gets an ID number too. We know their address and phone number. Oh! And their name - but it's not just one field, it's split into first, middle, and last name. So we can store full names properly, not just jam everything into one box.
+
+Every time someone does something at an ATM, we create a transaction record. Each one gets its own ID, we stamp when it happened, whether it worked or failed, and what kind of thing they were trying to do - withdraw money, check balance, transfer funds, deposit cash, that sort of thing.
+
+We also need to track the banks themselves. Each bank has its own ID and name and address. There's this IPSC code too - I'm not totally sure what that is but it's required info. And each bank can have branches, right? So branches have their own IDs, names, and locations.
+
+Accounts... each account has a type - like savings, current, or maybe this DEEMAT thing I've never heard of - and an account number. That number is the unique identifier for each account.
+
+The connections between all this... okay so technicians maintain ATMs - basically one tech can take care of many machines, but each machine only has one tech responsible for it. Operators also connect to machines - one operator can oversee multiple ATMs, and machines can be linked to different operators over time I guess?
+
+When a customer uses a card at a machine... well they use the card, obviously. One customer can have multiple cards linked to their account. And the same card number might get used by multiple customers? I mean, family cards or something? Not totally sure about that one but that's what the docs say.
+
+Transactions happen when customers do things with their cards. Each transaction belongs to one customer, but a customer can have tons of transactions. And they use a card to do it - multiple cards can be involved in the transaction history.
+
+Oh and accounts! Customers hold accounts - so one customer can have multiple accounts, like both savings and checking. Makes sense.
+
+The account types... they're related to the main Account thing. Like savings accounts, current accounts, and DEEMAT accounts are all flavors of accounts. Same with transactions - deposits, withdrawals, balance inquiries, and transfers are all specific types of transactions that happen.
+
+I think that covers most of it? The main pieces anyway. We're basically capturing every piece of the banking ecosystem around these ATM machines.

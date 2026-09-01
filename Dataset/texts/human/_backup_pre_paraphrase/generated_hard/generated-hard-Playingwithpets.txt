@@ -1,0 +1,11 @@
+I swear, last week my dog knocked over the whole toy shelf again—that’s when I realized we need a better way to track all this pet chaos.  
+
+So here’s what I’m after: Each person has one name and one full address—street, city, state, zip—all tied to their ID. Every pet gets their own ID, plus name, breed, and birth date. And each pet belongs to just one person, no sharing.  
+
+Pets also have a species—like “golden retriever” or “parakeet”—with a typical lifespan listed. That’s linked right to them. They can play with any toy, and any toy can be loved by multiple pets. Toys? Just ID, name, and what they’re made of.  
+
+Each pet sees one vet, and every visit gets logged as an appointment—date, time, reason—all tied to the pet and the vet who saw them. Vets have their own ID, name, and what they specialize in.  
+
+Oh, and people teach tricks to pets—like “shake” or “play dead”—with how hard it is. A pet might know ten tricks. A person might teach five. And a trick? It can be taught by more than one person, to more than one pet.  
+
+The whole mess needs to connect: who owns whom, what species each pet is, which toys they mess with, who they see at the vet, and what tricks they’ve learned. No magic, no jargon—just simple links so I don’t forget who’s due for a checkup or who’s been practicing “roll over” for six months.

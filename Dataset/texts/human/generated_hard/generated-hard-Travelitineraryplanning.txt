@@ -1,0 +1,9 @@
+I help friends plan trips and over the years I've learned what details to keep. When someone signs up, I write their name, the phone number they use, and an email for sending plans. I stamp each person with a personal ID number so I never mix two folks up; that little folder later links to the trips they make and the notes they leave.
+
+For the places they visit, I keep a dedicated page per spot with its own destination code, the city, the country, and a description of the place. Those spots are where the things to do hang off of. At each location there can be many outings like tours; I give every outing its own activity number, a name, what it involves, and how long it lasts. These outings can't stand alone—they always belong to one of those destinations. They also pull from a slice of trip money.
+
+When it's time to sleep, I note each lodging—hotel, hostel, rental—with an accommodation code, its name, type, a full address (street, city, zip together), and a rating. A traveler can write several reviews for the same lodging; each review gets its own number, a star score, a comment, and the date.
+
+To move around, I track each flight or train with a transportation number, the type, who operates it, where it leaves and arrives, and the departure and arrival times. The whole trip I call an itinerary, with its own number, name, start and end dates, and total cost. One traveler can have many itineraries, but each plan is just theirs. A plan can include many destinations, book many lodgings, and use many transport options.
+
+For each plan I also sketch budget lines, each with a budget code, amount, and category. A plan may have several lines, each tied to that one plan, and many activities can draw from the same line. That's how I keep the whole travel picture straight without losing a thing.

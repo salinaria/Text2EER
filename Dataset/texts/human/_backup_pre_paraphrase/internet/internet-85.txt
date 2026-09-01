@@ -1,0 +1,5 @@
+I’m trying to picture what we need to store, and the first thing that pops up is the customers—who are really just records about people. Basically each of those records has a Social Security number, a name, and an address. I think the Social Security number is the main thing that lets us tell one person apart from another, so it needs to be there for each record. Not totally sure but I’m pretty sure we need those three pieces of info for every customer.
+
+Now for the branches: they’re locations with a name, an affiliation (which is basically the bank brand), and an address. The name is what we use to point to a specific place, so each branch record includes those three things. I’m not 100 % clear on what the affiliation field actually is, but it seems to be the parent bank’s name or something like that.
+
+Then there are three ways customers hook up with branches. The deposit link is basically a record that says a particular customer made a deposit at a particular branch. The withdrawal link does the same for when a customer takes money out. And the loan link is for when a customer gets a loan

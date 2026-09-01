@@ -1,0 +1,13 @@
+Hey there—hope you're doing well. Quick question on the sports system we’re sorting out: could you set it up so each player’s got their own record, right down to first and last names, birthday, what they bat and bowl with? That player id will be the main way we find them.
+
+Same idea for coaches: each one’s got a coach id, their name split the same way, and what they specialize in. Easy enough.
+
+Then we’ll need practice sessions—each with a date, start time and how long it runs—plus a list of drills they’ll go through. Some gear will get used too, and we should track how much is around and how it’s doing.
+
+Training plans will tie a few things together: the plan id, name, what it’s about, and the dates it runs. Each plan will bring a bunch of drills along for the ride.
+
+Performance records are the fun part: after every session we’ll drop in metrics. These records basically live under the player—one player might have a stack of them—but they’re tied to the session too.
+
+For how things link up: one coach handles a bunch of players, one practice session runs many drills and might use several pieces of gear, one plan covers many drills, and one player can jump into many sessions and leave lots of performance notes behind.
+
+Let me know if any part sounds off or needs more spit and polish. Cheers!

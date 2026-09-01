@@ -1,0 +1,9 @@
+So, um, we need to keep track of some stuff for this babysitting app. Basically, we have parents — each parent gets a unique ID, and we store their first and last name separately, plus address and phone. Then kids: each child has an ID, a name, age, and any allergies. A parent can have several kids, but each kid is tied to just one parent, you know?
+
+Babysitters are similar: they have an ID, first and last name, age, hourly rate, phone. One parent and one babysitter can set up many bookings together — like, a booking is a record with date, start and end time, location, notes. It only exists because that parent booked that sitter, really.
+
+We also have activities, each with an ID, name, description, and what age it's good for. A sitter can do many activities, and a booking can include several of them.
+
+Then payments: each booking has exactly one payment, with amount, date, method — payment kinda hangs off the booking. And reviews: parents write them, sitters receive them. A review has ID, rating, comment, date, and it's always from a parent about a sitter. A parent can write many, a sitter gets many.
+
+I think that's the main thing, yeah?

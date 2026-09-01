@@ -1,0 +1,5 @@
+I need a system to track who uses what TV and remote. Let me break it down: every person has a unique ID and a name. Each remote has its own ID and brand, and a person can have multiple remotes but each remote belongs to one person. TVs have their own ID, brand, and screen size, and each TV is linked to one living room. Living rooms have an ID, size, and color.  
+
+Sofas are a bit trickier—they’re linked to a living room, but each sofa has its own ID, material, and number of seats. TVs can control one remote, and each remote can control one TV. TVs also broadcast channels, which have numbers, names, and genres. Channels show programs, which have titles, lengths, and air times (split into time and day).  
+
+People watch TVs, and each person can watch one TV at a time. A person can choose a program, which is shown on a TV. Programs are linked to channels, and channels are linked to TVs. Sofas are sat on by people, and each person can sit on one sofa. Got it? That’s all the pieces.

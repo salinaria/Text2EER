@@ -1,0 +1,11 @@
+I was chatting with my friend who runs a small ride-hailing setup, and I realized how much info they keep on people and cars. Take any person who signs up, like my neighbor Lisa. She gave her first name and last name when creating her account, and the system assigned her a personal code to tell her apart from others. To reach her, they needed her mobile phone number and her street address for sending receipts. She also typed in her email and her date of birth so they’d know she’s an adult. Depending on whether she just books rides or also drives, the app tags her as a customer or a driver type.
+
+My brother went the driver route. Besides all those personal details, he had to provide his driving license number and the day that license expires. The app also tracks a score from riders about how good his service is. Both Lisa and my brother are just users of the system, one as a customer, one as a driver, but they share those same base details.
+
+Now the cars. Each vehicle has a unique manufacturer number called the VIN, and a registration plate number from the government. They note how many seats it has and the color it’s painted. The system flags if the car is available, busy, or off the road. They also label the car as economy, standard, or premium based on its comfort level.
+
+Sometimes the service sends promos; each promo gets its own offer code and a note about what type of deal it is. Drivers choose work periods, each with a shift code, a start clock time, and an end clock time.
+
+When a trip happens, it gets a ride code and a booking reference. They record the distance traveled, the fare charged, and a rating from the passenger. They log the start and end timestamps, plus the pickup spot and drop-off spot on the map.
+
+A customer who books a trip does it for exactly one trip, and that trip matches only that one customer. The system also marks which customer is assigned to which trip, again a sole pairing. Paying can be shared: one customer might pay for several trips, and a single trip could have multiple customers chipping in. A driver owns more than one cab, each cab listed under that driver, though a cab could later be linked to other drivers. That same driver takes many shifts, but each shift is run by just one driver.

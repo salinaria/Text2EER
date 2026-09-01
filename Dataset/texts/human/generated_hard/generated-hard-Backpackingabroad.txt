@@ -1,0 +1,15 @@
+I help people plan trips and keep track of every detail. Each traveler gets their own travelerid, a unique number I assign so nothing ever gets mixed up. I also record their name and where they're from, their nationality.
+
+A traveler can plan many trips, but each trip belongs to exactly one traveler. Every trip has its own tripid, a start date, an end date, and a description of what the trip is about.
+
+Each trip visits one or more countries. Countries have a countrycode, their full name, and the currency they use.
+
+For where people stay, I track accommodations. Each one has an accommodationid, a name, a type like hotel or vacation rental, and the price per night.
+
+For things to do, I have activities. Each has an activityid, a name, a description of what it involves, and how long it takes.
+
+Visas are different. A visa cannot exist on its own. It only exists because a specific traveler needs it for a specific country. Each visa has a visaid, when the application was submitted, when it expires, and the visa type. A traveler might need multiple visas for the same country.
+
+Expenses work the same way. They only exist as part of a trip and belong to a traveler. Each expense has an expense_id, the date it happened, the amount broken into currency type and the actual value, and a category like food or transport. A trip can have many expenses, and a traveler can have expenses across many different trips.
+
+The connections are strict. One traveler plans many trips. One trip visits many countries. One trip includes many accommodations. One trip features many activities. One traveler-country pair can require multiple visas. And expenses come from trips and from travelers across the board.

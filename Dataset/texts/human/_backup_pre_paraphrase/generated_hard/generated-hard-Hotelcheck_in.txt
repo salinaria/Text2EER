@@ -1,0 +1,11 @@
+I swear, last week a guest asked for his bill and I had to dig through three folders and a sticky note. No more.  
+
+I need to track every guest by their ID, name, phone, and full address—street, city, state, zip—all in one spot. Each room has its own number, type, how many people it holds, and the nightly rate. When someone books, I record the check-in, check-out, how many guests, and which room they’re getting.  
+
+Each booking gets its own ID—and every payment for it? That’s tied right back to the booking, not the guest. Payments have their own ID, date, method, and amount.  
+
+Staff members each have an ID, name, and role—they handle bookings, so I know who’s responsible. Guests can use extra services like spa or breakfast, and those services have their own IDs, descriptions, and prices. A booking can use more than one service.  
+
+Every booking also gets one invoice—linked to both the guest and the booking—with a date and total. Guests who join our loyalty program get a discount, and each program has its own name and discount rate. And if they leave a review? That’s tied straight to them, not the booking—each review has a rating and comment, linked to their ID.  
+
+Everything connects: one guest can have many bookings, each booking links to one room and one invoice, one payment per booking, staff can handle many bookings, and guests can write many reviews. It all hangs together—no more hunting for receipts.

@@ -1,0 +1,5 @@
+Hey there, just wanted to touch base on the retail system we're building. Think of it like this: every time a customer walks in, we're creating a visit record tied to their customer file—like John Doe popping in at 3pm yesterday. That visit can have one employee helping them out (maybe Sarah from electronics) and will usually lead to one purchase at the end of their trip. If they leave with a new TV, we log what they bought, who supplied it to us, and any discounts we gave them on that sale.
+
+We've got some key people to track too: customers always have their basic info (name, phone), and visits just get a date-time stamp and duration. Employees have their roles and salaries on file. Every item we sell has a description, size, color, and price, and we note which supplier brought it in. Discounts have start and end dates so we can run promotions without messing up the books.
+
+The main thing is making sure everything links together neatly—like a visit must have one customer and one helper, but can end with multiple items in a purchase if they grab a bundle. If you see any snags in how these pieces connect, let me know and we'll tweak it. Catch you later.

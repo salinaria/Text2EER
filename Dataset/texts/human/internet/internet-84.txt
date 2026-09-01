@@ -1,0 +1,11 @@
+I was chatting with a buddy about how our workplace keeps track of folks and the stuff they handle. Take me, for example. In the system I’m just a person with a little badge number, my full name, an email where I get messages, and the street where I live. That’s the basic info we hold for anyone who uses the setup.
+
+Now, to get into the system, I have a separate slip with its own reference number, a username I pick, and a secret word only I know. On that slip there’s also a code that points to the kind of job I do. Speaking of job types, we have these roles floating around. Each role is its own little category, with its own number, a plain name like manager, and a short description of what that job means. The slip I mentioned carries that same code so it lines up with one of those roles.
+
+Then there are the things I’m allowed to do. For each permission we note a unique number, the role code it belongs to, the part of the system it applies to, and the name of the action. So my role has permissions attached, and my login and role and permissions all hang together with my own profile — that’s just how the pieces are tied.
+
+My day job also has me looking after other corners of the business. I keep an eye on customers: each customer gets a number, a name, a mobile phone, an email, a home address, and their own secret code to get in. I also handle payments, and those payment notes carry the user’s number, mobile, email, and address so we know who it’s for. Same with products — a product entry carries the user’s number, name, mobile, email, and address, because I’m the one managing it.
+
+We’ve got stores too. Every store has a number, a type like warehouse or shop, and a description of what it is. And those stores come with payments attached, so when a payment is made it’s tied back to a store.
+
+That’s roughly how the whole mess fits together when I explain it to my mom.

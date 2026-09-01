@@ -1,0 +1,9 @@
+So, imagine a system that keeps track of how doctors, patients, and medications interact in a clinic. Let’s start with the doctors. Each one has a unique ID, like a badge number, to keep things organized. Their names aren’t just one block—they’re split into first, middle, and last, like a full name. It’s like having a file cabinet where each doctor’s folder has their ID and their full name neatly labeled.  
+
+Now, patients. Every patient has their own special code, kind of like a secret number only the system knows. Along with that, there’s their birthdate, which helps track their age. Their address isn’t just one line; it’s split into two parts—town/city and locality. Think of it like a delivery address: you need the main city and the smaller neighborhood to get it right.  
+
+Then there’s the medications. Each pill or treatment has its own unique code, like a barcode. Alongside that, the system knows the price and how much is in stock. It’s like a grocery store tracking how much sugar is on the shelf and how much each bag costs.  
+
+Now, how do these pieces connect? Doctors and patients have a special link. A doctor can see many patients, like a teacher with a class, but each patient is assigned to just one doctor. That makes it clear who’s responsible for whom. On the flip side, patients and medications have a more tangled connection. A single patient might need multiple meds, and a single med could be given to many patients. It’s like a shared library—each book (med) can be checked out by anyone, but a person might borrow several.  
+
+This setup helps the clinic keep track of who’s seeing whom, what treatments are given, and how much of each medication is used. It’s all about making sure the right information is in the right place, so everyone can focus on healing without getting lost in the details.

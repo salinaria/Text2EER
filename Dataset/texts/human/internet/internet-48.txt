@@ -1,0 +1,13 @@
+I work at a university where everything has to be tracked properly, and let me tell you, it's not simple. We have different departments, each one known by its name - that's how we tell them apart, like calling it the English department or the Math department. Each department has an office where people work and a special code we use for paperwork.
+
+Now, the people who work here are the faculty. We know them by their employee numbers, their first names, their last names, and their academic rank - like whether they're professors or assistant professors. Each department employs quite a few of these faculty members, but each one works for just one department. And here's the thing about leadership - each department has exactly one chair, and that's a faculty member who holds that special role.
+
+Then there are the students. We identify them by their student IDs, and we know their first and last names too. They each have a major field they're studying, and that major connects them to a specific department. Many students can study the same subject, but each student focuses on just one major area.
+
+Classes are another story. We identify each class by a number that's actually made up of three parts - the course number, the section number, and the department code. That combination is what makes each class unique. Each class meets in a particular room and has a specific schedule.
+
+Students can sign up for many classes, and each class can have many students enrolled. It's not a simple one-to-one thing.
+
+When it comes to teaching, each faculty member can teach several different classes, but each class has just one person responsible for it. And here's where it gets interesting with books - we track which textbooks are used. For each class, a faculty member chooses which books to use, and we keep track of the book's title, who published it, and the year it was published. One book can be used in many classes, and one class uses many books, all connected through who the teacher is.
+
+Finally, we evaluate our faculty members. These evaluations aren't standalone things - they depend on the person being evaluated. Each evaluation has a date, who did the rating, and what the rating was. To make sure we don't get confused, we need both the date and the person who did the rating to identify each evaluation uniquely. One faculty member can have many different evaluations over time, but each evaluation is about just one person.

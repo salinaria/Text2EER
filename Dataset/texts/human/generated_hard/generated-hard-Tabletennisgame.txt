@@ -1,0 +1,11 @@
+Alright, let’s break this down in a way that feels natural, like we’re just chatting about organizing a tennis event. Imagine you’re part of a team that puts on big tournaments, and you need to keep track of everything from the players to the sponsors. It starts with the basics. Each player has a unique number, their full name, when they were born, and which hand they prefer to hold a racket with. That’s straightforward.
+
+Now, tournaments themselves have their own details: a unique name, when they happen, and where they’re played. Matches within those tournaments need a date and specific start and end times. And each match is broken down into sets. For each set, we track the scores for both players and which set it is in the match. Simple enough.
+
+Then there are referees. They have their own unique number, full name (split into first and last), and a certification level that tells us how experienced they are. Sponsors are next. They need a unique number, their name, and the name of the person they’re in charge of contacting for the tournament. And finally, we have rankings, which show how players are doing over time. Each ranking has a date, the player’s rank at that moment, and their points.  
+
+Now, how all these things fit together. A player can have lots of rankings over the years, but each ranking is tied to just them. A tournament can have multiple matches, but each match belongs to just one tournament. Each match also has one or more sets, and each set belongs to that same match. Players can play in multiple matches, but each match might have several players.  
+
+Then there’s the referees. A referee can officiate many matches, but each match has only one referee. Sponsors can support multiple tournaments, and tournaments can have multiple sponsors—no one’s exclusive. And while tournaments attract a bunch of players, each player is only entered into one tournament at a time.
+
+It’s all about connecting the dots so you can track everything smoothly. Whether it’s who’s playing, who’s watching, or who’s organizing, we need to make sure we’ve covered all the bases.

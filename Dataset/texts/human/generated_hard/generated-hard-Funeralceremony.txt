@@ -1,0 +1,15 @@
+I need to keep track of all the details for funerals, and it’s a bit of a mess trying to organize everything. Let me tell you about what I’m dealing with.
+
+I’m mainly focused on funerals, and each funeral has a unique date and location. For each funeral, there’s a deceased person involved, and I need to keep track of their name, when they were born, when they passed away, and what caused their death. The age at death is also important to calculate.
+
+Then there are the attendees. Each person who attends the funeral is identified by their own ID, and I note their name and how they’re related to the deceased. Some people might come multiple times, so it’s not always one-to-one.
+
+The services that happen during the funeral are a bit trickier. Each service has a type and maybe a description, but they don’t always happen at the same funeral. It’s more like a list of services that could be added over time.
+
+There’s also something called an obituary, which is a written notice about the person who’s passed. Each deceased person might have one, and it includes some text and a date when it was published. It’s something that doesn’t change once it’s written.
+
+Then there are contributions, which are donations made in someone’s memory. Each contribution has an amount and a date when it was received. These contributions are sometimes linked to an organization, so I need to keep track of that too.
+
+Lastly, there are eulogies—speeches given at the funeral. Each eulogy has a speaker and some text. Each funeral might have more than one eulogy, but each eulogy is given by one specific person.
+
+It’s a lot to keep track of, but I try to make sure everything is connected properly. Each funeral is tied to one deceased person, and each person might have one funeral. Attendees can show up to more than one funeral, and services, contributions, and eulogies can all be linked to any given funeral. It’s a bit of a tangled web, but it’s important to get everything right.

@@ -1,0 +1,23 @@
+Hey,
+
+I'm trying to get my head around how we should track all this gear and the people who fix it. I'm not a data person, so bear with me, but basically we need to keep track of the companies we deal with. Like, a general list of third-party companies with their ID, name, address, type, and whatever other random details we need. 
+
+Most of these companies will have contracts with us. Each contract should have its own ID, a start and end date, and some general notes, and obviously it'll be linked back to one of those companies. A single company might have a bunch of different contracts with us, though.
+
+Oh, I forgot to mention—my coffee machine broke this morning and it's really throwing off my rhythm, so if this email is a bit scattered, that's why.
+
+Anyway, then there's the assets. For each piece of gear, we need the ID, the make, model, when we got it, when we tossed it, and some general descriptions. Each asset is linked to one of those contracts and one of the companies that supplied it. We also need to know which parts are inside which assets. I'm thinking we just have a list of parts with their ID, name, and if they cost us extra (the amount), and then some way to link those parts to the specific assets they belong to.
+
+Then we have the staff—just the basics like ID, name, gender, and other stuff. They're the ones who report the faults. So we need a fault log where each entry has an ID, the date and time it happened, a description of the problem, and which staff member reported it and which asset is broken.
+
+For the actual repairs, we have engineers. Each engineer has an ID, their first and last name, and they work for one of those third-party companies. We also need to know what they're actually good at. There should be a list of skills (ID, code, description) and a way to link engineers to the skills they have.
+
+When an engineer actually comes on site, that's a "visit." We need to track the visit ID, who the contact person was (one of our staff), which engineer showed up, and which fault log entry they were there to fix. We also need the start and end times and the final status of the visit.
+
+Now this is where it gets a bit fuzzy. We need to track part faults. Basically, a specific part can have certain types of faults associated with it (ID, short name, description). Then, in the fault log, we should be able to list which part faults were found during that specific incident and what the status is. Also, we need to know which skills are required to fix those specific part faults. So, a part fault would be linked to the skill needed to resolve it.
+
+Does that make sense? I think that covers the main things, but let me know if I'm missing something.
+
+Cheers,
+
+Management

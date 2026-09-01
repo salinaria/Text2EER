@@ -1,0 +1,9 @@
+I started thinking about this when I tried to keep track of the old brick building where my shop sits, the little college that rents space upstairs, and the weird lab sample they sent over for testing. It felt like I was juggling three different notebooks and nothing ever matched up.
+
+Basically I need a place where I can write down the building’s own ID number, the name folks call it, the street address, how many years it’s been the tallest thing around, its height in feet, and how many floors it has. I think the ID should be something that never repeats so I can always pull up the right record.
+
+Not totally sure but I also want to store info about the Institution that uses part of the building. That would need its own ID, the name of the Institution, where it’s located, when it was founded, what type it is, how many people are enrolled, the team name, the main conference they belong to, and the building ID that tells me which building they’re in. The main thing is each Institution should point to just one building, but a building can have more than one Institution attached to it.
+
+Then there’s the protein data the lab gave me. I need to record the common name, the formal protein name, how much it’s drifted from the human line, the accession number they gave it, the length of the sequence, how similar it is to the human version, and the Institution ID that shows where it came from. Each protein should be linked to one Institution, and an Institution can have a bunch of different proteins linked to it. 
+
+I guess that’s about it—just a simple way to keep all those pieces together without losing track.

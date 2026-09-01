@@ -1,0 +1,17 @@
+So I was thinking about this banking system we need to track, and honestly there's a lot of different pieces. Let me just walk through what we're dealing with.
+
+We've got customer records - you know, the usual stuff like their ID number, name, where they live, phone number, whether they're male or female, date of birth, and email. Pretty standard personal info really. Then there's staff records which are simpler - just their employee ID, name, and mobile number. 
+
+For accounts, this is where things get interesting. Each account has a username and password for logging in, plus an account ID. We also need to track the actual money in there - the account amount, how much they can transfer at once (that's the transaction limit), and some kind of secure word for security purposes. 
+
+Now the transactions - whenever someone sends money to someone else, we need to capture that. Each transaction has its own ID, the date it happened, the account it went to, the name of the person receiving it, the amount, and what type of transaction it was. 
+
+Oh and payments! That's a separate thing from regular transfers. Payments have their own ID, the payment type, how much was paid, the biller amount and the name of whoever's getting paid - like utility companies or phone bills or whatever.
+
+Here's where it gets a bit tangled. Each customer basically "manages" one account, and each account is managed by one customer - it's like a one-to-one thing. Same deal with logging in - each customer logs into one account, each account has one customer logging in.
+
+But then when it comes to transactions and payments, it's different. Each account "makes" one transaction, but wait no - actually I think each account can make many payments. Let me think... yeah, one account links to lots of different payments, but each payment only comes from that one account. 
+
+The staff connection is the trickiest part. Multiple staff members can look after multiple customers - it's not just one staff person per customer or anything like that. So a customer might have several staff helping them, and each staff member has a bunch of customers they're responsible for. I think that's how it works anyway.
+
+The main thing is making sure all these connections between people and their accounts and all the money moving around is tracked properly.
