@@ -1,0 +1,15 @@
+At the heart of our system is a simple idea: everyone connected to the university is a Person. We identify each person by their Social Security Number, which is unique. For each person, we keep track of their birth date and sex. We also store their full name, broken down into first name, middle initial, and last name, and their address, which includes street number, street name, apartment number, city, state, and ZIP code.
+
+Some people are Faculty. They inherit all the Person details and add their rank, office location, office phone, and salary. Others are Students, who also inherit Person details but have a class indicator to show their year level. A Graduate Student is a special type of Faculty member, so they get all the Faculty attributes plus information about their degrees: the college they attended, the degree type, and the year they completed it. Some Faculty members also work as Instructor Researchers, handling both teaching and research.
+
+Departments are identified by their name, and we keep their phone number and office address. Each department is tied to exactly one College, which is identified by its name and stores the dean’s name and college office location. So one college can have many departments, but each department belongs to only one college.
+
+Academic offerings are Courses, each with a unique course number, a course name, and a description. Each course can have multiple Sections, identified by a section number, year, and quarter. When a section is currently in session, we call it a Current Section.
+
+Research is tracked through Grants, each with a unique number, title, funding agency, and start date. Each grant has a Principal Investigator who is a Faculty member, and only one faculty member can be the PI per grant, but a faculty member can be PI for multiple grants. Additionally, grants can involve multiple Instructor Researchers, and each instructor researcher can work on multiple grants.
+
+Faculty members can belong to multiple departments, and departments can have multiple faculty members. A faculty member might also chair a department, and that’s a one-to-one link—each department has exactly one chair, and each faculty member can chair at most one department. Faculty can advise graduate students, and one faculty member can advise many graduate students. They can also serve on committees with graduate students, and that’s a many-to-many relationship.
+
+Students register for Current Sections, and a student can register for many sections, and each section can have many students. Their academic performance is recorded in Transcripts, linking students to sections they’ve completed. Students declare a Major and a Minor, each pointing to a single Department, and many students can share the same major or minor department. Courses are offered by departments, and one department can offer many courses.
+
+We also recognize that both Students and Faculty are types of Person, while Graduate Students are a specialized kind of Faculty. Similarly, Current Sections are a specialized type of Section.

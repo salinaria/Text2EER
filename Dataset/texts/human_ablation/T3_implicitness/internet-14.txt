@@ -1,0 +1,9 @@
+When I think about how this system works, it’s like building a big map of a university’s life. At the center is a main record for everyone—like a person’s basic info. That includes their Social Security Number, birth date, gender, and name split into first, middle, and last parts. Their address is also broken into pieces: street number, street name, city, state, ZIP code, and apartment number. This is the starting point for everyone, whether they’re a student, teacher, or researcher.  
+
+Now, people can fit into different roles. For example, faculty members have details like their rank (like associate professor), office location, phone number, and salary. Graduate students have a special part for their degrees—where they got them, what degree they earned, and the year. Students also have a class level, like freshman or senior.  
+
+Departments and colleges are like big groups. Each department has a name, phone number, and office location. Colleges have names, a dean, and an office. Courses are like classes with numbers, names, and descriptions. Sections are specific times or groups of a course, like a Monday morning class versus a Wednesday afternoon one. Grants are funding sources with numbers, titles, agencies, and start dates.  
+
+People are connected in all sorts of ways. A faculty member might lead a grant, or be part of a department. A graduate student could have a faculty advisor, or be on a committee with other faculty. Students are linked to courses they’re taking, and to departments they’re majoring or minoring in. Even the way courses and sections relate—like how a course has multiple sections—is all tracked.  
+
+Some roles are special. For instance, instructors and researchers might have unique details, and students are a type of person with their own rules. Everything is built around making sure no one’s left out, and all the connections make sense in the big picture. It’s like having a living map where every detail has its place.

@@ -1,0 +1,11 @@
+I’ve been thinking about how our system keeps track of everything that matters for the company. There’s this main record that acts like a hub for all the different kinds of businesses we work with—like stores, vendors, customers, even people who might be employees or contacts. Every one of these has a unique number to identify them, and there’s a special date that shows when the information was last changed. That date is important because it helps us know what’s new or different.  
+
+Then there’s the people part. If someone is a person, they’re linked to that main record too. They have their own details like what kind of person they are, their title, maybe a suffix like Jr. or Sr., and things like email preferences. There’s also a date that tells when their info was last updated. Their contact details are stored separately, like emails and phone numbers, each tied back to their main record.  
+
+For places, we have addresses that hold street details and a city. Each address has its own date for when it was last changed. There are different types of addresses—like where you send bills or ship things—and those types also have their own dates. A business might have multiple addresses, and there’s a way to link them together so we know which address belongs to which type.  
+
+When it comes to people who work here, there’s more info like their job title, when they were hired, and things like vacation time. Their pay history is tracked too, with dates showing when their rate changed. There’s also a way to see where they’ve worked over time, linking their main record to departments and shifts.  
+
+Then there’s all the stuff about products. We organize them into categories and subcategories, and each product has details like cost, price, and when it was available. There’s a lot of supporting info too—like how much is in stock, reviews from customers, and even the blueprints for how things are made. Everything has a date to show when it was last updated.  
+
+And don’t forget the people who might apply for jobs. Their resumes are stored, and there’s a way to track their application history. Even the way we handle passwords has a date to show when it was last changed. It’s all about keeping track of what’s current and what’s changed over time.

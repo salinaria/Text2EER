@@ -1,0 +1,13 @@
+So, imagine running a video rental shop with a bunch of shelves full of movies. You need a way to track everything—like who rented what, where the movies are stored, and even the people who work there. Here’s how the system works behind the scenes.  
+
+Each actor has a unique ID number, along with their first and last name, and when their info was last updated. Think of it like a list of names with a special tag so you can tell who’s who. The addresses are similar—every location has a unique number, a street name, city, postal code, and phone number. This helps you know exactly where someone lives or where a store is located.  
+
+Movies are organized into categories, like action or comedy, and each has its own ID, name, and release year. There’s also a special part called “film_text” that helps you search for movies using keywords, like finding all films with “space” in the title.  
+
+Stores are linked to specific addresses, and each customer has a unique ID tied to their name, email, and the store they’re associated with. If someone rents a movie, the system knows which inventory item (like a specific VHS tape) was checked out, who rented it, and when.  
+
+Staff members are connected to stores and have their own details, like their email and photo. Payments and rentals are tracked too—every time someone pays or borrows a movie, the system records the date, amount, and who was involved.  
+
+Films can belong to multiple categories, like a movie being both action and sci-fi, and actors can appear in many films. This means the system has to handle situations where one thing is linked to many others, or vice versa. It’s like having a list of friends who all share different groups, and everyone can join or leave as needed.  
+
+Everything is kept up to date with timestamps, so you always know when something changed. It’s a bit like a digital notebook that never gets lost, but makes sure every detail about your movies, customers, and staff is easy to find and manage.

@@ -1,0 +1,15 @@
+Here’s how I’d explain it to a friend:  
+
+Okay, so I need to describe this system anyone can use to set up an online storewhere admins, regular users, and customers can buy stuff. Let’s break it down.  
+
+First, there are three types of people: one person who runs the store (the administrator), someone who signs up to buy things (a customer), and another type of user who just has an account but doesn’t necessarily order (a registered user). Each of them has different info. The admin has an email and their name. A customer has their name, where they want to ship things, their address, phone number, and credit card details. Regular users just need a password to log in.  
+
+Then there’s stuff people buy. Every product has a name, price, picture, and description. Products are grouped into categories—like “Clothing” or “Shoes” – and those categories are sorted into departments—like a “Retail” department or a “Shoes” department. Each category belongs to one department, and each department can have lots of categories.  
+
+Customers need a way to keep track of things they want to buy. So they have a shopping cart that shows everything they’ve added. Each time something’s added to the cart, a date is logged. Later, when they’re ready to buy, they check out and the cart gets turned into an order. But the order itself isn’t stored on its own—it’s linked to other info, like the session they were shopping in and a list of what they bought.  
+
+There are a few ways customers interact with their cart. They can add items, remove items, or change how many of something they want. All these actions are tied to that same cart. Once they’re done, the cart gets connected to them through the checkout process, and that order is marked as something they’ve placed.  
+
+The admin also needs to keep an eye on things. They can see who’s logged in, what products are popular, and manage the store’s structure. Everything’s connected somehow—like when a customer places an order, the system knows which products they picked, what category they’re in, and which department the category belongs to.  
+
+So, basically, it’s about keeping track of people, products, their carts, orders, and how all those things relate to each other. It’s all designed to make sure the store runs smoothly.

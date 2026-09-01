@@ -1,0 +1,13 @@
+Sure, here’s how I’d explain it in a casual, conversational tone:
+
+---
+
+We need to keep track of a bunch of different people and organizations involved in the book world. There are publishers, for example, who each have a unique code, a name, and a country they’re based in. Then there are vendors who sell books, each with their own code and a phone number. Authors are another group, identified by a code, and they have names and areas they specialize in. Books themselves are important too—each one has a unique ID, a price, and a status, like new or sold.
+
+Libraries and library members also need to be logged. Libraries have a name, a contact number, and an address. Members are identified by a unique ID, and they have a membership type, a phone number, and a more detailed name made up of their first and last names. Their addresses are split into two parts for state and a pin code.
+
+Then there are employees and administrators, who each have their own unique codes, names, and contact details. Employees might handle book requests from members, and each member can request books from multiple employees, while an employee can handle multiple requests. Libraries are managed by exactly one administrator, and each administrator is responsible for just one library.
+
+Books are sold by vendors, and each book is sold by only one vendor. Authors write books, and each book is written by only one author. Libraries keep books, and each book is kept by only one library. When a book is borrowed, it’s linked to the employee who issued it, and multiple books can be issued to the same employee.
+
+Essentially, we need a way to connect all these things—publishers, vendors, authors, books, libraries, members, employees, and administrators—while making sure we can track who’s connected to what and how many times. Each person or group has a unique identifier to make sure they’re not accidentally mixed up. And for some people or groups, like members, we need to break down their details into smaller pieces—like their full name or address—so we can keep track of everything accurately.

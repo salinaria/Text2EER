@@ -1,0 +1,15 @@
+I help keep track of how our college runs its classes and who belongs where. Picture all the moving parts of a school term. We have the different subjects taught, each with a unique course code, a title like Intro to Biology, and a credit count that shows how heavy it is. Then there are the departments — each has its own department code, a name, the building where they sit, and the budget they get for the year.
+
+The people matter too. Every instructor has a staff number, a name, and we note their salary. Every student has a student number, a name, and the total credits they've collected so far.
+
+When a course is actually offered in a term, we call that a section. That section gets its own section number — that's the one tag that singles it out from all others — plus the semester and the year it happens in.
+
+We also plan when and where. A time block has a slot code, a start time, an end time, and the day it meets. A classroom is just a building, a room number, and how many desks it has.
+
+Now how do these pieces fit? Each course belongs to exactly one department, but a department offers many courses. Instructors and students each hang their hat in one department too; a department gathers many teachers and many learners under it.
+
+An instructor can lead several sections, but any given section is run by just one instructor. Students can sign up for many sections, and a section seats many students.
+
+Each section is tied to one course — a course can spawn many sections across terms. A section is given one time block, though sometimes different sections might reuse the same block even if they're on different days. And each section is placed in one classroom, while a room can host many sections across the week.
+
+Finally, courses can have prerequisites: a course points to exactly one earlier course you must take first, but that earlier one can be the required stepping stone for many later courses. All together, this keeps our academic life organized.

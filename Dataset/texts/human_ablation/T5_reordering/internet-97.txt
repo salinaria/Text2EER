@@ -1,0 +1,9 @@
+I keep track of all the things we sell by grouping them into categories—each one has a name, a little description, and even a picture so everyone knows what they’re looking at. Every product itself has a name and an ID, and sometimes I mark them as “done for now” if we’re not selling them anymore. Each product lives under just one category and comes from just one supplier, though I don’t need to know much about the supplier beyond their name and their own special ID.  
+
+When someone places an order, I record the date and give it its own unique number. That order belongs to one customer—just their company name and an ID, nothing more—and it can include any number of products. Same product might show up on ten different orders, and one order could have twenty different items. It gets messy, but I’ve got it figured out.  
+
+Every order also gets assigned to one person on our team—full name, first and last—and that same person might handle dozens of orders over time. They don’t just stick to one region, either. My team members move around, working in multiple areas called territories. Each territory has a name and a quick description—like “Northeast Coastal” or “Upper Midwest.” And each of those territories ties back to just one office, which I only track by its ID and the first line of its address.  
+
+Here’s the twist: those same offices? They cover parts of one U.S. state, and I’ve got to remember every state’s full name, its two-letter code, and a number to keep them straight. No mixing up Texas with Tennessee.  
+
+And oh—employees? They don’t lock themselves to one territory. One person might cover three, and one territory might have five of us working it. It’s not neat, but it’s how things actually roll. The office address? Always just one line, never the full address. No extra clutter. Everything’s tied down, just quietly. No one’s asking for more than this—but if they did, I’ve got all the pieces waiting.

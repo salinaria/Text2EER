@@ -1,0 +1,13 @@
+So, imagine we’re building a system to track all the moving parts of a sports league. Let’s start with the teams. Every team has a name, like “Red Devils,” and they belong to a specific sport—say, soccer—and a league, like the National League. But here’s the thing: a team can’t just float around. They’re tied to one league and one sport, like a lock and key. If you want to find a team, you need its name, sport, and league to be unique. That’s like saying “Red Devils” in soccer is one team, but “Red Devils” in basketball is another. Got it.  
+
+Now, each league has a contact person and a phone number. That’s how we reach out if something needs fixing. And the sport itself has a schedule—when the season starts and ends. Think of it like a calendar: “Soccer season starts in September and ends in May.”  
+
+Teams aren’t just floating around on their own. They’re linked to a league through a “plays in” connection. So every team has to have a league, and every league has one team? No, wait—no, a league can have multiple teams, but each team belongs to exactly one league. That’s the rule.  
+
+Members are another key part. Each member has a unique ID, like a membership number, and they’re tied to a membership type. That type determines how much they pay and what perks they get. Members also have personal info: name, address, phone numbers, birthdate, and payment details. And every member is linked to exactly one membership type.  
+
+Fixtures are the games. Each one has a unique ID, a date, whether it’s home or away, the score, and the opposing team. The opposing team isn’t just a name—it’s a full record with their club name and contact info. So if you want to track a game, you need the opponent’s name and club.  
+
+There’s also a way to track the status of fixtures: whether they’re scheduled, played, or pending. This status is linked back to the team, the game, the member (like the captain), and the sport. And every piece of data—like a team’s name or a fixture’s date—has to be unique in its own way to avoid confusion.  
+
+Everything has to fit together so that when someone asks, “Where is the Red Devils team?” we can point them to the right sport, league, and all the details they need.

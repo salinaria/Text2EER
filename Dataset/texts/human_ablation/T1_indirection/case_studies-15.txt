@@ -1,0 +1,11 @@
+So, picture this: I’m trying to keep track of how people fit into our company setup, especially when it comes to who works where, what projects they’re on, and who’s covered under their health insurance.  
+
+Each department has a name—and only one person actually runs it, the manager. We write down when that person started managing, and sure enough, departments can be spread across more than one city or building, so we need to note all the places they hang out.  
+
+Now, those departments? They’re in charge of various projects. Each project gets its own name, a number, and a single physical spot it’s tied to—like an office or a site. A department can run several projects, but no project ever falls under more than one department’s watch.  
+
+Then there’s me—and all the other folks. We keep track of every employee’s full name, their unique social security number (that’s how we tell us apart), where they live, how much they earn, their sex, and when they were born. Every employee belongs to exactly one department, no sharing. But here’s the fun part: they might hop between different projects, even ones run by other departments. For each project they chip in on, we record how many hours a week they’re putting in. And each person has one direct supervisor—someone they report to, day in and day out.  
+
+Oh, and for health insurance, we also keep tabs on who’s dependent on each employee—like kids, spouses, or anyone else covered. For each dependent, we jot down their name, birthday, and how they’re related to the employee. These dependents don’t exist on their own in our records; they’re always tied to an employee, so you can’t have one without knowing who they belong to.  
+
+Phew—it’s a lot, but it all hangs together. Departments manage projects, employees work for one department but may bounce between multiple projects, and everyone’s got their own story—salary, address, supervisor, and family—tucked neatly into the mix.

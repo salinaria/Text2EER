@@ -1,0 +1,11 @@
+When I think about how the airline system works, it’s like a big puzzle with pieces that all have to fit together. Let’s start with airports—they’re the starting and ending points for everything. Every airport has a code, like a nickname, and we need to know where they’re located. So we track the city, state, and actual name of each airport. It’s like having a map with labels for every place the planes go.  
+
+Now, the planes themselves are another piece. Each type of plane has a name, like a Boeing 747 or a Airbus A380, and we note how many seats it can hold. But every individual plane is unique, so we assign it a special ID and track how many seats it actually has. It’s like knowing the difference between a model and a specific car.  
+
+Flights are the journeys between airports. Each flight has a number, like “FL123,” and we note which days of the week it runs. The airline that operates the flight is also important. But a flight isn’t just one leg—it’s made up of parts. Each part, or leg, has a number and connects two airports: where it leaves from and where it arrives.  
+
+Now, here’s where things get a bit tricky. For every leg of a flight, we need to track specific days. On each of those days, the plane used, how many seats are available, and even which seats are taken. This means we have to link the flight’s legs to real dates and record how many seats are left for each. It’s like planning a trip where you need to know not just the route, but also the exact day and the availability of space.  
+
+Fares are tied to flights too. Each flight has different pricing options, and those have codes, amounts, and rules about who can use them. Seats are numbered, and when someone books a trip, we need to link that seat to a specific leg and date. Finally, there’s a rule book for which planes can land where. For example, a small propeller plane might not be allowed at a major airport with long runways.  
+
+Everything depends on these connections. If you take a flight, you’re not just moving from one airport to another—you’re part of a chain that includes planes, schedules, prices, and rules. It’s all about making sure every piece of the puzzle fits so the whole system runs smoothly.

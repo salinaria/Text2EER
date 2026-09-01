@@ -1,0 +1,13 @@
+So, picture this: I’m walking through the hospital halls, and I keep bumping into people—patients, doctors, billing folks—and I realize how much has to line up just right to get someone billed correctly after a visit. First, there’s the patient themselves—each one has their own story written in their medical history and drug history, like notes scribbled over years. And tucked right beside that story is their patient account, which isn’t just a number—it’s the financial twin of their clinical file, so every time something happens, the money side knows exactly what’s going on.  
+
+Now, procedures—those are the actual things done to the patient, like a blood draw or a surgery—and each one comes with a fee and a code, kind of like a menu item with a price tag and a special identifier. A patient might go through just one, or they might rack up quite a few over time, but each procedure only ever happens to one person.  
+
+Then there’s the physician—my friend Dr. Lee, for example. She’s got her name, her specialty in cardiology, and a claim number that shows up whenever she signs off on something. She’s the one who decides what procedure a patient needs, and while she can order tons of different ones, each procedure only ever gets ordered by her—or whoever wrote the order, but never two people at once.  
+
+Insurance gets messy fast. A patient might have coverage from more than one insurer—say, their own plan plus a spouse’s—or maybe they’re on Medicare and Medicaid. Each insurer has its own name, address, and policy details, and yep, they cover lots of patients. When it comes time to get paid, the patient’s account can ask for reimbursement from several insurers at once, and each insurer handles payments for many accounts.  
+
+Later, when someone files an insurance claim, it’s got its own claim number, and it can be sent to multiple insurers if needed—sometimes you have to try more than once.  
+
+Bills come out of all this, and each bill carries the patient’s name, the doctor’s specialty, and that claim number again, plus a list of procedures done. A single procedure might show up on multiple bills—if someone comes back for follow-ups—or a bill might list several procedures at once.  
+
+And here’s the tightest link: every patient bill gives rise to exactly one insurance claim, and no claim ever gets made without a bill to back it up. It’s like the bill is the source, and the claim is its official copy for the insurer. Everything’s tied together, and if you lose one thread, the whole thing starts to unravel.

@@ -1,0 +1,13 @@
+So, picture this: we’re building a digital storefront where companies, customers, and all the moving parts behind the scenes actually talk to each other. There’s this e-commerce thing running the whole show—it’s not just a website, really, it’s more like the nervous system handling everything from orders to payments.  
+
+Each company that shows up on the platform has a name, sure—but also, somewhere in the system, we need to remember when they got started. Like, if “Bella’s Bakery” opened in 2018, that’s not just trivia; it matters for tracking their history and growth.  
+
+Customers? They show up with names and emails—no usernames, no IDs—just the basics you’d share when signing up. And products? We keep them simple: just the product name, nothing fancy. A “hand-knit wool scarf” is enough to identify it, for now.  
+
+Then there’s shipping—those folks who actually get the packages out the door. They don’t just drop things off; they forward orders back to the e-commerce platform once they’ve picked them up. And the platform? It doesn’t just sit there—it processes those orders, which means checking payments, updating inventory, and so on.  
+
+Payments are handled with credit cards, and yes, we store those details (securely, of course), so customers don’t have to re-enter them every time.  
+
+Now, orders—they’re the heart of the whole experience. When someone hits “checkout,” an order gets created, and that order creates a shopping cart record (we call them shopping charts, weird typo in the old docs, but it stuck). Inside that chart? Items get tucked in—same items that also end up in the final order.  
+
+Oh, and the links between people and things: companies produce items, shipping ships those items to customers, customers place orders for items, and the e-commerce platform processes the orders. Everything’s connected, like puzzle pieces that only make sense when they’re all together.

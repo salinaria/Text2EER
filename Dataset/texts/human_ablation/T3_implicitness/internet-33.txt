@@ -1,0 +1,7 @@
+I’ve been working on a system that keeps track of sports data, and it’s structured around a few key groups. There are people who play, the teams they’re part of, the games they compete in, and some extra details like how they shoot or what certain terms mean. Everything has a unique identifier, like a label, so we can tell them apart.  
+
+Players don’t exist on their own—they’re part of a team. Each team has a few players, but a player only belongs to one team. There’s also something called shot patterns, which are tied directly to a player. Every player has one of these patterns, and each pattern is linked to just one player. These patterns use a shared language of terms, like a glossary. A single term can apply to multiple patterns, but each pattern uses only one term. Teams also use these terms, but each team picks just one.  
+
+Games are handled by referees, and a game can have up to three referees. Referees can be in multiple games. Teams play in games, and a game usually has one or two teams. A team can play in many games. Players also face off against each other in games, and this is a flexible arrangement—any player can compete against any other.  
+
+There are pictures too, one for each player and team. These images are tied directly to their profiles. The system makes sure everything fits together neatly. For example, a team’s information is linked to its players, and the way terms are used has rules to keep things consistent. It’s all about making sure the data flows smoothly and we can find what we need when we need it.

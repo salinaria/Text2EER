@@ -1,0 +1,11 @@
+I run a little online voting thing—not some big tech company, but enough people use it that I’ve had to figure out how to keep track of everyone without everything falling apart. Everyone who signs up gets a profile: a name, where they live, their email, how old they are, a password, and this weird voiceprint we record so we know it’s really them. That’s the base—everyone starts there. But then people pick what they want to do: some become voters, some run for things, and others just make sure no one cheats.
+
+Voters keep track of the one thing they voted on right now, and also all the stuff they’ve voted on before. Candidates? They’ve got this secret code we give them, plus a list of every vote they’ve ever gotten and how many they’ve got right now. Admins are the quiet ones—just a code, nothing else. But they’re the ones who make sure the rules are followed.
+
+Questions come in from anyone, but they always have to come with an email address—no anonymous rants here. Each question gets linked to one answer, and that answer only goes back to that one question. No mixing, no duplicates. The answer itself has the email of who it’s meant for, and a number to tie it back to the question.
+
+When someone casts a vote, it’s not just a click—it’s tied to a category. Categories are like “local elections” or “school board,” and each one has an ID and a name, both needed to tell them apart. Only an admin can start a vote. And each vote? It’s from one person, and only one person. A voter can cast tons of votes, but each vote belongs to just them.
+
+There’s this loose connection between a candidate, a question, and the voters who responded to it. A question might have no candidate attached, or one, but never more. And for every question, multiple voters can jump in, but each voter can only be linked to that question once. Meanwhile, every answer gets looked at by more than one admin—and each admin checks dozens of answers over time.
+
+All of it, though, starts with that original profile. Whether you’re voting, running, or overseeing—it’s all built on the same foundation. You can’t be a voter without being a user. Same for the others. It’s like layers on a cake, but you don’t see the bottom layer unless you know where to look.

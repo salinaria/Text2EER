@@ -1,0 +1,29 @@
+When I think about how our college actually runs, I picture it as one big institution with a name, an office location, and a phone number. That name is what makes each college unique—it's the one thing you'd use to point to it.
+
+Inside that college, you've got instructors. Each one has their own identifier, an academic rank, a name, an office, and a phone number. The identifier is what sets them apart from everyone else.
+
+The college is split into departments. Each department has a name, a code, an office, and a phone line. What makes a department truly unique is that combination of name and code together—you need both to pin it down.
+
+Students come in with their own ID, a date of birth, an address, a phone number, and a declared major. Their full name isn't just one thing; it's built from first, middle, and last names combined into one concept.
+
+Courses are defined by a code and an official name, plus credit hours, a description, and a level. You need both the code and the name to know exactly which course we're talking about.
+
+Each course gets broken into sections. A section has its own ID, a section number, the semester, the academic year, and the days and times it meets. Where it meets is described by a building and a room number together.
+
+Now, the dean role ties the college to an instructor. Every college must have exactly one dean, and an instructor can serve as dean for at most one college.
+
+Each department needs a chair, who is an instructor. An instructor can chair at most one department, and every department must have exactly one chair.
+
+Departments employ instructors. A department can hire zero or more instructors, but each instructor works for exactly one department.
+
+Colleges administer departments. A college can oversee zero or more departments, but each department is administered by exactly one college.
+
+Departments offer courses. A department can offer zero or more courses, and each course is offered by exactly one department.
+
+Courses have sections. A course can have zero or more sections, and each section belongs to exactly one course.
+
+Students take sections. A student can enroll in zero or more sections, but each section must have at least five students enrolled, and there's no upper limit on that.
+
+Instructors teach sections. An instructor can teach zero or more sections, and each section is taught by exactly one instructor.
+
+Finally, students have a department affiliation—like a major. A student can be associated with at most one department, while a department can have zero or more affiliated students.

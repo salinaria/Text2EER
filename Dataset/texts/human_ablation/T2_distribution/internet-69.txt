@@ -1,0 +1,15 @@
+I was asked to design an e-commerce platform for a high-end boutique retail business. The main goal was to create an E/R diagram that would clearly show how different parts of the system relate to each other and how much data each part holds. Let me walk you through what I came up with.
+
+First, there’s the company itself. This is the business behind the platform, and it needs a name so customers know who they’re dealing with. Then there are the items the company sells. Each item has a name and a price, which are important details for customers browsing online.
+
+Customers are another key part of the system. They need to have a name, a way to contact the business (like a phone number or email), and an address where they can receive their purchases. Every customer can order many different items, so the system needs to keep track of all their orders.
+
+The platform also needs to handle shopping carts. Each shopping cart belongs to one customer and can hold many items. Once a customer is ready to check out, the shopping cart creates a purchase order. This order is unique and contains the items the customer wants to buy. The purchase order itself is just a simple record with an order number at this stage.
+
+Credit cards are important for processing payments. Each customer can have multiple credit cards saved, and the system needs to link these to their orders. When an order is placed, the e-commerce platform processes it, which means it keeps a record of all the orders being handled. This is where the e-commerce system comes in—it’s the main hub that manages all the activity.
+
+Shipments are another crucial part. Each shipment is linked to one customer and contains the items they’ve ordered. The system needs to track which shipments are moving to which e-commerce instances, especially since the business might operate in multiple locations or work with different logistics partners.
+
+Finally, there’s the e-commerce system itself. It’s the backbone of the platform and is responsible for handling everything from processing orders to tracking shipments. It also interacts with the shipments to ensure that orders are delivered correctly.
+
+In the end, the goal was to create a system that could handle all these parts smoothly, making sure that every detail—from the company’s name to the customer’s address—is captured and connected in a way that’s easy to understand. This way, the business can run efficiently and provide a great experience for its customers.

@@ -1,0 +1,21 @@
+I work at a small video rental shop and over time I've learned to keep all kinds of records so nothing gets mixed up. For every performer we feature, I keep a page with a number that's unique to them, which we call actorid, and beside it I write their first and last name. Whenever I correct that page I note the date we last touched it.
+
+For places people live, we hand out an addressid to each location. On that sheet we note the street address, a second line if there is one, the district, which city it belongs to, the postal code, a phone number, and the last update date. Cities have their own cityid, the town name, the countryid they sit under, and that same update note. Countries get a countryid, the country name, and when we revised it. Many addresses point to one city, and many cities sit in one country.
+
+We sort movies into genres. Each genre gets a categoryid, a name, and a last update stamp. A single film can sit in several genres and a genre can hold many films, so we keep a linking list for that.
+
+Renters get a customerid. We note which store they go to, their first and last name, email, which address record they use, if they're still active, the day they joined, and the last update. Several customers can share one address, and many customers are tied to a single store.
+
+Our movies each have a filmid. We keep the title, description, release year, the languageid they use and maybe an originallanguageid if it changed, how many days they can be rented, the rental rate, and I recall a customer once asking how many minutes a title runs — that's the length we store. Also replacement cost, rating, special features, and last update. We keep a separate search card with filmid, title, description, and a full text index to find things fast. Languages are listed with languageid, name, last update, and each film points to one of those.
+
+Physical copies are tracked as inventoryid, linked to a filmid and storeid, with update. Many copies can be of one film, many copies in one store.
+
+When someone borrows, we open a rental with rentalid, the rental date, which inventory piece, which customer, the return date, the staffid of the clerk, and last update. That rental points to one customer, one inventory, one staff.
+
+Employees each have a staffid, first and last name, addressid, a picture of them, email, storeid, active flag, username, password, and last update.
+
+When a payment comes in, we log it as its own thing with a paymentid that's unique. I write the customerid who paid, the staffid who took it, the rentalid it covers, the amount, the paymentdate, and last update.
+
+Stores have storeid, the manager who is a staffid, address_id, and last update.
+
+Actors link to films in a loose way: one actor can be in many films, and a film has many actors.

@@ -1,0 +1,19 @@
+So, I’ve been thinking about how to describe our online store setup. Basically, we have these different people using the site. There’s the admin, who we recognize by their email. They also have a name we keep on file. Then you’ve got the regular users – every user has a unique ID and a password to log in. And of course, our customers – when they sign up we keep their name, a reference to their shopping info, email, physical address, phone number and even their credit card details.
+
+Now, there’s also the shopping carts. Each cart has a special number (a cart-ID) and we keep track of when items were added. When someone completes a purchase, it becomes an order. And important to note—there’s order details that rely on the order itself; you can’t really have order details without an order, you know what I mean?
+
+Oh, and we have these products that customers can buy. Each product has a unique product-ID, a price, an image, the product name and a little description. These products are grouped into categories, each category has its own category-ID and a category name. And those categories are part of larger departments that also have a department-ID, a name and a description.
+
+Then there’s the login process – it connects a user to an administrator, and sometimes a customer might be involved. Exactly one administrator is always part of each login event, though any number of users might be involved and a customer may or may not be associated.
+
+When a customer picks products, that’s the “selects” relationship – a customer can select several products, but each product is selected by only one customer at most.
+
+Customers and their carts have a few interactions too. They can add items, delete items or update quantities. In each case, one customer is connected to one or more shopping carts as needed.
+
+When it’s time to finalize a purchase, the “checkout” relationship ties one shopping cart to one customer, letting us know that cart is ready to be turned into an order.
+
+Once a customer wants to place an order, the “place” relationship connects that customer to the order – each order is placed by exactly one customer, and a customer can have zero or one order at a time.
+
+The “has” relationship is a busy one – it links an order to shopping info and order details. It also connects an order to one or more products, so we know what’s in the order. And for products, it ensures that each product belongs to exactly one category. Plus, categories are part of a department – each department may contain multiple categories, but each category is attached to exactly one department.
+
+It’s a lot to keep track of, but all of these pieces are what make our online store run smoothly.

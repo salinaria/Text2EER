@@ -1,0 +1,9 @@
+I work for a movie theater chain, and we've been trying to figure out how to keep track of everything we show. It's not as simple as just listing movies, because there are so many moving parts. Let me walk you through what we actually need to track.
+
+First, there are the films themselves. Every film gets its own unique number — we call it the FilmID — and that's the one thing that keeps everything straight. But a film isn't just a number. Each one has a title, obviously, and someone who directed it. We also need to know when it first originally aired, and there's a production code we use internally. But here's where it gets interesting: a lot of our films are part of a series. So each film has a rank within that series, telling you where it falls in order. And within a season, there's also a number showing which episode or installment it is. All of that belongs to the film.
+
+Then there are the cinemas. Each venue has its own CinemaID, which is how we identify it. We need the name of the place, the year it opened, and where it's located. But one thing that matters a lot to us is the seating capacity — how many people can sit in the theater. That's crucial for planning.
+
+Now the schedule is where everything comes together. This is the core of what we do. For each cinema, on each date, we need to know which film is playing, how many times it's showing that day, and what we're charging for tickets. The tricky part is that the Cinema_ID is what makes each schedule entry unique — each cinema can only have one active schedule per day. But over time, a single cinema will have tons of schedule entries across different dates. And a single film can show up in schedules at many different cinemas on many different dates.
+
+Every schedule entry connects back to exactly one cinema and exactly one film. We can't have a schedule that references a cinema or a film that doesn't actually exist in our system. That's just how it has to be.

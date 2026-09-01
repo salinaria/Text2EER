@@ -1,0 +1,13 @@
+Alright, let me tell you about this e-commerce platform I'm working on. It's supposed to be a hybrid, supporting both regular products and custom designs that users can make themselves. Sounds cool, right? 
+
+First off, we've got users logging in. Each user has an email, which we'll use as their main identifier. Along with that, they've got a username, password, role, and contact info. That's the Login part. And hey, each user can upload stuff—images, actually. These uploads are tied to the user via a unique ID, and a user can upload loads of stuff. Makes sense.
+
+Then there's the product side. We've got standard stuff, like t-shirts or mugs with fixed designs. Each product has a name, description, brand, color, price, and a trio of images. But here's the twist: products can belong to multiple categories. Think of it like a t-shirt being both "clothing" and "summer." This means our categories need to handle that many-to-many relationship somehow.
+
+Now, let's talk custom products. These are items users design themselves, right? Each custom product has a title, image, cost, and a link back to the user who made it. Plus, it can be categorized too. And here's the kicker: these custom products can also be linked to user uploads. Think of it as a custom mug that a user designed and also uploaded a picture of. That's a many-to-many relationship, as you can imagine.
+
+The shopping experience is where it gets interesting. We've got a cart where users can toss items they want to buy. Each cart item has a product (either standard or custom), a quantity, and maybe a size. The cart is also linked to an order, which makes sense because you eventually need to finalize things. 
+
+Finally, the order itself. Each order has an ID, the customer's ID, a shipping address (with city, state, and zip code), and a contact name. A user can place lots of orders, and they can view all their past orders and products. The system needs to link everything correctly, from the cart items to the final order. 
+
+It's a lot to keep track of, but that's the plan. Let me know if you'd like to dive deeper into any part of it.

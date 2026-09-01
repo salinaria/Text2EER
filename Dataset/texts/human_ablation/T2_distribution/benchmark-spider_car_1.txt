@@ -1,0 +1,11 @@
+So, picture this: I’m trying to keep track of every car make, model, and tweak someone’s ever built—and it all starts with where they’re from. I need to begin at the top, like zooming out on a globe. That means continents first. Each one’s got a unique number—ContId—and a name like Europe or Asia. Once I’ve got those, I can start narrowing down. Countries live under those continents, and each country gets its own ID, a name, and it’s always tied to just one continent—even though a continent can hold as many countries as it wants.  
+
+Now, once I know where cars come from, I need to know who builds them. Car makers show up here, each with their own ID, a short name, a full formal name, and—crucially—a link back to the country they’re based in. One country can host several makers, but each maker only answers to one country.  
+
+Then come the actual models. Think of it like a maker’s lineup: each model gets its own ID and a name, and it’s always attached to one maker. A maker can have lots of models, but no model belongs to more than one maker.  
+
+But here’s the fun part—sometimes the same model gets sold under different names depending on the region or trim. That’s where car names come in. Each car name has its own ID, and it lists which model it’s based on and what it’s actually called in the wild. One model can have several names, but each name points back to just one model.  
+
+Finally, the meaty stuff: actual performance data. This is where we get into MPG, how many cylinders the engine has, engine displacement, horsepower, weight, acceleration time, and the year it was made. Each vehicle record has its own ID and pulls from the car names—meaning every data point is tied to a specific name variant, but that same name variant can describe many different cars (like hundreds of identical Civic EXs).  
+
+Everything’s chained together like a story: continents to countries, countries to makers, makers to models, models to names, and names to real-world data. And yes, every step has to be exact—no guessing, no duplicates. Each ID is unique, and each link has to point clearly to just one parent, no wandering off.

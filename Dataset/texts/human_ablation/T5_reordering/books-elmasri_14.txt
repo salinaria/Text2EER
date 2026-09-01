@@ -1,0 +1,13 @@
+At the heart of what we’re building sits one master record for every person—whether student, professor, or researcher—each tied to a unique social security number. That number stays with them forever in the system, along with their birth date, gender, a full name broken into first, middle initial, and last, and a full address that splits out street number, street name, apartment, city, state, and zip code.
+
+People in the system fall into different roles. Faculty members—professors, lecturers, that crowd—keep extra details like their rank, office location, phone number, and salary. Graduate students are treated as a special slice of faculty, and they also carry a list of degrees they’ve earned, showing which college gave the degree, what kind it was, and the year they finished. Once those graduate students have left school, the system keeps them around as instructor-researchers, so we can still track their grants and publications without starting a new file.
+
+Then there are the departments and colleges. Each department has a name, a main phone number, and an office address. Those departments belong to one college—like the College of Engineering or the College of Arts—and we note the dean’s name and where the dean’s office sits. A single college can oversee many departments, but every department answers to just one college.
+
+Courses are the classes on offer, each with a code, a title, and a description. In any given quarter—fall, winter, spring, summer—any course can appear as several sections, each with its own section number and year. Only the sections that are actually meeting right now get flagged as current.
+
+Research money shows up as grants, each with a number, a title, the agency that’s funding it, and the date it starts. A grant can support multiple instructor-researchers, and one of those researchers usually serves as the principal investigator, the person ultimately in charge of the project.
+
+We also need to show how people connect. Professors can be members of multiple departments, and one professor can chair a single department. They might serve together with graduate students on committees, or a professor can advise several graduate students at once. Students sign up for the sections that are currently offered, and later their grades show up on transcripts that link them to every section they’ve ever taken. When a student declares a major or a minor, that ties them to one department. Courses are normally offered by one department, though a department can offer many courses.
+
+Every piece of information stays attached to one central person record, so we never lose track of who did what or where they stand in the university’s structure.

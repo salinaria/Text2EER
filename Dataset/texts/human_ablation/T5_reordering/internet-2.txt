@@ -1,0 +1,9 @@
+Let me tell you about this online community platform we're putting together. It’s all about people sharing their thoughts and stories. Imagine you join – you get a special name that’s just yours, and we keep track of a few things about you, like your gender and a little mailbox area for messages. I also have to make sure everything you post is tagged with your unique ID number, so we know who’s who.
+
+Now, once you’re in, you can write as many articles as you want. Each article gets its own title, the actual content you've crafted, and a note about what kind of article it is. We also keep a list of these article types so you can choose the right one – like a pre-made selection. And if you feel like adding a personal touch, you’re welcome to upload several photos. Each photo gets its own ID, a name you give it, your unique ID as the uploader, and where it’s saved on our system.
+
+When someone writes an article, others can add their thoughts. Every comment comes with a unique ID, the comment itself, a link to the article it's on, and the person who wrote it. Those comments are out there for everyone who’s registered to see. You can also send private messages to other members; each message has an ID, the content, and notes on who’s sending it and who it’s for. Again, these are accessible to other registered users when needed.
+
+There’s even a buddy system. You can keep a list of your friends, and each buddy entry has its own ID, your username, and the friend’s name. And, of course, articles can be read by many registered users, and both comments and these private messages can be published or shared with many registered users.
+
+I’d also need to make a little sketch that shows how all these pieces fit together. It’s like mapping out who can do what and how it all connects, so nothing gets lost in the shuffle.

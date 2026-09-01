@@ -1,0 +1,11 @@
+I’ve been thinking about how everything connects when you shop online. Let me explain. Every item you see has a unique code, like a secret number that makes it stand out from others. That code is part of what defines the thing you’re looking at—maybe a book, a gadget, or a piece of clothing. Along with the code, there’s a name, a price, and a short description that tells you what it is. You might flip through a list of these items, each with their own details, and decide which ones you want.  
+
+Then there are the groups these items belong to. Think of them like shelves in a store. Each shelf has a name and a code too, so you can find everything organized. A single item can only live on one shelf at a time, but each shelf holds lots of different things.  
+
+When you’re ready to buy, you create a profile. This has your name, an email address, and another unique code to keep track of you. Once you’ve picked what you want, you add it to a cart. The cart has its own code and knows which user it belongs to.  
+
+Once you check out, an order is created. This has a code, a total cost, and a date. The order also links to the items you chose, so the store knows what to send. There’s a history of everything you’ve bought, and each purchase is tied to your account.  
+
+If you need to send something, there’s a way to track it. Each tracking number connects to an order, so you can see where your package is. The system keeps everything linked so nothing gets lost.  
+
+It all starts with the items, their details, and how they fit into bigger groups. Then there’s the person using the site, their choices, and the records of what they’ve done. Everything is connected through codes and relationships, even if you don’t see it when you’re shopping.

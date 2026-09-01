@@ -1,0 +1,9 @@
+When we started keeping track of everyone at the company, we had to figure out how to store all the details without losing anything. Every person gets a file, and the one thing that's always unique is their social security number, which we use as the main identifier. Along with that, we note their birth date, their home address, and their full name broken into first name, middle initial, and last name.
+
+Then we need to know what job they actually do. Some are managers, some secretaries, some technicians, and some engineers. For secretaries, we keep track of how fast they can type. Technicians have a grade attached to them, and engineers are categorized by their engineering type. All of these roles come from the same base employee pool, but we treat each as a distinct kind of worker.
+
+Pay is where it gets a bit layered. We have people who get a set salary, and we record that amount for them. We also have people who are paid by the hour, and we store their pay scale. Surprisingly, both hourly employees and all other employees are considered a type of salaried employee in our system, so even hourly workers fall under that broader category.
+
+We also need to link people to projects. Each manager is connected to a project they manage, and we record that pairing. On top of that, we track union membership, specifically which hourly employees belong to which trade unions, so we know who's with which group.
+
+The hierarchy is the trickiest part. Employees can be managers, secretaries, technicians, or engineers. But managers also come from the employee pool. And secretaries, technicians, engineers, and employees themselves all fall under the salaried employee umbrella. We made sure every unique identifier is clearly marked, and we specified exactly how many of each thing connects to what, so nothing is left ambiguous.

@@ -1,0 +1,11 @@
+So, here’s how things work at the hospital. Imagine we’re keeping track of everyone who works there and the patients they help. First, we need to record details about all the people on staff. That includes their names, where they live, and a unique number that’s like a fingerprint—no two people have the same one. This number helps us identify them clearly, especially since names can overlap.  
+
+Now, some of these staff members are doctors, others are nurses. Doctors and nurses are both part of the bigger staff group, but they have special roles. For example, a doctor might be assigned to multiple patients, and a patient could have more than one doctor if they’re dealing with different issues. But every patient also has a nurse assigned to them, and that nurse might be shared among several patients in the same room.  
+
+Rooms in the hospital are called wards, and each ward needs at least one nurse on duty. A nurse can work in more than one ward, but every ward must have someone watching over it. On the flip side, doctors aren’t tied to specific wards—they’re free to move between patients as needed.  
+
+For patients, we track their names, addresses, and which insurance company covers their care. Every patient is linked to a specific ward, which means they’re assigned a room and a nurse. But here’s the tricky part: while patients have a single nurse, they might have multiple doctors. If two patients are in the same room, they could have completely different doctors, but they’ll always share the same nurse.  
+
+Wait, there’s a catch. Doctors and nurses aren’t standalone entries in the system—they’re connected to the main staff group. So when we talk about a doctor or nurse, we’re really referring to a specific person in the staff list, just with extra details about their role. That way, we don’t have duplicate information.  
+
+This setup ensures everyone’s accounted for, from the smallest detail like an insurance company to the big picture of who’s working where. It’s like organizing a huge team with clear roles and overlapping responsibilities, but everything stays connected so no one gets lost in the system.

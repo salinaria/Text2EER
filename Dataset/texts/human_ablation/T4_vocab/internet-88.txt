@@ -1,0 +1,11 @@
+Alright, so here's what I'm thinking. We need to keep track of people, students, professors, all sorts of things, and how they all relate to each other in a university setting. We’ve got to keep a record of everyone’s birth place, where students live, what courses they’re taking, and who’s teaching them. We also need to make sure we know what time a class is happening in and where it’s taking place.
+
+Let’s start with the people. Everyone has a last name and their age. But there are specific types of people, like students. Some students are actually graduate students, which means there’s a whole other layer of information specific to them. Then there are professors, who have different jobs and statuses. They also have things like tenure and a title.
+
+Now, there are departments, which are basically the houses for different fields of study. Each department has a name and a phone number. And then there are courses, each with its own title, description, and how many credits it’s worth.
+
+We also need to keep track of the cities where people were born or where students live. Each city has a name and a state. Then there’s time, broken down into days and hours, and rooms, with numbers and buildings.
+
+Here’s where things get interesting. Every person has a birth place, which is a city. Students can also live in a city. Then there are ways for students to connect with courses—they can be enrolled in them or just planning to take them. Professors work in departments, and graduate students have advisors, who are professors. Courses are taught by professors, and each course needs to be scheduled at a specific time and in a specific room.
+
+So there you have it. We’ve got the basic people, students, professors, and departments. We’ve got their attributes, how they relate to each other, and how they’re scheduled. It’s a whole web of information, but it makes sense. It helps us keep track of everyone’s role in the university and make sure everything’s running smoothly.

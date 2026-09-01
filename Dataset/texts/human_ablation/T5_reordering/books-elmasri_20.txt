@@ -1,0 +1,13 @@
+So, imagine you’re planning a cross-country trip. First, the system needs to know every airport’s details—like their code (think of it as a unique ID), the city they’re in, the state, and the airport’s name. That way, if you’re booking a flight from Chicago O’Hare, the system can find the right place.  
+
+Now, airplanes come in different types. Each has a name (like “Boeing 737”), a maximum number of seats, and the company that made them. But every plane is also unique—it gets its own ID and a count of how many seats it actually has. It’s like having a catalog of plane models and their real-world examples.  
+
+Flights are the big events. Each has a number (like AA123), the days it runs (Monday through Friday, maybe), and the airline’s name. But a flight isn’t just one trip—it’s broken into legs. Each leg has a number and connects two airports: where you leave from and where you arrive. So a flight from New York to Los Angeles might have two legs: New York to Chicago, then Chicago to LA.  
+
+But here’s the twist: every leg has to happen on a specific date, and the system tracks how many seats are available that day. That date is like a booking ticket for the leg. And for each of those dates, the system needs to know which plane is flying it. You can’t just assign any plane to a leg; the plane has to match the leg’s requirements.  
+
+Then there’s the pricing. Each flight has different fare options—like economy, business, or first class. Each fare has a code, a price, and maybe some rules (like “only valid on Tuesdays”). And every seat on a flight has a number, and if someone books it, the system needs to know which leg instance (date and plane) that seat is tied to.  
+
+Finally, the system has to know which airplanes can land at which airports. Some airports only allow certain plane types, like smaller regional jets, while others handle bigger ones. It’s like a list of “allowed guests” for each airport.  
+
+Every part of this system is connected. If you change one thing, like a flight’s schedule, it might ripple through fares, seats, and even which plane is assigned. It’s all about making sure everything lines up so your trip runs smoothly.

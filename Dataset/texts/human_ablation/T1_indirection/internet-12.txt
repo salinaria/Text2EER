@@ -1,0 +1,15 @@
+Here’s my attempt:  
+
+I’m trying to build a system that keeps track of all the computers, software, and parts we deal with. It’s like managing a giant garage where every machine, app, and gadget needs to be logged—with some extra details.  
+
+At the heart of this is the Computer. It’s not just one thing, though. There are different kinds: some you can carry around, like Laptops, and others that stay put, called Desktops. Each computer can run different programs, and each program needs certain hardware to work. For example, a design app might need a powerful graphics card. So there’s a whole system of connections between what you have and what can run.  
+
+Then there are the Component parts—things like memory sticks, sound cards, or video cards. These aren’t standalone; they’re tied to specific software that requires them. If I want to know if my video editing software will work with my graphics card, the system needs to link those two together.  
+
+For Desktops, things get interesting. They often come with extra options you can pick during setup—like a better graphics card or more memory. The system tracks those choices separately so we can see what’s available and how it affects the machine’s performance.  
+
+We also sell computers with bundles: a desktop might come with a monitor, keyboard, and mouse all together. The system needs to note which accessories are included so sales teams can highlight deals accurately.  
+
+Lastly, there’s a way to track how memory upgrades affect desktops. If someone swaps out their RAM later, the system should still show all the possible configurations it’s compatible with.  
+
+Every part of this needs to connect in a way that lets us answer questions: Can this app run on this machine? What parts does this desktop allow? How are our sales bundles structured? It’s all about making sure we never miss a connection between what we have and how it all fits together.

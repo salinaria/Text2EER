@@ -1,0 +1,13 @@
+I'm building a system to keep track of cars, and I start from the very top, like looking at a map of the world. First, I list out the continents. For each one, I give it a unique number and write down its name. That number is what I use to keep everything straight, and it's the starting point for the whole geographic side of things.
+
+Then I move to countries. For every country, I note its own unique number, write its name, and also record which continent it belongs to. So each country sits under exactly one continent, but a single continent can have many countries attached to it. That way, I never lose track of where a country is.
+
+Next come the car makers. Each manufacturer gets a unique number, a short name I use day to day, a full official name, and the country they come from. That country link means every maker is tied to one country, but any country can be home to many makers.
+
+After that, I list the models each maker produces. Each model gets its own unique number, I note which maker it belongs to, and I write the model name. So each model is linked to one maker, but a maker can offer many models.
+
+Then I capture the different name variations people use for those models. Each variation gets a unique number, I record which model it belongs to, and I write the specific name variant. So each name points back to one model, but a model can have several name variations.
+
+Finally, I add the detailed specs for individual vehicles. Each car record gets a unique number and includes things like miles per gallon, number of cylinders, engine displacement, horsepower, weight, acceleration time, and the year it was made. Each of these car records is connected to one name variation, but that name variation can describe many actual vehicles.
+
+Throughout all of this, every unique number is strictly non-null and distinct, so nothing gets mixed up. The way each step links to the one above it—country to continent, maker to country, model to maker, name to model, car to name—creates a clear chain that keeps everything properly organized from the broadest geographic view all the way down to the fine details of each vehicle.

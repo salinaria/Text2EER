@@ -1,0 +1,13 @@
+I’m trying to figure out how to organize all the stuff people do on this online space where they share stuff. Let’s start with the people. Each person has a username, which is like their nickname, and a unique number to tell them apart. They also have a gender and an email address. These people write posts—maybe they call them articles. Each article has a title, the actual text they write, and a category, like whether it’s a news piece or a personal story. There’s a separate list of categories, each with their own number and name.  
+
+When someone writes an article, they’re the author. Other people can read the article, but only if they’re registered. If they want to talk about it, they can leave a comment. Each comment has a number, the words they write, and a link back to the article it’s about. The person who leaves the comment is also noted, so others can see who said what.  
+
+Photos are another thing. People upload pictures, each with a name, a number, and a file path that shows where it’s stored. The person who uploaded it is also recorded.  
+
+Then there’s the buddy system. People can add friends, and each buddy entry has a number, the owner’s username, and the friend’s name. It’s like a list of contacts.  
+
+Messages between people are also tracked. Each message has a number, the text, who sent it, and who it’s for. These messages are only visible to registered users.  
+
+The system needs to keep track of all these connections. For example, one person can write many articles, and each article can be read by many people. A single article might have multiple comments, and each comment is linked to the article it’s about. Photos are tied to the person who uploaded them, and buddies are linked to the person who added them. Messages go between two people, and everyone’s activity is connected through these numbers and links.  
+
+The goal is to make sure everything fits together so when someone does something—like post an article or send a message—it’s all recorded in a way that’s easy to find later. The exact details of how each part connects are important, but the main idea is that every action has a traceable record, whether it’s a post, a comment, a photo, a friend, or a message.

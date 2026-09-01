@@ -1,0 +1,9 @@
+I keep track of people, where they come from, and how they move through school in a way that makes sense to me. It starts with every person—students, professors, whoever—having a last name and an age. Then there’s this idea of roles: a person can be a plain student or move up to being a graduate student, which is like a more advanced version of a student.
+
+Departments have names and phone numbers, and professors work for one of those departments. They might get tenure or not, have a title like “Dr.” or “Prof.”, and a status about where they are in their career. Courses have titles, descriptions, and how many credits they’re worth.
+
+Where people live matters too. Every person has a birthplace tied to a city, and cities have names and states—like “Springfield, Illinois” or “Boulder, Colorado.” Students might also live in a city while they go to school, which is separate from where they were born.
+
+Then there’s the actual school part. Students can take courses now or plan to take them later. Professors advise graduate students, which means they guide those students through their research or advanced work. A professor also teaches courses, and every course has to happen somewhere at a specific time in a specific room. So a “History 101” class might meet on Tuesdays at 2:00 PM in Room 204 of the Liberal Arts building.
+
+I didn’t make up any of this—it all fits together like how my neighbor’s kid started as a regular student, then became a grad student working with a professor on a research project, while also living in the same college town where he was born. The system has to remember his last name, age, where he lived when he was born, where he lives now, the courses he’s taking this semester, the ones he’s signed up for next, and which professor is guiding his work. It’s a lot, but it’s all connected in a way that makes sense when you’re actually keeping track of someone’s academic life.

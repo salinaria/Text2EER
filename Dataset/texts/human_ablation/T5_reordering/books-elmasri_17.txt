@@ -1,0 +1,11 @@
+So, imagine this is like a big university setup. There’s a college, which has a name, like “University of Widgets,” and it needs to know where its office is and what its phone number is. The college’s name is the unique identifier here—no two colleges can have the same name. Then there are instructors, each with a unique ID, like a badge number, and details like their rank (professor, associate, etc.), name, office location, and phone. Each instructor can only be in one place at a time, but maybe they can be a dean for one college. 
+
+Now, departments are a bit trickier. They have a name and a code, like “CS-123,” and both are needed to uniquely identify a department. Each department has an office and a phone number. The head of the department, the chair, is an instructor who can only chair one department, and that department can only have one chair. 
+
+Students have a unique ID, their birthdate, address, phone, and a major. Their full name is split into first, middle, and last names, but the system uses the ID to track them. Courses have a code and a name, like “CS-101 Intro to Computing,” and a description. A course can’t exist without being tied to a department, and a department can offer multiple courses. 
+
+Sections are like specific classes—each has a unique ID, a number, a semester, year, and meeting times. The room where they meet is made up of a building and room number. A course can have multiple sections, but each section is taught by one instructor. Students can enroll in sections, but each section needs at least five students to start. 
+
+Instructors can teach multiple sections, but each section has exactly one instructor. A student can be majoring in a department, but they’re only linked to one department. Colleges can administer multiple departments, but each department has to be under one college. The dean of a college is an instructor who can only lead one college, and a department can’t have more than one dean. 
+
+It’s all interconnected, like a web of relationships. If you change something in one part, it affects others. But the system is designed so everything stays in order, even if the details get a bit tangled.

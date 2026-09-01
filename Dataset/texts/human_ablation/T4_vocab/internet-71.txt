@@ -1,0 +1,11 @@
+I’m trying to keep track of everything that happens in the hospital, so I need to make sure I don’t miss any details. Every person who comes in for care gets a unique number, like a personal ID, and their basic info—name, gender, where they live—gets saved. There’s also a note about when they arrived and when they left, which helps track their stay.  
+
+Then there are the people who work here. Some are doctors, others are nurses or receptionists. Each has their own ID, a salary, and where they live. Doctors have special types: trainees who are still learning and permanent staff who’ve been here longer. Doctors also have other details like their employee number and a history of their work.  
+
+When someone gets treated, there’s a record of it. This includes the date of their appointment and what the doctor said. Treatments are linked to both the patient and the medicine they get. A single treatment might involve multiple patients or several medicines, but each medicine is tied to just one treatment.  
+
+Rooms are assigned to patients, and each room has a time frame when it’s occupied. Medicine inventory is tracked too—how much is left, how much it costs, and a code to identify it.  
+
+There are connections between everything. A patient goes to one room, a doctor sees one patient, a room has multiple nurses checking on it, and a receptionist handles many records. Some roles, like nurses, depend on other parts of the system to exist.  
+
+I have to make sure all these pieces fit together without missing anything. Every person, every record, every item in the hospital has its own details and links to others. It’s like keeping a big notebook with all the moving parts, so nothing gets lost.

@@ -1,0 +1,11 @@
+The university’s system is like a giant filing cabinet full of different folders—each one holding a piece of information about people, courses, departments, and more. At the heart of it all are the people, who are tracked using a unique number called a Social-Security Number (SSN). Every person has a birth date, gender, and a full name broken into first, middle initial, and last name. Their address is also split into parts: street number, name, apartment number, city, state, and ZIP code.  
+
+Some people are faculty, others are students. Faculty have extra details like their job title, office location, phone number, and salary. Students have a class level, like freshman or senior. But not all students are the same—some go on to become grad students, who have their own special details, like the colleges they attended, the degrees they earned, and when they finished. These grad students also double as instructor-researchers, which means they help teach classes and do research.  
+
+Departments are like teams within the university, each with a name, phone number, and office location. They’re all part of a bigger group called a college, which has its own name, a dean, and a central office. Each college can have many departments, but every department is tied to just one college.  
+
+Courses are like classes you take, with a unique code, title, and description. Sections are the specific times and dates when a course is offered, and some sections are currently running while others are just plans. Faculty members can teach multiple sections, and some sections are led by instructor-researchers who also do research.  
+
+Grants are funding sources for research, and they can be connected to multiple people. One person might be the main leader of a grant, while others contribute to it. Faculty can work on multiple grants, and students can be part of these projects too.  
+
+Faculty can be part of multiple departments, and some might lead a department. They can also serve on committees with grad students or advise them. Students, on the other hand, can enroll in courses, get grades, and declare majors or minors. Every part of this system is connected, like a web of relationships that helps the university run smoothly.

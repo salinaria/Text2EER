@@ -1,0 +1,13 @@
+I was telling a friend about how we keep track of everyone at work. For each person who joins our little organization, we always first write down their social security number because that is the one unique thing that tells them apart from others. We also note their birth date, the address where they live, and we build their name from three pieces: a first name, a middle initial, and a last name. That is just the basic info we keep on any worker.
+
+Now, among these workers we have different jobs. Some are managers, some are secretaries, some are technicians, and some are engineers. They all start from that same worker base. For the secretaries we pay attention to how fast they type. For the technicians we record what grade level they hold. For the engineers we note what type of engineering they practice.
+
+On the pay side, we have a big group we call salaried employees. Some of these folks get a set salary number we keep, and some are paid by the hour so we track their pay scale. Actually, both the hourly people and all the other regular workers are considered part of that salaried employee group, just different kinds.
+
+Here is a funny part: when we look at the secretarial category, it turns out technicians, engineers, and even plain regular workers are also treated as types of secretaries in our records. So they all sit under that secretarial label, with the typing speed noted for them generally.
+
+We also have projects around the office. A manager will go look at a project and take charge of making sure it gets done, which is how that manager connects to that project.
+
+For the hourly workers, we keep track of which trade union they go sign up with, noting each person’s membership in a particular union.
+
+We make sure every person has that clear unique social security number as their identifier, and we keep careful notes on how many of these links there can be, like how many projects one manager might handle. That is just how we keep our work life understandable.

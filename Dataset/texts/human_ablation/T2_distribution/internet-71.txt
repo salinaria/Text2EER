@@ -1,0 +1,13 @@
+So, picture this: every patient who walks through our hospital doors gets their own unique ID—like a fingerprint number, called P_ID—and we keep track of their name, sex, and where they live. When they’re admitted, we note the date they came in, and when they leave, we log that too—those two dates travel together as a pair, telling the full story of their stay.  
+
+Now, the people who keep things running? They’re all part of one big family we call Employees. Each has their own employee ID, salary info, address, sex, national ID number, and a full history file—like a little career journal. From that big group, three specialized roles pop out: Doctors, Receptionists, and Nurses. And Doctors? Well, they split further into Trainees and Permanent staff—kind of like interns versus seasoned pros.  
+
+When it comes to tracking what happens during a visit, there’s this thing we call a Record. It’s not just a note—it’s a whole story, with its own number, the patient’s ID, the appointment time, and a description of what went down.  
+
+Rooms have their own IDs too, and we don’t just list them—we track how long they’re occupied, using something we call a period. That way, we always know who’s in which room and when. Medicine? We keep tabs on price, a code for ordering, and how much stock we’ve got left.  
+
+Treatment is tricky—it doesn’t stand alone. You can’t have a treatment without linking it to a patient, a doctor, and the medicines used. Think of it like a recipe: each treatment might involve several patients (say, in group therapy), and several medicines (like antibiotics plus painkillers), but each medicine always ties back to just one bill line.  
+
+A patient only gets one room at a time—so that’s a one-to-one match. Same goes for their doctor: one patient, one primary physician, no sharing. But when it comes to nursing supervision? One room can be looked after by many nurses—like a shift handoff system. And Receptionists? They juggle multiple records at once—each one manages a whole stack of patient files, not just one.  
+
+Everything’s connected like puzzle pieces, each part holding its place so the whole system stays whole.

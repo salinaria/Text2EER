@@ -1,0 +1,11 @@
+I’ve been working on a system to keep track of everything that happens at the university, and it’s all about connecting people, classes, and places. Let me explain how it works. Imagine a student named Sarah who lives in Chicago. That city isn’t just a name—it’s part of a state, like Illinois. When she signs up for classes, her information is linked to the city where she lives. But Chicago also has a history, like where people were born. So if someone else was born there, their details would connect to the same city.  
+
+Now, the system needs to handle different types of people. There are regular people, like Sarah’s mom, who might not be a teacher. But professors are a special kind of person. They have titles, like “Dr.” or “Professor,” and some have tenure, which means they’ve been at the university for a long time. Every class has one professor teaching it, but a professor can teach multiple classes. That’s how it works for courses like “History 101” or “Biology 202.” Each course has a name, a description, and how many credits it’s worth.  
+
+Then there are the rooms where classes happen. A room has a number, like 205, and a building, like the main library. Every time a class meets, it’s tied to a specific time—say, Tuesday at 10 a.m.—and a room. That way, students know exactly where to go. But classes can meet multiple times, so the same course might have different room and time combinations.  
+
+Graduate students add another layer. They’re a type of student who needs an advisor, usually a professor. That professor might help several students at once. And there’s a special link between students and the cities they live in, which helps track where everyone is from.  
+
+The system also keeps track of who’s signed up for what. When a student enrolls in a class, it’s like a handshake between them and the course. But it’s not just one-to-one—students can join many classes, and a class can have lots of students. It’s all about making sure every connection is clear, even if it’s complicated.  
+
+At the heart of it, everything is connected through these links. People, classes, cities, rooms, and times all have their own details, but they’re only meaningful because they’re tied together. It’s like a web of relationships that helps everyone find their way around the university.

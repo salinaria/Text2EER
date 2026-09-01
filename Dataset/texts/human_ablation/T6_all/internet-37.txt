@@ -1,0 +1,13 @@
+I was thinking about how different parts of our community system connect. There are these main groups, or communities, where people come together. Each community can have lots of different categories, like topics or interests. These categories aren’t standalone; they belong to one community, but each community can have so many categories. Then there are users, and they can be part of multiple communities. It’s like being in a book club and a hiking group at the same time. 
+
+Actors, which are like entities doing things, can also be linked to these communities. Each community might have one main actor, but that actor can be part of many communities. Think of it as a local event organizer who helps set up different groups.
+
+Learning categories are broader areas, like education or skills, and they can have subcategories, which are more specific. It’s like having a big umbrella for "learning" with smaller branches for "coding" or "cooking." These subcategories can be part of multiple learning categories.
+
+Media, which could be books, videos, or anything else, relate to processes. A process is a sequence of actions, like how you learn something. Media can belong to many processes, and each process can involve many types of media. It’s like watching a video tutorial that’s part of a larger course.
+
+Then there are types for each of these. For example, different types of media or processes, and each type can be specialized under broader categories. It’s like different kinds of recipes under a cooking category.
+
+Actors can perform actions within these processes, and they can also be affected by them. Each actor might have multiple addresses, which could represent different places they’re associated with. It’s like someone living in multiple cities but having one main home.
+
+Overall, it’s all about how these different parts fit together and relate to each other in various ways. Making sure everything connects properly so that the system can grow and stay organized is key.

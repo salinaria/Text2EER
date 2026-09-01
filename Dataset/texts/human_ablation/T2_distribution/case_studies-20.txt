@@ -1,0 +1,11 @@
+Last week I was helping my aunt sort out her paperwork and it got me thinking about how the bank world actually fits together. She mentioned the bank she uses by its name, but then there was this little code printed on the statement, and also the street where the main office stands. That code, I realized, is the one tag that always tells you exactly which bank you're dealing with — no two banks share that same code, so it's like their fingerprint.
+
+Then there's the matter of the different offices. Each one of those branches has its own number, a name folks call it by, and its own address on the corner. The branch number is what you'd use to point to just that one spot and never confuse it with another. My aunt's bank had many such places, but any single branch is only ever part of one bank — it can't be split between two. I saw that when I tried to say a branch might belong to two banks; she laughed and said no, that's not how it works.
+
+Now, the people who walk in, like me and my cousin, we each have a name, a phone number, where we live, and this customer number the bank gives us. That customer number is the unique marker; even if two of us share a name, the number keeps us straight. A person like my cousin can hold several accounts, and sometimes an account is shared between people — my mom and I both have our names on one, so one account can belong to more than one customer, and one customer can have multiple.
+
+Each account has its own number that identifies it, plus what type it is and how much money sits in it. Those accounts are looked after by a single branch; a branch can watch over many accounts but an account stays with just one branch.
+
+Similarly, when someone gets a loan, there's a loan number that is always unique, the kind of loan, and the amount. A branch can hand out many loans, yet a loan is tied to one branch only. And loans can be taken by customers in that same shared way — my brother and his wife got one together, and he also has another on his own, so one customer may have several and one loan may cover multiple people.
+
+That's roughly how the pieces link up in my mind.

@@ -1,0 +1,11 @@
+Let me tell you how we handle all the people in our system. Every person has a unique number, like a fingerprint, called their social security number. This number is the main way we identify them. Along with that, we track their name and birthdate.  
+
+Now, people can fall into different categories. Some work here as employees, others are students, and a few might be both. We treat these groups like different chapters in a story. For example, if someone is an employee, we note their salary and which department they’re in. But not all employees are the same—some are secretaries, others are technicians. Technicians have a special field that tells us what area they specialize in, like IT or maintenance.  
+
+Students are a bit different. We track their GPA and when they started school. But students also have stages. Freshmen are new, sophomores and juniors have chosen majors, and seniors have both a major and an advisor. The advisor is another person in the system, so we make sure their number matches someone else’s social security number.  
+
+Here’s the tricky part: everyone has to fit into one of these categories, or maybe two if the rules allow. We don’t want someone to be a ghost in the system, so we make sure every person is clearly labeled. If a person is both an employee and a student, we handle that too.  
+
+The system is like a family tree. The main branch is all people, and then there are branches for employees and students. Each branch has its own details, but they all share the main number to stay connected. If we need to find someone’s salary or GPA, we just follow the tree to the right spot.  
+
+We also double-check that when someone is an advisor, they actually exist in the system. It’s like making sure a character in a story is real before giving them a role. This way, everything lines up and no one gets lost in the data.

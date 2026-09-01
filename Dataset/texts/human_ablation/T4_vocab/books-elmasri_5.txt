@@ -1,0 +1,11 @@
+When I started running my aviation operation, I quickly realized I needed a way to keep track of everything — the planes, the people, the maintenance, and who actually owns what. So I built a system that covers all of it.
+
+Let me tell you how it works. First, I track different kinds of aircraft by their model. Each model has a name, a seating capacity, and a weight. The model name is what makes each one unique — that's the only way to tell them apart. Then there's every individual plane. Each one has its own registration number, and that's what identifies it. A single model type can have many planes under it. Those planes live in hangars, and each hangar has a number, a capacity, and a location. Several planes can be stored in the same hangar, but each plane sits in just one hangar.
+
+Now, the people. Every person in my system has a social security number, a name, a phone number, and an address. The SSN is what makes each person unique. From that base group, there are employees — they have salary and shift details. There are also pilots, who carry a restriction level and a license number. And then there are corporations, which are organizations rather than individuals. They have a name, phone number, and address, and the name is what identifies them.
+
+The connections matter a lot. Pilots fly different plane types — and a single plane type can be flown by many pilots, so that's a two-way relationship. Employees work on various plane types, and again, that's many-to-many. Employees also handle services — they perform maintenance, and a service can be worked on by multiple employees, while each employee can work on multiple services.
+
+Speaking of services, those are the maintenance activities. Each service has a date and a workcode, and together those two things identify it. Each service also records how many hours it took. A service is tied to the employee who performed it, and it's also tied to the airplane that received it — one airplane can have many services done over time, but each service belongs to one airplane.
+
+Finally, ownership. A plane can have multiple owners, and an owner can own multiple planes. The owners can be either a person or a corporation — both of those are types of owners. And just to clarify the people side: pilots, employees, and corporations are all special kinds of people in the system.

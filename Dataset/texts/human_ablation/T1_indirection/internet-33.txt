@@ -1,0 +1,13 @@
+I help run a local sports league, and over the years we’ve figured out how to keep all our information straight — not with any fancy software, just by understanding how things connect in real life. Let me walk you through it.
+
+Every player in our league has a personal file. That file isn’t standalone — it only exists because the player belongs to a team. So we call it a dependent record. Each player gets an ID, which we’ll call Pid, and we also keep two kinds of notes about them: their basic info like name and age, and their technical stats like shooting percentage or position. A player can’t be in more than one team at a time, but each team can have many players. That’s the “In” connection.
+
+Speaking of teams, each team has its own ID, Tid, and because teams are built around players, we also tag each team with the Pid of the player who’s the captain or main contact. Teams also carry general information about themselves, like home field or founding year.
+
+Now, about shots. Whenever a player takes a shot, we track how it dispersed — where it went, how it broke. That shot dispersion record is tied one-to-one to a single player. So each player has exactly one shot dispersion profile, and each shot dispersion profile belongs to exactly one player. We link that profile to a glossary term, which we store in a separate list. The glossary has its own ID, Gid. Multiple shot dispersion records can point to the same glossary term, but each shot dispersion record uses only one glossary term. Teams also use glossary terms — each team references one glossary term, but that same term can be used by many teams. That’s the “Used” connection.
+
+Games are run by referees. Each game can have up to three referees, and a referee can guide many games. A game always has at least one referee. Teams participate in games — each game involves one or two teams, and each team can play in many games. Players oppose each other in games; that’s a many-to-many thing, since any player can face off against many others.
+
+Finally, every player and every team has a picture. We store pictures with their own ID, Pic_id, and each picture is linked to exactly one player and one team. So a player uses one picture, and a team uses one picture. That’s how we keep visual records for everyone.
+
+It’s all interconnected, but once you see it as people, teams, games, and notes, it just makes sense.

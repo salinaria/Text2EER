@@ -1,0 +1,9 @@
+I keep a running list of every kind of product we sell, organized by category—like “snacks,” “office supplies,” or “tools.” Each category has a short name, a quick blurb about what fits inside, and a photo so people can recognize it at a glance. Every product also shows up in that same list with its own label and a tiny flag if we’ve stopped carrying it. Behind the scenes I note which outside company supplies which product, just to keep suppliers straight.
+
+When a customer places an order, I write down the date and give the whole thing its own order number. I link that order to the customer’s business name so we know who to bill and where to ship. Inside one order I might pack several different products; on the flip side, the same product can end up in many separate orders over time.
+
+Each employee gets a badge number and a first and last name. One person might handle dozens of orders in a week, but every single order is assigned to only one employee so we know who’s responsible.
+
+We also track regions, or territories, where our sales folks work. Every territory has a description and a territory code. One employee can be active in multiple territories, and conversely a territory usually has several employees out in the field. Every territory is tied to the single office address where it’s based, and each office has its own ID and street address.
+
+Finally, I keep a little reference for every U.S. state with its full name and two-letter shortcut so we can drop that into addresses without typing it out. All together, these lists and connections let me look up what we sell, who sells it to us, who bought it, who packed the box, where it was sent, and which part of the country it went to—without missing a step.

@@ -1,0 +1,9 @@
+We need to build a system that keeps track of our different branches, the cities they’re in, and all the people and vehicles involved. Each branch has a unique identifier, like a code, and needs details like its name, address, and the area it covers. Every branch is tied to one specific city, which has its own code and name. Think of it like a map where each spot has a label.  
+
+Then there are the customers. They come in different types—business clients, regular folks, those who pick things up, and others who do both. For each customer, we need their unique ID, where they live, a phone number, and their full name split into first and last parts. They’re all connected to a city too, and each has a special account with a username and password.  
+
+Our vehicles are another key part. Each has a registration number, a model, and a type, like a van or truck. Every vehicle belongs to one branch and is supervised by someone in charge. Those supervisors have their own details, like a contact number and name. Drivers have licenses with unique numbers and specific details about their permits.  
+
+The heart of it all is the booking system. Every trip has a unique ID, a date it’s supposed to happen, when it’s done, and its status. A single trip uses one vehicle, but a vehicle can handle many trips. Each trip is watched over by a supervisor, assigned to a driver, and started by a customer. And customers can make multiple trips over time.  
+
+There’s also the staff side. Each branch has people managing it, with their own contact info and names. The system needs to track how all these pieces connect—like which branch is in which city, who owns which vehicle, and how bookings link to everything else. It’s all about making sure every detail fits together without missing a piece.

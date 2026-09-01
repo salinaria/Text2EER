@@ -1,0 +1,11 @@
+So, imagine this university system as a giant, organized mess of people, papers, and projects. At the heart of it all are the people—students, faculty, grad students, and others. Each person has a unique ID, like a social security number, which acts as their fingerprint. Their name is split into first, middle, and last, and their address is broken into parts like street, city, state, and zip code. It’s like filling out a form but with more tiny boxes.  
+
+Now, some people have extra roles. Faculty members have ranks, like associate professor or lecturer, and they have offices and phone numbers. They also get paid a salary. Graduate students have degrees—like a Master’s or PhD—and the details of where they got them, when, and which college. Students are categorized by their class level, like freshman or senior.  
+
+Then there are the departments, colleges, and courses. Each department has a name, a phone number, and an office location. Colleges have names, deans, and offices too. Courses have numbers, names, and descriptions. Sections are like specific classes of a course, with numbers, years, and terms (like fall or spring). Grants are projects with numbers, titles, funding agencies, and start dates.  
+
+But this isn’t just a list of facts. People are connected. A faculty member might advise a grad student, or a course might have multiple sections taught by different instructors. A student could be in multiple sections, or a grant might involve several researchers. Departments and colleges are linked too—like how a department belongs to a college. Some roles are overlapping, like how a faculty member might also chair a department or serve on a committee.  
+
+The tricky part? Making sure everyone’s information is stored in a way that doesn’t mix up roles. For example, a student is also a person with a unique ID, but they have extra details like their class. Similarly, a faculty member is a person with a unique ID, but they also have a rank and salary. It’s like having a shared address book with different profiles for the same person, depending on their role.  
+
+Everything needs to fit together so you can find a student’s schedule, track a grant’s progress, or know who’s teaching which class. It’s like organizing a library with hundreds of books, each labeled differently but all connected somehow.

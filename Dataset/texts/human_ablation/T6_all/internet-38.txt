@@ -1,0 +1,11 @@
+I've been thinking about how we keep track of everything around here. We're going to need some way to remember who does what and what stuff we have. Like, for the people who publish our books, we'll need a special code just for them, and we'll probably want to know their name and where they're from. And for the people who sell us the books, we'll also need a special code for them and a way to get in touch. The folks who write the books too – we'll need a code for each of them, along with their name and what subject they usually write about. 
+
+For the books themselves, we'll need to give each one a unique ID, and we'll need to know how much they cost and what condition they're in. And then there's the library – we'll need its name, a phone number, and the address. We'll also have member records, and for each member we'll need a special ID, what kind of membership they have, and a way to get in touch. For their name, we'll break it down into a first name and a last name, and for their address, we'll need two state fields and a pin code. 
+
+Our employees will also need to be listed – we'll give each one an ID, their name, and their job title. And we'll need to keep track of the admins who run the place, giving each one an ID, their name, and a phone number. 
+
+We also need to remember how everything connects. For example, one publisher can publish many books, and each book is published by one publisher. The same goes for vendors – one vendor can sell many books, and each book is sold by one vendor. And authors write many books, but each book is written by one author. 
+
+Libraries also have many books, and each book is in one library. And when it comes to checking out books, many books can be issued through one employee. Each library is managed by one admin, and each admin manages one library. 
+
+Members can send requests to employees, and it can be a many-to-many kind of thing. And admins can assign many employees to different tasks. We'll need to make sure that all these details are stored correctly – each person and each book gets its own special ID so we can find them easily.

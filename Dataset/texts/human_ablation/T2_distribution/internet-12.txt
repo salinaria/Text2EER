@@ -1,0 +1,17 @@
+I was sitting with my uncle helping him sort out his home office last week, and we realized we needed to keep track of all the computing devices lying around. There was my thin laptop on the coffee table, and his big desktop tower under the desk. Both are just computers, really, just different physical builds of the same basic thing. He laughed saying the desktop is like a fixed box while the laptop goes everywhere with me.
+
+We then started listing the programs we had. I had a drawing app on my laptop, and he had a tax tool on his desktop. Actually, a single machine can hold plenty of software, and the same software might be on several machines. For example, that browser is on both our computers. So we note which programs live on which computer.
+
+Every computer also runs some operating system. My laptop uses one kind, his desktop another, yet many computers can run the same OS version, like how several neighbors have the same setup.
+
+Thinking about inside the machines, we talk about components in general. But then there are particular sorts of those parts. Memory sticks are one such sort, sound cards another, and video cards a third. They are all components, just specific flavors. My desktop has a memory module, a sound card for audio, and a video card for display.
+
+That video editing software my uncle uses needs the video card to work right. So we keep a note of which programs rely on which parts, checking compatibility.
+
+Since his desktop was built custom, he got to pick optional parts. He added an extra sound card to the desktop, showing how desktops allow choosing components as options.
+
+Then we looked at the peripherals. Accessories like the monitor he watches, the keyboard he types on, and the mouse in his hand often come together with a computer. We bought a bundle that tied the computer to those accessories.
+
+Also, a computer can be set up with different memory choices over time, like when we upgraded his desktop memory configuration. Multiple memory setups can be recorded for one machine.
+
+All this helps us manage our inventory, check what works with what, and see what we sold as bundles.

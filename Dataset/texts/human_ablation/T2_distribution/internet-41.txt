@@ -1,0 +1,15 @@
+So, picture this: someone books a train ticket, and the system gives them a unique PNR number—like a receipt ID—but that same booking also needs to know when the trip ends (Todate), when it starts (Fromdate), how far the destination is in kilometers (toKM), where they started from in kilometers (FromKM), which train they’re on (Traincode), and the names or codes of the starting and ending stations.  
+
+Each booking can include more than one passenger—so you’ll see multiple passenger records tied to that one PNR—but each passenger only belongs to a single booking. For every passenger, we store their ID, a serial number (SRLNo), their full name, age, sex, the fare they paid, and the seat assigned to them. That serial number? It shows up again later when we look at refunds and payments.  
+
+When it comes to refunds, each passenger gets their own refund rule—no sharing, no splitting—so whatever refund amount applies (Refundableamt) is locked to that one person’s booking. And if they want to log in later to check or change things, they’ll need a login ID and password—those are stored separately but always match up one-to-one with their passenger info.  
+
+Payments? Each passenger’s payment record includes the type of instrument used (Insttype), how much it was for (Instamt), and again—that same SRLNo to link it back to them. The amount paid, payment mode, and date all live there too.  
+
+Now, stations aren’t just random stops—they belong to zones. Each zone has a name, code, and ID, and many stations fall under one zone, but no station straddles two zones. Stations themselves carry their own IDs, codes, and names, plus a reference to which zone they’re part of.  
+
+Trains? Every train has a unique code, plus details like distance covered (Distance), name, start and end times, origin and destination station codes, and how often it runs (Frequency). Trains stop at multiple stations, and stations serve many trains—so it’s a many-to-many kind of thing.  
+
+Each train can have multiple classes—like business or economy—and each class can appear on many trains. Within each class, we track how many seats are available, and that ties back to the train and a specific stopover detail. Speaking of stopovers, every train has exactly one set of via details—lists of stations it passes through, how far each is from the start, and when it arrives.  
+
+Finally, fares depend on the class and how far you’re going—so Trainfare entries include the class ID, the start and end kilometer marks (FromKm and To_Km), date ranges, and the actual fare amount.

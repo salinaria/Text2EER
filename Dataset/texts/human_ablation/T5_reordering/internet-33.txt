@@ -1,0 +1,21 @@
+Alright, here's how I'd tell you about this setup, keeping all the important stuff intact without getting into any technical jargon.
+
+---
+
+I'm working with this system that tracks all sorts of sports data, from the players to the teams, and even how they're performing in games. It's pretty straightforward stuff at first glance, but there are some details that tie everything together.
+
+Let's start with the basics. There's a system for keeping track of players and teams, pretty much how you'd expect. Each player is linked to a team, and each team has a collection of players. That's pretty simple, right? But then there's also this concept of "Shot_Dispersion," which is just a fancy way of saying they're tracking how players are distributing their shots — which player is taking more shots than usual, who is keeping their distance, things like that. Each shot dispersion record is tied to a specific player, so it's like a personal profile for their shooting habits.
+
+Then there's this glossary thing. It's basically a reference book of terms — maybe explaining what a certain play means or any shorthand used in the system. You can link these glossary terms to shots and teams, which is handy for adding context. For example, a shot dispersion record might reference a glossary term to explain why a player took a certain shot, and a team might also use a glossary term to explain a strategy.
+
+Referees are another thing to keep track of. Every game has a referee who's responsible for making sure everything stays fair, and a game can have up to three referees. But referees also work across multiple games, so it's not just one-to-one. This system makes it easy to see who's refereeing which games.
+
+As for the games themselves, there's a team participation aspect. Each game can involve one or two teams, depending on the format, and teams can play in multiple games. The system also allows for players to "oppose" one another, meaning it can track who is playing against whom in any given game. This is useful for analyzing matchups and player performance.
+
+And speaking of tracking performance, there's this thing called "Picture." Basically, each player and team has a photo associated with them. It's like a profile picture for your sports data. This makes it easy to visually match players and teams to their profiles.
+
+Overall, it's all about keeping track of who's doing what, who's playing with whom, and how things are breaking down. The system is set up to handle all these different pieces of information and link them together in a way that makes sense, so you can easily analyze and query everything. It's not perfect, but it works well for the purposes it was built for.
+
+--- 
+
+There you have it. All the important details are there, and you can figure out the technical bits if you really dig into it, but for the most part, it's just a way to keep track of all the important sports data.

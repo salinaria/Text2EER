@@ -1,0 +1,15 @@
+Here’s how things actually work, as I see it. Imagine I’m talking to a friend about how this hospital system keeps track of everyone involved and what happens.  
+
+So, instead of just saying there are “entities,” let me paint a picture. The system needs to keep track of patients, right? So, it makes a file for each one with basic info like their name, sex, and address. It also keeps track of when they were admitted and discharged. That’s like a little note in their file, “Patient X stayed here from this date to that date.”  
+
+Then there’s the staff. Doctors, nurses, receptionists—all of them are part of the Employee group. But the system doesn’t treat them all the same. For example, there are different types of workers like Trainees and Permanent staff who are basically doctors in training or full-time employees. Each of these has their own little note in the system, including things like their salary, their work address, and maybe even some history of what they’ve done.  
+
+The hospital also keeps track of rooms. Each room has a schedule, like “this room is available from 9 AM to 5 PM on weekdays.” The system knows which rooms are free when and assigns patients to them.  
+
+Medicine is another thing the system tracks. It keeps a list of all the medicines in stock, how much there is, and how much each one costs.  
+
+Now, when it comes to treatments, things get a little more complicated. Sometimes, a treatment isn’t something the system can just create on its own—it’s tied to other things, like the patient being treated, the medicine used, and the doctor who did it. The system links all these things together, but it doesn’t always assign a main ID to the treatment itself. It’s more like a note that says, “Here’s what happened during this treatment.”  
+
+The system also keeps track of who’s doing what. For example, each patient is assigned to one room, and each doctor is responsible for one patient at a time. Meanwhile, a nurse might be overseeing several rooms at once. And receptionists are in charge of keeping track of patient files, so the system knows who’s handling which paperwork.  
+
+It’s all pretty detailed, but it makes it easier to keep everything organized. If someone needs to look up a patient’s file, check who’s on duty, or see what medicines are in stock, the system can pull all that information together in one place. It’s like having a big notebook for the hospital, but way more organized.

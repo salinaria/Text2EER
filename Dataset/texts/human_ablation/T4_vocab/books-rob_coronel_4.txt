@@ -1,0 +1,13 @@
+I work at a university, and honestly, it’s a pretty tangled web of people and responsibilities. Everyone who works here—whether they’re in the library, the cafeteria, or the science lab—is an employee. But not everyone’s a professor. Professors are just one kind of employee, and there are way more employees than professors. So if you’re a professor, you’re automatically an employee, but the reverse isn’t true.
+
+Some professors end up as deans. Not all of them, and never more than one per school. Each school has exactly one dean, and that person is always a professor. So the dean isn’t just some admin—they’re a professor who’s been given extra responsibility over a whole school.
+
+Each school oversees several departments. Like, the School of Engineering might have Civil, Mechanical, and Electrical departments. And each professor belongs to just one of those departments. That’s their home base. But here’s the twist: one professor in each department is also the chair. That’s a one-to-one thing—only one chair per department, and they can’t chair two at once.
+
+Those departments offer courses. A department might run ten different classes in a semester, and each course can be offered multiple times. So “Calculus I” might be taught in the fall, spring, and summer—each of those is its own class session. And each class has exactly one professor teaching it. No co-teaching unless they’re both listed as instructors, but that’s another story.
+
+Students are tied to a department too—they’re not just floating around. They’re registered under one, even if they take classes in others. And each professor might advise a handful of students—maybe five or ten—who come to them for guidance on grades, internships, or future plans.
+
+When a student signs up for a class, that’s their enrollment. That’s a one-to-one link: one student, one class session, one enrollment record. It tracks when they signed up, what grade they got, all of it. No sharing. No duplicates.
+
+So yeah—it’s messy, but everyone’s connected in ways that make sense when you’ve been here long enough. Professors teach, students learn, departments run things, schools lead them, and nobody’s doing more than one job at a time unless they’re the dean.

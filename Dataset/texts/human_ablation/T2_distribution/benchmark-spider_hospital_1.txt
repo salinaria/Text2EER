@@ -1,0 +1,13 @@
+So, let me tell you about this system they've been building at work. Basically, it's supposed to help us keep track of all the important stuff that goes on in a hospital, from the doctors to the actual operations. It's a bit complicated, but here's how it works in plain English.
+
+First, they have a way to keep tabs on all the physicians—who they are, what they do, and of course, how to identify them. We also have a section for departments. Each department is like a little universe of its own, with its own name and head person. Now, linking these is really important. They make sure each physician is linked to a department, and interestingly, there's a rule that each physician can only have one main link like that.
+
+Then there's the whole matter of procedures. Every procedure we do has its own unique code, and we keep track of what it's called and what it costs. And to make sure our doctors know what they're doing, we document their training and certifications. We make sure each physician can show they've been trained and certified for the procedures they do, noting the dates too.
+
+On the other side, we also have our patients. Each patient has a unique identifier, and we keep all their details—name, where they live, how to contact them, their insurance info, and who their main doctor is. We track nurses similarly. We know who each nurse is, their position, if they're registered, and of course, their identification details.
+
+When it comes to appointments, we have a system where every appointment is unique. We know who the patient is, which nurse is prepping them, which doctor is attending, when it starts and ends, and even which room it's in. And let's not forget the medications. Each medication has a unique code, and we store its name, brand, and a little description. When a doctor prescribes a medication to a patient during an appointment, we keep a record of that too, making sure each prescription is properly noted.
+
+Our facility's layout is also part of this system. We have these building blocks made up of rooms. Each room has a number and we track its type, which block it's in, and if it's not available for use. Nurses can be on call in these blocks, and we keep track of when they're on call. Speaking of rooms, if a patient stays with us in the hospital, we create a record for their stay, noting which room they were in and the dates they were with us. And if they undergo any procedures during their stay, we record that too, including which procedures they had, when, and who the assisting nurse was.
+
+There's a lot more, but you get the idea—each piece is carefully tracked and linked so everything works smoothly.

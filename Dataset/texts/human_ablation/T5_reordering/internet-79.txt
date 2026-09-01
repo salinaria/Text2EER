@@ -1,0 +1,11 @@
+Alright, so I need to wrap my head around this whole database thing, and honestly, it’s been a bit of a puzzle. Let me try to make sense of it all in a way that feels normal.
+
+It seems like the goal is to keep track of all the sports-related stuff, from teams and leagues to fixtures and members. Teams are pretty straightforward—they’re identified by their name, the sport they play, and the league they’re in. Each team belongs to exactly one league and one sport, which makes sense. The league has contact details, like a name and a phone number, and the sport has the season dates, like when the season starts and ends. Teams play in leagues, and that’s a one-to-one deal.
+
+Then there are members. Each member has a membership type, which determines how much they pay and what kind of access they get. The membership type is linked to the member, and it seems like each type has specific details, like the subscription amount. Members have personal info too, like their name, address, and contact details, along with how they pay, whether it’s by phone or something else.
+
+Fixtures are another key part. Each fixture has a unique ID, a date, and details like whether it’s a home game or away, the result, the score, and who the opposing team is. The opposing team is stored in an “Opponents” entity, which keeps their name, club, and contact info. Each fixture is linked to one sport, one team, and usually the captain, who is a member.
+
+There’s also this thing called “Fixture status,” which tracks things like how many fixtures are scheduled or played, and who the captain is. It ties into the team, fixture, member, and sport. The idea is to make sure everything is connected properly, with all the rules enforced. For example, a team can only be in one league at a time, a fixture can only reference one opponent, and so on. All these relationships need to stay intact so that the system can enforce the rules and make sense of everything.
+
+That’s the gist of it, anyway. It’s like building a huge family of sports data, where everyone knows their place and how they’re connected. Makes it easier to manage everything, even if it’s a lot of moving parts.

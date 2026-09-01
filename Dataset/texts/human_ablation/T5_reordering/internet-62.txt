@@ -1,0 +1,7 @@
+Take Sarah, for example. She signed up with her email, home address, password, last name, first name, and username. That email became her unique identifier. She's now part of our online shopping store. So are hundreds of others, but each person is only linked to this one store. The store itself is the central place where all this happens.
+
+The store has different sections, like electronics and clothing. Each section gets a unique code and a name. Inside each section, there are products. Each product has its own number, price, name, and model. Sarah browses and picks out a few items. She adds them to her cart. The cart holds her selections. Each item she adds becomes a line item. That line item has a cart ID, the cost for that line, and how many she wants. The cart is just a collection of these line items.
+
+At checkout, she pays. We issue a payment ID, note the total amount and how she paid. That payment is linked back to Sarah. The payment clears her cart.
+
+We keep everything straight by making sure every ID is unique and everything connects properly. This way, we can track customer activity, product categories, and transactions clearly.

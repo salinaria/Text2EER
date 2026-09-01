@@ -1,0 +1,9 @@
+I keep track of every customer who signs up so I remember who they are. When someone joins, I assign them a customer number that never changes, along with their mobile phone, the day they signed up, their email, full name and a password they choose. I also capture their address — where they get their bills. One address can belong to many customers, but each customer only has one billing address.
+
+Every purchase starts as an order. Each order gets its own order number, records where the items must be shipped, the total cost, the date and whether the order is still pending, paid or shipped. Every order is tied to exactly one customer, and one shipping address, but one customer can place as many orders as they want and one address can be used for many orders.
+
+I also hold onto a shopping cart for every customer. Each cart has a cart number and a date showing when it was last changed. A cart can hold many items, and the same item can end up in many different carts.
+
+Each product has a number, a code people use to find it, a description of what it is, its price and how many are available. Each product sits inside exactly one category, like “Electronics” or “Kitchen,” and one category can include many products. Every product can also have many pictures, and each picture has a number and a name.
+
+Administrators have their own login too — an admin number, email, name and password. Each admin can add many products, but every product is added by a single admin. The same admin also manages many categories, and each category is managed by only one admin.

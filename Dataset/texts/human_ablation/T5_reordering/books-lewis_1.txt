@@ -1,0 +1,11 @@
+I keep track of people in our system by their Social Security number—it’s the one thing that never changes, no matter if they’re working here, studying here, or doing both. Every person, whether they’re cleaning offices or taking calculus, has their name and birthday tied to that number. You can’t have one without the other in our records.  
+
+Some folks are employees. If someone’s on payroll, we note how much they make and which department they’re in—like accounting or maintenance. And then there are the details that set them apart. Some are just regular staff—no extra labels needed. But others? They’re technicians. You know, the kind who fix the projectors or calibrate the lab equipment. Those folks have a specialty listed—something like “networks” or “audiovisual systems.” That’s not just a footnote; it’s how we know who to call when the projector dies mid-lecture.  
+
+Then there are the students. They come in with their GPA and when they first enrolled. Most are just students—no fuss. But as they move up, things get more personal. A sophomore picks a major, and that sticks with them through their next year. Same for the junior. By the time they’re seniors, they’ve not only chosen a major but also picked an advisor—someone who’s already in the system, maybe a professor or a counselor, whose own SSN we link back to. It’s like assigning a guide.  
+
+And yeah, some people are both. A student who works at the library? They show up in both lists. No conflict. The system doesn’t care which hat they wear—it just knows they’re a person first, with all the details that go with it.  
+
+We don’t have freshmen listed with anything extra—they’re just beginning. But once they hit sophomore year, their major becomes part of their story. Same for junior and senior. And if someone’s a technician and also a senior? Both pieces live together—salary, specialization, major, advisor—all tied to the same number.  
+
+It’s messy, maybe, but it’s real. People aren’t categories. They’re layered. And this is how we keep track of who they are—without losing them in the noise.

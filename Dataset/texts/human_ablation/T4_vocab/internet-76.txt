@@ -1,0 +1,19 @@
+I work in healthcare billing, so let me walk you through how our whole system keeps track of everything.
+
+First, there are the patients - the actual people coming in. Each patient has their own file that records their medical history and what drugs they've taken. Each patient is tied to exactly one patient account. It's a one-to-one link - their clinical record and their financial record go together, because all the medical stuff eventually becomes a billing question.
+
+Patients can go through multiple procedures over time. Each procedure has a fee and a procedure code, and it's done for one patient, but one patient can have many procedures.
+
+Then there are the physicians. Each one has a name, a specialty, and a claim number. Physicians order procedures. A doctor can order many procedures, but any single procedure is ordered by exactly one physician.
+
+Insurance is where it gets more complicated. Patients can have multiple insurance companies, and insurance companies can cover multiple patients. It's a many-to-many situation. Each insurance company has a name, an address, and a claim policy.
+
+When it comes to money, patient accounts and insurance companies have a reimbursement relationship. An account can seek reimbursement from multiple insurers, and an insurer can reimburse multiple accounts.
+
+When a claim is prepared, it's sent to an insurer. The insurance claim has a claim number, and many claims can go to many insurers - sometimes the same claim gets submitted multiple times, or an insurer handles many different claims.
+
+Procedures show up on patient bills. A bill lists the patient's name, the physician's specialty, and the claim number, and can include many procedures. But a procedure can appear on many different bills too.
+
+Finally, each patient bill generates exactly one insurance claim, and each claim comes from exactly one bill. It's a one-to-one link that keeps the billing document and the claim tightly coupled.
+
+Every patient, account, procedure, physician, insurer, claim, and bill gets a unique identifier so we don't lose track of anything.

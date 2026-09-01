@@ -1,0 +1,13 @@
+When you first sign up for the game, you pick a login name that no one else can use, set a password, and the system notes the exact moment you hit create account. Later, whenever you log back in, the game remembers the last time you were there. Your real-world details—your full name, street address, email, and phone number—are kept on file so the studio can send you updates or bills.
+
+Your avatar in the world is also given a unique name. As you play, it gains levels and experience points. Each character has a type—like warrior or mage—that shapes what it can do. It also has two mana numbers: how much magic energy it has right now and the maximum it can ever hold. Same idea for health: there is a current hit point total and a ceiling you can never exceed.
+
+The world is divided into regions, each with its own name, climate, and average rainfall. Your character lives in exactly one region at a time, but a single region can hold many characters.
+
+Scattered through the world are items and creeps. An item has a base name, a classification, and a damage value. A creep has a name, hit points, mana, and attack power. Both can appear many times over. Each appearance gets its own numeric ID. If the item is one of those copies, it might also have a special modifier that tweaks its stats. A creep copy has only its ID—no extra tags.
+
+You can pick up items and keep them in your inventory, and one character can hold many copies. A region can also spawn many creep copies, and each creep copy belongs to exactly one region. Sometimes a creep copy might be carrying items of its own, and again each carried item belongs to just that one creep.
+
+When you explore, you might run into creep copies. The game tracks every encounter between characters and creeps, so you can see who met whom.
+
+Finally, each item copy is tied back to a single base item definition, and each creep copy is tied back to a single creep definition. This means many copies can share the same template, but each copy only matches one template.

@@ -1,0 +1,9 @@
+Let me tell you how our library system works, like explaining a day at the office. Every book has a name, a price in rupees, and a category—like fiction or nonfiction. Each one also has an edition number and an author. But here’s the thing: the title of the book acts like a fingerprint, so no two books share the same name. When a publisher puts out a book, they assign it a unique ID, note the year it came out, and give it a name. That’s how we know which publisher made it.  
+
+Now, the people who use the library—let’s call them readers—are registered with a unique number. Their details include an email, full name, address, and phone number. Wait, phone numbers can be more than one, just in case someone loses a number or needs to reach them via different lines. Staff members manage everything. They have their own unique ID and name, and they’re the ones keeping tabs on readers.  
+
+Readers can borrow or hold onto books, which means they’re officially “keeping” them for a while. When they do, we note the date they got the book and when it’s due back. If they don’t return it on time, we track that too. Staff generate reports that show which reader borrowed which book, along with the dates. These reports have their own unique number to keep things organized.  
+
+Every action—like a reader borrowing a book or a staff member making a report—has to be tied back to someone. That’s why we use these unique IDs and numbers. It’s like having a trail of breadcrumbs so we can always find where things went. And don’t get me started on the login system—each staff member has their own password and username to log in, making sure only authorized people can access the system.  
+
+It’s all about keeping track of who did what, when, and with what details. No guesswork, just clear records so everything runs smoothly.

@@ -1,0 +1,15 @@
+You know, I've been thinking about how colleges actually run. Imagine you're trying to get the whole picture right. There's the college itself, which has its official name, where its main office is, and a phone number. That name is really the key identifier for the whole place.
+
+Then there are the instructors. Each one has a unique ID, their rank like assistant professor or full professor, their full name, their own office location, and their phone number. The ID is how you'd look them up.
+
+Departments are another big part. Each department has a name and a code – together, those are what you use to refer to them. You'd also want to know where their office is and how to call them.
+
+Students are obviously crucial. Each student has a unique identifier, their date of birth, address, phone number, and their declared major. Their full name is actually broken down into first, middle, and last names. The student ID is how you track each individual.
+
+Courses are what students take. Each course has a code and an official name – those two together uniquely identify it. You'd also want to know how many credit hours it's worth, its official name, a description of what it covers, and what level it is (like freshman, sophomore, etc.).
+
+Every course is broken down into sections. Each section has its own identifier, a section number, the semester it's offered in, the academic year, the days and times it meets, and the room where it's held – which is specified by building and room number. The section identifier is the main way to refer to a specific section.
+
+There are also key roles and connections. A college will have at most one dean, and that dean is an instructor. An instructor can be the dean of at most one college. Similarly, each department has at most one chair, who is an instructor, and an instructor can chair at most one department. Departments also employ instructors – a department can have many instructors, but each instructor is employed by exactly one department. A college can administer many departments, and each department is administered by exactly one college. Departments offer courses – a department can offer many courses, but each course is offered by exactly one department.
+
+Sections are linked to courses – a course can have many sections, but each section belongs to exactly one course. Students take sections – a student can take many sections, but each section must have at least five students enrolled. Instructors teach sections – an instructor can teach many sections, but each section is taught by exactly one instructor. And finally, students are associated with departments, usually as their major – a student can be associated with at most one department, while a department can have many students affiliated with it.

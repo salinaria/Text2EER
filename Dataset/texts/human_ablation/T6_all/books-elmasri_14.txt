@@ -1,0 +1,15 @@
+Last summer I started helping a friend in the university registrar’s office while they were out on maternity leave. The first thing I noticed was how much everyone kept mixing up people’s names with their roles, so I decided to build a little paper system to keep things straight.
+
+At the heart of it, every person has a social security number—it’s their main label on all the official slips. Along with that number we jot down their birthday and whether they’re male or female, and we keep their full name handy (first name, middle initial, last name) plus a full mailing address (house number, street name, apartment if any, city, state, zip). Students look a lot like faculty at first glance—same base info—but we tuck extra details onto the faculty sheet: their rank (assistant, associate, full, that sort of thing), where their office is, the phone by their door, and what they get paid. Students just get a quick note about whether they’re freshmen, sophomores, juniors, or seniors.
+
+Some faculty members chase both teaching and research, so we ended up with a side card called an instructor-researcher who carries all the faculty fields plus a list of degrees they’ve earned (which college gave it, what kind of degree, and the year they walked). Once a grad student finishes their doctorate they slide naturally into that instructor-researcher role and inherit all the faculty stuff.
+
+We also track what colleges exist and which departments sit inside them. Each department has a short name, a phone on the wall, and an office tucked somewhere in the building. Departments always belong to a single college—biology lives under the College of Arts and Sciences, engineering under the College of Engineering—and each college has its own dean and suite of offices.
+
+Courses are the classes themselves, each with a course number, a quick title, and a paragraph-long description. Sections are the particular offerings—“Biology 101, Monday/Wednesday/Friday at 9 a.m., fall semester 2023.” We mark the ones happening right now as current sections so advisers can see who’s actually in class this term.
+
+Research funding rolls in as grant slips: a grant number, who funded it, what it’s called, and when the money starts. One faculty member usually acts as the principal investigator on each grant, though lots of instructor-researchers can chip in on the same grant if needed.
+
+Faculty can float between departments or chair one, serve on cross-campus committees with grad students, or act as academic advisers guiding a whole flock of graduate protégés. Students register for specific sections and we keep a running grade report that links them back to each course offering. We also mark which department handles their main major and which department handles their minor, since people often end up double-minoring these days.
+
+Finally, each course lives inside a department—the biology department offers biology courses, for example—and only one department houses any given course. Sections spring straight from one course, so every Monday/Wednesday/Friday Biology 101 is just a slice of the same course loaf.

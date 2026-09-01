@@ -1,0 +1,19 @@
+So here's the deal with our system's memory bank—it's got to keep track of a whole bunch of different folks and things. Let me tell you how it all fits together.
+
+First, there are publishers. Each publisher gets a special code to know them by, and we jot down their name and which country they're from. Then we have vendors, each with their own code and a contact number so we can reach them. Authors are in the mix too—each has a code, a name, and what sort of subjects they write about.
+
+Books are a big deal here. Each book has its own ID, and we make sure to note down its price and whether it's available or not. Libraries are part of the picture as well. Each library has a unique name, and we know how to contact them and where they're located.
+
+Members are the people who use our services. They each have an ID, and we keep track of what kind of membership they have and how to get in touch with them. Oh, and for each member we make sure to write down their full name—first and last—and their address, which includes two state fields and a pin code.
+
+Employees play a key role too. Each employee has an ID, and we know their name and what their job is. Then there are administrators, each with an ID, a name, and a contact number.
+
+Now, here's how everyone connects. Each publisher might have brought out many books, but every book comes from just one publisher. The same goes for vendors—each vendor can supply many books, but each book comes from one vendor. Authors work the same way: an author might have written many books, but each book is written by one author.
+
+Libraries also come into play. A library can hold many books, but each book is found in one library. When it comes to issuing books, each book is handled by one employee, though an employee can handle many books. 
+
+Libraries and administrators have a special tie—one library is managed by one administrator, and that administrator looks after only that one library. (It’s kind of like a one-on-one arrangement.)
+
+Members and employees interact in a more open way. A member can send requests to an employee, and an employee can receive requests from many members. And speaking of employees, administrators can assign them to various tasks. An administrator can have many employees working under them, but each employee is assigned by only one administrator.
+
+And of course, every entry—whether it's a publisher, vendor, author, book, library, member, employee, or administrator—has its own unique ID so we can keep everything straight. Even when we're noting down details like a member's full name or address, we make sure to break it down clearly. That way, nothing gets mixed up.

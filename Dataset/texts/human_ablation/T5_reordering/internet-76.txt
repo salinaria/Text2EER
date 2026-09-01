@@ -1,0 +1,11 @@
+I’ve been working in this clinic long enough to know that every patient’s story starts with a name, a history of what’s gone wrong, and a list of medications they’ve tried—some helpful, some not so much. That’s all tied to a single account, the one that tracks how much we charge, what’s been paid, and what’s still owed. It’s not just medical—it’s financial too, and both have to travel together.
+
+When someone needs a procedure—say, an MRI or a biopsy—that’s not just a test, it’s a thing with a fee and a code all its own. And every single one of those procedures? It’s linked to just one patient, but that same patient might end up having five, ten, even more over the years. I’ve seen it: Mrs. Rivera had three separate scans last year alone.
+
+Each procedure gets ordered by a doctor—always one doctor per procedure, but each of us here? We order dozens. Dr. Patel, with his quiet voice and his cardiology specialty, writes up orders left and right. His claim number shows up on every one, like a signature in the system. Same with Dr. Chen—we know her by her name, her specialty, and that claim number she’s attached to like a badge.
+
+Insurance is the messiest part. A patient doesn’t just have one insurer—sometimes they’ve got two or three, from Medicare to a spouse’s plan. Each insurer has their own address, their own policy rules, and they cover dozens of people like Mrs. Rivera or Mr. Torres. And when we send a bill? It doesn’t just go to one. A single bill can get split across insurers, and one insurer might get bills from ten different patients in the same week.
+
+We print out the bill—it lists the patient’s name, the doctor’s specialty, and that claim number again—and on it, you’ll see every procedure that happened. But here’s the twist: the same procedure might show up on another bill later, if the patient came back for follow-up. So it’s not one bill per procedure, or one procedure per bill—it’s tangled like a knot.
+
+And each bill? It gives birth to exactly one claim. Not more, not less. That claim gets sent off, maybe to more than one insurer, because sometimes the rules are fuzzy. But the link between bill and claim? Tight. One-to-one. Always. No exceptions. We’ve learned that the hard way.

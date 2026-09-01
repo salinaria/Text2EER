@@ -1,0 +1,17 @@
+So here’s how things shake out where I work — it’s kind of like a big academic family tree, but with job titles and responsibilities tangled in just the right way. Everyone starts as an employee, really — even professors, who are a special kind of employee, but not every employee is a professor. That makes sense, right? You’ve got admins, lab techs, librarians — all employees, but only some of them teach or hold faculty roles.
+
+Now, each school — like the School of Engineering or the School of Arts — has exactly one dean, and that person happens to be a professor. So if someone’s a dean, they’re still just one professor, and they can’t be dean of two schools at once. Makes sense — leadership shouldn’t be spread too thin.
+
+Each school runs several departments — like Computer Science under the School of Engineering — and a school never runs just one department; it’s always more than that. Then, professors get assigned to one department each — no double-dipping — so they’re accountable to that department, even if they collaborate across units.
+
+Some professors also chair a department — meaning they’re in charge of it — and that’s a one-on-one deal: one professor per department, and only one department per chair. You don’t get both departments and deanship at once.
+
+Departments are where the curriculum lives — they offer courses, and each department usually offers quite a few. Those courses? They get taught multiple times — like intro to programming might run in fall, spring, and summer — so one course can generate many class offerings.
+
+Each class has just one professor teaching it, though a professor might teach several at once. And professors also advise students — sometimes dozens — so that’s one professor to many students.
+
+Students belong to a department too — usually their major — so each department has a whole bunch of students hanging around, even if they take classes elsewhere.
+
+Finally, when a student signs up for a class, they enroll — and it’s a tight one-to-one pairing: one student, one class, each enrollment is unique, with dates and grades attached. It’s how we track who’s in what class, when, and how they did.
+
+Pretty much every piece fits together this way — no loose ends, no overlaps that cause confusion.

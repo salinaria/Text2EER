@@ -1,0 +1,15 @@
+I was helping a friend sort out how our school keeps all its records straight, and it’s like a big messy story. We start with classes. Every time we set up a class we give it a code that’s theirs alone, and we write down which course code it follows, the section number, the meeting time, the room, and the number of the professor teaching it. When we do that, we go find the one staff person whose employee number we have and pin that class to them — that same person might end up with a pile of classes pinned to their name, but any single class only ever sits with that one person. Then we look at the course list and decide which course the class is for; you can have several class meetings all for the same course, but each class is only for that one course.
+
+Now the courses: each gets its own code, and we note the department code it falls under, a description, and how many credits it’s worth. We go to the department that offers it and say this course belongs to that one department; a department can have many courses under its wing, each course sitting with just that department.
+
+Departments have a code that’s theirs alone, a name, the school code, the number of the employee who’s listed as contact, a street address, and a phone extension. A department can have many folks employed under it, and at the same time one employee might be the contact for more than one department.
+
+The people who work for us each get a unique employee number, and we keep their last name, first name, middle initial, job code, the day they were hired, and their birth date. Every one of these workers is attached to a department.
+
+Some of those workers are also professors. For them we use the same employee number, note the department they’re in, their office, their phone extension, and their highest degree. We always make sure a professor is tied to an employee record and to a department, and one employee could be the base for several professor entries if needed. A department will have several professors in it, but each professor is only in that one department.
+
+Students are another group. We give each a student number that’s unique, and we track their last name, first name, initial, birth date, how many hours they’ve done, their class level, GPA, whether they transferred, the department code they’re in, their phone, and maybe the professor number if they have an advisor. Each student is in one department and might have a professor linked.
+
+When students sign up for classes, we make an enrollment note that uses the class code, the student number, and the grade they got. A student can have many of these notes, each stuck to just that one student, and a class can have many notes, each stuck to just that one class.
+
+We have to keep all these codes and numbers lining up so nothing gets mismatched across the whole setup.

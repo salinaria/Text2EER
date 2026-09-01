@@ -1,0 +1,11 @@
+So, picture this – there's a call center, right? Like, any call center. Each one is known by its own logo and the name they go by. Now, each of these call centers can have different departments working under it. Think of it as different teams in the same big place. Each department has its own ID and a name, and they also keep a count of how many employees are in that team. 
+
+Now, within any department, there are the people who work there – the employees. Each of these folks has their own ID, their full name, and their complete address, which includes the city, state, and ZIP code. They're also tied to a specific department so you know where each person belongs in the grand scheme of things. 
+
+On the customer side, when someone contacts the call center, they become a customer in the system. Each customer has a unique ID, a name, and a mailing address with all the details like street address, city, state, and ZIP code. And sometimes, a customer might have more than one issue or concern – each of those is recorded too, with its own ID, a description of what's wrong, and sometimes even the type of problem it is.
+
+When a customer actually calls in, that conversation is marked as a call. Every call gets its own ID, includes the customer's number, and points to the specific problem they're calling about. It also has the operator ID of the person who took the call. And while we're at it, every call also gets a call log. This log has its own ID, records the date and time of the call, how long it lasted, and it's connected back to the call itself, so you know all the details.
+
+After a call comes in, if there's a problem that needs a closer look, it gets sent to a solution desk. Each solution desk has a specialist ID and a solution ID, and it's connected to the problem that needs fixing. This way, the right specialist knows what issue to look into. 
+
+And lastly, to make sure everything is secure, there's a system for user accounts. Each user has a unique ID, a username, and a password. This account is linked to a specific call center so that each person knows which center they're a part of and what they can access. It all helps keep track of who’s doing what and how things are getting resolved, from the customer's first call all the way through to getting help from a specialist.

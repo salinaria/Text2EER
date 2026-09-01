@@ -1,0 +1,15 @@
+So, picture this: I’m trying to keep track of who’s who and what’s what around campus, and it’s kind of like organizing a big, messy family reunion—except instead of relatives, we’ve got students, professors, courses, and all the moving parts that make a university tick.
+
+First off, there’s me, or really, any person on campus—we all have a last name, sure, but also an age. That’s just part of who we are. Now, some of us are students, and some of those students are actually grad students—so grad students are kind of like a more advanced version of students, and students themselves are a more specific kind of person overall. Makes sense, right?
+
+Then there are departments. Each one has a name—like “Computer Science” or “English”—and a phone number, which comes in handy when you’re trying to track someone down. Professors? They’ve got a lot going on: tenure status (whether they’re tenured or not), their current role or title—like “Associate Professor”—and whether they’re full-time or adjunct. I’ve seen some folks juggle multiple titles depending on the semester.
+
+Courses are the heart of it all. Every course has a title—“Introduction to Algorithms,” for example—plus a description (so you know what you’re signing up for), and credits, which tell you how much of your degree it counts for.
+
+We also need to know where things happen. Cities come into play with names and states—like “Berkeley, CA”—and they matter because people come from somewhere. Each person has a birthplace, and students, in particular, might live somewhere different now—so we track where they’re currently resident.
+
+Time and rooms matter too. Classes don’t just happen in thin air—they meet on certain days, at certain hours, and in specific rooms, with numbers and buildings attached. So if a course is scheduled, you’ll know not just when but where.
+
+Now, who teaches what? Professors teach courses, and grad students often get advising from a professor—sometimes even the same one who’s teaching their class. Students sign up for courses they’re actually taking (enrolled), and sometimes they plan ahead for semesters yet to come (planned). And departments? They’re home to professors—so we track who belongs where.
+
+It’s a lot, but it all hangs together—people, places, schedules, and plans—so nothing gets lost in the shuffle.

@@ -1,0 +1,15 @@
+I run a small computer shop, and keeping everything straight is a real job. We track every computing device we have, and we know each one is either a laptop or a desktop. It matters because they have different shapes and features.
+
+Every device can have several programs on it, so we link each computer to the software it carries. A single program can live on many machines, and a machine can run many programs. Each computer also runs exactly one operating system, though the same OS version can be on lots of different computers.
+
+Inside the machines, we track the parts that make them work. There are memory modules, sound cards, and video cards, and we treat each as a kind of component. They all share basic stuff, but each type has its own details like capacity or model.
+
+When we install software, we check what hardware it needs. That way we know if a program will play nice with the memory, sound card, or video card already inside.
+
+Desktops are special because customers can pick optional parts when they build them. So we tie each desktop to the components it includes, even the extras.
+
+We also sell bundles. A computer often comes with accessories like a monitor, keyboard, or mouse. We record what goes with what so we can see which packages move.
+
+Memory is its own thing, though. We let a computer be linked to several memory choices, because someone might want different upgrades or configurations over time.
+
+All of this lets us keep inventory straight, check if software will work with the hardware, and run sales reports on what we ship out the door.

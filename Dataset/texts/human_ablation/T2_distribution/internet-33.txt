@@ -1,0 +1,13 @@
+Let me walk you through how this system works, like explaining a recipe or a chore routine. Imagine we’re building a digital scrapbook of sports moments—every detail has to fit just right.  
+
+First, there’s the team. Each team has a unique ID, like a name tag, and they’re the main characters. Players are like the people on the team, but they can’t exist without a team. It’s like saying you can’t have a solo artist without a band—players are always part of a group. Each player has their own ID, but that ID only matters if they’re linked to a team.  
+
+Now, when a player takes a shot, we record that as a “shot dispersion” entry. Each shot is tied to one player, like a fingerprint. But these shot records also need to reference a “glossary” term—think of it like a dictionary entry for what the shot means. A single glossary term can be used by many shots, but each shot has to pick one term. Teams also use glossary terms, but they’re more like labels for their whole group, not individual players.  
+
+Referees are like the umpires in a game. A game can have up to three referees, but a referee can work multiple games. Teams play games, and each game involves one or two teams. Teams can’t just show up without a game plan, though—there are rules about how many games they must participate in.  
+
+Players also have photos, which are stored separately. Every player and team has exactly one picture, like a profile photo. These pictures are linked directly to their profiles, so you can always find the right image for a player or team.  
+
+Lastly, there’s a fun twist: players can “oppose” each other, meaning they face off in games. This is like a many-to-many relationship—any player can face any other player, but it’s always within the context of a game.  
+
+The whole system is built on strict rules to keep everything organized. You can’t have a player without a team, a shot without a player, or a game without a team. It’s like making sure all the pieces of a puzzle fit together, even if it feels a little rigid.

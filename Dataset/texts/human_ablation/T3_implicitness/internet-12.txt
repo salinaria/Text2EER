@@ -1,0 +1,17 @@
+So I work in inventory management for a computer shop, and let me tell you how we keep track of everything. It's not as simple as you'd think.
+
+We track every computer we sell or service. And there are really two kinds of computers we deal with - laptops and desktops. They're different beasts entirely. A laptop is its own thing with its own quirks, and a desktop is another category altogether. But they're both computers at their core.
+
+Now, every computer we deal with has software on it. Not just one piece - sometimes several programs. And we keep track of which software runs on which machine. It's a many-to-many situation - one piece of software could be on many computers, and one computer can have many pieces of software.
+
+Then there's the operating system. Every computer has one operating system installed, though the same operating system version might be running on multiple machines. That's the typical way it goes.
+
+But here's where it gets interesting - the software doesn't just run in a vacuum. It needs certain hardware capabilities. We track which components each piece of software uses or requires. And we break down components into three types: memory, sound cards, and video cards. Each of these is a kind of component with its own specific details - capacity for memory, model for sound cards, type for video cards.
+
+When we build desktops, customers get to pick their options. They can choose which memory to install, which sound card, which video card. So we track which components are part of a desktop's configuration.
+
+Then there are the accessories. These are things like monitors, keyboards, and mice. They're separate from the computer itself but often come along for the ride. We track which accessories are sold with which computers - what bundles we put together.
+
+And specifically for memory, we have a special way of tracking it. A computer can be associated with multiple memory configurations. Maybe it started with one setup and got upgraded, or maybe we're tracking different memory options available for that model.
+
+That's how we keep everything straight - the computers, the software, the hardware components, the bundles, and all the connections between them.

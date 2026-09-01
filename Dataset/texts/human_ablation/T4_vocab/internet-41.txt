@@ -1,0 +1,15 @@
+So here’s how I think about the whole ticket-reservation setup—like explaining it over coffee to a friend who’s curious but doesn’t need jargon.  
+
+When someone books a trip, we give them a unique reference number—let’s call it the PNR number—and keep track of all the basics: where they’re going and coming from, the dates, which train they’re on (we call it by its code), and the stations involved. Each booking can include more than one person, though, and for every person traveling, we log things like their name, age, gender, seat number, and how much they paid.  
+
+That person-level info also ties into other important pieces: they’ll have a login they use to access their booking, and that login has a username and password. Their payment info—like the type of instrument used, how much, the payment ID, method, date—is all linked to that same person. And if something goes wrong and they need a refund, there’s a separate set of rules for that too—specific time windows and how much gets returned—each person has exactly one such rule.  
+
+Stations aren’t just random places; they belong to broader zones—like districts—with each zone having a name and code. Every station knows which zone it falls under. Trains, meanwhile, zip between stations, and any train can stop at many stations, while any station might see multiple trains come through.  
+
+Each train has a code, name, distance it covers, when it starts and ends its run, and how often it runs—daily, weekly, etc. And it’s not just one-size-fits-all: trains come in different classes—like business or economy—with each class having its own name, code, and how many seats fit in a single coach. For each class on a given train, we also track how many seats are still open.  
+
+Trains also follow specific routes, and for each one, we keep a detailed list of where it stops along the way—including the station codes, names, how far from the start each stop is, and when it’s expected to arrive.  
+
+Finally, pricing isn’t fixed—it depends on the class, which part of the route you’re booking (like distance ranges), and the travel dates. So for each class, we store fare ranges tied to those dates and distances.  
+
+It’s a lot of moving parts, but each piece connects in a way that keeps everything consistent and traceable, like puzzle pieces snapping together.

@@ -1,0 +1,11 @@
+I was sitting at my desk the other day trying to get a handle on all the tech junk we have at the office. First off, I realized I need to keep a running note of every computing device we own, whether it's a small laptop I carry around or one of those bigger desktop boxes that sit under the monitor. They're both just computers, but each has its own shape and little details like size or build. Along with the machines, I have to track the programs we use, all that software from the small apps to the big ones. And each machine runs one main system software that makes it go, even if the same version of that system is running on a bunch of different boxes.
+
+When I put a program onto a machine, I make a mental mark that this box now has this program, and of course a single laptop might have many programs while one program shows up on many laptops and desktops. That's just how we use them.
+
+Now, inside these machines there are the inner pieces I call components. I have to account for those separately. Some of those pieces are memory, some are sound cards, some are video cards. They all share the basic idea of being a component, but each has its own specifics like how much it holds or what model. A program often leans on one of those inner pieces to do its job, so I always check which part a given software needs or uses, like if it requires a certain video card or memory to run right.
+
+For the desktop boxes especially, when someone is putting one together they get to pick optional inner pieces to add. I keep a note of those choices so we know what could have been included. That flexibility helps us track the extra parts that didn't come standard.
+
+The extra things that accompany a computer, like a monitor, a keyboard, or a mouse, I group as accessories. When a machine gets handed out, it often comes with one or more of those accessories, so I note which device arrived with which monitor, keyboard, or mouse to help with later sales talk.
+
+There's also this habit I have of tracking memory choices for a computer. A single machine might be set up with several different memory arrangements over time, like when we upgrade or reconfigure, and I keep those different setups listed. All of this helps me keep tabs on what we have, what works with what, and what got sold together.

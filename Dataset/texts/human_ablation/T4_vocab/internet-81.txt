@@ -1,0 +1,9 @@
+I’m trying to build a system where people can buy regular stuff and also get things made just for them. Let’s start with how users sign in. Each person has a way to log in using their email, and that email acts like their special tag. Along with that, they have a username, a password, a role (like buyer or admin), and a way to be reached, like a phone number. Every user can also upload pictures they’ve made, and each upload gets its own unique number to keep track of it. So if someone adds five images, each one has its own code.  
+
+Now, the regular products are like shirts or shoes. Each has a name, a description, a brand, color, price, and three images. But these items are grouped into categories—like clothing or electronics. A single product can fit into multiple categories, and a category can hold many products. That’s a bit tricky, but it works like a puzzle where things can belong to more than one group.  
+
+Then there are custom items, like a T-shirt with a design someone created. These have a title, an image, a price, and links to both the person who made it and the category it fits into. There’s also a connection between custom items and the uploads users create—maybe a design is reused, so they can be linked in both directions.  
+
+When someone wants to buy, they put things in a cart. The cart tracks how many of each item they want, the size, and links to both regular products and custom ones. Each cart is tied to an order, which has the buyer’s address, city, state, and a name to send it to. The order also connects back to the person who placed it.  
+
+Users can look at their orders and products, and each order has everything they bought. The system needs to remember which items went into which order, and how carts turn into orders. It’s like a trail of what people wanted, how they found it, and what they ended up buying. Everything has its own special code, and the links between them make sure nothing gets lost.

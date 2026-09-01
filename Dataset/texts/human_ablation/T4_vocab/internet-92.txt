@@ -1,0 +1,20 @@
+So here's the deal. We needed a way to track everything going on in our academic world, from the people involved to the classes, locations, and even the places where everyone comes from. To start, every person gets listed with their last name and age. Some of these people are also professors, and that connection is important—every professor is definitely a person, but not every person has to be a professor. And don't forget, professors have a tenure status and a title as well!
+
+Then there's the student piece. Every student is, of course, a person too, but they also get linked to a city where they live. This city connection goes further: every student has a residence city, and every person, whether student or not, is linked to a city, which is where they were born. Each city has its own name and state, so we can keep track of them easily.
+
+And what about those advanced students, our graduate students? They are a special type of student. Each one must be connected to a professor through what we call an 'advised by' tie—they get one dedicated professor, though one professor can guide many graduate students.
+
+Then come the classes. Every class has a title, description, and credit value. For each class, one professor is in charge of teaching it, and the same professor can teach a bunch of classes, but each class only has that one designated professor. Each class also has meeting info—days and hours—and a room number in a specific building. Sometimes a class will meet in different places and times for each session, so we need to keep track of those combinations.
+
+So, to sum it up, we've got all these pieces:
+• Cities, with their names and states
+• People, with last names and ages
+• Students, who link to cities where they live, and who are also people
+• Courses, with titles, descriptions, and credits
+• Times, with meeting days and hours
+• Rooms, with their numbers and the buildings they're in
+• Professors, who teach courses and advise graduate students, and each professor is a person
+• Graduate students, who are a type of student and must be advised by one professor
+• And all the connections between them—keeping track of who belongs to whom, who teaches what, and where everyone meets and lives.
+
+This way, we make sure we know everything about our academic world, from the professors and students to the courses and cities, with all their details and links.

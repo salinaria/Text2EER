@@ -1,0 +1,11 @@
+When I first started working at the bank, I had to learn how everything connected, and honestly, it's like learning a big family tree. Every bank has its own name, a special code that's like its social security number, and the address of where the main office sits. That code is what makes each bank truly unique, so we never mix them up.
+
+Now, banks don't just operate from one place. Each bank has multiple branches spread around, and here's the thing: one branch belongs to only one bank, but one bank can have many branches. Each branch has its own little number, a name you'd see on the sign, and its own address. That branch number is what makes each branch unique within the whole system.
+
+Then there are the customers. When someone comes in to open an account, we write down their name, give them a customer ID number, note their phone number, and record their address. That customer ID is what makes each person unique in our system.
+
+Customers can have one or more accounts with us. Each account has its own account number, a type that tells us what kind of account it is, and the balance sitting in it. The account number is what makes each account truly unique. But here's the interesting part: one customer can have several accounts, and one account can actually be shared by multiple customers, like when a family opens a joint account together.
+
+Customers can also take out loans from us. Each loan has its own loan ID, a type that describes what the loan is for, and the amount borrowed. The loan ID makes each loan unique. And just like accounts, one customer can have multiple loans, and one loan can be shared by multiple customers working together to borrow money.
+
+Now, here's how the branches fit into all of this. When a customer opens an account, that account is tied to a specific branch, and when someone takes out a loan, that loan is also tied to a specific branch. One branch can have many accounts and many loans, but each account and each loan belongs to only one branch. So everything traces back to that branch location where the customer first walked in and decided to work with us.
