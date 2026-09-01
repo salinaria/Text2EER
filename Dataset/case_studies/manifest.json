@@ -1,0 +1,384 @@
+{
+  "n_cases": 54,
+  "note": "verbatim published only",
+  "cases": [
+    {
+      "id": "case_studies-1",
+      "slug": "car_insurance",
+      "title": "Car-insurance company",
+      "source_url": "http://web.cs.ucla.edu/classes/fall04/cs143/solutions/chap2.pdf",
+      "citation": "Silberschatz, Korth, Sudarshan \u2014 Database System Concepts; UCLA CS143 chap2 solutions PDF"
+    },
+    {
+      "id": "case_studies-2",
+      "slug": "hospital_patients_doctors",
+      "title": "Hospital patients, doctors, and test log",
+      "source_url": "http://web.cs.ucla.edu/classes/fall04/cs143/solutions/chap2.pdf",
+      "citation": "Silberschatz, Korth, Sudarshan \u2014 Database System Concepts; UCLA CS143 chap2 solutions PDF"
+    },
+    {
+      "id": "case_studies-3",
+      "slug": "university_registrar",
+      "title": "University registrar's office",
+      "source_url": "http://web.cs.ucla.edu/classes/fall04/cs143/solutions/chap2.pdf",
+      "citation": "Silberschatz, Korth, Sudarshan \u2014 Database System Concepts; UCLA CS143 chap2 solutions PDF"
+    },
+    {
+      "id": "case_studies-4",
+      "slug": "student_marks_exams",
+      "title": "Student marks across exams and course offerings",
+      "source_url": "http://web.cs.ucla.edu/classes/fall04/cs143/solutions/chap2.pdf",
+      "citation": "Silberschatz, Korth, Sudarshan \u2014 Database System Concepts; UCLA CS143 chap2 solutions PDF"
+    },
+    {
+      "id": "case_studies-5",
+      "slug": "sports_team",
+      "title": "Favourite sports team exploits",
+      "source_url": "http://web.cs.ucla.edu/classes/fall04/cs143/solutions/chap2.pdf",
+      "citation": "Silberschatz, Korth, Sudarshan \u2014 Database System Concepts; UCLA CS143 chap2 solutions PDF"
+    },
+    {
+      "id": "case_studies-6",
+      "slug": "exam_classroom_scheduling",
+      "title": "University classroom exam scheduling",
+      "source_url": "http://web.cs.ucla.edu/classes/fall04/cs143/solutions/chap2.pdf",
+      "citation": "Silberschatz, Korth, Sudarshan \u2014 Database System Concepts; UCLA CS143 chap2 solutions PDF"
+    },
+    {
+      "id": "case_studies-7",
+      "slug": "university_professors_courses",
+      "title": "University professors and courses (SSN/courseid)",
+      "source_url": "https://pages.cs.wisc.edu/~dbbook/openAccess/thirdEdition/solutions/ans3ed-oddonly.pdf",
+      "citation": "Ramakrishnan & Gehrke \u2014 Database Management Systems 3e (odd-numbered solutions PDF)"
+    },
+    {
+      "id": "case_studies-8",
+      "slug": "university_research",
+      "title": "University research database (professors, projects, grad students)",
+      "source_url": "https://pages.cs.wisc.edu/~dbbook/openAccess/thirdEdition/solutions/ans3ed-oddonly.pdf",
+      "citation": "Ramakrishnan & Gehrke \u2014 Database Management Systems 3e (odd-numbered solutions PDF)"
+    },
+    {
+      "id": "case_studies-9",
+      "slug": "company_employees_children",
+      "title": "Company employees, departments, and children",
+      "source_url": "https://pages.cs.wisc.edu/~dbbook/openAccess/thirdEdition/solutions/ans3ed-oddonly.pdf",
+      "citation": "Ramakrishnan & Gehrke \u2014 Database Management Systems 3e (odd-numbered solutions PDF)"
+    },
+    {
+      "id": "case_studies-10",
+      "slug": "notown_records",
+      "title": "Notown Records musicians, albums, songs, instruments",
+      "source_url": "https://pages.cs.wisc.edu/~dbbook/openAccess/thirdEdition/solutions/ans3ed-oddonly.pdf",
+      "citation": "Ramakrishnan & Gehrke \u2014 Database Management Systems 3e (odd-numbered solutions PDF)"
+    },
+    {
+      "id": "case_studies-11",
+      "slug": "dane_county_airport",
+      "title": "Dane County Airport airplanes, technicians, and FAA tests",
+      "source_url": "https://pages.cs.wisc.edu/~dbbook/openAccess/thirdEdition/solutions/ans3ed-oddonly.pdf",
+      "citation": "Ramakrishnan & Gehrke \u2014 Database Management Systems 3e (odd-numbered solutions PDF)"
+    },
+    {
+      "id": "case_studies-12",
+      "slug": "prescriptions_rx",
+      "title": "Prescriptions-R-X pharmacy chain",
+      "source_url": "https://pages.cs.wisc.edu/~dbbook/openAccess/thirdEdition/solutions/ans3ed-oddonly.pdf",
+      "citation": "Ramakrishnan & Gehrke \u2014 Database Management Systems 3e (odd-numbered solutions PDF)"
+    },
+    {
+      "id": "case_studies-13",
+      "slug": "artbase_galleries",
+      "title": "ArtBase art galleries product",
+      "source_url": "https://pages.cs.wisc.edu/~dbbook/openAccess/thirdEdition/solutions/ans3ed-oddonly.pdf",
+      "citation": "Ramakrishnan & Gehrke \u2014 Database Management Systems 3e (odd-numbered solutions PDF)"
+    },
+    {
+      "id": "case_studies-14",
+      "slug": "nhl",
+      "title": "National Hockey League (NHL)",
+      "source_url": "https://www.jiscollege.ac.in/pdf/projectcasestudy.pdf",
+      "citation": "JIS College of Engineering \u2014 E-R Model Case Studies PDF"
+    },
+    {
+      "id": "case_studies-15",
+      "slug": "elmasri_company",
+      "title": "COMPANY (departments, projects, employees, dependents)",
+      "source_url": "https://www.jiscollege.ac.in/pdf/projectcasestudy.pdf",
+      "citation": "JIS College of Engineering \u2014 E-R Model Case Studies PDF"
+    },
+    {
+      "id": "case_studies-16",
+      "slug": "uic_hotel_booking",
+      "title": "UIC hotel booking system (rooms, clients, payments)",
+      "source_url": "https://www.cs.uic.edu/~bglavic/cs480/2024-spring/pdfs/homework/homework_3_solutions.pdf",
+      "citation": "UIC CS480 Spring 2024 Homework 3 solutions PDF"
+    },
+    {
+      "id": "case_studies-17",
+      "slug": "uncw_car_insurance_policies",
+      "title": "Car-insurance with policies, agents, and payments (UNCW)",
+      "source_url": "https://people.uncw.edu/narayans/courses/csc455/spring2006/a1.pdf",
+      "citation": "UNCW CSC455 Spring 2006 Assignment 1 PDF"
+    },
+    {
+      "id": "case_studies-18",
+      "slug": "neu_car_insurance_neighborhood",
+      "title": "Car insurance with neighborhoods affecting rates (NEU)",
+      "source_url": "http://www.ccs.neu.edu/home/kathleen/classes/cs3200/ExampleMidterm.pdf",
+      "citation": "Northeastern University CS3200 Example Midterm PDF"
+    },
+    {
+      "id": "case_studies-19",
+      "slug": "jmu_hotel_chain",
+      "title": "JMU hotel chain (hotels, rooms, guests, seasons, billing)",
+      "source_url": "https://w3.cs.jmu.edu/cs374/s26/homework/hw3/",
+      "citation": "JMU CS374 Spring 2026 HW3: Hotel EER Model (Data Requirements section)"
+    },
+    {
+      "id": "case_studies-20",
+      "slug": "gfg_bank",
+      "title": "Bank Management System",
+      "source_url": "https://www.geeksforgeeks.org/dbms/er-diagram-of-bank-management-system/",
+      "citation": "GeeksforGeeks \u2014 Bank Management System"
+    },
+    {
+      "id": "case_studies-21",
+      "slug": "gfg_library",
+      "title": "Library Management System",
+      "source_url": "https://www.geeksforgeeks.org/dbms/er-diagram-of-library-management-system/",
+      "citation": "GeeksforGeeks \u2014 Library Management System"
+    },
+    {
+      "id": "case_studies-22",
+      "slug": "gfg_hospital",
+      "title": "Hospital Management System",
+      "source_url": "https://www.geeksforgeeks.org/sql/how-to-design-er-diagram-for-a-hospital-management-system/",
+      "citation": "GeeksforGeeks \u2014 Hospital Management System"
+    },
+    {
+      "id": "case_studies-23",
+      "slug": "gfg_ecommerce",
+      "title": "E-commerce Website",
+      "source_url": "https://www.geeksforgeeks.org/sql/how-to-design-er-diagrams-for-e-commerce-website/",
+      "citation": "GeeksforGeeks \u2014 E-commerce Website"
+    },
+    {
+      "id": "case_studies-24",
+      "slug": "gfg_cms",
+      "title": "Content Management System",
+      "source_url": "https://www.geeksforgeeks.org/sql/how-to-design-er-diagrams-for-content-management-systems/",
+      "citation": "GeeksforGeeks \u2014 Content Management System"
+    },
+    {
+      "id": "case_studies-25",
+      "slug": "gfg_pms",
+      "title": "Project Management Software",
+      "source_url": "https://www.geeksforgeeks.org/sql/how-to-design-er-diagrams-for-project-management-software/",
+      "citation": "GeeksforGeeks \u2014 Project Management Software"
+    },
+    {
+      "id": "case_studies-26",
+      "slug": "gfg_lms",
+      "title": "Online Learning Management System",
+      "source_url": "https://www.geeksforgeeks.org/sql/how-to-design-er-diagrams-for-online-learning-management-systems/",
+      "citation": "GeeksforGeeks \u2014 Online Learning Management System"
+    },
+    {
+      "id": "case_studies-27",
+      "slug": "gfg_hrm",
+      "title": "Human Resource Management",
+      "source_url": "https://www.geeksforgeeks.org/sql/how-to-design-er-diagrams-for-human-resource-management-hrm-systems/",
+      "citation": "GeeksforGeeks \u2014 Human Resource Management"
+    },
+    {
+      "id": "case_studies-28",
+      "slug": "gfg_social",
+      "title": "Social Media Networks",
+      "source_url": "https://www.geeksforgeeks.org/sql/how-to-design-er-diagrams-for-social-media-networks/",
+      "citation": "GeeksforGeeks \u2014 Social Media Networks"
+    },
+    {
+      "id": "case_studies-29",
+      "slug": "gfg_supply",
+      "title": "Supply Chain Management",
+      "source_url": "https://www.geeksforgeeks.org/sql/how-to-design-er-diagrams-for-supply-chain-management/",
+      "citation": "GeeksforGeeks \u2014 Supply Chain Management"
+    },
+    {
+      "id": "case_studies-30",
+      "slug": "gfg_hotel",
+      "title": "Hotel and Hospitality Management",
+      "source_url": "https://www.geeksforgeeks.org/sql/how-to-design-er-diagrams-for-hotel-and-hospitality-management/",
+      "citation": "GeeksforGeeks \u2014 Hotel and Hospitality Management"
+    },
+    {
+      "id": "case_studies-31",
+      "slug": "gfg_railway",
+      "title": "Online Railway Ticket Reservation",
+      "source_url": "https://www.geeksforgeeks.org/system-design/online-railway-ticket-reservation-system/",
+      "citation": "GeeksforGeeks \u2014 Online Railway Ticket Reservation"
+    },
+    {
+      "id": "case_studies-32",
+      "slug": "gfg_online_banking",
+      "title": "Online Banking System",
+      "source_url": "https://www.geeksforgeeks.org/sql/how-to-design-a-database-for-online-banking-system/",
+      "citation": "GeeksforGeeks \u2014 Online Banking System"
+    },
+    {
+      "id": "case_studies-33",
+      "slug": "ebookstore_github",
+      "title": "University e-Bookstore System (GitHub case study)",
+      "source_url": "https://github.com/caesarmario/database-bookstore-case-study",
+      "citation": "caesarmario/database-bookstore-case-study README \u2014 Scenario section"
+    },
+    {
+      "id": "case_studies-34",
+      "slug": "sports_league_history",
+      "title": "Sports league historical participation (Silberschatz 2.8)",
+      "source_url": "http://web.cs.ucla.edu/classes/fall04/cs143/solutions/chap2.pdf",
+      "citation": "Silberschatz et al.; UCLA CS143 chap2 solutions \u2014 Ex 2.8"
+    },
+    {
+      "id": "case_studies-35",
+      "slug": "rpi_airline_reservations",
+      "title": "Airline reservations (RPI CSCI 4380)",
+      "source_url": "https://www.cs.rpi.edu/~sibel/csci4380/fall2023/course_notes/er.html",
+      "citation": "RPI CSCI 4380 Database Systems course notes \u2014 Entity-Relationship (ER) Models"
+    },
+    {
+      "id": "case_studies-36",
+      "slug": "swarthmore_book_industry",
+      "title": "Book industry (books, authors, bookstores, citations)",
+      "source_url": "https://www.cs.swarthmore.edu/~soni/cs44/f18/Labs/hw1.html",
+      "citation": "Swarthmore CS44 F18 HW1 \u2014 ER Models section"
+    },
+    {
+      "id": "case_studies-37",
+      "slug": "swarthmore_book_daily_sales",
+      "title": "Book daily sales transactions (weak daily entry)",
+      "source_url": "https://www.cs.swarthmore.edu/~soni/cs44/f18/Labs/hw1.html",
+      "citation": "Swarthmore CS44 F18 HW1 \u2014 ER Models section"
+    },
+    {
+      "id": "case_studies-38",
+      "slug": "swarthmore_ebook_platforms",
+      "title": "Electronic vs physical books and platforms",
+      "source_url": "https://www.cs.swarthmore.edu/~soni/cs44/f18/Labs/hw1.html",
+      "citation": "Swarthmore CS44 F18 HW1 \u2014 ER Models section"
+    },
+    {
+      "id": "case_studies-39",
+      "slug": "duke_tennis_courts",
+      "title": "Duke tennis court reservation system",
+      "source_url": "https://courses.cs.duke.edu/spring20/compsci316/hw/HW-3-ERD-SQL.pdf",
+      "citation": "Duke CompSci 316 Spring 2020 HW-3 ER Diagram section"
+    },
+    {
+      "id": "case_studies-40",
+      "slug": "umb_bank_customers_accounts",
+      "title": "UMB bank customers and accounts",
+      "source_url": "https://www.cs.umb.edu/~gghinita/cs430/L12-Apr02-handouts.pdf",
+      "citation": "UMass Boston CS430 lecture handout \u2014 bank E/R exercise"
+    },
+    {
+      "id": "case_studies-41",
+      "slug": "uci_hotel_chain_billing",
+      "title": "UCI hotel chain reservations and billing",
+      "source_url": "https://ics.uci.edu/~thornton/ics184/LabManual/Assignment4/",
+      "citation": "UCI ICS 184 / EECS 116 Summer 2006 Assignment #4 requirements"
+    },
+    {
+      "id": "case_studies-42",
+      "slug": "uta_bookstore_journals",
+      "title": "UTA bookstore books, journals, articles, publishers",
+      "source_url": "https://lambda.uta.edu/cse3330/fall10/hw3.html",
+      "citation": "UT Arlington CSE3330 Fall 2010 Homework 3"
+    },
+    {
+      "id": "case_studies-43",
+      "slug": "uta_hospital_clinics_labs",
+      "title": "UTA hospital clinics, labs, doctors, patients, tests",
+      "source_url": "https://lambda.uta.edu/cse3330/fall10/hw3.html",
+      "citation": "UT Arlington CSE3330 Fall 2010 Homework 3"
+    },
+    {
+      "id": "case_studies-44",
+      "slug": "calpoly_hospital_staff_wards",
+      "title": "Hospital staff (doctors/nurses), patients, wards",
+      "source_url": "http://users.csc.calpoly.edu/~jdalbey/308/Assign/ERDproblems.html",
+      "citation": "Cal Poly CSC \u2014 Entity Relationship Diagram Problems (jdalbey)"
+    },
+    {
+      "id": "case_studies-45",
+      "slug": "calpoly_manufacturing_plants",
+      "title": "Manufacturing plants, products, parts, suppliers",
+      "source_url": "http://users.csc.calpoly.edu/~jdalbey/308/Assign/ERDproblems.html",
+      "citation": "Cal Poly CSC \u2014 Entity Relationship Diagram Problems (jdalbey)"
+    },
+    {
+      "id": "case_studies-46",
+      "slug": "calpoly_public_housing",
+      "title": "Public housing developments, units, households",
+      "source_url": "http://users.csc.calpoly.edu/~jdalbey/308/Assign/ERDproblems.html",
+      "citation": "Cal Poly CSC \u2014 Entity Relationship Diagram Problems (jdalbey)"
+    },
+    {
+      "id": "case_studies-47",
+      "slug": "calpoly_consulates",
+      "title": "Cities, countries, and consulates",
+      "source_url": "http://users.csc.calpoly.edu/~jdalbey/308/Assign/ERDproblems.html",
+      "citation": "Cal Poly CSC \u2014 Entity Relationship Diagram Problems (jdalbey)"
+    },
+    {
+      "id": "case_studies-48",
+      "slug": "calpoly_house_votes",
+      "title": "U.S. House of Representatives votes",
+      "source_url": "http://users.csc.calpoly.edu/~jdalbey/308/Assign/ERDproblems.html",
+      "citation": "Cal Poly CSC \u2014 Entity Relationship Diagram Problems (jdalbey)"
+    },
+    {
+      "id": "case_studies-49",
+      "slug": "uncw_art_museum",
+      "title": "Art museum works, artists, traveling shows, loans",
+      "source_url": "https://people.uncw.edu/mferner/CSC455/Labs/FA12/Ch3Lab2ERD.htm",
+      "citation": "UNCW CSC455 FA12 Ch3 Lab2 ERD \u2014 art museum scenario"
+    },
+    {
+      "id": "case_studies-50",
+      "slug": "jmu_soccer_league",
+      "title": "JMU soccer league (players, coaches, games, referees)",
+      "source_url": "https://w3.cs.jmu.edu/cs374/s24/homework/hw1/",
+      "citation": "JMU CS374 Spring 2024 HW1: Soccer League"
+    },
+    {
+      "id": "case_studies-51",
+      "slug": "wpi_soccer_matches_referees",
+      "title": "WPI soccer teams, matches, substitutions, referees",
+      "source_url": "https://web.cs.wpi.edu/~cs3431/c13/Quizzes/SampleMidterm.pdf",
+      "citation": "WPI CS3431 Sample Midterm \u2014 soccer application"
+    },
+    {
+      "id": "case_studies-52",
+      "slug": "jmu_vehicle_rental",
+      "title": "JMU vehicle rental (cars, trucks, boats)",
+      "source_url": "https://w3.cs.jmu.edu/cs374/s24/labs/vehicle_rental/",
+      "citation": "JMU CS374 Spring 2024 Lab \u2014 Vehicle Rental EER"
+    },
+    {
+      "id": "case_studies-53",
+      "slug": "toronto_video_rental",
+      "title": "UToronto video rental store (branches, enrollments)",
+      "source_url": "http://www.cs.toronto.edu/~avaisman/csc343summer/assignments/assignment1.htm",
+      "citation": "University of Toronto CSCD34H / CSC343 assignment 1 \u2014 video rental"
+    },
+    {
+      "id": "case_studies-54",
+      "slug": "sjsu_video_recordings",
+      "title": "SJSU video rental recordings and rental history",
+      "source_url": "https://www.cs.sjsu.edu/~pearce/modules/cases/trilogy/videos.htm",
+      "citation": "SJSU CS \u2014 Video Rental Store Point of Sale case (Pearce)"
+    }
+  ]
+}
