@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TTD Atomic Fact Verification</title>
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --ink: #1c1b19;
+    --muted: #5c5a55;
+    --card: #ffffff;
+    --line: #ddd9d0;
+    --miss: #b45309;
+    --extra: #0f766e;
+    --accent: #1c1b19;
+    --ok: #15803d;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: rgba(244,243,239,.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .topbar h1 { font-size: 1.05rem; margin: 0; font-weight: 650; }
+  .topbar .meta { color: var(--muted); font-size: .85rem; }
+  .topbar .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button, .file-btn {
+    background: var(--accent); color: #fff; border: 0;
+    padding: 9px 14px; border-radius: 8px; cursor: pointer; font: inherit; font-size: .9rem;
+  }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  button.secondary, .file-btn {
+    background: #fff; color: var(--ink); border: 1px solid var(--line);
+  }
+  .file-btn { display: inline-flex; align-items: center; }
+  .file-btn input { display: none; }
+  .progress {
+    height: 6px; background: #e7e4dc; border-radius: 99px; overflow: hidden;
+    margin: 0 18px; margin-top: -1px;
+  }
+  .progress > span {
+    display: block; height: 100%; width: 0;
+    background: linear-gradient(90deg, #0f766e, #1d4ed8);
+    transition: width .25s ease;
+  }
+  .boot {
+    max-width: 640px; margin: 48px auto; padding: 0 18px;
+    color: var(--muted); line-height: 1.5;
+  }
+  .boot code { background: #eae7df; padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+  .page {
+    display: none;
+    height: calc(100vh - 78px);
+    grid-template-columns: minmax(320px, 1.15fr) minmax(320px, 1fr);
+    gap: 0;
+  }
+  .page.active { display: grid; }
+  .diagram-pane {
+    position: sticky; top: 78px;
+    height: calc(100vh - 78px);
+    padding: 16px;
+    border-right: 1px solid var(--line);
+    background: #efece5;
+    overflow: auto;
+  }
+  .diagram-pane .label {
+    font-size: .78rem; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .diagram-pane img {
+    display: block; width: 100%; height: auto;
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.04);
+  }
+  .questions-pane {
+    overflow: auto;
+    height: calc(100vh - 78px);
+    padding: 16px 18px 40px;
+  }
+  .sample-title {
+    display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .sample-title h2 { margin: 0; font-size: 1.15rem; }
+  .hint { color: var(--muted); font-size: .88rem; margin: 0 0 16px; line-height: 1.4; }
+  .q {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 14px 12px;
+    margin-bottom: 12px;
+  }
+  .q.missed { border-left: 4px solid var(--miss); }
+  .q.extra { border-left: 4px solid var(--extra); }
+  .q .tag {
+    font-size: .72rem; color: var(--muted); text-transform: uppercase;
+    letter-spacing: .03em; margin-bottom: 6px;
+  }
+  .q .prompt { font-size: 1rem; margin: 0 0 10px; line-height: 1.35; }
+  .opts { display: flex; flex-direction: column; gap: 6px; }
+  .opts label {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+    cursor: pointer; background: #fafaf8;
+  }
+  .opts label:has(input:checked) {
+    border-color: var(--ok);
+    background: #ecfdf3;
+  }
+  .opts input { margin-top: 3px; }
+  .nav-bottom {
+    display: flex; justify-content: space-between; gap: 10px;
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
+  }
+  .answered { color: var(--ok); font-size: .85rem; }
+  @media (max-width: 900px) {
+    .page {
+      grid-template-columns: 1fr;
+      height: auto;
+    }
+    .diagram-pane {
+      position: sticky; top: 66px; z-index: 10;
+      height: auto; max-height: 42vh;
+      border-right: 0; border-bottom: 1px solid var(--line);
+    }
+    .diagram-pane img { max-height: 34vh; object-fit: contain; width: auto; max-width: 100%; margin: 0 auto; }
+    .questions-pane { height: auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>Atomic fact verification</h1>
+      <div class="meta" id="status">Loading pack…</div>
+    </div>
+    <div class="actions">
+      <label class="file-btn">Load JSON<input type="file" id="file" accept=".json,.jsonl"/></label>
+      <button class="secondary" id="prev" disabled>← Prev</button>
+      <button id="next" disabled>Next →</button>
+      <button class="secondary" id="export" disabled>Export CSV</button>
+    </div>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+
+  <div class="boot" id="boot">
+    <p>If this stays blank, start a local server from the <code>annotation/</code> folder:</p>
+    <p><code>python3 -m http.server 8765</code></p>
+    <p>Then open <code>http://localhost:8765/annotator.html</code></p>
+    <p>Or use <strong>Load JSON</strong> and pick <code>data/samples.json</code> / <code>data/items.json</code>.</p>
+  </div>
+
+  <div id="root"></div>
+
+<script>
+const STORAGE_KEY = 'ttd_atomic_fact_answers_v1';
+let samples = [];
+let page = 0;
+let answers = {};
+
+const statusEl = document.getElementById('status');
+const boot = document.getElementById('boot');
+const root = document.getElementById('root');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+const exportBtn = document.getElementById('export');
+const bar = document.getElementById('bar');
+
+try {
+  answers = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+} catch { answers = {}; }
+
+/** Group flat items into per-sample pages. */
+function groupItems(items) {
+  const order = [];
+  const map = new Map();
+  for (const it of items) {
+    if (!map.has(it.sample_id)) {
+      map.set(it.sample_id, {
+        sample_id: it.sample_id,
+        diagram_relpath: it.diagram_relpath || ('diagrams/' + it.sample_id + '.jpg'),
+        items: []
+      });
+      order.push(it.sample_id);
+    }
+    const s = map.get(it.sample_id);
+    if (it.diagram_relpath) s.diagram_relpath = it.diagram_relpath;
+    s.items.push(it);
+  }
+  return order.map(id => map.get(id));
+}
+
+function normalizePack(data) {
+  if (Array.isArray(data) && data.length && data[0].items) {
+    // samples.json shape
+    return data.map(s => ({
+      sample_id: s.sample_id,
+      diagram_relpath: s.diagram_relpath || ('diagrams/' + s.sample_id + '.jpg'),
+      items: s.items || []
+    }));
+  }
+  if (Array.isArray(data)) return groupItems(data);
+  if (data.samples) return normalizePack(data.samples);
+  if (data.items) return groupItems(data.items);
+  return [];
+}
+
+function allItems() {
+  return samples.flatMap(s => s.items);
+}
+
+function answeredCount() {
+  return allItems().filter(it => answers[it.item_id]).length;
+}
+
+function sampleAnswered(s) {
+  return s.items.filter(it => answers[it.item_id]).length;
+}
+
+function updateChrome() {
+  const total = allItems().length;
+  const done = answeredCount();
+  const s = samples[page];
+  statusEl.textContent = s
+    ? `Page ${page + 1} / ${samples.length} · ${s.sample_id} · answered ${done}/${total}`
+    : 'No pack loaded';
+  bar.style.width = total ? `${(100 * done / total).toFixed(1)}%` : '0%';
+  prevBtn.disabled = !samples.length || page <= 0;
+  nextBtn.disabled = !samples.length || page >= samples.length - 1;
+  exportBtn.disabled = !samples.length;
+}
+
+function diagramSrc(s) {
+  const rel = s.diagram_relpath || '';
+  if (rel.startsWith('diagrams/')) return rel;
+  if (rel) return 'diagrams/' + rel.split('/').pop();
+  // try common extensions
+  return 'diagrams/' + s.sample_id + '.jpg';
+}
+
+function render() {
+  if (!samples.length) return;
+  boot.style.display = 'none';
+  root.innerHTML = '';
+  samples.forEach((s, idx) => {
+    const pageEl = document.createElement('section');
+    pageEl.className = 'page' + (idx === page ? ' active' : '');
+    pageEl.dataset.idx = String(idx);
+
+    const nAns = sampleAnswered(s);
+    const qs = s.items.map(it => {
+      const opts = (it.options || []).map(o => {
+        const checked = answers[it.item_id] === o.value ? 'checked' : '';
+        return `<label><input type="radio" name="${it.item_id}" value="${o.value}" ${checked}/> <span>${o.label}</span></label>`;
+      }).join('');
+      return `
+        <div class="q ${it.bucket}">
+          <div class="tag">${it.bucket} · ${it.kind}</div>
+          <p class="prompt">${it.prompt}</p>
+          <div class="opts">${opts}</div>
+        </div>`;
+    }).join('');
+
+    pageEl.innerHTML = `
+      <aside class="diagram-pane">
+        <div class="label">Gold diagram — look here while answering</div>
+        <img src="${diagramSrc(s)}" alt="Gold diagram ${s.sample_id}"
+             onerror="this.outerHTML='<p style=color:#b45309>Missing image: ${diagramSrc(s)}. Serve annotation/ with python3 -m http.server 8765</p>'"/>
+      </aside>
+      <main class="questions-pane">
+        <div class="sample-title">
+          <h2>${s.sample_id}</h2>
+          <span class="answered">${nAns}/${s.items.length} answered on this page</span>
+        </div>
+        <p class="hint">Use <strong>only this image</strong>. For each claim, choose Yes or No. Then click <strong>Next</strong>.</p>
+        ${qs}
+        <div class="nav-bottom">
+          <button class="secondary" data-nav="prev" ${idx === 0 ? 'disabled' : ''}>← Previous diagram</button>
+          <button data-nav="next" ${idx === samples.length - 1 ? 'disabled' : ''}>Next diagram →</button>
+        </div>
+      </main>`;
+
+    pageEl.querySelectorAll('input[type=radio]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        answers[inp.name] = inp.value;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+        // refresh answered counters without full rebuild of other pages
+        const badge = pageEl.querySelector('.answered');
+        if (badge) badge.textContent = `${sampleAnswered(s)}/${s.items.length} answered on this page`;
+        updateChrome();
+      });
+    });
+    pageEl.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.nav === 'prev') go(page - 1);
+        else go(page + 1);
+      });
+    });
+    root.appendChild(pageEl);
+  });
+  updateChrome();
+  window.scrollTo(0, 0);
+}
+
+function go(i) {
+  if (i < 0 || i >= samples.length) return;
+  page = i;
+  document.querySelectorAll('.page').forEach((el, idx) => {
+    el.classList.toggle('active', idx === page);
+  });
+  updateChrome();
+  window.scrollTo(0, 0);
+  const pane = document.querySelector('.page.active .questions-pane');
+  if (pane) pane.scrollTop = 0;
+  const dPane = document.querySelector('.page.active .diagram-pane');
+  if (dPane) dPane.scrollTop = 0;
+}
+
+function loadPack(data) {
+  samples = normalizePack(data);
+  page = 0;
+  if (!samples.length) {
+    statusEl.textContent = 'No samples found in file.';
+    return;
+  }
+  render();
+}
+
+prevBtn.onclick = () => go(page - 1);
+nextBtn.onclick = () => go(page + 1);
+
+document.getElementById('file').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const text = await f.text();
+  if (f.name.endsWith('.jsonl')) {
+    loadPack(text.trim().split('\n').filter(Boolean).map(JSON.parse));
+  } else {
+    loadPack(JSON.parse(text));
+  }
+};
+
+exportBtn.onclick = () => {
+  const rows = [['item_id', 'sample_id', 'bucket', 'kind', 'answer', 'prompt']];
+  allItems().forEach(it => {
+    rows.push([
+      it.item_id, it.sample_id, it.bucket, it.kind,
+      answers[it.item_id] || '',
+      String(it.prompt).replaceAll('"', '""')
+    ]);
+  });
+  const csv = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = 'atomic_fact_annotations.csv';
+  a.click();
+};
+
+// Auto-load when served over HTTP
+(async () => {
+  try {
+    const res = await fetch('data/samples.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.statusText);
+    loadPack(await res.json());
+  } catch (err) {
+    statusEl.textContent = 'Pack not auto-loaded — use Load JSON, or serve this folder with python3 -m http.server 8765';
+  }
+})();
+</script>
+</body>
+</html>
