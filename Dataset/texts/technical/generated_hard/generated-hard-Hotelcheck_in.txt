@@ -1,0 +1,20 @@
+We are developing a database for a hospitality management system that requires support for guest reservations, room assignments, payment processing, staff management, service tracking, invoicing, loyalty programs, and guest reviews. The database must include entities for Guest, Room, Reservation, Payment, Staff, Service, Invoice, LoyaltyProgram, and GuestReview, along with their respective attributes and primary keys.
+
+Guests will be identified by a unique guest_id and will have attributes including name, phone_number, and a composite address (street, city, state, zip_code). Rooms are uniquely identified by room_number and have attributes such as room_type, capacity, and rate. Reservations, uniquely identified by reservation_id, will capture check_in_date, check_out_date, number_of_guests, and the associated room_number.
+
+The Payment entity, a weak entity with a primary key of payment_id, will include payment_date, payment_method, amount, and be linked to a reservation. Staff members are identified by staff_id and have name and position attributes. Services, uniquely defined by service_id, will have a description and price.
+
+Invoices, a weak entity with invoice_id as the primary key, will track issue_date, total_amount, and link to both a reservation and a guest. The LoyaltyProgram entity, with program_id as the primary key, will have program_name and discount_rate attributes. Guest reviews are captured in the GuestReview entity, a weak entity with review_id as the primary key, storing rating, comment, and linking to a guest.
+
+The relationships between entities are defined as follows:
+- A Guest Makes a Reservation, with 1 guest making many reservations.
+- A Reservation Reserves exactly 1 room, with each room reserved by 1 reservation.
+- A Payment IsFor exactly 1 reservation.
+- Staff Handles a Reservation, with 1 staff member handling many reservations.
+- A Service is Availed by many reservations.
+- A Reservation Includes 1 invoice, which in turn includes many services.
+- A Guest is a MemberOf 1 loyalty program.
+- A Guest Writes many guest reviews.
+- A Guest Has 1 invoice.
+
+These entities and relationships will support the data requirements of the hospitality management system.

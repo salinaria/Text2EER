@@ -1,0 +1,14 @@
+The database schema must model a legal case management system with entities representing individuals, cases, evidence, and related interactions. Primary entities include **Person**, serving as a base class for specialized roles, with attributes person_id (primary key), name, and a composite address comprising street, city, state, and zip_code. **Judge** entities possess judge_id (primary key) and courtroom_number. **Lawyer** entities include lawyer_id (primary key), bar_number, and specialty. **Defendant** and **Plaintiff** entities are defined by defendant_id (primary key) and plaintiff_id (primary key), respectively, with Defendants additionally tracking criminal_record and Plaintiffs storing victim_impact_statement. **Witness** entities, a weak entity requiring a foreign key, include witness_id (primary key) and testimony.  
+
+**Case** entities, with case_id (primary key) and case_number, track date_filed and case_type. **Evidence** entities, another weak entity, link to cases via case_id and include evidence_id (primary key), description, and type. **Verdict** entities, tied to cases, contain case_id (primary key), verdict_date, decision, and sentence.  
+
+Relationships include:  
+- A **Judge** **presides_over** multiple **Cases**, with one Judge per Case.  
+- A **Lawyer** **defends** a single **Defendant** within a single **Case**, allowing multiple Lawyers per Defendant.  
+- A **Lawyer** **represents** a single **Plaintiff** within a single **Case**, with multiple Lawyers per Plaintiff.  
+- A **Witness** **testifies_in** a single **Case**, with multiple Witnesses per Case.  
+- **Evidence** is **related_to** a single **Case**, with multiple Evidence entries per Case.  
+- A **Case** **has** a single **Verdict**, and a **Verdict** is linked to a single **Case**.  
+- A **Defendant** **receives** a single **Verdict**, with one Defendant per Verdict.  
+
+Specialization hierarchies establish that **Judge**, **Lawyer**, **Defendant**, **Plaintiff**, and **Witness** are all types of **Person**, inheriting shared attributes. All relationships explicitly define cardinalities to ensure data integrity and logical consistency.

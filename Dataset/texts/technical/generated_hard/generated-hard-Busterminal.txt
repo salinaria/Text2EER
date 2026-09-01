@@ -1,0 +1,22 @@
+We require a database schema to manage operations for a bus terminal. The schema must include entities for BusTerminal, Bus, Route, Schedule, Driver, Passenger, Ticket, and Maintenance, with the following attributes and keys:
+
+• BusTerminal: terminal_id (primary key), name, address
+• Bus: bus_id (primary key), model, capacity, manufacturer
+• Route: route_number (primary key), origin, destination, distance
+• Schedule: schedule_id (primary key), departure_time, arrival_time (note: Schedule is a weak entity)
+• Driver: driver_id (primary key), name, license_number, phone_number, with address stored as street, city, state, zip_code
+• Passenger: passenger_id (primary key), name, phone_number
+• Ticket: ticket_number (primary key), price, purchase_date (note: Ticket is a weak entity)
+• Maintenance: maintenance_id (primary key), description, date (note: Maintenance is a weak entity)
+
+The schema must also enforce the following relationships with the specified cardinalities:
+
+• assigned_to between Bus, Route, and Schedule (Bus to Route: 1:N; Bus to Schedule: 1:N; Route to Schedule: 1:N)
+• serves between BusTerminal and Route (BusTerminal to Route: 1:N)
+• drives between Driver and Bus (Driver to Bus: 1:1)
+• purchases between Passenger and Ticket (Passenger to Ticket: 1:N)
+• valid_for between Ticket and Schedule (Ticket to Schedule: 1:1)
+• undergoes between Bus and Maintenance (Bus to Maintenance: 1:N)
+• parked_at between Bus and BusTerminal (Bus to BusTerminal: 1:N)
+
+Ensure that the weak entities (Schedule, Ticket, and Maintenance) are properly supported by their identifying relationships. The schema should allow for efficient storage and retrieval of all relevant information for terminal, bus, route, scheduling, driver, passenger, ticketing, and maintenance operations.

@@ -1,0 +1,17 @@
+As a client, I require a database schema designed to support the management of travel-related information, including travelers, destinations, activities, accommodations, transportation options, itineraries, reviews, and budgets. The system should capture the details necessary to organize and track travel plans effectively.
+
+The database must include an entity for **Travelers**, which will store information such as traveler ID, name, phone number, and email. Each traveler must be uniquely identified, and this entity will serve as a central point for linking other entities, such as those related to itineraries and reviews.
+
+A **Destination** entity is essential to represent the locations travelers plan to visit. This entity will include attributes such as destination ID, city, country, and a description. It will also support relationships with activities, itineraries, and transportation options, enabling the system to map out where travelers are going and what they plan to do there.
+
+The **Activity** entity will capture details of specific activities travelers can participate in, such as tours or excursions. Attributes include activity ID, name, description, and duration. Since activities may be dependent on a budget, this entity will also establish a relationship with **TripBudget**, which will track the financial aspects of travel plans. Activities may also be linked to itineraries, ensuring that they are organized within the context of a specific trip.
+
+**Accommodation** entities will store information about places where travelers can stay, such as hotels, hostels, or vacation rentals. Attributes include accommodation ID, name, type, address, and rating. Travelers can write reviews for accommodations, so a relationship will connect Travelers, Accommodations, and Reviews. This will allow the system to gather feedback and provide recommendations.
+
+The **Transportation** entity will manage details of travel options, such as flights, trains, or buses. Attributes include transportation ID, type, provider, departure and arrival locations, and departure and arrival times. This entity will link to itineraries to provide a comprehensive view of how travelers will move between destinations.
+
+An **Itinerary** entity will serve as the backbone of the system, organizing all components of a trip. Attributes include itinerary ID, name, start and end dates, and total cost. It will connect to travelers, destinations, activities, accommodations, and transportation options, enabling the creation of detailed travel plans. Each itinerary can also be associated with a single **TripBudget**, which will track the expenses associated with the trip.
+
+Finally, a **Review** entity will allow travelers to leave feedback on activities and accommodations. Attributes include review ID, rating, comment, and review date. This entity will link to travelers and accommodations, ensuring that reviews are tied to the appropriate entities.
+
+The schema will be designed to support the relationships outlined above, ensuring that the database is comprehensive and capable of accommodating the diverse needs of travel planning and management. The relationships will enable the system to efficiently organize and retrieve information, making it a valuable tool for travelers and travel planners alike.

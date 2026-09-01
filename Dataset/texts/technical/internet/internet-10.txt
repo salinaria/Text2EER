@@ -1,0 +1,13 @@
+The database will be organized around four core entities that collectively capture the lifecycle of a commercial transaction.
+
+**Users** are identified uniquely by an email address, which serves as the entity’s primary key. A user record contains the user’s email, a view identifier, first name, and a hashed password. Each user may place multiple orders, reflecting a one‑to‑many association between User and Order.
+
+**Products** are identified by a product ID (PID). A product record holds the PID, the product name (PName), its price, and a link to an image resource. The product name is also stored on the Order table to preserve the product’s name at the time of purchase.
+
+**Orders** capture the purchasing activity. The Order table uses an order ID (OID) as its primary key and stores the buyer’s email, the product name (PName), the quantity ordered, and the יד unit price. The email attribute links the order back to the User who placed it, enforcing the one‑to‑many relationship described above. Each Order is also linked to a single Payment record through a one‑to‑one relationship, ensuring that every order has exactly one corresponding payment transaction.
+
+**Payments** record the details of the transaction that settles an order. Payment records are keyed by the product ID (PID) and contain the card verification value (CCV), the card number, the issuing bank, and thechool buyer’s email. The presence of a one‑to‑one relationship with Order guarantees that each payment is uniquely tied to an order, and that no payment can be associated with more than one order.
+
+In addition to these primary associations, there is a self‑referential “have” relationship on the Order entity that indicates each Order instance participates in this association exactly once. While the business rule behind this self‑link is not explicitly defined, the schema requires that the relationship be enforced with a one‑to‑one cardinality.
+
+Together, these entities and relationships provide a robust framework for tracking users, catalog items, transactional orders, and the payments that settle those orders, while preserving referential integrity through explicit primary and foreign key constraints.

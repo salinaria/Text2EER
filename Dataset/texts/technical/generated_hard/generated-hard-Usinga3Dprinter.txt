@@ -1,0 +1,13 @@
+We need an entity-relationship schema to track a 3D-printing service that links users, printers, materials, models, files, jobs, and maintenance events in a single integrated system.
+
+Every user has a unique identifier, a login name, and a password. A user can operate one or more printers, but each printer is assigned to exactly one user. Printers are characterized by an identifier, a model designation, and a current operational status.
+
+Each printer must log every maintenance activity in a maintenance log. The log records a unique log entry identifier, the date of the service, a description of the work performed, and the associated cost. A printer can generate many maintenance logs, but each log entry refers to a single printer.
+
+Materials are stored in inventory and tracked by a unique material identifier, a descriptive name, a technical type, and a color code. Each printer can use one or more materials, but each material usage is tied to exactly one printer. When a print job is started, the exact material consumed by that job must be recorded. A print job is therefore linked to one material only, and that material may be referenced by many jobs.
+
+A print job is created for a specific user and printer and is described by a job identifier, the start and end timestamps, an estimated duration, and the slicer settings applied. Each print job executes on a single printer, and each printer can execute many jobs.
+
+Every print job relies on one G-code file that defines the exact toolpath instructions. The G-code file itself is tied to one 3D model and carries a file identifier, the base filename (split into name and extension), the file size, and the upload date. Each 3D model may be represented by one G-code file, and each G-code file corresponds to exactly one 3D model. Models are tracked by a model identifier, a descriptive name, the file format used, and the print resolution.
+
+The schema must capture all these entities, relationships, and cardinalities while preserving referential integrity between jobs, files, models, printers, materials, users, and maintenance logs.

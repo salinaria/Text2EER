@@ -1,0 +1,15 @@
+Design a database schema to support an organization’s management of employee assignments, departmental structures, and project tracking. The schema includes the following entities and their attributes:  
+
+**Works_on** tracks the hours employees spend on projects. Attributes include *Essn* (employee social security number), *Pno* (project number), and *Hours*. The primary key is *Essn*, indicating each employee is associated with one project.  
+
+**Employee** records employee details, including *Fname*, *Minit*, *Lname*, *Ssn* (primary key), *Bdate*, *Address*, *Sex*, *Salary*, *Super_ssn* (supervisor’s Ssn), and *Dno* (department number).  
+
+**Department** manages departmental information with *Dname*, *Dnumber* (primary key), *Mgr_ssn* (manager’s Ssn), and *Mgr_start_date*.  
+
+**Project** stores project details: *Pname*, *Pnumber* (primary key), *Plocation*, and *Dnum* (department number responsible for the project).  
+
+**Dependent** captures dependents of employees, with *Essn* (primary key), *Dependent_name*, *Sex*, *Bdate*, and *Relationship*.  
+
+**Dept_locations** links departments to their locations, with *Dnumber* (primary key) and *Dlocation*.  
+
+The schema establishes relationships through foreign keys: *Employee.Dno* references *Department.Dnumber*, *Project.Dnum* references *Department.Dnumber*, *Works_on.Essn* references *Employee.Ssn*, and *Works_on.Pno* references *Project.Pnumber*. *Dependent.Essn* references *Employee.Ssn*, and *Dept_locations.Dnumber* references *Department.Dnumber*. All primary keys are explicitly defined, and relationships are annotated with their referencing attributes.

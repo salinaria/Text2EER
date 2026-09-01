@@ -1,0 +1,7 @@
+We need a database to track music chart volumes, the artists behind them, and festival ceremonies that reference those volumes. The core entities are artists, chart volumes, and music festivals.
+
+Each artist should be identified by a unique Artist_ID and store their name, age, most famous title, and the release date of that title. Chart volumes carry a unique Volume_ID along with the volume issue number, issue date, number of weeks the featured song spent at the top, the song title, and a reference to the artist responsible. Every volume links to exactly one artist, while an artist may have many volumes.
+
+Music festivals are recorded with a unique ID, the festival name, ceremony date, award category, the chart volume being recognized, and the result (such as winner or nominee). Each festival entry references a single volume, but a volume can be associated with multiple festival ceremonies.
+
+The system must enforce referential integrity between volumes and artists, and between festivals and volumes, ensuring that no volume exists without a valid artist and no festival entry points to a missing volume.

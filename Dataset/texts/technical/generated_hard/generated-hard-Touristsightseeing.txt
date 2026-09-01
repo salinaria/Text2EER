@@ -1,0 +1,13 @@
+I’m seeking a database design to manage bookings and reviews for a sightseeing tour service. The system must track tourists, their bookings, and the tours they participate in, while also capturing detailed information about guides, locations, attractions, and reviews.
+
+Tourists should be identifiable by a unique ID, with their name, nationality, and full address (including street, city, country, and postal code) stored as part of their profile. Each tourist can book multiple tours, and each tour can accommodate many tourists, so the relationship between tourists and tours must support many-to-many interactions.
+
+Tours themselves require distinct identifiers, along with their name, duration, and price. Each tour should be linked to a single guide—who must also be recorded with their unique ID, name, and certification details—as well as a set of locations the tour visits. Guides and locations should be stored separately, with guides having additional contact information (phone number and email) for coordination.
+
+Bookings must include a unique booking ID, the date of reservation, and the number of people participating. Each booking should be tied to a single tourist and a single tour, ensuring clear tracking of who reserved what and when.
+
+Attractions within each location should also be documented, including their unique ID, name, type, and operating hours. The system must reflect that multiple attractions can exist within a single location.
+
+Finally, tourists should be able to leave reviews for the tours they’ve attended. Reviews should include a rating and optional comments, and each tourist can submit multiple reviews for the same tour or different tours. The system must enforce that reviews are only associated with the tourist who participated in the tour and that each review is linked to a specific tour.
+
+The design should support efficient querying to retrieve booking details, tour information, guide assignments, location attractions, and review history while maintaining data integrity through proper relationships and constraints.

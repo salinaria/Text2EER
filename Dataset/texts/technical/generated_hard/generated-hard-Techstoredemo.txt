@@ -1,0 +1,13 @@
+The database schema comprises seven entities: Customer, Product, Order, OrderItem, Category, Supplier, and Warranty. Each entity has defined attributes, primary keys, and relationships with other entities.  
+
+The Customer entity includes attributes for customer_id (primary key), first_name, last_name (composite name), and address. A single customer may place multiple orders, as indicated by the places relationship, which connects Customer to Order with a cardinality of 1:N.  
+
+The Product entity has attributes product_id (primary key), name, description, price, and manufacturer. Products are categorized via the belongs_to relationship, linking Product to Category with a cardinality of N:1. Each product may be supplied by multiple suppliers through the supplies relationship, which has a cardinality of N:N.  
+
+Orders are tracked via the Order entity, with attributes order_id (primary key), order_date, shipping_address, and total_amount. An order contains multiple OrderItems, as defined by the contains relationship (1:N). OrderItems are weak entities dependent on Orders and are linked to Products via the is_part_of relationship (1:N). Each OrderItem records quantity and unit_price.  
+
+Warranty is a weak entity tied to Products through the has relationship (1:1), with attributes warranty_id (primary key), start_date, end_date, and terms. Customers may claim warranties for products, represented by the claims relationship, which connects Customer, Product, and Warranty with a cardinality of N:N:N.  
+
+Suppliers are represented by the Supplier entity, with attributes supplier_id (primary key), company_name, contact_name, and contact_email. The supplies relationship links Suppliers to Products, allowing for many-to-many associations.  
+
+All entities and relationships are designed to ensure data integrity and support business processes such as order management, product categorization, supplier coordination, and warranty tracking.

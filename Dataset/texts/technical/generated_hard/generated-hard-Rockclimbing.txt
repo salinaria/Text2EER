@@ -1,0 +1,12 @@
+Design an E/R diagram for a climbing club management system. The schema should include entities for Climbers, Routes, Gear, Gyms, Memberships, Accidents, Partnerships, and Techniques. Specify the primary key for each entity, noting that Memberships and Accidents are weak entities.
+
+Ensure that the following relationships are represented with their defined cardinalities:
+• Attempts between Climber and Route (N:N)
+• Owns between Climber and Gear (1:N)
+• Located_at between Route and Gym (N:1)
+• Has between Climber and Membership (1:1)
+• Involved_in between Climber and Accident (1:N)
+• Forms between Climber and Partnership (1:N)
+• Uses between Climber and Technique (N:N)
+
+Make the keys explicit and annotate the multiplicities on each relationship. The design should also support composite location attributes for the Partnership entity (latitude and longitude).

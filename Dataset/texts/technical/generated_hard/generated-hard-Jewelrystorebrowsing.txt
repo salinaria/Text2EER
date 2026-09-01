@@ -1,0 +1,11 @@
+We are tasked with creating a database schema to support the operations of a jewelry business. The schema must capture information about customers, jewelry pieces, categories, orders, order items, suppliers, payments, and discounts, as well as the relationships between these entities. 
+
+The core entities in this system are Customer, Jewelry_Piece, Category, Order, OrderItem, Supplier, Payment, and Discount. Each entity has specific attributes that define its properties. For instance, a Customer is identified by a unique customer_id and has attributes such as first_name, last_name, and address. Similarly, a Jewelry_Piece is defined by a piece_id and includes attributes like description, material, and price. A Category is identified by a category_id and has a name attribute, while an Order is characterized by an order_id, order_date, and delivery_address. 
+
+OrderItem is a weak entity that depends on Order and Jewelry_Piece, with attributes order_id, piece_id, quantity, and price. Payment is also a weak entity, linked to Order through payment_id, payment_date, amount, and payment_method. Discount is identified by a discount_code and includes a percentage attribute.
+
+The relationships between these entities are critical for capturing the business logic. For example, a Customer places an Order, and the relationship places connects them with cardinality 1:N. Each Order contains multiple OrderItems, as defined by the contains relationship with cardinality 1:N. Each OrderItem refers to a specific Jewelry_Piece, and the relationship refers_to ensures this with cardinality N:1. 
+
+Jewelry_Pieces belong to a Category, as described by the belongs_to relationship with cardinality N:1, and are supplied by a Supplier through the supplied_by relationship, also with cardinality N:1. Orders include a Payment, linked by the includes relationship with cardinality 1:1. Additionally, Orders can apply a Discount, as defined by the applies_to relationship, which involves Customers, Discounts, and Jewelry_Pieces with cardinalities N:1:N. Finally, Orders can also use a Discount, represented by the uses relationship with cardinality 1:1.
+
+This schema ensures that all necessary information is captured and relationships are clearly defined, supporting the operational needs of a jewelry business.

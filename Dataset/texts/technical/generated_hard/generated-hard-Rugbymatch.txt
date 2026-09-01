@@ -1,0 +1,9 @@
+I need a database schema to track rugby matches, teams, players, referees, and related events. Each match has a unique identifier, a date, a location, and attendance figures. Teams represent clubs with their own identifiers, names, and origins. Players are individuals with unique IDs, names split into first and last components, positions, and birth dates.
+
+Referees oversee matches and are characterized by their unique identifiers, names, and years of experience. Matches can involve multiple teams, with each match having exactly two teams participating.
+
+Events during a match include tries, penalties, and cards. Tries are weak entities tied to a player who scores them, with an identifier, time of occurrence, and point value. Penalties are also weak entities linked to a player who commits them, including time, and reason for the penalty. Cards, another weak entity type, record disciplinary actions against players, with attributes for type, time, and reason.
+
+Matches can have multiple sponsors, and sponsors can be associated with multiple matches, forming a many-to-many relationship. The officiating of matches is handled by referees, with each match having exactly one referee assigned. Teams consist of multiple players, and players can only belong to one team. Players are involved in match events, with each try, penalty, or card linked to a single player.
+
+The schema should also reflect that tries, penalties, and cards cannot exist independently of matches or players, emphasizing their weak entity nature.

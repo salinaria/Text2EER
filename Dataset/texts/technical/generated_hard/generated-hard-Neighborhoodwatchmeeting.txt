@@ -1,0 +1,7 @@
+The database schema supports a community management system with entities representing residents, volunteers, block captains, incidents, meetings, topics, and police officers. Each resident is uniquely identified by a resident_id and has a name and address. Volunteers and block captains are specialized roles within the resident hierarchy, with volunteers defined by a volunteer_id, start_date, and end_date, while block captains are identified by a block_captain_id and assigned to a specific block_number.  
+
+Incidents are recorded with an incident_id, date, time, and description, and are linked to residents through a one-to-many relationship, as each resident may report multiple incidents. Police officers, identified by an officer_id, badge_number, and precinct, investigate incidents in a many-to-one relationship, with each incident potentially involving multiple officers.  
+
+Meetings are scheduled with a meeting_id, date, time, and location, and are associated with topics through a one-to-many relationship, allowing a single meeting to cover multiple topics. Residents may attend meetings in a many-to-one configuration, while police officers participate in meetings in a many-to-many relationship. Block captains manage residents in a one-to-many fashion, overseeing multiple residents per block.  
+
+Volunteers and block captains are distinct roles that specialize the resident entity, ensuring a hierarchical structure for community organization and governance.

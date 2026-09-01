@@ -1,0 +1,27 @@
+Design a database for a bank, including information about customers
+and their accounts. Information about customers includes their
+name, address, phone and SSN. Accounts have numbers, types (e.g.,
+savings/checking) and balances.
+1. Draw the E/R diagram for this database.
+2. Modify the E/R diagram such that each customer must have at
+least one account.
+3. Modify the E/R diagram further such that an account can have at
+most one customer.
+
+16
+
+Entity Sets to Tables
+
+ For most part, process is mechanical
+
+ssn
+
+ Some special cases arise in the presence of constraints
+
+name
+
+lot
+
+Employees
+
+ Tran

@@ -1,0 +1,23 @@
+The database must model an e‑commerce environment in which administrators, registered users and customers interact with products that are organized into departments and categories.  
+
+An **Administrator** is identified by an email address and stores the administrator’s name. A **User** is identified by a user‑ID and holds a password for authentication. A **Customer** records the customer’s name, shopping‑info reference, email address, physical address, phone number and credit‑card information.  
+
+Each **Shopping cart** is uniquely identified by a cart‑ID and stores the date on which items were added to the cart. The **Order** entity represents a completed purchase; it does not carry its own attributes in the conceptual model but participates in several relationships. **Shopping Info** is an entity that captures details about the customer’s shopping session. **Order details** is modeled as a weak entity whose existence depends on an associated order.  
+
+Products are described by a product‑ID (the primary key), price, image, product name and a textual description. Products belong to a **Product Category**, which is identified by a category‑ID and a category name. Categories are grouped within **Departments**, each identified by a department‑ID, a name and a description.  
+
+The **Login** relationship ties a user to an administrator and optionally to a customer: exactly one administrator participates in each login event, while any number of users may be involved and zero or more customers may be associated.  
+
+The **Selects** relationship records which products a customer has chosen; a customer may select many products, but each product is selected by at most one customer.  
+
+Customers manipulate their shopping carts through three relationships: **Add Item**, **Delete Item** and **Update Quantity**. In each case a single customer is linked to zero or more shopping‑cart instances, reflecting the ability to add, remove or modify quantities of items in the cart.  
+
+When a customer finalizes a purchase, the **Checkout** relationship connects exactly one shopping cart with exactly one customer, indicating that the cart’s contents are ready to be turned into an order.  
+
+The **Place** relationship links a customer to an order: each order is placed by exactly one customer, and a customer may place zero or one order at a time.  
+
+An order is further described by the **Has** relationship that associates it with precisely one shopping‑info record and one order‑details record (the weak entity). The same **Has** relationship also connects an order to one or more products, indicating that an order can contain multiple items.  
+
+Products are organized via another **Has** relationship: each product belongs to exactly one product category, while a category may contain zero or more products. Finally, departments own product categories through a **Has** relationship in which each department may have zero or more categories and each category is assigned to exactly one department.  
+
+Together, these entity sets, attributes, primary keys and relationship cardinalities capture the full scope of data required to support user authentication, product browsing, cart management, order placement and administrative oversight in the system.

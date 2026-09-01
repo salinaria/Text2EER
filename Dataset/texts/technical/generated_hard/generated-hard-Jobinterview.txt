@@ -1,0 +1,41 @@
+We require a database schema to manage the recruitment and interview process within our organization. The schema should capture the necessary entities, their attributes, and the relationships between them as outlined below.
+
+Entities and Attributes:
+1. Candidate
+   - Attributes: candidate_id (primary key), first_name, last_name, email, phone_number, address (composite: street, city, state, zip_code)
+2. Interviewer
+   - Attributes: interviewer_id (primary key), first_name, last_name, email, title, department
+3. Interview
+   - Attributes: interview_id (primary key), date, start_time, end_time, location, overall_feedback
+4. Question
+   - Attributes: question_id (primary key), text, topic, expected_answer
+5. Skill
+   - Attributes: skill_id (primary key), skill_name, skill_description
+6. Evaluation
+   - Attributes: candidate_id, interview_id, question_id, rating, comment; composite primary key: candidate_id, interview_id, question_id (weak entity)
+7. Job
+   - Attributes: job_id (primary key), title, description, salary_range (composite: minimum_salary, maximum_salary)
+8. Application
+   - Attributes: application_id (primary key), candidate_id, job_id, submission_date, status (weak entity)
+
+Relationships and Cardinalities:
+1. applies_to
+   - Connects: Candidate (1) to Application (N)
+2. receives
+   - Connects: Job (1) to Application (N)
+3. conducts
+   - Connects: Interviewer (1) to Interview (N)
+4. attends
+   - Connects: Candidate (1) to Interview (N)
+5. includes
+   - Connects: Interview (1) to Question (N)
+6. results_in
+   - Connects: Interview (1), Question (1) to Candidate (1)
+7. possesses
+   - Connects: Candidate (N) to Skill (N)
+8. requires
+   - Connects: Job (N) to Skill (N)
+9. triggers
+   - Connects: Application (1) to Interview (N)
+
+Please design an E/R diagram that captures the above requirements, clearly marking primary keys and annotating the multiplicities on each relationship.

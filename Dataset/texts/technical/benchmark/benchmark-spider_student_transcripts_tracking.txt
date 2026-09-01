@@ -1,0 +1,21 @@
+Thedatabase shall support the academic administration of a university by storing information about people, locations, courses, programs, enrolments, sections, semesters, and academic records.  
+
+An **Addresses** entity will hold mailing information, with attributes address_id (the primary key), line_1, line_2, line_3, city, zip_postcode, state_province_county, country, and other_address_details. Each student will reference both a current and a permanent address through foreign‑key relationships to this table, establishing a many‑to‑one cardinality from Students to Addresses.  
+
+The **Courses** entity will contain course_id (primary key), course_name, course_description, and other_details. Courses are the basis for instructional sections, which are represented by the **Sections** entity. Sections will have section_id (primary key), course_id (foreign key to Courses), section_name, section_description, and other_details, indicating that each section belongs to exactly one course while a course may have many sections.  
+
+Academic organization is modeled through **Departments** and **Degree_Programs**. Departments will store department_id (primary key), department_name, department_description, and other_details. Degree programs will be captured by Degree_Programs, with attributes degree_program_id (primary key), department_id (foreign key to Departments), degree_summary_name, degree_summary_description, and other_details. Each degree program is associated with a single department, and a department may offer many programs.  
+
+Temporal structure is provided by the **Semesters** entity, which includes semester_id (primary key), semester_name, semester_description, and other_details.  
+
+Student demographic and enrollment data are kept in the **Students** entity. This table will have student_id (primary key), current_address_id (foreign key to Addresses), permanent_address_id (foreign key to Addresses), first_name, middle_name, last_name, cell_mobile_number, email_address, ssn, date_first_registered, date_left, and other_student_details. Both address references enforce a many‑to‑one relationship from Students to Addresses.  
+
+Enrollment activity is recorded in the **Student_Enrolment** entity, comprising student_enrolment_id (primary key), degree_program_id (foreign key to Degree_Programs), semester_id (foreign key to Semesters), student_id (foreign key to Students), and other_details. This establishes many‑to‑one links from enrolments to students, degree programs, and semesters, allowing a student to have multiple enrolments across different programs and terms.  
+
+The specific courses a student is taking within an enrolment are tracked via the **Student_Enrolment_Courses** junction. It will contain student_course_id (primary key), course_id (foreign key to Courses), student_enrolment_id (foreign key to Student_Enrolment), and other_details. Consequently, each enrolment may reference many courses, and each course may appear in many enrolments.  
+
+Academic results are stored in the **Transcripts** entity, with transcript_id (primary key), transcript_date, and other_details. The **Transcript_Contents** entity links transcripts to the courses a student has completed, holding student_course_id (foreign key to Student_Enrolment_Courses) and transcript_id (foreign key to Transcripts). This creates a many‑to‑many relationship resolved through the junction, permitting multiple transcript entries per transcript and multiple transcript entries per student‑course enrolment.  
+
+All primary keys enforce entity integrity, while the foreign‑key relationships described above enforce referential integrity and reflect the cardinalities: many students per address, many sections per course, many degree programs per department, many enrolments per student, per program, and per semester, many courses per enrolment, and many transcript contents per transcript and per student‑course enrolment.  
+
+Together, these entities, attributes, keys, and relationships will provide a comprehensive schema capable of supporting queries related to student demographics, academic progress, program offerings, course scheduling, and transcript history.

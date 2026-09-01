@@ -1,0 +1,11 @@
+The system must model the inventory and configuration of computer hardware and software assets. An entity set **Computer** represents any computing device, with two specialized subclasses **Laptop** and **Desktop** that capture the distinct physical forms and their respective attributes. Each computer can have one or more pieces of **Software** installed, expressed through a many‑to‑many relationship **Installed** linking a specific **Computer** instance to a **Software** instance. Likewise, a **Computer** is associated with a single **Operating_system** via the relationship **Installed_OS**, reflecting the typical one‑to‑many mapping from OS versions to the machines that run them.
+
+To describe how software interacts with hardware, the entity set **Component** is introduced, with three concrete subtypes: **Memory**, **Sound_Card**, and **Video_Card**. These subclasses inherit the properties of **Component** while allowing specific attributes such as capacity, model, or type to be stored at the subtype level. The relationship **Supports** connects a **Software** entity to a **Component**, indicating which hardware capabilities a piece of software requires or utilizes. This enables queries that verify compatibility between applications and the installed components.
+
+Desktop computers often allow users to select optional components during configuration, which is captured by the relationship **Options** linking a **Desktop** to a **Component**. This reflects the flexibility of desktop builds and supports inventory tracking of optional parts.
+
+Accessories that accompany computers are grouped under the **Accessory** entity set, with concrete instances such as **Monitor**, **Keyboard**, and **Mouse**. The relationship **Sold_With** ties a **Computer** to one or more **Accessory** items, modeling typical product bundles and facilitating sales analysis.
+
+A specialized relationship **Mem_Options** is provided to model the selection of memory options for computers, allowing a computer to be associated with multiple memory configurations for different configurations or upgrades.
+
+Overall, this schema supports comprehensive tracking of computer configurations, software installations, hardware compatibility, and product bundling, enabling efficient inventory management, compatibility checking, and sales reporting.

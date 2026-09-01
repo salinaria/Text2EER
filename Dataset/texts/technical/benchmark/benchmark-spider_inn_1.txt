@@ -1,0 +1,5 @@
+The database shall define an entity set Rooms whose distinguishing attribute is RoomId, and which contains the attributes roomName, beds, bedType, maxOccupancy, basePrice, and decor. Each Room record must uniquely identify its set of attributes, with RoomId serving as the primary key.  
+
+A second entity set Reservations shall be defined, identified by the attribute Code, and comprising the attributes CheckIn, CheckOut, Rate, LastName, FirstName, Adults, and Kids. The attribute Room within Reservations must reference an existing RoomId from the Rooms entity set, thereby establishing a relationship References_Reservations_to_Rooms between the two sets. This relationship is many‑to‑one from Reservations to Rooms, meaning that multiple reservations may be linked to the same Room while each reservation references exactly one Room. The primary key of Reservations is Code, ensuring that each reservation is uniquely identifiable.  
+
+Together, these definitions specify that the system must store complete room descriptions, maintain reservation records that are tied to specific rooms, and enforce referential integrity between reservations and the rooms they occupy.

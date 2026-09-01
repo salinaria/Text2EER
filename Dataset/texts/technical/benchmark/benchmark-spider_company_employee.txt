@@ -1,0 +1,11 @@
+The proposed database will support a comprehensive view of individuals, the organizations they work for, and the details of those work relationships.  
+
+The **People** entity captures demographic and educational information for each person. Its attributes are People_ID, Age, Name, Nationality, and Graduation_College, with People_ID serving as the exclusive primary key. This key uniquely identifies every individual and is used throughout the system to refer to persons in other contexts.  
+
+The **Company** entity holds financial and operational data for each organization. Its attributes consist of Company_ID, Name, Headquarters, Industry, Sales_in_Billion, Profits_in_Billion, Assets_in_Billion, and Market_Value_in_Billion, where Company_ID functions as the primary key. This identifier guarantees that each company can be referenced unambiguously in any transactional or analytical process.  
+
+The **Employment** entity bridges the two previous domains, recording the period during which a specific person was affiliated with a particular company. It includes Company_ID, People_ID, and Year_working, with the combination of Company_ID and People_ID forming the composite primary key. This design ensures that each row represents a distinct person‑company pairing for a given year, preventing duplicate entries and enabling precise tracking of career spans.  
+
+A many‑to‑one relationship exists between **Employment** and **People**: each Employment record points to a single People instance, while a single person may be associated with multiple Employment records (e.g., multiple jobs or successive positions). Conversely, a many‑to‑one relationship links **Employment** to **Company**, where each Employment record references one Company, but an individual company can be the employer in many Employment rows. These cardinalities are essential for supporting queries such as “list all employees of a given firm,” “show a person’s career history,” or “analyze industry‑wide employment trends.”  
+
+All foreign‑key references enforce referential integrity, guaranteeing that an Employment entry always corresponds to an existing People record and an existing Company record. This integrity is crucial for maintaining accurate reporting and for enabling downstream analytics that rely on a trustworthy employment dataset.

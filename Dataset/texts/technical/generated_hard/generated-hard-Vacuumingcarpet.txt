@@ -1,0 +1,15 @@
+**Freelancer Database Requirements Brief: Floor Care Management System**
+
+I’m designing a database schema for a floor care management system that tracks cleaning sessions, equipment maintenance, user activities, and the physical layout of carpets and rooms. The system needs to capture how carpets are serviced, how vacuum cleaners and cleaning solutions are deployed, and ensure proper maintenance records are logged—all while keeping detailed usage and compatibility information.
+
+Key entities and their interactions are as follows:
+
+Every **carpet**—identified by a unique `carpet_id`—must store its material type, dimensions, and the last date it was cleaned. These carpets are placed within **rooms**, which are defined by `room_id`, a descriptive name, floor type, and area size. Each room can contain multiple carpets, but no carpet belongs to more than one.
+
+Vacuum cleaners, tracked by their `serial_number`, require their model, brand, and purchase date. These devices are used during **vacuuming sessions**, which are defined by `session_id`, date, and timestamps for start and end times. Importantly, sessions are weak entities—they only exist when explicitly recorded—and each session must be linked to exactly one carpet (via the *performed_on* relationship) and one vacuum cleaner (via *used*). Users, who have a composite name (first + last name) alongside a `username`, `password`, and `role`, conduct these sessions. A user can perform multiple sessions, but each session is carried out by a single person.
+
+Cleaning solutions—identified by `solution_id` and characterized by name, manufacturer, and type—play a supporting role. Some solutions are compatible with multiple vacuum cleaners (and vice versa), so a many-to-many *compatible_with* relationship will be necessary to track approved pairings. During a session, cleaning solutions can optionally be applied, though they are not required. Maintenance records, also weak entities tied to log entries, document when vacuum cleaners need servicing. Each vacuum cleaner can have multiple maintenance logs, but each log is tied to one specific device.
+
+The cardinalities reflect real-world constraints: Carpets aren’t vacuumed repeatedly during a single session, and vacuum cleaners aren’t shared across concurrent sessions. However, users, solutions, and maintenance logs are reusable resources that can be involved in multiple operations.
+
+**Deliverable:** Please design an Entity-Relationship (E/R) diagram with explicit primary keys, annotated multiplicities, and clear annotations for weak entities. The diagram should emphasize the workflow of cleaning sessions, equipment management, and room-carpet relationships. If possible, justify any design choices that deviate from the explicitly stated requirements.

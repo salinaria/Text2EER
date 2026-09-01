@@ -1,0 +1,9 @@
+The solution must provide a data model that captures the operational details of a railway network, the rolling stock that runs on it, and the personnel responsible for its management. The core entity is **Railway**, which is uniquely identified by a Railway_ID and stores attributes such as the railway’s name, its builder, the date it was built, the number of wheels it contains, its geographic location, and an object‑number for reference.  
+
+Each **Train** is represented by its own Train_ID and includes a train number, a descriptive name, the origin station, the scheduled arrival time, and a foreign‑key reference to the Railway entity that hosts it. The relationship is many‑to‑one from trains to railways, meaning a single railway may host any number of trains while each train belongs to exactly one railway.  
+
+Personnel are modeled as **Manager** entities, each identified by a Manager_ID and holding personal details such as name, country of residence, the year they began working, age, and a level indicating their seniority.  
+
+To record how managerial responsibility is allocated across the network, a junction entity **RailwayManage** is introduced. It contains the Railway_ID (serving as its primary key), a Manager_ID, and a From_Year indicating when the manager’s involvement with that railway commenced. The entity participates in two many‑to‑one relationships: many RailwayManage records can reference a single Railway, and many RailwayManage records can reference a single Manager, allowing multiple managers to be associated with a railway and a manager to oversee several railways over time.  
+
+In summary, the database must support the storage and retrieval of railway infrastructure, the trains that operate on them, the managers who oversee the railways, and the explicit assignments of managers to railways with start dates, ensuring that all referential integrity constraints and cardinalities are respected.

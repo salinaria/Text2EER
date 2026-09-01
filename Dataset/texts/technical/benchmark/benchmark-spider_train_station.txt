@@ -1,0 +1,7 @@
+Design a database schema to manage information regarding a rail network and its associated services. The model must account for individual stations, specific trains, and the many-to-many relationship that connects them.
+
+For the stations, the schema should capture a unique Station_ID as the primary key, alongside the station name, annual entry/exit figures, annual interchange counts, total passenger volume, geographical location, a summary of main services provided, and the total number of platforms available.
+
+The system must also track train details using a unique Train_ID as the primary key, including the train's name, scheduled time, and service type.
+
+To facilitate the relationship between trains and stations, implement a junction entity for train stations. This entity should link trains and stations, ensuring that a single train can be associated with multiple station stops, and a single station can host multiple trains. The resulting model should accurately reflect these cardinalities and the underlying connections between the transit assets and the physical infrastructure.

@@ -1,0 +1,7 @@
+Weneed a database design for a vehicle sales operation that tracks inventory, sales personnel, customers, and the transactions linking them. The core inventory entity is Vehicle, identified by VIN and carrying the model name and price. Vehicles are further classified by type: every Car records its engine size; Trucks add a tonnage rating; SUVs capture the number of seats. These three subtypes — Car, Truck, and SUV — are all specializations of a general Vehicle category, so the schema must support an ISA hierarchy that allows each subtype to inherit the base vehicle attributes while maintaining its own specific column.
+
+On the people side, each Salesperson has a unique staff identifier and a name. Each Customer is identified by SSN, stores a name, and has a composite address broken into city, street, and state components.
+
+A Sale ties together exactly one salesperson, exactly one customer, and one or more vehicles, reflecting that a single transaction can involve multiple vehicles but is always attributed to one salesperson and one customer. The design should enforce these cardinalities and ensure referential integrity across all entities.
+
+Please deliver a complete conceptual schema (ER diagram or equivalent notation) showing entities, attributes, primary keys, the ISA relationships with appropriate disjointness or overlap assumptions, the ternary Sale relationship with its cardinality constraints, and any participation requirements implied by the business rules above.

@@ -1,0 +1,9 @@
+I need you to design a conceptual data model for our logistics and fleet management system. The schema must accurately represent our organizational structure, personnel, and operational workflows.
+
+At the core of our operations are our subsidiaries and the cities they operate in. Each subsidiary is defined by a unique SID, a name, an address, and a specific area, and each must belong to exactly one city. Each city is identified by a unique City_ID and a name. 
+
+Our client base is divided into different categories, specifically Business, Regular, Pick, and Pick & Drop. For our customers, we need to track a unique CID, an address, a contact number, and a full name consisting of a first name and a last name. Each customer is related to exactly one city and is associated with exactly one user account. The user entity must capture a unique User_ID, a username, a password, and a user type.
+
+Regarding our fleet and personnel, we need to manage our vehicles, which are identified by a registration number and include details on the model and type. Each vehicle is held by exactly one subsidiary and is checked by exactly one supervisor. Our supervisors are distinct entities within the management hierarchy. Drivers are also required, identified by a unique licence number and their specific licence details.
+
+The operational heart of the system is the booking process. Each booking is identified by a unique BID and must include a delivery date, a return date, and a current status. A single booking can be associated with one vehicle, though a vehicle can be linked to multiple bookings. Each booking is also overseen by one supervisor, assigned to one driver, and made by one customer. However, a single customer can make multiple bookings over time.

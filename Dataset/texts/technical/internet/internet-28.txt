@@ -1,0 +1,3 @@
+The application must support three core entities: Customer, Order, and Article. Each Customer is uniquely identified by its CNR and carries a Price attribute. Every Order is distinguished by its ONR and records the date on which it was placed (ODate). Each Article is identified by its ANR and is described by a Name and a Price.  
+
+A Customer can be associated with multiple Orders, while each Order is linked to a single Customer, establishing a one‑to‑many relationship from Customer to Order. An Order may contain many Articles, and an Article can appear in many Orders, creating a many‑to‑many relationship between Order and Article. These relationships, together with the primary keys defined for each entity, form the foundation of the data model.

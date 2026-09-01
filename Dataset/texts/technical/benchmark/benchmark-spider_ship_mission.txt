@@ -1,0 +1,9 @@
+You are asked to design a conceptual data model for a naval‑operations information system. The model must capture two core entity types: missions and the ships that undertake them.  
+
+A mission entity should store a unique identifier (Mission_ID), the identifier of the ship to which it is assigned (Ship_ID), a mission code, the year the mission was launched, its operational location, the speed it maintains in knots, and its ultimate fate. Mission_ID serves as the primary key for this entity.  
+
+A ship entity should record a unique identifier (Ship_ID), the ship’s name, its type or class, the nationality under which it sails, and its displacement measured in tonnage. Ship_ID is the primary key for the ship entity.  
+
+The relationship between missions and ships is represented by an association that links each mission to exactly one ship, while a ship may be linked to many missions. This many‑to‑one association (mission N : ship 1) ensures that every mission record references a valid ship entry, and the ship’s identifier functions as a foreign key within the mission entity.  
+
+All attributes should be defined with appropriate data types and any necessary constraints (e.g., non‑null values for identifiers, valid year ranges, and enumerated lists for ship type and nationality) to guarantee data integrity. The resulting entity‑relationship diagram will clearly depict these entities, their attributes, primary keys, and the referenced mission‑to‑ship relationship with the stated cardinalities.

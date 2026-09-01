@@ -1,0 +1,9 @@
+The database must represent a facility-management system that tracks people, rooms, cleaning tasks, supplies, appliances, schedules, and chores. Every person has a unique identifier, name, and address composed of street, city, and zip code. Each room is identified by a room identifier and is further described by its type and size.
+
+Cleaning tasks are the core operational units; each has a task identifier, a description of the work to be done, and a recorded duration. Supplies used during cleaning are tracked by supply identifier, name, and quantity on hand. Appliances that staff may utilize for cleaning are recorded by identifier, type, and model.
+
+A person can own multiple rooms, but each room is owned by exactly one person. Cleaning tasks are assigned to one person and may involve multiple rooms. Each room, in turn, may require many cleaning tasks, and each cleaning task is required by exactly one room.
+
+Supplies and appliances are used across cleaning tasks in a many-to-many relationship: one cleaning task can draw on many supplies and many appliances, and a given supply or appliance can be used by many tasks. Additionally, each cleaning task includes exactly one chore, which is a weak entity defined by a chore identifier, a priority level, and a status flag.
+
+Scheduling is handled through a schedule entity that links to rooms and cleaning tasks; one schedule can plan many rooms and many tasks, while each room or task can appear in many schedules.

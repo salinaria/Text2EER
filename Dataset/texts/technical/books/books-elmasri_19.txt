@@ -1,0 +1,26 @@
+The database will support a complete representation of maritime operations, from vessel characteristics and movements to the geopolitical and nautical context of ports.
+
+**Vessel data**  
+The central entity is **Ship**. It is identified by a unique name (`Sname`) and stores the name of its owner (`Owner`). Each ship is classified by a single **Ship_Type**. The type entity is defined by a unique type code (`Type`), the tonnage it can carry (`Toning`), and the hull configuration (`Hull`). The relationship **Type** is many‑to‑one from Ship to Ship_Type, so each ship has exactly one type but a type can belong to many ships.
+
+**Movement tracking**  
+Ship positions are recorded in the weak entity **Ship_movement**. Because a movement record cannot exist without a ship, the entity is weak and its existence is tied to a particular **Ship**. The primary key is a composite of the date and time (`Time_stamp` = {Date, Time}) and the record stores the geographic coordinates (`Longitude`, `Latitude`). The **History** relationship links one ship to many movement records, reflecting the chronological path of each vessel.
+
+**Port information**  
+Ports are represented by the weak entity **Port**, whose primary key is the port name (`Pname`). Each port is located within a single **State/Country** and is situated on a single body of water – a **Sea/Ocean/Lake**. The **In** relationship associates a port with its state or country, and the **On** relationship connects a port to the sea, ocean, or lake on which it lies. Both relationships are many‑to‑one from Port, so a port belongs to one jurisdiction and one water body, while each jurisdiction or body of water can host many ports.
+
+**Port visits**  
+The weak entity **Port_Visit** captures a ship’s stay at a port. Its primary key is the visit’s start date (`Start_date`) and it stores the end date (`End_date`). The **Ship_at_Port** relationship binds a ship, a port, and a specific visit. The multiplicity on this relationship allows zero or more ships and zero or more ports per visit record; however, each **Port_Visit** record is tied to exactly one ship and one port, ensuring a clear mapping of which vessel was present at which port during a defined time window.
+
+**Geography**  
+The **State/Country** entity stores a unique name (`Name`) and the continent it belongs to (`Continent`). The **Sea/Ocean/Lake** entity records the name of the water body (`Name`) and serves as a look‑up for ports’ geographic context.
+
+**Integrity constraints**  
+- Every **Ship_movement** record must reference an existing **Ship** (foreign key on `Sname`).  
+- Every **Ship** must reference an existing **Ship_Type** (foreign key on `Type`).  
+- Every **Home_Port** association must reference an existing **Port**.  
+- Every **In** association must reference an existing **State/Country**.  
+- Every **On** association must reference an existing **Sea/Ocean/Lake**.  
+- Every **Ship_at_Port** association must reference existing **Ship**, **Port**, and **Port_Visit** records.
+
+This schema will provide a robust foundation for tracking vessel identities, their classifications, movements, port engagements, and the broader geographic and political settings in which they operate.

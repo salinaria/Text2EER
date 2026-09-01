@@ -1,0 +1,10 @@
+The database schema must include the following entity sets and their attributes: Customer (customer_id, name, address), Coupon (coupon_code, discount_amount, expiration_date, description), Store (store_id, store_name, location), Product (product_id, product_name, price), Transaction (transaction_id, transaction_date, total_amount), LineItem (line_item_id, quantity, unit_price), Payment (payment_id, payment_date, payment_method, amount), and CouponCategory (category_id, category_name). Each entity has a primary key as specified. The LineItem entity is weak, dependent on Transaction. The Payment entity features a composite attribute payment_method, comprising payment_type and account_number.  
+
+Relationships include:  
+- A Customer makes one or more Transactions, with each Transaction linked to exactly one Customer.  
+- A Transaction contains one or more LineItems, with each LineItem associated to exactly one Transaction.  
+- A LineItem refers to exactly one Product, while a Product may be referenced by multiple LineItems.  
+- A Transaction may apply zero or more Coupons, with each Coupon potentially applicable to multiple Transactions.  
+- A Transaction includes exactly one Payment, and a Payment is tied to a single Transaction.  
+- A Product is sold by multiple Stores, and a Store offers multiple Products, creating a many-to-many relationship.  
+- A Coupon belongs to one CouponCategory, and a CouponCategory may contain multiple Coupons.

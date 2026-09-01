@@ -1,0 +1,11 @@
+Weneed a database to manage agricultural competitions, the farms that participate in them, and the cities that host these events. The system must track four core concepts: cities, farms, farm competitions, and competition records.
+
+Each city is identified by a unique City_ID and carries its official name, administrative status, land area in square kilometers, population figure, and census ranking. A city may serve as the host for multiple competitions over time.
+
+A farm is identified by a Farm_ID and is recorded for a specific reporting year. For that year we capture the total number of horses, the subset used as working horses, total cattle, and a breakdown of cattle into oxen, bulls, and cows. We also record counts of pigs and a combined figure for sheep and goats. A farm can appear in multiple years, each entry keyed by its Farm_ID.
+
+A farm competition is identified by a Competition_ID and includes the year it took place, a thematic title or focus, the city that hosted it (referenced by Host_city_ID), and a free-text field describing the hosts or organizing bodies. Each competition is linked to exactly one host city, while a city can host many competitions.
+
+A competition record ties a specific farm to a specific competition and stores the rank the farm achieved. Each record references one competition and one farm. A competition will have many records — one per participating farm — and a farm can have records across many competitions. The record itself is identified by the Competition_ID, which serves as its primary key, and it carries the Farm_ID and the Rank awarded.
+
+In summary, the database must support cities hosting competitions, farms entering those competitions, and the results of each entry captured as ranked records. All references are mandatory: every competition has a host city, every record belongs to a competition and a farm.

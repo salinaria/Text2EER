@@ -1,0 +1,11 @@
+Youare asked to develop a conceptual data model for a student health information system that records each student’s allergies. The model should include an entity for allergy types, an entity for students, and an associative entity that links students to the allergy types they possess.  
+
+The Allergy_Type entity represents distinct allergy categories and contains two attributes: Allergy, which stores the specific allergy identifier, and AllergyType, which provides a descriptive classification of that allergy. The Allergy attribute serves as the primary key for this entity.  
+
+The Student entity captures personal and academic information for each learner. Its attributes are StuID (the student identifier), LName (last name), Fname (first name), Age, Sex, Major, Advisor, and city_code. StuID is designated as the primary key, ensuring each student record is uniquely identifiable.  
+
+The Has_Allergy entity functions as a relationship table that records which allergies apply to which students. It includes two attributes: StuID, referencing the student, and Allergy, referencing the allergy type. Neither attribute alone forms a key; together they represent a many‑to‑many association that is constrained by the relationships to the parent entities.  
+
+Two relationships complete the model. The first relationship connects Has_Allergy to Allergy_Type, indicating that each entry in Has_Allergy refers to exactly one allergy type, while an allergy type may be referenced by many Has_Allergy entries (cardinality N on the Has_Allergy side and 1 on the Allergy_Type side). The second relationship connects Has_Allergy to Student, specifying that each Has_Allergy entry is associated with exactly one student, whereas a student may have many Has_Allergy entries (again N on the Has_Allergy side and 1 on the Student side).  
+
+Overall, the model must enforce that every StuID and Allergy value in Has_Allergy corresponds to a valid primary key in Student and Allergy_Type respectively, preserving referential integrity and accurately reflecting the multiplicity of allergies per student.

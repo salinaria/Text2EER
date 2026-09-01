@@ -1,0 +1,25 @@
+Project Brief: Wedding Management Database Schema
+
+I'm looking to build a database schema for a wedding management system. The system should capture all the key data about a wedding event, from the couple getting married through guest management, vendor coordination, menu planning, and entertainment.
+
+At the center of the system is the Couple entity. Each couple record stores a couple_id, the names of both partners (name1 and name2), and their wedding_date. The couple_id serves as the primary key.
+
+We need to track guests who will attend the wedding. The Guest entity stores a guest_id as the primary key, along with the guest's name, their rsvp_status, and their meal_preference.
+
+Seating is managed through the Table entity. Each table has a table_number as the primary key and records its capacity.
+
+The system also needs to handle vendor management. The Vendor entity stores a vendor_id as the primary key, the company_name, contact_person, phone_number, and the service_type they provide. Vendors also have a composite address consisting of street, city, state, and zip_code.
+
+Financial tracking is handled through the Payment entity, which is a weak entity dependent on the Couple. Each payment records a payment_id as the primary key, the amount, payment_date, payment_method, and a reference back to the couple (couple_id).
+
+Menu planning is captured through the Menu entity, which stores a menu_id as the primary key, the menu_name, and a menu_description. Individual food offerings are tracked in the FoodItem entity, with an item_id as the primary key, the item name, and a description.
+
+For the reception, we need to manage music. The Playlist entity stores a playlist_id as the primary key and the playlist name. Songs are tracked in the Song entity, with a song_id as the primary key, the song title, and the artist.
+
+Here's how these pieces connect:
+
+A Couple invites many Guests, but each Guest is invited by exactly one Couple. A Guest sits at exactly one Table, but a Table can accommodate many Guests. A Couple hires many Vendors, but each Vendor is hired by exactly one Couple.
+
+A Couple makes many Payments, each of which depends on the Couple. A Vendor provides exactly one Menu, and a Menu is provided by exactly one Vendor. A Menu contains many FoodItems, but each FoodItem belongs to exactly one Menu. Finally, a Playlist includes many Songs, while each Song is included in exactly one Playlist.
+
+Please design the E/R schema to reflect these entities, relationships, keys, and cardinalities.

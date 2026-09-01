@@ -1,0 +1,19 @@
+Construct an E/R schema for a diagnostic system. Clearly define all entity sets and relationship sets needed to represent questions, answers, problems, symptoms, and causes, and justify your construct choices. Context: Clinical reasoning tool  
+
+The schema must capture the core entities and their interdependencies for a system that maps questions to potential problems, tracks symptoms and causes, and supports diagnostic reasoning.  
+
+**Entity Sets**:  
+- **Questions**: Represents diagnostic inquiries posed to users. Each question serves as a node in the diagnostic flow, guiding users toward identifying potential issues.  
+- **Answers**: Captures user responses to questions. These answers inform the narrowing or expansion of possible problems.  
+- **Problems**: Central to the schema, each problem is uniquely identified by a composite key of *Problem_key* and *Definition*. This dual-key structure ensures precise problem identification while allowing for nuanced definitions that may overlap semantically but differ contextually.  
+- **Symptom**: Links observable indicators to diagnostic processes. Each symptom is tied to a specific question, reflecting how user responses may reveal symptom patterns.  
+- **Cause**: Represents underlying factors contributing to problems. Causes are discrete entities, enabling flexible associations with multiple problems.  
+
+**Relationship Sets**:  
+- **Ques_Prob**: Connects *Questions* and *Problems* in a many-to-many relationship. This reflects that a single question may relate to numerous problems (e.g., "Do you have a fever?" could map to infections, inflammation, or heat exhaustion), while a problem may be probed through multiple questions.  
+- **Ques to Answer**: Establishes a many-to-one relationship between *Questions* and *Answers*. Each answer corresponds to exactly one question, but a question may generate multiple answers (e.g., "Yes/No/Maybe" responses or free-text inputs).  
+- **Prob_Cause**: Links *Problems* and *Cause* in a many-to-many relationship. Problems often stem from multiple causes (e.g., "database corruption" could result from hardware failure, software bugs, or user error), and causes may underlie several distinct problems.  
+- **Prob_Sym**: Connects *Problems* and *Symptom* in a many-to-many relationship. Symptoms are not exclusive to single problems (e.g., "fatigue" may indicate anemia, depression, or thyroid issues), and problems may present with multiple symptoms.  
+- **Related Problem**: A self-referential relationship on *Problems*, allowing problems to associate with one another in a many-to-many configuration. This supports hierarchical or associative logic (e.g., "network outage" might relate to "server crash" or "ISP disruption").  
+
+The design prioritizes flexibility and diagnostic granularity, enabling complex mappings between user inputs, symptoms, and root causes while accommodating overlapping relationships among problems.

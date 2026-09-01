@@ -1,0 +1,19 @@
+The database must support a healthcare billing environment in which patients, their accounts, medical encounters, providers, insurers and financial documents are all represented.  
+
+A **Patient** entity records the individual’s medical history and drug history. Each patient is associated with exactly one **Patient Account**, establishing a one‑to‑one link that ties the clinical record to the financial record used for billing and payments.  
+
+Patients may undergo one or more **Procedure** events. A procedure includes a fee and a procedure code, and it is performed for a single patient, while a patient can have many procedures over time.  
+
+Physicians, described by name, specialty and a claim number, **order** procedures. Each physician can order many procedures, but any given procedure is ordered by exactly one physician.  
+
+Coverage information is captured through a many‑to‑many relationship between **Patient** and **Insurance Company**. An insurer is identified by name, address and its claim policy, and a patient may be covered by several insurers, with each insurer potentially covering many patients.  
+
+Financial interactions between patient accounts and insurers are modeled by the **reimburse** relationship, which is also many‑to‑many: an account may seek reimbursement from multiple insurers, and an insurer may reimburse many accounts.  
+
+When a claim is prepared, it is **sent to** an insurer. The **Insurance Claim** entity holds a claim number, and the relationship allows many claims to be directed to many insurers, reflecting the possibility of multiple submissions per claim or multiple claims per insurer.  
+
+Procedures appear on **Patient Bills**. A bill lists the patient’s name, the physician’s specialty and the claim number associated with the bill, and it can include many procedures. Conversely, a procedure may be listed on many different bills, yielding a many‑to‑many **Lists** relationship.  
+
+Finally, each patient bill **generates** exactly one insurance claim, and each claim is generated from exactly one bill, forming a one‑to‑one link that guarantees a tight coupling between the billing document and the claim submitted for reimbursement.  
+
+All entities will be assigned unique identifiers (e.g., PatientID, AccountID, ProcedureID, PhysicianID, InsurerID, ClaimID, BillID) to serve as primary keys, and the described relationships will enforce the indicated cardinalities to ensure data integrity.

@@ -1,0 +1,7 @@
+The system must maintain a master record for each student, uniquely identified by a Student ID (StuID). For every student the database will store the last name (LName), first name (Fname), age, sex, declared major, assigned academic advisor, and a city code that links the student to a geographic location. The Student table’s primary key is StuID.
+
+In addition to personal data, the system will track the pets owned by students. Each pet is represented in a Pets table, with a unique Pet ID (PetID) serving as the primary key. The pet record includes the type of animal (PetType), the pet’s age (pet_age), and its weight. 
+
+Ownership of pets is captured in an associative entity called Has_Pet, which contains both StuID and PetID. This table records every instance of a student‑pet relationship, allowing a student to be linked to multiple pets while each pet is associated with a single student. The relationship “References_Has_Pet_to_Student” connects Has_Pet to Student with a cardinality of many Has_Pet records to one Student record (N:1). Conversely, the relationship “References_Has_Pet_to_Pets” connects Has_Pet to Pets with a cardinality of many Has_Pet records to one Pets record (N:1). 
+
+Together, these structures ensure that the database can accurately reflect which students own which pets, enforce referential integrity between the three tables, and support queries that retrieve a student’s pet portfolio or identify the owner of a particular pet.

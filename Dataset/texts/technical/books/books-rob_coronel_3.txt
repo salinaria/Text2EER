@@ -1,0 +1,7 @@
+The database must represent PERSON as a core supertype entity, from which the distinct sub‑type groups EMPLOYEE and STUDENT are derived. Every EMPLOYEE and every STUDENT is, by definition, a PERSON, and this inheritance must be enforced through appropriate specialization constraints.  
+
+EMPLOYEE further specializes into two sub‑types, PROFESSOR and ADMINISTRATOR, such that each PROFESSOR and each ADMINISTRATOR is an EMPLOYEE, and consequently also a PERSON. Likewise, STUDENT specializes into UNDERGRADUATE and GRADUATE, ensuring that each UNDERGRADUATE and each GRADUATE is a STUDENT, and therefore also a PERSON.  
+
+The schema should retain the attribute sets appropriate to each entity while preserving the hierarchical relationships: PERSON at the top level, with EMPLOYEE and STUDENT as immediate sub‑types, and PROFESSOR, ADMINISTRATOR, UNDERGRADUATE, and GRADUATE as deeper sub‑types of their respective parents. Referential integrity must guarantee that any tuple belonging to a specialized entity can be traced back through the hierarchy to a matching tuple in its supertype.  
+
+Overall, the design must support both atomic queries on individual entities and navigational queries that traverse the specialization hierarchy, allowing seamless treatment of each sub‑type as a distinct entity while maintaining the integrity of the underlying supertype relationships.

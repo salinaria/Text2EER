@@ -1,0 +1,21 @@
+The system shall maintain an Address entity that records each address by a unique address_id and includes the line 1 number and building, town or city, postcode or zip code, state, province or county, and country; the address_id serves as the primary key.  
+
+A Service entity records each service by a unique service_id and captures the service type code, service name, and service description; the service_id is the primary key.  
+
+A Form entity records each form by a unique form_id and stores the form type code, the service_id to which it belongs, the form number, the form name, and the form description; the form_id is the primary key.  
+
+An Individual entity records each person by a unique individual_id and includes the individual's first name, middle name, phone number, email address, address reference, and last name; the individual_id is the primary key.  
+
+An Organization entity records each organization by a unique organization_id and stores the date the organization was formed, the organization name, and the United Kingdom VAT number; the organization_id is the primary key.  
+
+A Party entity records each party by a unique party_id and captures the party's payment method code, phone number, and email address; the party_id is the primary key.  
+
+The Organization_Contact_Individuals entity links Organizations to Individuals; each record is identified by a unique individual_id and includes the associated organization_id, the date contact began, and the date contact ended; the individual_id serves as the primary key.  This relationship references Organization_Contact_Individuals to Individuals in an N‑to‑1 manner and to Organizations in an N‑to‑1 manner.  
+
+Party_Addresses links Parties to Addresses; each record is identified by a unique party_id and includes the associated address_id, the address type code, the date the address began, and the date the address ended; the party_id is the primary key.  This relationship references Party_Addresses to Parties in an N‑to‑1 manner and to Addresses in an N‑to‑1 manner.  
+
+Party_Forms links Parties to Forms; each record is identified by a unique party_id and includes the associated form_id, the date the form was started, the form status code, and the date the form was fully completed; the party_id is the primary key.  This relationship references Party_Forms to Forms in an N‑to‑1 manner and to Parties in an N‑to‑1 manner.  
+
+Party_Services links Parties to Services; each record is identified by a unique booking_id and includes the associated customer_id, the service_id, the service datetime, and the date the booking was made; the booking_id functions as the identifier for the relationship.  This relationship references Party_Services to Parties in an N‑to‑1 manner and to Services in an N‑to‑1 manner.  
+
+The system shall enforce that each Form is associated with exactly one Service, while a Service may be linked to many Forms; each Party is associated with many Party_Addresses, many Party_Forms, and many Party_Services, and each Address, Form, and Service is referenced by many Party_Addresses, Party_Forms, and Party_Services respectively, in accordance with the defined cardinalities.

@@ -1,0 +1,70 @@
+**Project Brief – Formula 1 Racing Database**
+
+**Overview**  
+The database must capture all essential data for a professional Formula 1 racing organization. It should store information about the circuits, races, drivers, constructors, seasons, and the detailed performance metrics that occur during each race. The design will enable comprehensive reporting, analytics, and historical record‑keeping for teams, commentators, and fans alike.
+
+---
+
+### Entity Definitions  
+
+**Circuits**  
+Stores every racing circuit. Each record is uniquely identified by the primary key *circuitId*. The attributes include a short reference code (*circuitRef*), the circuit’s official name, location details (city, country), geographical coordinates (latitude, longitude, elevation), and an optional external URL.
+
+**Races**  
+Represents a scheduled race event. The primary key *raceId* identifies each race. Attributes capture the year, round number within the season, the circuit on which the race is run (*circuitId*), the race’s name, date, time, and a reference URL.
+
+**Drivers**  
+Contains biographical and identification data for every driver. Each driver is uniquely identified by *driverId*. The record includes a reference code, racing number, code, forename, surname, date of birth, nationality, and a URL for additional information.
+
+**Status**  
+Provides a lookup table for race statuses. Each status is uniquely identified by *statusId* and stores a descriptive status string.
+
+**Seasons**  
+Keeps a simple list of racing seasons. The primary key is the *year* and the optional *url* points to season details.
+
+**Constructors**  
+Stores information about the racing teams (constructors). The primary key *constructorId* identifies each team. Attributes include a reference code, name, nationality, and a URL.
+
+**ConstructorStandings**  
+Captures a constructor’s standing after each race. *constructorStandingsId* uniquely identifies each record. The record links a *raceId* and a *constructorId* and stores points earned, overall position, textual position, and number of wins.
+
+**Results**  
+Represents the outcome for each driver in a race. The primary key *resultId* identifies each result entry. It references the race, driver, and constructor, and records the driver’s number, starting grid position, final position, textual position, points earned, laps completed, race time (in seconds and milliseconds), fastest lap details, and the status via *statusId*.
+
+**DriverStandings**  
+Stores a driver’s standing after each race. The primary key *driverStandingsId* uniquely identifies the record, linking a *raceId* and a *driverId* and holding points, overall position, textual position, and wins.
+
+**ConstructorResults**  
+Logs a constructor’s performance in a race with a unique *constructorResultsId*. It references the race and constructor and records points earned and a status.
+
+**Qualifying**  
+Captures qualifying session data per driver per race. The primary key *qualifyId* uniquely identifies each qualifying entry. It links the race, driver, and constructor, and stores the driver’s number, qualifying position, and the lap times for Q1, Q2, and Q3.
+
+**PitStops**  
+Records each pit stop made by a driver during a race. The primary key is the *raceId* (as specified), with attributes for driver, stop number, lap, stop time, duration, and milliseconds.
+
+**LapTimes**  
+Keeps lap time records for each driver in a race. The primary key is the *raceId* (as specified), with attributes for driver, lap number, position, time, and milliseconds.
+
+---
+
+### Relationship Definitions  
+
+The schema contains a series of reference relationships that wach out of the cardinalities indicated.
+
+- **Races** are linked to **Circuits** with a one‑to‑many relationship; a single circuit can host many races, but each race occurs at exactly one circuit.  
+- **ConstructorStandings** references **Races** (many standings per race) and **Constructors** (many standings per constructor).  
+- **Results** reference **Drivers** (many results per driver), **Races** (many results per race), and **Constructors** (many results per constructor).  
+- **DriverStandings** reference **Drivers** (many standings per driver) and **Races** (many standings per race).  
+- **ConstructorResults** reference **Races** (many results per race) and **Constructors** (many results per constructor).  
+- **Qualifying** references **Drivers** (many qualifying entries per driver), **Races** (many qualifying entries per race), and **Constructors** (many qualifying entries per constructor).  
+- **PitStops** reference **Drivers** (many stops per driver) and **Races** (many stops per race).  
+- **LapTimes** reference **Drivers** (many lap times per driver) and **Races** (many lap times per race).
+
+All foreign keys are assumed to enforce referential integrity,ستن ensuring that every referenced record Manager exists before insertion.  
+
+---
+
+### Deliverable Summary  
+
+The final database will provide a robust, normalized structure that captures everyumers aspect of Formula 1 racing from circuit details to individual driver performance. It supports complex queries such as season standings, race results, qualifying statistics, pit‑stop analysis, and lap‑time trends, thereby enabling teams and stakeholders to make data‑driven decisions.

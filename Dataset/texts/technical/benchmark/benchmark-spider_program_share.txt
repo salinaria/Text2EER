@@ -1,0 +1,15 @@
+The database must capture the essential structure of a television broadcast system, allowing the network to store information about the programmes it offers, the channels that carry them, and the individual broadcast events that occur throughout the day.  
+
+At the core of the model are four entity sets. The **Program** entity holds the basic details of each show, identified uniquely by the attribute *Program_ID*. Additional attributes such as *Name*, *Origin*, *Launch* date, and *Owner* provide the descriptive fields needed to distinguish one programme from another.  
+
+wstring **Channel** represents each broadcast outlet. Its primary key is *Channel_ID*, and it also records the channel’s *Name*, the *Owner* responsible for it, and two key performance indicators: *Share_in_percent* and *Rating_in_percent*.  
+
+The **Broadcast** entity records every scheduled transmission of a programme on a channel. Each broadcast record is keyed by *Channel_ID* and contains the foreign keys *Program_ID* and a *Time_of_day* stamp. This design reflects the fact that a single channel can air many different programmes at various times, while each programme can be scheduled for multiple broadcasts.  
+
+Finally, the **Broadcast_Share** entity tracks the audience share that each programme enjoys on a particular channel for a specific date. Like Broadcast, it uses *Channel_ID* as its primary key, and it also records *Program_ID*, *Date*, and *Share_in_percent*. This table enables the network to analyze viewership trends over time.  
+
+Relationships are defined to enforce referential integrity and to model the real‑world associations between the entities.-product **References_Broadcast_to_Program** connects the Broadcast entity to Program; the cardinality “N” at the broadcast side and “1” at the program side indicates that manyіміз broadcasts can refer to a single programme. Likewise, **References_Broadcast_to_Channel** links Broadcast to Channel with the same N:1 cardinality, reflecting that a channel can host many broadcasts.  
+
+The share data are handled similarly. **References_Broadcast_Share_to_Program** associates each share record with a single programme, while **References_Broadcast_Share_to_Channel** associates it with a single channel. Both relationships have an N:1 cardinality, ensuring that for each channel‑programme combination on a given date, there is only one share record.  
+
+These design choices collectively provide a clear, normalized structure that supports efficient querying of programme schedules, channel performance, and audience share analytics while preserving data integrity through well‑defined primary and foreign keys.

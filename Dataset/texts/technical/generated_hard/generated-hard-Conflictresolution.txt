@@ -1,0 +1,35 @@
+We require a database schema to manage information related to conflict resolution. The schema must include the following entities:
+
+• Conflict: Each conflict will be uniquely identified by a conflict_id, and will also include attributes such as the type of conflict, the date on which the conflict occurred, and a description of the conflict.
+
+• Party: Each party involved in a conflict will be represented by a unique party_id along with their name and contact information.
+
+• Issue: The Issue entity, which exists as a weak entity, will capture the specific issues associated with each conflict. It will have an issue_id, a detailed description of the issue, and its severity level. This entity will depend on the Conflict entity for its existence.
+
+• Resolution: Each resolution reached will have a resolution_id, the date on which the resolution was achieved, a description of the resolution, and its outcome.
+
+• Mediator: Each mediator will be identified by a mediator_id, and will include the mediator’s name, area of expertise, and a composite address consisting of street, city, state, and zip code.
+
+• Agreement: Each agreement will be uniquely identified by an agreement_id, and will include the date the agreement was made, the terms of the agreement, and the current compliance status.
+
+• Payment: The Payment entity, which also exists as a weak entity, will manage the payment details related to an agreement. It will have a payment_id, the payment date, the amount paid, and the payment method used. This entity will depend on the Agreement entity for its existence.
+
+In addition to these entities, the following relationships must be captured in the schema:
+
+• Involves: This relationship connects a Conflict with one or more Parties, indicating that each conflict involves multiple parties.
+
+• Concerns: Each Conflict can be related to multiple Issues, with this relationship linking the conflict to its associated issues.
+
+• LeadsTo: Each Conflict leads to exactly one Resolution, establishing a one-to-one association.
+
+• MediatedBy: Each Conflict is mediated by exactly one Mediator, indicating that the conflict resolution process is handled by a single mediator.
+
+• ResultsIn: Each Resolution results in exactly one Agreement, showing that the resolution process culminates in an agreement.
+
+• Binds: Each Agreement binds one or more Parties, meaning that multiple parties can be part of a single agreement.
+
+• Requires: Each Agreement may require one or more Payments, indicating that an agreement can involve multiple payment transactions.
+
+• Reaches: This ternary relationship connects a Resolution with multiple Parties and one Mediator, capturing the scenario where a resolution reaches multiple parties through the efforts of a single mediator.
+
+The schema must clearly define the attributes, primary keys, and composite attributes as outlined, ensuring that all weak entities are properly dependent on their identifying entities. The relationships must be established according to the specified cardinalities to maintain data integrity and ensure that the system accurately represents the conflict resolution process.

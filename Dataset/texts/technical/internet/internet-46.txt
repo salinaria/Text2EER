@@ -1,0 +1,16 @@
+The database will support a real‑estate training and licensing ecosystem that tracks individuals, courses, and property transactions.  
+
+At its core are three human‑entity types—**Student**, **Trainee**, and **Agent**—each identified by a unique personal identifier. Students use the social‑security number (**ssn**) as their primary key, while Trainees and Agents use a professional license number (**license**). Every person record stores contact details such as email and phone, a start or hire date, and a boolean flag indicating whether a student wishes to be recruited. Personal names are stored in two separate fields (**fname** and **lname**) and addresses are broken into the components *street*, *city*, *state*, and *zip*.
+
+Two course entity types are required: **LicensingCourse** and **TrainingCourse**. Each course is uniquely identified by a numeric *courseNumber*.  
+
+A weak entity **sale** records property transactions. Its primary key is the MLS identifier (**MLS**), and it also stores the transaction date and value.
+
+The system must model the following relationships:
+
+* **pass** connects a Trainee to one or more TrainingCourses. Each BubbleTrainee may be enrolled in many training courses, and a single training course can be taken by many trainees.  
+* **pass** also links a Student to one or more LicensingCourses. A student can enroll in multiple licensing courses, and each licensing course can contain many students.  
+* **mentor** links an Agent to many Trainees. Each agent may mentor multiple trainees, and each trainee has at most one mentor.  
+* **make** connects an Agent to many Trainees as well, representing the agent’s responsibility for trainee development; again, a trainee is associated with a single agent in this role.
+
+All primary keys are enforced as non‑null, unique identifiers. Composite name and address fields are stored as part of the respective entity records, ensuring that each record contains all necessary personal or contact details in a single row. The weak sale entity will be constrained to reference its owning property or agent where appropriate, reflecting its dependent nature within the overall data model.

@@ -1,0 +1,7 @@
+Weneed a database to track mobile phone inventory across retail markets. The core entities are phones, markets, and the stock linking them.
+
+Each phone is identified by a unique Phone_ID and carries descriptive attributes: model name, memory capacity in gigabytes, carrier affiliation, and price. A market is identified by Market_ID and records its district location, number of employees, number of shops, and an overall ranking.
+
+The phone_market entity represents the stock of a specific phone at a specific market. It stores the market identifier, the phone identifier, and the number of units in stock. The primary key is Market_ID, meaning each market appears once in this table; however, the relationship cardinalities indicate that a market can carry many phones and a phone can be stocked in many markets. The foreign keys enforce referential integrity: every phone_market row must reference an existing phone and an existing market.
+
+In summary, the schema must support listing phones with their specs, describing markets with operational metrics, and recording per-market stock levels for each phone model.

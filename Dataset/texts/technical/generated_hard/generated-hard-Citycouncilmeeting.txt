@@ -1,0 +1,9 @@
+The database schema must support the management of council meetings and their associated activities, including agenda items, public comments, voting, and member participation. The core entities include **Citizen**, **Council_Member**, **Agenda_Item**, **Meeting**, **Public_Comment**, **Vote**, and **Topic**. 
+
+The **Citizen** entity captures details about individuals who can engage with the council, with attributes for a unique identifier, name, and address. **Council_Member** represents council participants, with attributes for a unique identifier, term start date, and committee assignment. A **Council_Member** specializes in one **Citizen**, establishing a specialized relationship. 
+
+**Meeting** entities store information about council sessions, including a unique identifier, date, location, and composite time attributes for start and end times. Each **Meeting** can include multiple **Agenda_Item** entities, which outline topics for discussion. **Agenda_Item** also relates to a **Topic** entity, which captures the subject matter of each agenda item. 
+
+**Public_Comment** entities allow citizens to provide feedback or comments on meetings. Each comment is weakly associated with a meeting and includes a unique identifier, comment text, and a timestamp. **Vote** entities record the outcomes of decisions made during meetings, with attributes for a unique identifier, vote date, and result. A **Council_Member** can cast multiple votes, while each vote is associated with exactly one **Agenda_Item**. 
+
+The schema should enforce relationships between entities, such as a **Council_Member** attending multiple meetings but being associated with only one meeting at a time. Similarly, **Public_Comments** and **Votes** are optional relative to a meeting. The design ensures data integrity by explicitly defining cardinalities and participation constraints, enabling efficient querying and reporting of council activities and outcomes.

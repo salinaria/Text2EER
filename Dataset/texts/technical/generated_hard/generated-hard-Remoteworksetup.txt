@@ -1,0 +1,10 @@
+The database must model a structured organizational environment with entities representing employees, departments, projects, tasks, equipment, performance reviews, and meetings. Each entity has defined attributes and relationships. The Employee entity includes employee_id (primary key), name, email, phone_number, and a composite address with street, city, state, and zip_code. Department contains department_id (primary key), department_name, and location. Task is defined by task_id (primary key), description, due_date, and priority. Project includes project_id (primary key), project_name, start_date, end_date, and status. Equipment has equipment_id (primary key), type, model, and serial_number. PerformanceReview, a weak entity, is uniquely identified by review_id, along with review_date, reviewer_id, rating, and comments. Meeting is characterized by meeting_id (primary key), date_time, duration, platform, and agenda.  
+
+Relationships include:  
+- A **works_in** link between Employee and Department, where each Employee belongs to one Department, and a Department may employ multiple Employees.  
+- An **assigned_to** relationship between Employee and Task, where each Task is assigned to one Employee, and an Employee may manage multiple Tasks.  
+- A **part_of** connection between Task and Project, where each Task belongs to one Project, and a Project may encompass multiple Tasks.  
+- A **uses** relationship between Employee and Equipment, where each Employee may use multiple Equipment items, and each Equipment is associated with one Employee.  
+- A **receives** link between Employee and PerformanceReview, where each PerformanceReview is tied to one Employee, and an Employee may have multiple reviews.  
+- An **attends** relationship between Meeting and Employee, allowing a Meeting to involve multiple Employees and an Employee to attend multiple Meetings.  
+- A **works_on** connection between Employee and Project, where both entities may participate in multiple relationships, reflecting dynamic project collaboration.

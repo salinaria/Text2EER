@@ -1,0 +1,27 @@
+The system must manage a comprehensive set of entities that together capture the full lifecycle of a drama‑workshop booking and invoicing process.  
+
+The **Addresses** entity stores location details with **Address_ID** as its surrogate key; it is referenced by **Clients**, **Drama_Workshop_Groups**, **Performers**, and **Customers**, each of which holds a foreign key **Address_ID** establishing a many‑to‑one relationship to a single address.  
+
+The **Clients**, **Performers**, and **Customers** entities each contain identifying information (email, name, phone) and a link back to an address, with **Client_ID**, **Performer_ID**, and **Customer_ID** serving as their respective primary keys.  
+
+The **Drama_Workshop_Groups** entity captures workshop details, including a reference to an address (**Address_ID**) and to a marketing region (**Marketing_Region_Code**); its primary key is **Workshop_Group_ID**.  
+
+The **Stores** entity is linked to both an address (**Address_ID**) and a marketing region (**Marketing_Region_Code**), using **Store_ID** as its primary key, reflecting a many‑to‑one relationship from stores to each of those reference dimensions.  
+
+The **Marketing_Regions** entity provides region metadata identified by **Marketing_Region_Code**.  
+
+Booking and order management is represented by the **Bookings** and **Customer_Orders** entities, each holding date fields, delivery schedules, status codes, and foreign keys to the appropriate workshop group, client/customer, and store; their primary keys are **Booking_ID** and **Order_ID**, respectively.  
+
+The **Performers_in_Bookings** junction entity ties performers to bookings, using **Order_ID** (the booking identifier) as its primary key and referencing both **Performers** and **Bookings**.  
+
+The **Order_Items** entity records line‑item details for customer orders, referencing **Customer_Orders** and **Products**, with **Order_Item_ID** as its primary key.  
+
+The **Invoices** entity aggregates payment information, linking to a payment method (**payment_method_code**) from **Ref_Payment_Methods**, to either a booking or a customer order, and to product and order‑item details; its primary key is **Invoice_ID**.  
+
+The **Services** entity stores service definitions, each associated with a service type (**Service_Type_Code**) from **Ref_Service_Types** and a workshop group (**Workshop_Group_ID**), identified by **Service_ID**.  
+
+The **Bookings_Services** entity connects bookings to the services offered, using **Order_ID** (the booking identifier) as its primary key and referencing both **Bookings** and **Services**.  
+
+Finally, the **Invoice_Items** entity provides a detailed breakdown of invoiced line items, referencing **Invoices**, **Bookings_Services**, and **Order_Items**, with **Invoice_Item_ID** as its primary key.  
+
+All foreign‑key relationships enforce referential integrity, adhering to the specified cardinalities (e.g., a store belongs to a single marketing region, a client resides at a single address, a booking is associated with exactly one workshop group and one client, etc.). The model also includes descriptive reference tables (**Ref_Payment_Methods** and **Ref_Service_Types**) to support flexible configuration of payment options and service classifications. This schema provides a robust foundation for tracking addresses, participants, workshop groups, stores, orders, bookings, services, and financial transactions while maintaining clear constraints and relationships throughout the system.

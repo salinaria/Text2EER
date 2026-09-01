@@ -1,0 +1,14 @@
+The database schema supports a system for managing art-related activities, including students, teachers, classes, artworks, and supplies. At its core is the **Person** entity, which serves as a superclass for **Student** and **Teacher**. Each **Person** is identified by a unique **person_id**, with additional attributes for **name** (composite of first and last names) and **address**. **Student** entities include a **student_id**, **major**, and **enrollment_date**, while **Teacher** entities have a **teacher_id**, **department**, and **rank**.  
+
+The **ArtClass** entity represents art classes, with attributes such as **class_id**, **title**, **description**, and **room_number**. **Artwork** records individual creations, identified by **artwork_id**, along with **title** and **creation_date**. **Supply** tracks materials, including **supply_id**, **name**, and **cost**.  
+
+Relationships connect these entities:  
+- **Attends** links **Student** to **ArtClass**, allowing a student to enroll in multiple classes (N:M).  
+- **Teaches** associates **Teacher** with **ArtClass**, with a teacher capable of instructing multiple classes (1:N).  
+- **Creates** binds **Student** to **Artwork**, indicating a student may produce multiple artworks (1:N).  
+- **Features** connects **ArtClass**, **Artwork**, and **Student**, reflecting that an artwork in a class may be linked to a student (ArtClass:1, Artwork:N, Student:N).  
+- **Requires** specifies that an **ArtClass** necessitates multiple **Supply** items (1:N).  
+- **Orders** links **Teacher**, **Supply**, and **ArtClass**, showing a teacher may order supplies for multiple classes (Teacher:1, Supply:N, ArtClass:N).  
+- **Receives** pairs **Artwork** with **Critique**, a weak entity dependent on **artwork_id**, **class_id**, and **student_id**, with each artwork receiving one critique (1:1).  
+
+The **Critique** entity, being weak, relies on the **artwork_id**, **class_id**, and **student_id** for its existence, capturing feedback with a **date** and **feedback** description. This structure ensures comprehensive tracking of artistic processes, resource management, and evaluative feedback within the system.

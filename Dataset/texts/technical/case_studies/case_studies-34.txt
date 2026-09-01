@@ -1,0 +1,2 @@
+2.8 Extend the E-R diagram of the previous question to track the same information
+for all teams in a league.

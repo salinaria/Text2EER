@@ -1,0 +1,7 @@
+We need an entity-relationship schema to support structured brainstorming sessions within teams. The core entities include **Team**, **BrainstormingSession**, **Participant**, **Idea**, **Topic**, **Voting**, and **ActionItem**.
+
+Each **Team** has a unique identifier, name, and creation date, and is responsible for organizing multiple brainstorming sessions. A **BrainstormingSession** is uniquely identified by a session ID, with recorded date, time, and duration, and belongs to exactly one team while focusing on one topic. **Topics** themselves are defined by a unique topic ID, name, and description, and can be the focus of multiple sessions.
+
+Participants, each with a unique ID, name, role, and composite address, attend sessions and suggest ideas. Ideas, which are weak entities dependent on participants, carry a unique ID, description, and timestamp, and are always related to a single topic. Each session generates multiple action items, tracked by a unique item ID, description, due date, and status.
+
+Voting captures participant feedback: each vote has a unique ID, a value, and a timestamp, and is associated with one participant and one idea. The relationships must reflect these dependencies, including the weak entity nature of ideas and the cardinalities governing team-to-session, session-to-topic, and participant-to-idea associations.

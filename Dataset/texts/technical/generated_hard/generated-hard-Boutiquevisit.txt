@@ -1,0 +1,23 @@
+**Database Schema Requirements for Retail Store Management System**
+
+This project requires a database schema to track customer interactions, employee assignments, inventory management, and sales transactions within a retail environment. The system must efficiently capture the flow of customer visits, purchases, and associated discounts while maintaining clear relationships between employees, suppliers, and inventory items.
+
+**Core Entities and Attributes**
+Customers are the primary stakeholders, and their details must be captured with precision. Each customer will have a unique identifier, full name, contact phone number, and a composite address field comprising street, city, state, and ZIP code. This ensures accurate record-keeping for marketing and loyalty programs.
+
+Employees are another critical entity, requiring individual identification (employee ID), a composite name structure (first and last name), role designation (e.g., cashier, manager), and salary information. Their assignments to customer visits must be logged to track staff performance and workload distribution.
+
+Inventory items are fundamental to retail operations, so each item must be uniquely identified with a description, size, color, and price. Since items may be sourced from multiple suppliers, supplier relationships must be tracked to manage stock levels, reordering, and vendor performance.
+
+**Weak Entities and Transaction Tracking**
+Customer visits and purchases are weak entities that depend on other entities for their existence. Each visit must be tied to a specific customer and an assisting employee, with attributes including visit date, time, and duration. Similarly, purchases are tied to a single customer and a single visit, with a total amount recorded. These weak entities ensure that transactions are only valid within the context of a customer visit.
+
+**Relationships and Cardinalities**
+The schema must enforce clear business rules through cardinalities. Each customer can have multiple visits, but each visit must belong to one customer (1:N relationship). Similarly, employees can assist multiple visits, but each visit must be assigned to one employee. Purchases are uniquely tied to a single visit and customer, ensuring traceability from interaction to transaction.
+
+Items are linked to purchases in a one-to-many relationship, allowing customers to purchase multiple items in a single transaction. Conversely, items can be supplied by multiple vendors, but each supplier can provide many items (N:1 relationship). Discounts are applied to individual purchases, with each purchase eligible for at most one discount (1:1 relationship), ensuring proper pricing adjustments during checkout.
+
+**Data Integrity and Business Logic**
+The design must enforce referential integrity to prevent orphaned records. For example, a visit cannot exist without a linked customer or employee, and a purchase cannot occur without a valid visit. Discounts must be applied within their specified date ranges to maintain accurate pricing policies.
+
+This schema will support reporting on customer behavior, employee productivity, inventory turnover, and supplier performance—all essential for optimizing retail operations. The structure should be scalable to accommodate future expansions, such as adding return transactions or expanding discount categories.

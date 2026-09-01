@@ -1,0 +1,23 @@
+We require a database schema to manage the entities and relationships involved in the operation of a legal system, including persons involved in cases, hearings, and asset management. The schema should consist of the following entities and relationships:
+
+Entities:
+1. Person: Each person is uniquely identified by a person_id and has attributes including name and address.
+2. Judge: Judges are uniquely identified by a judge_id and are associated with a court_name.
+3. Lawyer: Each lawyer is uniquely identified by a lawyer_id and has attributes including bar_number and firm_name.
+4. Client: Clients are uniquely identified by a client_id and have attributes including date_of_birth and employment_status. The address for a client is a composite attribute consisting of street, city, state, and zip_code.
+5. Child: Children are uniquely identified by a child_id and have attributes including name and date_of_birth. Child is a weak entity.
+6. Hearing: Hearings are uniquely identified by a hearing_id and have attributes including date, time, and location.
+7. Document: Each document is uniquely identified by a document_id and has attributes including type, date_filed, and description.
+8. Asset: Assets are uniquely identified by an asset_id and have attributes including description and estimated_value.
+
+Relationships:
+1. A Judge may preside over multiple Hearings, and a Hearing is always presided over by one Judge.
+2. A Lawyer may represent multiple Clients at one or more Hearings, and a Client may be represented by multiple Lawyers at one Hearing.
+3. A Client may own multiple Assets, and an Asset is always owned by one Client.
+4. A Client may be involved in divorces at a Hearing with another Client, and the divorce is always handled at one Hearing.
+5. A Hearing may include multiple Documents, and a Document is always associated with one Hearing.
+6. A Client may have multiple Children, and a Child is always associated with one Client.
+7. A Hearing may determine the distribution of multiple Assets, and an Asset's distribution is always determined at one Hearing.
+
+ISA Relationships:
+1. Lawyer and Client are specializations of Person.

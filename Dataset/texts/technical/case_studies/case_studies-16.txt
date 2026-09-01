@@ -1,0 +1,19 @@
+Build a conceptional model for a booking system for a hotel. The solution should be presented as an
+ER-diagram. Your design should implement the following requirements.
+• The database should record information about Rooms, Clients, Payment Methods, and Bookings.
+• A Client is identified by their name and email address. Clients may have zero or more phone numbers.
+• Payment methods are identified by an alias. Payment methods are of a specific type: each payment
+method is either a credit card or bank account. For credit cards we record the type of card (e.g., AE
+or Visa), the card number, and card holder name (the name of the owner of the card as it appears on the
+card). For bank accounts we record the bank name, account number, and routing number. Each payment
+method is associated with one or more clients. Clients have to have at least one payment method. Note
+that the card holder name for a credit card may be different from the client associated with the payment
+method, e.g., a supplementary card.
+• A Room has a room number that uniquely identifies the room. Additionally, we should document which
+floor the room belongs to and the maximum number of occupants.
+• A Booking has a start date, end date, and price and is for exactly one room. The combination of start
+date and room the booking is associated with uniquely identifies the room. A booking is associated with
+exactly one client (the client that booked the room) and payment method. Furthermore, there may be
+zero or more clients that will be staying in the room for a booking.
+
+DB - Spring 2024: Page 3 (of 11)

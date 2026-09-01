@@ -1,0 +1,21 @@
+We require the design of a relational database schema to support school trip management. The schema must include the following entities and relationships:
+
+• A Person entity with attributes person_id (primary key), first_name, and last_name. This entity will serve as a superclass for two specialized entities:
+ – Student, with additional attributes student_id (primary key), grade_level, and allergies. The Student entity is a specialization of Person.
+ – Teacher, with additional attributes teacher_id (primary key), subject_taught, and certification_expiry, plus a composite address comprising street_number, street_name, city, state, and zip_code. The Teacher entity is also a specialization of Person.
+
+• A Trip entity with attributes trip_id (primary key), destination, start_date, and end_date. Each Trip can be associated with one Teacher who organizes it (via a one-to-one relationship organizes) and may use multiple Transportation resources (via a one-to-many relationship uses).
+
+• A Location entity with attributes location_id (primary key), name, and address. Trips visit one or more Locations, captured by the visits relationship (with cardinality Trip:1, Location:N).
+
+• A Chaperone entity with attributes chaperone_id (primary key), name, and phone_number. Chaperones supervise Trips via the supervises relationship (cardinality Chaperone:N, Trip:1) and are assigned to specific trips via the assigned_to relationship (cardinality Chaperone:N, Trip:1).
+
+• A Transportation entity with attributes vehicle_id (primary key), type, and capacity, to denote the transport used for each trip.
+
+• Two weak entities:
+ – PermissionSlip, with attributes slip_id (primary key), date_signed, and guardian_signature. Each Student requires one PermissionSlip (a one-to-one relationship requires).
+ – MedicalInformation, with attributes info_id (primary key), conditions, and medications. Each Student has one MedicalInformation record (a one-to-one relationship has).
+
+• A relationship attends, which connects Students with the Trips they attend (cardinality Student:N, Trip:M).
+
+This schema should be designed to clearly capture the relationships among students, teachers, chaperones, trips, locations, and transportation while ensuring referential integrity and appropriate cardinalities. Please ensure that all keys and composite attributes are explicitly defined as specified.

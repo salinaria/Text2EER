@@ -1,0 +1,23 @@
+We require a database schema to support the management of participants, sessions, and matches. The schema must include entities for Participant, Session, Match, Rating, Criterion, Preference, and EventOrganizer.
+
+For the Participant entity, we need to capture participant_id (serving as the primary key), first_name, last_name, gender, and age. The participant’s full name is a composite attribute formed by first_name and last_name.
+
+The Session entity will include session_id as its primary key, along with date, location, and capacity attributes.
+
+The Match entity must store match_id (primary key), match_time, and match_quality.
+
+For the Rating entity, we require rating_id as the primary key, in addition to score and feedback attributes.
+
+The Criterion entity should capture criterion_id (primary key), description, and weight.
+
+The Preference entity will have preference_id as its primary key, along with importance and value attributes.
+
+The EventOrganizer entity must store organizer_id (primary key) and name.
+
+Relationships between these entities are critical. We need an “attends” relationship that connects a Participant to a Session, with each participant attending one session and a session accommodating many participants. In addition, a “specifies” relationship should link a Participant to a Preference and a Criterion, ensuring that each participant can specify multiple preferences relative to one criterion. 
+
+Furthermore, the “involves” relationship will connect a Match with exactly two Participants, while the “gives” relationship ties a Participant, a Match, and a Rating together, ensuring that each participant provides one rating per match. The “based_on” relationship must link a Criterion to a Rating, so that a rating is based on one criterion but a criterion can be used in many ratings. 
+
+Finally, the “organized_by” relationship connects a Session to an EventOrganizer, allowing many sessions to be organized by one organizer, and the “hosts” relationship links a Session to many Matches, so that one session can host multiple matches.
+
+The schema should be designed to enforce these cardinalities and ensure data consistency across all entities and relationships.

@@ -1,0 +1,17 @@
+The database must support a comprehensive set of entities that capture the operational details of a train network and the weather conditions at each station.  
+
+At the core is the **train** entity, which records each service by a unique identifier (`id`) and provides descriptive fields such as the train number, name, origin, destination, scheduled time, and interval between departures. The primary key for this entity is the `id` field.  
+
+Stations are represented by the **station** entity, which stores a unique identifier (`id`) along with the network name, a list of services offered, and the local authority responsible for the station’s oversight. The `id` field is the primary key for this table.  
+
+The ಹಣ relationship between trains and stations is captured through a **route** entity. Each route record links a train to a station via the foreign keys `train_id` and `station_id`. The primary key for this entity is `train_id`, ensuring that each train’s route is uniquely identified.  
+
+Weather information is stored in the **weekly_weather** entity, which records daily conditions for each station. It includes the station identifier (`station_id`), the day of the week, high and low temperatures, precipitation amount, and wind speed in miles per hour. The primary key is `station_id`, which guarantees a single weather record per station for the week.  
+
+Three explicit relationships tie these entities together. The **References_route_to_station** relationship connects the route entity to the station entity with a cardinality of many routes per station (N) to one station (1). This ensures that each station can be part of multiple routes, but each route refers to a single station.  
+
+Similarly, the **References_route_to_train** relationship links the route entity to the train entity, also with a many-to-one cardinality (N to 1). This reflects that a train can have multiple route entries, but each route is associated with only one train.  
+
+Finally, the **References_weekly_weather_to_station** relationship connects the weekly_weather entity to the station entity with a many-to-one cardinality (N to 1). This enforces that each station can have multiple weather records (one per day of the week), but each weather record belongs to a single station.  
+
+These specifications collectively define the structure, constraints, and interdependencies required for a robust database that tracks train services, station details, routing information, and weekly weather conditions.

@@ -1,0 +1,13 @@
+The database design must support the storage of activities, student and faculty details, and the way each person engages with an activity.  
+
+An **Activity** entity will be represented by a unique identifier *actid* and a descriptive *activity_name*. The *actid* field serves as the primary key for this entity, guaranteeing that each activity can be uniquely referenced.  
+
+A **Student** entity captures the personal and academic information of each learner. Its attributes consist of a student identifier *StuID*, last name *LName*, first name *Fname*, age *Age*, gender *Sex*, declared major *Major*, advisor identifier *Advisor*, and a city code *city_code*. The *StuID* is designated as the primary key, ensuring that every student record is distinct.  
+
+A **Faculty** entity holds the professional details of instructors and staff. It includes a faculty identifier *FacID*, last name *Lname*, first name *Fname*, academic rank *Rank*, gender *Sex*, telephone number *Phone*, office room *Room*, and building *Building*. The *FacID* functions as the primary key for this entity.  
+
+To model involvement in activities, two linking entities are employed. The **Participates_in** entity records the association between a student and an activity. It contains a student reference *stuid* and an activity reference *actid*. This entity is related to the **Activity** entity such that a single activity may be linked to many participations (many‑to‑one), while each participation pertains to exactly one activity. Likewise, **Participates_in** is related to the **Student** entity so that each participation is tied to one student and a student may participate in multiple activities.  
+
+A second linking entity, **Faculty_Participates_in**, captures faculty involvement. It holds a faculty reference *FacID* and an activity reference *actid*. This entity connects to the **Activity** entity in the same many‑to‑one fashion described for student participation, and it also connects to the **Faculty** entity ensuring that each faculty participation is linked to a single faculty member while a faculty member may be associated with multiple activities.  
+
+All primary keys are uniquely constrained, and the relationships enforce the necessary cardinalities to preserve data integrity and support queries about who is involved in which activities, as well as the details of the individuals and the activities themselves.

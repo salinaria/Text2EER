@@ -1,0 +1,9 @@
+Weneed a database to manage competitive gymnast profiles and their event scoring. The core of the system revolves around two primary entities: the gymnast and the person.
+
+Each gymnast record captures performance data across the six standard men's apparatus events — floor exercise, pommel horse, rings, vault, parallel bars, and horizontal bar — along with a computed total points field. The gymnast is identified by a unique Gymnast_ID, which serves as the primary key for this entity.
+
+Separately, we maintain a people entity that stores personal details: full name, age, height, and hometown, keyed by People_ID. This separation allows us to keep biographical information distinct from competition results.
+
+The two entities are linked through a reference relationship where each gymnast record points to exactly one person record, while a single person record may be referenced by multiple gymnast entries. This structure accommodates scenarios where an individual might have multiple gymnast profiles across different seasons, levels, or competitive categories.
+
+The schema must enforce referential integrity on this link and ensure all scoring attributes are captured reliably for reporting and ranking purposes.

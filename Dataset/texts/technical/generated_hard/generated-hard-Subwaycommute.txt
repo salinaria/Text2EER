@@ -1,0 +1,11 @@
+The database schema must model a transportation system with the following entities and relationships. Passenger entities include passenger_id (primary key), name, and phone_number. Train entities consist of train_id (primary key), model, and capacity. Station entities feature station_id (primary key), name, and location. Ticket entities, designated as weak entities, include ticket_id (primary key), price, purchase_date, and expiration_date. Route entities comprise route_id (primary key), name, and distance. Turnstile entities contain turnstile_id (primary key), location, and status. PaymentMethod entities include payment_id (primary key), method_name, account_number, and a composite billing address with street, city, and zip_code. Delay entities, also weak, include delay_id (primary key), delay_minutes, and reason.  
+
+Relationships include:  
+- A Passenger purchases multiple Tickets, with each Ticket linked to one Passenger.  
+- A Train follows a Route, with each Route associated with one Train.  
+- A Train causes one Delay, with each Delay tied to one Train.  
+- A Ticket is used by a Passenger through a Turnstile, with each Ticket linked to one Passenger and multiple Turnstiles.  
+- A Route connects to multiple Stations, with each Station linked to one Route.  
+- A Passenger pays with one PaymentMethod, and each PaymentMethod is tied to one Passenger.  
+- A Ticket belongs to one Passenger, with each Ticket linked to one Passenger.  
+- A Train stops at multiple Stations, with each Station associated with multiple Trains.

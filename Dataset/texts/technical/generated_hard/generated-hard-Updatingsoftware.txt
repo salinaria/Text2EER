@@ -1,0 +1,11 @@
+We need a database to model software assets, user interactions, system compatibility, and feedback tracking. At the core is the *Software* entity, uniquely identified by a software ID, and storing the software’s name, version, and description. Each software item can have zero or more associated *Update* records—weak entities tied to their parent software via a dependency—each update identified by its own update ID and including version, release date, file size, and type.
+
+Users are represented by the *User* entity, with a unique user ID, username, and account type; user addresses are composite, consisting of street, city, and zip code. Users interact with software by *using* multiple software items, and each *update* can be *installed* by many users, reflecting many-to-many installation activity.
+
+System compatibility is captured through *OperatingSystem* and *Hardware* entities: the OS entity includes an ID, name, version, and architecture; the hardware entity includes an ID, CPU type, RAM size, and storage size. An OS and a piece of hardware are strictly paired via a one-to-one *runs_on* relationship, indicating that each OS instance runs on exactly one hardware configuration.
+
+Software compatibility spans OS and hardware: a software item may be compatible with many OS/hardware combinations, and each OS/hardware pair may support multiple software titles, forming a ternary *is_compatible_with* relationship with many-to-many-to-many cardinalities.
+
+Users submit feedback through two distinct channels: *BugReport* and *FeatureRequest*. Each bug report has a unique ID, date, description, and severity level; each feature request has a unique ID, date, description, and priority level. Every user can file multiple reports and requests, establishing one-to-many *reports* and *requests* relationships respectively.
+
+Finally, each update may require specific compatibility information for a given OS, captured by the weak *Compatibility* entity. An update is linked to exactly one OS via the *has* relationship, and for that OS, zero or more compatibility entries exist—each with its own ID and optional notes—to describe how the update interacts with that OS in the context of the underlying hardware.

@@ -1,0 +1,7 @@
+Weneed a database to catalog historical architects and their built works, specifically bridges and mills. Each architect should be recorded with a unique identifier, full name, nationality, and gender. 
+
+For bridges, we need to capture the structure's name, its geographic location, and its span expressed in both meters and feet, along with a reference to the architect responsible for its design. A bridge belongs to exactly one architect, while an architect may be associated with many bridges.
+
+Similarly, mills require a name, location, type classification, construction year, and optional descriptive notes, again linked to a single architect. The same cardinality applies: each mill references one architect, and an architect can have multiple mills attributed to them.
+
+The schema should enforce these relationships cleanly, ensuring referential integrity between works and their creators while allowing efficient queries by architect, location, structure type, or construction period.

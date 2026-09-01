@@ -1,0 +1,18 @@
+Our sports training system requires a robust database schema to track athletes, coaching staff, and their development activities. A Player entity will be central, with attributes including player_id (the primary key), first_name, last_name, date_of_birth, batting_style, and bowling_style. Each player is coached by one Coach, represented by a Coach entity that captures coach_id (primary key), first_name, last_name, and specialization.
+
+Practice sessions will be scheduled and managed through a PracticeSession entity, with session_id as its primary key and additional attributes including date, start_time, and duration. Each practice session will incorporate a number of drills, defined in a Drill entity with drill_id as the primary key, along with name, description, and equipment_needed attributes.
+
+Equipment used in practice sessions will be cataloged in an Equipment entity that includes equipment_id (primary key), name, quantity_available, and condition. Training plans will be tracked via a TrainingPlan entity, with plan_id as the primary key and attributes such as name, description, start_date, and end_date. Each training plan will consist of multiple drills.
+
+Player performance will be recorded in a PerformanceRecord entity, which is a weak entity dependent on Player. Its attributes include record_id (primary key), date, and metrics. Each performance record is associated with one player and one practice session. Additionally, players will follow designated training plans, and practice sessions may use various equipment items.
+
+The relationships between these entities are as follows:
+• Each Player is coached by exactly one Coach.
+• Each PracticeSession includes one or more Drills.
+• Each PracticeSession may use multiple pieces of Equipment, and each Equipment item may be used in multiple PracticeSessions.
+• Each Player follows one TrainingPlan.
+• Each TrainingPlan consists of one or more Drills.
+• Players participate in PracticeSessions, and each participation instance generates one PerformanceRecord.
+• Each Player has one or more PerformanceRecords.
+
+This schema will effectively support the sports training system's requirements for managing player development, coaching assignments, practice sessions, and performance tracking.

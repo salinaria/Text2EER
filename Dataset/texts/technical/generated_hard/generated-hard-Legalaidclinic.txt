@@ -1,0 +1,16 @@
+Below is a description of the database schema requirements for a legal services platform:
+
+The database will manage clients and their legal cases. Each client, uniquely identified by client_id, will have their name, address (composed of street, city, state, and zip_code), and phone_number stored. Cases, with a unique case_id, will include case_type, opening_date, and closing_date.
+
+Attorneys, identified by attorney_id, will be tracked with their name, bar_number, and specialization. Paralegals, with a unique paralegal_id, are considered a weak entity and will store their name and years_experience. Documents, also a weak entity with document_id, will have a title, date_created, and content_type. Appointments, with appointment_id, will include date_time, location, and notes. Funding sources, identified by source_id, will store the source name, contact_person, and contact_email. Volunteers, with volunteer_id, are a weak entity and will have name and skills.
+
+Relationships include: 
+• A “has” relationship where one client is related to multiple cases.
+• A “manages” relationship where one attorney manages multiple cases.
+• A “contains” relationship where one case contains multiple documents.
+• A “schedules” relationship where one client schedules multiple appointments.
+• An “attends” relationship where one attorney attends multiple appointments.
+• An “is_funded_by” relationship where multiple cases are funded by multiple funding sources.
+• An “assists_on” relationship where one paralegal assists on multiple cases.
+Additionally, there is an ISA relationship where both paralegals and volunteers specialize attorneys.
+Finally, a “represents” relationship will connect one attorney representing multiple cases for multiple clients.

@@ -1,0 +1,21 @@
+The proposed registry must capture a comprehensive set of entities that model user access, document organization, and visual content. The core entities are Roles, Users, Document_Structures, Functional_Areas, Images, Documents, Document_Functional_Areas, Document_Sections, and Document_Sections_Images.  
+
+Each Role is identified by a unique role_code and described by a role_description. Users are uniquely identified by user_id, and each user is linked to a Role through the role_code attribute, which serves as a foreign key referencing the Roles entity. The user record also stores a user_name, login identifier, and password.  
+
+Document_Structures are organized hierarchically using document_structure_code as the primary key, with an optional parent_document_structure_code that points to another Document_Structure to support nesting. A descriptive label is stored in document_structure_description.  
+
+Functional_Areas follow a similar hierarchical pattern, using functional_area_code as the primary key and parent_functional_area_code for parent references, with a descriptive functional_area_description.  
+
+Images are identified by image_id and include optional alt‑text, a descriptive name, and a URL where the binary content is stored.  
+
+Documents are uniquely identified by document_code and are associated with a Document_Structure via document_structure_code, as well as a document_type_code that is not further detailed in this model. Each document carries a name and tracks how many times it has been accessed through the access_count attribute.  
+
+Document_Functional_Areas constitute a many‑to‑many bridge between Documents and Functional_Areas. The composite primary key consists of document_code and functional_area_code, ensuring that each document can be linked to multiple functional areas and each functional area can apply to multiple documents without duplication.  
+
+Document_Sections describe the internal layout of a document. Each section is uniquely identified by section_id and is linked to its parent Document via document_code. The section_sequence attribute preserves ordering, while section_code and section_title provide internal identifiers and human‑readable titles.  
+
+Document_Sections_Images is another junction entity that associates sections with visual assets. Its primary key is the pair (section_id, image_id), guaranteeing a single occurrence of any given image within a section and preventing duplicate assignments.  
+
+The relationships are enforced with referential integrity constraints: a User must reference an existing Role, a Document must belong to an existing Document_Structure, each entry in Document_Functional_Areas must reference a valid Document and a valid Functional_Area, each Document_Section must be tied to a valid Document, and each Document_Sections_Images entry must point to an existing Image and Section. The cardinalities are many‑to‑one from Users to Roles, from Documents to Document_Structures, from Document_Functional_Areas to Functional_Areas, from Document_Functional_Areas to Documents, from Document_Sections to Documents, from Document_Sections_Images to Images, and from Document_Sections_Images to Document_Sections.  
+
+All primary keys are non‑nullable and unique, and foreign key columns are constrained to reference their respective parent entities, ensuring data consistency across the entire registry. This design supports the storage and retrieval of role‑based access, hierarchical document structures, functional area assignments, and rich multimedia content within a single, integrated database schema.

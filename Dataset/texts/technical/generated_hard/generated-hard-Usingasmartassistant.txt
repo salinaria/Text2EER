@@ -1,0 +1,9 @@
+I need an E/R schema designed to model a conversational AI system that tracks user interactions, device usage, and feature handling. The schema must capture the following entities and relationships with full precision.
+
+The system centers on Users, each identified by a unique user_id, with username and registration_date as attributes. Users own multiple Devices, where each Device has a unique device_id, device_name, and operating_system. Each Device initiates many Requests, and each Request is identified by request_id, request_time, and request_text. A Request generates exactly one Response, which is stored with response_id, response_time, response_text, and response_confidence.
+
+AssistantFeatures represent distinct capabilities of the AI. Each feature has a feature_id, feature_name, and description, and each feature handles many Requests. Every Request is created from a specific Location, which includes location_id, latitude, longitude, and a composite address (street_address, city, state, zip_code). This relationship is ternary: one User, many Requests, and one Location per Request.
+
+For auditing, each Request creates exactly one Log entry. Log is a weak entity dependent on Request, with attributes log_id, log_timestamp, and event_type. Each Log relates to exactly one Response.
+
+Please define all entity sets, relationship sets, primary keys, and participation constraints accordingly, and justify any design decisions that affect normalization or query efficiency.

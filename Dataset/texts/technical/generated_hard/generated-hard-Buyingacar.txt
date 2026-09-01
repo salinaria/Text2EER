@@ -1,0 +1,11 @@
+We need a database schema to support an automotive dealership’s core operations, including customer management, vehicle inventory, financing, sales, and associated protections. At the heart of the model are customers, each uniquely identified by a customer_id and described by their name, address (broken into street, city, state, and zip_code), and phone_number. Vehicles are tracked using their VIN as the primary identifier and include model, make, year, color, and list_price.
+
+The dealership itself is represented as a distinct entity with a dealership_id, name, and location. Sales staff are modeled as employees, each with an employee_id, name, salary, and commission_rate, who interact with both customers and vehicles during sales transactions.
+
+Sales are recorded through the Purchases relationship, which links one customer to multiple cars, reflecting that a single customer may buy several vehicles over time. Each purchase may be financed via a Loan, uniquely identified by loan_id, and described by amount, interest_rate, term_months, and approval_date. Loans are treated as weak entities, meaning they cannot exist independently of a customer and are primarily managed through the financing process.
+
+Payments made toward loans are captured in a Payment entity, with payment_id, payment_date, and payment_amount, and are linked to a loan in a one-to-many relationship (Consists_of), since each loan can have multiple payments over time.
+
+Inventory control is handled through the Stocks relationship, linking each car to exactly one dealership, indicating which vehicles are available at which locations. Sales transactions are facilitated by Sells, a ternary relationship connecting a salesperson to a customer and a car, with the constraint that one salesperson can assist many customers and many cars, but each sale is uniquely executed by one individual.
+
+Protective services are modeled through Warranty and InsurancePolicy, both treated as weak entities. A warranty is associated with one car (Has) and includes warranty_id, coverage_duration, and deductible. Similarly, each car is covered by exactly one insurance policy (Covered_By), described by policy_id, provider, coverage_type, and premium. These relationships ensure that every vehicle’s protection plans are clearly tracked and managed alongside its sales and financing details.

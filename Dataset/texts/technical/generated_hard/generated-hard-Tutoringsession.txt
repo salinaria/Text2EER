@@ -1,0 +1,9 @@
+Our database system needs to manage a tutoring center's operations. The schema should include entities for students, tutors, courses, tutoring sessions, topics, payments, reviews, and administrators.
+
+Students are identified by a unique student_id, and their records will include their name, email address, and major. Tutors, identified by a tutor_id, will have their name (broken down into first_name and last_name), expertise, and hourly_rate recorded. Each course is defined by its course_id, along with its course_name, description, and credits.
+
+Tutoring sessions serve as a weak entity dependent on the respective tutor and student, identified by a session_id and including the date, start_time, end_time, location, tutor_id, and student_id. Similarly, payments are a weak entity linked to each tutoring session, containing a payment_id, payment_date, amount, payment_method, and session_id.
+
+Topics have a topic_id and include a topic_name and description. Reviews are stored with a review_id, rating, comment, student_id, and tutor_id. Administrators are identified by their admin_id and have a name and email recorded.
+
+Relationships between these entities include: students enrolling in courses (many-to-many); tutors specializing in courses (many-to-many); students attending tutoring sessions (one-to-many); tutors conducting tutoring sessions (one-to-many); tutoring sessions covering topics (one-to-one); tutoring sessions being funded by corresponding payments (one-to-one); and administrators managing tutors (one-to-many).

@@ -1,0 +1,10 @@
+The proposed database will store information about themed gatherings, the individuals who host them, and the relationships between hosts and parties. Each gathering is uniquely identified by a **Party_ID** and records its theme, location, the year it was first organized, the last year it was held, and the total number of hosts involved. The host entity captures the host’s personal details—**Host_ID** (a unique identifier), name, nationality, and age.
+
+To represent which hosts participate in which parties, a linking entity called **party_host** is required. This table contains the **Party_ID** and **Host_ID** that connect a host to a party, along with a flag **Is_Main_in_Charge** indicating whether the host is the primary organizer for that party. According to the design, the primary key for this linking table is the **Party_ID**, ensuring that each party record appears only once in the table, although multiple hosts can be associated with that party.
+
+The relationships between these entities are defined as follows:
+
+* A **party_host** record refers to one **party**. In other words, each entry in мект_party_host must be linked to exactly one party, while a party can have many party_host entries (one‑to‑many from party to party_host).  
+* Similarly, a **party_host** record refers to one **host**. Thus Prospective host records are linked to many party_host entries, but each party_host entry pertains to a single host (one‑to‑many from host to party_host).
+
+These cardinalities ensure that the database can accommodate multiple hosts for a single party while maintaining a clear and consistent association between each host and the parties they are involved in. The structure supports efficient queries such as retrieving all hosts for a specific party, identifying the main host of a party, or listing all parties a particular host has organized.

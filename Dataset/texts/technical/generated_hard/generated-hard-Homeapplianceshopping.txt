@@ -1,0 +1,27 @@
+I require a comprehensive database schema to support our appliance sales and service operations. The schema should be built around several core entities. 
+
+First, a Customer entity is needed to store customer details. Each customer will have a unique customer_id as the primary key, along with attributes for first_name, last_name, and address. The first_name and last_name attributes together form a composite name for the customer.
+
+Next, an Appliance entity will capture information about the appliances we sell. Appliance will have an appliance_id as its primary key, along with model_number, description, and price attributes.
+
+To categorize the appliances, a Category entity is required. Category will have a category_id as the primary key and a category_name attribute.
+
+Manufacturer information will be stored in a Manufacturer entity, with attributes including manufacturer_id (primary key), manufacturer_name, and headquarters. 
+
+Purchase orders will be tracked using a PurchaseOrder entity. Key attributes include order_id (primary key), order_date, shipping_address, and total_amount. A weak entity Payment will be associated with each purchase order to record payment details like payment_id (primary key), payment_date, payment_method, and amount. 
+
+Deliveries will be managed through a Delivery entity with delivery_id (primary key), delivery_date, and delivery_status attributes.
+
+Customer feedback on appliances will be captured in a Review entity. Review will have a review_id (primary key), rating, comment, and review_date attributes. Review is a weak entity dependent on Customer and Appliance.
+
+The schema must also define several key relationships between entities:
+
+- The Belongs_to relationship connects Appliance to Category, indicating that each appliance belongs to one category, while a category can contain many appliances.
+- The Manufactured_by relationship links Appliance to Manufacturer, specifying that each appliance is manufactured by one manufacturer, and a manufacturer can produce many appliances.
+- The Places relationship associates Customer with PurchaseOrder, showing that one customer can place many orders, but each order is placed by one customer.
+- The Contains relationship relates PurchaseOrder to Appliance, meaning an order can contain multiple appliances.
+- The Includes relationship connects PurchaseOrder to Payment, indicating that each order includes one payment.
+- The Writes relationship ties together Customer, Review, and Appliance, capturing that a customer writes one review for an appliance.
+- Finally, the Assigned_to relationship links PurchaseOrder to Delivery, showing a one-to-one mapping between orders and their deliveries.
+
+This schema will provide a robust foundation for managing our appliance sales, customer interactions, and order fulfillment processes.

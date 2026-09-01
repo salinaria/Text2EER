@@ -1,0 +1,9 @@
+The database design must accommodate two primary entity sets: a “list” entity that captures student information and a “teachers” entity that records faculty details.  
+
+The “list” entity shall store for each student a LastName, a FirstName, the student’s Grade level, and the Classroom in which the student is enrolled. The LastName attribute is designated as the primary key, ensuring that each record can be uniquely identified and referenced throughout the system.  
+
+The “teachers” entity shall hold for each instructor a LastName, a FirstName, and the Classroom where the teacher conducts lessons. As with the student records, the LastName field serves as the primary key for teachers, providing a consistent identifier that can be used for joins and lookups.  
+
+Both entity sets include a Classroom attribute, which establishes a logical relationship between students and teachers based on shared classroom assignments. This commonality enables the system to link student records to the teacher responsible for their respective classroom, supporting queries that require viewing class rosters, teacher assignments, or related administrative functions.  
+
+The design ensures that LastName values are unique within each entity set, preserving data integrity and preventing duplicate entries. All other attributes are expected to be populated according to the operational needs of the educational institution, with appropriate validation applied to maintain consistency across the database.

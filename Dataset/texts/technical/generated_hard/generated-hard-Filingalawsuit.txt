@@ -1,0 +1,23 @@
+Here is a natural-language description of the database schema requirements:
+
+We need to construct an Entity-Relationship schema for a legal case management system. The schema must support the following entities and relationships:
+
+Entities:
+- Plaintiff: Attributes include PlaintiffID (primary key), Name, and Address.
+- Defendant: Attributes include DefendantID (primary key), Name, and Address. 
+- Lawsuit: Attributes include LawsuitID (primary key), FilingDate, CaseType, and Jurisdiction.
+- LegalRepresentative: Attributes include RepresentativeID (primary key), Name, BarNumber, and FirmName. The address for the representative is a composite attribute consisting of Street, City, State, and Zip.
+- Court: Attributes include CourtID (primary key), CourtName, and Location.
+- Evidence: Attributes include EvidenceID (primary key), Description, DateCollected, and Type. This is a weak entity, linked to a Lawsuit via LawsuitID.
+- Claim: Attributes include ClaimID (primary key), Description, AmountClaimed. This is a weak entity, linked to a Lawsuit via LawsuitID.
+
+Relationships:
+- Files: Connects Plaintiff (1) to Lawsuit (N). A plaintiff files one or more lawsuits.
+- Is_Against: Connects Defendant (1) to Lawsuit (N). A defendant is involved in one or more lawsuits.
+- Heard_In: Connects Lawsuit (1) to Court (1). Each lawsuit is heard in one court.
+- Represents_Plaintiff_In: Connects Plaintiff (1) to LegalRepresentative (N) and Lawsuit (1). A plaintiff has one or more legal representatives for each lawsuit.
+- Represents_Defendant_In: Connects Defendant (1) to LegalRepresentative (N) and Lawsuit (1). A defendant has one or more legal representatives for each lawsuit.  
+- Relates_To: Connects Lawsuit (1) to Evidence (N). A lawsuit can have one or more pieces of evidence.
+- Part_Of: Connects Lawsuit (1) to Claim (N). A lawsuit can consist of one or more claims.
+
+The schema should capture the necessary details about legal cases, the parties involved, their legal representatives, the courts where lawsuits are heard, and the evidence and claims associated with each lawsuit. The design choices aim to accurately represent the relationships and dependencies between these entities in a typical legal case management scenario.

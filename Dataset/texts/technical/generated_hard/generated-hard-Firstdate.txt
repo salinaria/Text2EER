@@ -1,0 +1,12 @@
+The database must model entities and relationships to track interactions, events, activities, and thematic connections. The core entities include **Person**, with attributes person_id (primary key), name, and phone_number; **Date**, with date_id (primary key), date_time, and a composite location attribute comprising address, city, and state; **Conversation**, with conversation_id (primary key), topic, and rating; **Activity**, with activity_id (primary key), description, and cost; **Restaurant**, with restaurant_id (primary key), name, and cuisine; and **Topic**, a weak entity with topic_id (dependent on another entity), name, and category.  
+
+Relationships include:  
+- **attends**, linking **Person** and **Date** with a one-to-many cardinality (one Person can attend multiple Dates, but each Date is associated with one Person).  
+- **includes**, connecting **Date** and **Activity** with a one-to-many cardinality (one Date includes multiple Activities).  
+- **occursAt**, binding **Date** and **Restaurant** with a one-to-one relationship (each Date is tied to a single Restaurant).  
+- **gives**, connecting **Person**, **Impression**, and **Date** with a many-to-one-to-one cardinality (multiple Impressions can be given by a Person for a single Date).  
+- **consistsOf**, linking **Date** and **Conversation** with a one-to-many relationship (one Date contains multiple Conversations).  
+- **contains**, connecting **Conversation** and **Topic** with a one-to-many cardinality (one Conversation includes multiple Topics).  
+- **isAbout**, binding **Topic** and **Conversation** with a many-to-one relationship (multiple Topics can relate to a single Conversation).  
+
+All relationships explicitly define cardinalities, and primary keys are specified for each entity. The **Topic** entity is designated as weak, requiring association with another entity for identification.

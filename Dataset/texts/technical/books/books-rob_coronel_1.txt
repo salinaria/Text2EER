@@ -1,0 +1,1 @@
+The database integrates core entities including COURSE, PROFESSOR, and CONTRIBUTOR, with interdependent relationships such as TEACHING and CONTRIBUTION_SYSTEMS, ensuring data coherence through defined constraints and cardinalities to support efficient management and accurate data interoperability.

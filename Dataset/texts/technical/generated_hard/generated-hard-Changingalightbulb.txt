@@ -1,0 +1,21 @@
+Develop a high-level database formulate to capture information about various entities involved in lighting maintenance and related activities. The schema must support storage and retrieval for the following entities: Person, Lightbulb, Socket, Ladder, Room, Tool, and Old_Lightbulb. Each entity has specified attributes and primary keys as follows:
+
+• Person with person_id and name, where person_id serves as the primary key.
+• Lightbulb with bulb_id, wattage, type, and purchase_date, using bulb_id as the primary key.
+• Socket with socket_id, voltage, and location, identified primarily by socket_id.
+• Ladder with ladder_id, height, and material, having ladder_id as the primary key.
+• Room with room_id, room_name, and room_type, where room_id is the primary key.
+• Tool with tool_id, tool_name, and tool_type, with tool_id as the primary key.
+• Old_Lightbulb with old_bulb_id, wattage, type, and burn_time, and old_bulb_id as the primary key. Note that Old_Lightbulb is a weak entity dependent on another entity.
+
+In addition, the database must represent the following relationships between these entities with the specified cardinalities:
+
+• Replaces connects one Person to one Lightbulb and one Socket.
+• Uses connects one Person to multiple Ladders.
+• IsIn connects one Socket to one Room.
+• Utilizes connects one Person to multiple Tools.
+• FitsInto connects one Lightbulb to one Socket.
+• ReplacedBy connects one Lightbulb to one Old_Lightbulb.
+• RemovedFrom connects one Old_Lightbulb to one Socket.
+
+The schema should be designed to accurately capture the interactions between these entities in the context of lighting installations and related maintenance activities within various rooms and environments.

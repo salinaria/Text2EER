@@ -1,0 +1,20 @@
+The database schema should support a platform that manages user interactions, content sharing, and organizational structures for gaming communities. It includes the following entities:  
+
+- **User**: Represents platform participants with attributes for a unique identifier, username, and registration date.  
+- **Game**: Captures details about available games, including a unique identifier, name, and genre.  
+- **ChatRoom**: Organizes real-time discussions with a unique identifier, name, creation date, and maximum user capacity.  
+- **Message**: Stores user-generated content with a unique identifier, text, and timestamp; it is a weak entity dependent on users and chat rooms.  
+- **Moderator**: Manages chat room content with a unique identifier and start date; it is a weak entity requiring a composite name.  
+- **Ban**: Tracks user suspensions with a unique identifier, reason, start and end dates.  
+- **Guild**: Facilitates group organization with a unique identifier, name, and creation date.  
+
+Key relationships include:  
+- **plays**: Links users to games they play, allowing multiple users per game but one game per user.  
+- **participates_in**: Enables users to join multiple chat rooms and vice versa.  
+- **sends**: Associates messages with a user and their originating chat room.  
+- **moderates**: Assigns moderators to oversee chat rooms.  
+- **issues**: Connects bans to specific users and moderators responsible.  
+- **member_of**: Ties users to the guilds they belong to.  
+- **plays_in**: Links guilds to the games they organize or participate in.  
+
+The schema must enforce referential integrity, ensure uniqueness for critical attributes, and support efficient querying of user activities, content sharing, and group dynamics.

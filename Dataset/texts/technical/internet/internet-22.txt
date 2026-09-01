@@ -1,0 +1,14 @@
+The database must model a transactional environment in which employees manage orders and procure products.  
+At the core of the design are three primary entity sets: **Employee**, **Order**, and **Product**.  
+
+The **Employee** entity captures the personnel who handle business transactions. Each employee is uniquely identified by an **Account_Number**, which serves as the primary key for the entity. Additional identifying attributes include **Email**, **First_name**, and **Last_name**.  
+
+Both **Order** and **Product** are defined as weak entities. An **Order** is distinguished by its **Number**, **Date**, and **Quantity** attributes, with **Number** as the primary key. A **Product** is identified by **Product_Number**, **Product_Name**, and **Price**, with **Product_Number** serving as its primary key. Treating these entities as weak indicates that they rely on context or other entities for full identification, reflecting the business logic that orders and products are intrinsically linked to employees.  
+
+The relationships between these entities are specified with clear cardinalities. The **gives** relationship connects an **Employee** to the **Order** entities they create, with each employee giving one or more orders (1..N) while each order is given by exactly one employee (1..1).  
+
+The **Purchases** relationship links **Employee** to **Product**, indicating that each employee can purchase multiple products (1..N), while each product purchase is attributed to a single employee (1..1).  
+
+Finally, the **Contains** relationship ties an **Order** to the **Product** items it includes. Each order contains one or more products (1..N), and each product instance within an order is associated with exactly one order (1..1).  
+
+These requirements ensure that the database enforces unique identification for employees, orders, and products, maintains the contextual integrity of weak entities, and accurately represents the transactional interactions among employees, orders, and products.

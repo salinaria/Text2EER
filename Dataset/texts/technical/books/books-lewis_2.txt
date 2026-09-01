@@ -1,0 +1,19 @@
+Design an Entity-Relationship (E/R) schema for an academic institution to manage professors, departments, students, semesters, courses, and their interrelationships. The schema must capture the following:
+
+1. **Entities**:  
+   - **Professor**: Uniquely identified by an `ID` attribute.  
+   - **Department**: Uniquely identified by a `DeptId` attribute.  
+   - **Student**: Uniquely identified by an `Id` attribute.  
+   - **Semester**: Uniquely identified by a `Semcode` attribute.  
+   - **Course**: Uniquely identified by a `CrsCode` attribute.  
+
+2. **Relationships**:  
+   - **WorksIn**: Connects `Professor` and `Department`. A `Professor` must belong to **at least one** `Department` (cardinality: `1..*`), while a `Department` can have **many** `Professors` (cardinality: `many`). This reflects real-world scenarios where professors may teach across multiple departments, and departments host numerous faculty members.  
+   - **Transcript**: Links `Student`, `Semester`, and `Course`. Each `Student` can have **multiple entries** in their transcript (cardinality: `1..*`), one for each course taken in a semester. Conversely, a `Semester` or `Course` can appear in **many** transcripts. This ternary relationship tracks which courses a student completed in a specific semester.  
+
+3. **Assumptions**:  
+   - Professors are required to be associated with at least one department, ensuring no orphaned faculty records.  
+   - Students can enroll in multiple courses per semester, and courses can be taken by multiple students in the same or different semesters.  
+   - Primary keys (`ID`, `DeptId`, `Id`, `Semcode`, `CrsCode`) enforce uniqueness and serve as the basis for foreign key references in relationships.  
+
+The schema ensures referential integrity and supports queries such as retrieving all courses taught by a professor, listing students enrolled in a course during a semester, or identifying departments with the most faculty. Justify design choices by emphasizing the necessity of ternary relationships for complex academic records and the flexibility of cardinalities to reflect real-world multiplicity.

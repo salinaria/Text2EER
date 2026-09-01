@@ -1,0 +1,19 @@
+We require a database schema to manage homeowner service requests and plumbing activities. The schema should begin with a Homeowner entity, identified by a unique homeowner_id, and include attributes for the homeowner's name and address. 
+
+A Plumber entity, distinguished by plumber_id, must track each plumber's license number and composite name fields for first and last name. Service requests will be managed through a ServiceRequest entity, keyed by request_id, capturing the date requested, a description of the issue, and the estimated cost. 
+
+Each service request will be associated with a specific Sink, which is identified by sink_id and includes attributes such as model number and manufacturer. In addition, the schema must account for Part inventory, with each part uniquely identified by part_number and tracked by description, cost, and quantity_on_hand.
+
+For billing purposes, an Invoice entity will serve as a weak entity, with invoice_number as its primary key, and fields for the date issued and amount due. We also require entities for Tool and Assistant, each with their respective primary keys (tool_id and assistant_id) and relevant attributes (tool_name and wage).
+
+The relationships between these entities are as follows: 
+• Each Homeowner may submit multiple ServiceRequests, yet each ServiceRequest is submitted by exactly one Homeowner. 
+• Similarly, a Plumber may handle multiple ServiceRequests, but each ServiceRequest is managed by one Plumber. 
+• A ServiceRequest is always concerned with exactly one Sink, and conversely, a Sink is only associated with one ServiceRequest. 
+• A ServiceRequest may require multiple Parts, while a Part could be required by multiple ServiceRequests. 
+• Each ServiceRequest generates one Invoice, and each Invoice is generated from one ServiceRequest. 
+• An Invoice is issued by exactly one Plumber, and a Plumber may issue multiple Invoices. 
+• A Plumber may use multiple Tools, with each Tool being used by one Plumber. 
+• Lastly, a Plumber may work with multiple Assistants, and each Assistant works with one Plumber.
+
+Finally, note that both Plumber and Assistant are specialized roles under the Person ISA hierarchy.

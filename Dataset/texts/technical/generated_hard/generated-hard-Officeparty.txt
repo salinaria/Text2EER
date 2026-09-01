@@ -1,0 +1,30 @@
+We require a database schema to manage various aspects of employee engagements and events. The schema should include the following entities and relationships:
+
+1. Employee: This entity stores information about employees. Each employee is uniquely identified by an employee_id. Additional attributes include the employee’s name, job title, salary, and a composite address consisting of street, city, state, and zip code.
+
+2. Department: This entity represents organizational departments. Each department is uniquely identified by a department_id and includes attributes such as department_name and location.
+
+3. Party: This entity captures information about parties or events. Each party is uniquely identified by a party_id and includes attributes for party_date and theme.
+
+4. Food: This entity lists food items, each uniquely identified by a food_id and includes attributes for food_name and description.
+
+5. Drink: This entity lists drink options, each uniquely identified by a drink_id and includes attributes for drink_name and type.
+
+6. Vendor: This entity stores information about vendors, each uniquely identified by a vendor_id and includes attributes for vendor_name and contact_person.
+
+7. Guest: This entity represents guests invited to parties. Each guest is uniquely identified by a guest_id and includes attributes for guest_name and affiliation. Note that Guest is a weak entity.
+
+8. Attendance: This entity records attendance details, each uniquely identified by an attendance_id and includes an attribute for rsvp_status. Note that Attendance is a weak entity.
+
+The schema should also capture the following relationships:
+
+- A works_in relationship connects Employee and Department, where each employee works in one department, and a department can have multiple employees.
+- A hosted_by relationship connects Party and Department, indicating that each party is hosted by one department and each department can host multiple parties.
+- An offers relationship connects Party to Food, where each party can offer multiple food items, and each food item can be offered at multiple parties.
+- A serves relationship connects Party to Drink, where each party can serve multiple drink types, and each drink type can be served at multiple parties.
+- An organized_by relationship connects Party to Vendor, where each party is organized by one vendor, and each vendor can organize multiple parties.
+- An invites relationship connects Employee, Guest, and Party, indicating that an employee can invite multiple guests to a party, and a guest can be invited to multiple parties by various employees.
+- An attends relationship connects Guest, Attendance, and Party, indicating that a guest can attend multiple parties, and each attendance record is associated with one guest and one party.
+- A creates relationship connects Employee to Attendance, where each attendance record is created by one employee, and an employee can create multiple attendance records.
+
+Please ensure that the schema accurately reflects these entities, attributes, and relationships with the specified primary keys and cardinalities.

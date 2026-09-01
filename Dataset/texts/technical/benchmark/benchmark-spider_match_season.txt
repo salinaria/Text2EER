@@ -1,0 +1,19 @@
+The database must capture the structure and relationships of a professional sports league, focusing on countries, teams, seasons, and players.  
+
+**Country** is represented by a single entity whose primary key is *Country_id*.  It also stores the country’s name, capital city, and the official native language.  
+
+**Team** is a separate entity identified by the primary key *Team_id*, and it holds the team’s name.  
+
+**Match_Season** records the performance of a player during a given season.  The entity is keyed by *Season* and includes attributes such as the player’s name, playing position, the country they represent, the team they belong to, draft‑pick number, Vladimir‑class, and the college attended.  
+
+**Player** represents individual athletes.  It is keyed by *Player_ID* and stores the player’s name, the number of years played, overall win‑loss record, singles win‑loss record, doubles win‑loss record, and the team to which the player belongs.  
+
+The relationships between these entities are defined as follows:
+
+* **References_match_season_to_team** connects *Match_Season* to *Team* with a many‑to‑one cardinality: many match‑season records can refer to a single team, while each team can be linked from multiple match‑season entries.  
+
+* **References_match_season_to_country** links *Match_Season* to *Country* in a similar many‑to‑one қисим: each season record references one country, but a country can be associated with many season records.  
+
+* **References_player_to_team** associates *Player* with *Team* using a many‑to‑one association: many players belong to the same team, and each team can have many players attached to it.  
+
+These constraints ensure referential integrity across the league’s data, allowing efficient querying of player statistics by season, team, or country, while preserving the uniqueness of each country, team, season, and player record.

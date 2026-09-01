@@ -1,0 +1,11 @@
+Weneed a database to track mobile devices, retail shops, and the inventory each shop carries. The core entities are devices, shops, and stock records linking them.
+
+Each device is identified by a unique Device_ID and carries descriptive attributes: the model name (Device), the carrier it's locked to or sold through (Carrier), its package version (Package_Version), a list of pre-installed applications (Applications), and the software platform it runs on (Software_Platform).
+
+Each shop has a unique Shop_ID, a name (Shop_Name), a physical location (Location), and opening information captured both as a full date (Open_Date) and a separate year field (Open_Year) for reporting convenience.
+
+The stock entity represents the inventory on hand at a shop. It records the Shop_ID, the Device_ID, and the Quantity available. The primary key is defined as Shop_ID alone, meaning each shop appears once in the stock table; this implies the current design assumes a single aggregate stock record per shop rather than per device per shop. We'll need to confirm whether that's intentional or if a composite key (Shop_ID, Device_ID) is required for true per-device inventory tracking.
+
+Two relationships tie stock to the other entities. The first links stock to device with a many-to-one cardinality from stock to device — each stock row references exactly one device, while a device can be referenced by many stock rows across shops. The second links stock to shop, also many-to-one from stock to shop — each stock row belongs to one shop, and a shop can have many stock rows (though the primary key on Shop_ID would limit this to one row per shop under the current definition).
+
+Please propose an E/R schema that captures these entities, attributes, and relationships, and advise on whether the stock primary key should be revised to support per-device quantities per shop.

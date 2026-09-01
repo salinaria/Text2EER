@@ -1,0 +1,9 @@
+to one, meaning each course is associated with exactly one department, while a department can be associated with multiple courses. The relationship includes the participation constraint that every course must be given by a department, and the cardinality from Courses to Depts is many to one. 
+
+Lab Courses is a weak entity that specializes Courses, inheriting its attributes like Number and Room, and adding a Computer allocation attribute specific to lab courses. This specialization implies that every Lab Course is also a Course, and it cannot exist without being associated with a department through the GivenBy relationship. The primary key for Courses is its Number, which is also part of the primary key for Lab Courses, reinforcing its weak entity status.
+</think>
+The conceptual data model captures the entities and relationships required for a course management system within an academic department. 
+
+Depts serves as a strong entity with attributes Name (primary key) and Chair, representing academic departments and their leadership. Courses is a weak entity with attributes Number (primary key) and Room, indicating that courses cannot exist independently of a department. The relationship GivenBy connects Courses to Depts with cardinalities many-to-one, meaning each course is assigned to one department, while each department can offer multiple courses. This enforces the constraint that every course must belong to exactly one department.
+
+Lab Courses is a weak entity specializing Courses, inheriting Number and Room attributes while adding Computer allocation to specify lab-specific resources. The ISA hierarchy ensures Lab Courses are a subset of Courses, with the same primary key structure. The specialization maintains the dependency of Lab Courses on Depts through the GivenBy relationship, ensuring all lab courses are tied to their parent department.

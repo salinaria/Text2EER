@@ -1,0 +1,13 @@
+As a freelance developer, I am tasked with designing a database schema to support a network infrastructure management system. The system must effectively manage and query information about networks, devices, firewalls, configurations, user accounts, and locations, while also ensuring proper relationships and constraints between entities.
+
+The core entities include **Network**, **Device**, **Firewall**, **Configuration**, **UserAccount**, and **Location**. Each entity must have clearly defined attributes and primary keys to ensure data integrity and efficient retrieval. The **Network** entity will store details such as network name and IP address range, with a unique network ID as the primary key. The **Device** entity will track device-specific information, including a unique device name and MAC address, also identified by a device ID. 
+
+The **Firewall** entity, which is a specialized type of device, will include attributes such as ruleset version and logging level, with a firewall ID as its primary key. It will inherit from the **Device** entity to leverage common device attributes. The **Configuration** entity will manage various configurations applied to devices, with attributes for applied date, configuration type, and description, and a configuration ID as the primary key. 
+
+The **UserAccount** entity will store user credentials and status, with a username as the primary key and a composite security question for added security. The **Location** entity will track physical locations of devices, with a unique location ID and attributes for building name and room number.
+
+The relationships between entities must be carefully defined to reflect the system's operational structure. For instance, a network can connect to multiple devices, while each device can have multiple configurations applied. Each user account can belong to a single security group, which in turn can manage multiple devices. Devices are located at specific physical locations, and firewalls are responsible for protecting networks. Additionally, each network is allowed to have multiple user accounts associated with it.
+
+The schema must also enforce cardinality constraints to ensure data consistency. For example, a network can have one or more devices, while each device can have one or more configurations. A firewall can protect one network, and each user account belongs to one security group. Each device is located at exactly one location, and each network can allow multiple user accounts.
+
+This schema design will provide a robust foundation for managing network infrastructure, ensuring that all entities and relationships are accurately represented and can be efficiently queried and maintained.

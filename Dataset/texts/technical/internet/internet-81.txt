@@ -1,0 +1,11 @@
+I am looking to develop a robust database schema for an e-commerce platform that supports both standard inventory and custom user-generated designs. 
+
+To manage our users, we need a Login entity to store essential credentials such as email, username, password, role, and contact information, using the email as the primary identifier. Users will be able to manage their own content through a user_upload entity, which will store unique image files identified by a unique ID. We need to establish a relationship where a single user can manage many different uploads.
+
+Our product catalog will consist of a standard product entity containing a product ID, name, description, brand, color, price, and a series of three images. These products will be organized via a category entity, which includes a category ID, name, and description. Since a product can belong to multiple categories and a category can contain many products, this will require a many-to-many relationship.
+
+We also need to support bespoke items through a custom_product entity. This entity will track a custom ID, title, image, cost, a reference to the user who created it, and a reference to the category. There is a complex relationship here where custom products and user uploads interact, allowing for many-to-many associations.
+
+The shopping experience will be managed through a cart entity. The cart needs to track the product being purchased, the quantity, the size, and links to both the custom product ID and the order ID. To facilitate this, we need to define how items are added to the cart, including many-to-many relationships between the cart and our standard products, as well as between the cart and our custom products. Additionally, the cart must be linked to a specific order.
+
+Finally, we need to manage the checkout process through an order entity. This will record an order ID, the customer's ID, a shipping address (including city, state, and zip code), and a contact name. We need to establish clear relationships to track the flow of the transaction: a single user can place many orders, and a single user can view many different orders or products. We also need to ensure the system correctly maps the relationship between the items in a cart and the final order they belong to.

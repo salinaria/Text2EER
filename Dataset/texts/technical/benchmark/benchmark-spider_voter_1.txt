@@ -1,0 +1,11 @@
+The database must support the storage and retrieval of three related sets of information: geographic area‑code mappings, contestant details, and individual vote records.  
+
+First, it needs a table that links each telephone area code to the U.S. state in which it is used. This table stores the area code as its primary key and the corresponding state name, ensuring that every area code appears only once.  
+
+Second, the system must maintain a list of contestants participating in the voting process. Each contestant is identified by a unique contestant number, which serves as the primary key, and includes the contestant’s name.  
+
+Third, the core of the application is a vote log. Every vote is assigned a unique vote identifier as its primary key and records the phone number that placed the vote, the state associated with the caller’s area code, the contestant number for whom the vote was cast, and a timestamp indicating when the vote was created.  
+
+To enforce data integrity, the vote log must reference the contestant table so that each vote points to exactly one contestant while a contestant may receive many votes. Similarly, each vote must reference the area‑code‑state table to ensure that the state recorded for a vote corresponds to a valid area‑code mapping, allowing many votes to be associated with the same area‑code‑state pair.  
+
+Together, these tables and their relationships enable the system to track voting activity, aggregate results by contestant, and analyze participation by geographic region.

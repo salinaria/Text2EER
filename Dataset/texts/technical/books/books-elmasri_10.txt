@@ -1,0 +1,9 @@
+We need a conceptual data model for a film-production database that captures the core participants — actors, directors, producers — and the movies they work on, along with the specific roles and cross-over relationships that arise in practice.
+
+The model must represent each **Actor**, **Director**, **Producer**, and **Movie** as distinct entity sets. Every movie can involve many actors, and each actor can perform in many movies; this many-to-many participation is recorded through a **Performs_in** relationship. In addition, we need to track lead performances separately: a given movie may have multiple lead roles, but any single actor can hold at most two lead roles in the same movie (reflecting the practical limit on dual-lead casting). This is captured by a **Lead_Role** relationship with a cardinality of two on the actor side and many on the movie side.
+
+Direction is straightforward: each movie has exactly one director, while a director may helm many movies, so **Directs** is a one-to-many relationship from Director to Movie. Production is more collaborative: a movie can have multiple producers, and a producer can work on multiple movies, giving a many-to-many **Produces** relationship.
+
+Beyond the film-centric links, the model must also reflect career overlaps. Some actors also serve as producers; this one-to-one association is recorded via an **Actor_Producer** relationship. Similarly, certain actors also direct, which we capture with a one-to-one **Also_A_Director** relationship linking Actor to Director.
+
+All entity sets should carry appropriate identifying attributes (e.g., unique IDs, names, relevant dates) and any descriptive attributes needed for reporting. The deliverable is a clean E/R diagram with all entities, relationships, cardinalities, and key constraints clearly shown, accompanied by brief notes on any assumptions made about the "two lead roles" limit and the one-to-one cross-role mappings.

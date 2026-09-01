@@ -1,0 +1,21 @@
+I am seeking a database schema to support the management of patient eye care services. The schema must include the following entities and relationships:
+
+Entities:
+• Patient: Identified by patient_id, with attributes first_name, last_name, date_of_birth, and phone_number. Note that the patient's full name is a composite of first_name and last_name.
+• Doctor: Identified by doctor_id, with attributes specialty and license_number.
+• Appointment: Identified by appointment_id, with attributes date, time, and reason.
+• EyeExam: A weak entity, identified by exam_id, with attributes visual_acuity, eye_pressure, notes, and prescription_date.
+• Lens: Identified by lens_id, with attributes lens_type, power, and brand.
+• Frame: Identified by frame_id, with attributes style, color, material, and price.
+• Insurance: Identified by insurance_id, with attributes company_name, policy_number, and coverage_details.
+
+Relationships:
+• Schedules: This relationship connects Patient, Doctor, and Appointment. Each appointment is scheduled by exactly one patient and one doctor, while a patient or doctor can be involved in multiple appointments.
+• Includes: This relationship links an Appointment to an EyeExam, ensuring that each eye exam is associated with exactly one appointment.
+• Has: This relationship connects Patient to Insurance. A patient may have multiple insurance records, but each insurance record is associated with exactly one patient.
+• ResultsIn: This relationship links an EyeExam to one or more Lenses. Each exam may result in multiple lens prescriptions.
+• Purchases: This relationship connects Patient to Frame, allowing a patient to purchase multiple frames.
+• IsAssignedTo: This relationship connects an Appointment to a Doctor. Each appointment is assigned to exactly one doctor, while a doctor can handle multiple appointments.
+• Covers: This relationship connects Insurance to Patient. Each insurance record covers exactly one patient, but a patient may be covered by multiple insurance records.
+
+The schema should clearly define primary keys and enforce the specified cardinalities to ensure data integrity and effective management of the eye care service.

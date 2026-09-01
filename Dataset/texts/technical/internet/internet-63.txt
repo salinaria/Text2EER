@@ -1,0 +1,19 @@
+We're looking to build a social networking platform and need a database schema that captures the core user experience — profiles, connections, updates, media, and the lightweight interactions that keep people engaged.
+
+At the center is the **User** account. Each user signs up with an email address and password, and we store their contact number, location (city, state, country), gender, date of birth, and calculated age. Their name is split into first and last components for flexibility in display and search.
+
+Every user also has a **User Profile** that expands on the basics. This includes the same name, contact, and demographic fields for consistency, plus richer details: high school, senior school, college, and university; a work profile section; an "About you" narrative; hobbies, interests, and skills. The profile links one-to-one with the user account, so each person has exactly one profile.
+
+**Friendships** are modeled as directed connections with state. When someone sends a request, we record the initiator's email, the recipient's email, a transaction ID, the approval status (pending, accepted, declined), and any request/response notes. A user can have many such connections — both sent and received.
+
+**Testimonials** let users write about one another. Each entry carries a transaction ID, the author's email, the subject's email, the testimonial text, a like flag, and a timestamp. A user can receive many testimonials and also author many.
+
+**Status updates** are simple: a transaction ID, the poster's email, the update text, and when it was posted. Users can post as many as they like.
+
+**Photos** support captions, upload time, a like flag, and a boolean to mark the current profile picture. Each photo belongs to one user, and a user can upload many.
+
+**Scraps** are short, informal messages left on someone's profile — think of them as public notes or shout-outs. Each scrap has a transaction ID, the sender's email, the recipient's email, the message text, a like flag, and a posting time. Users can send and receive many scraps.
+
+All of these — friends, testimonials, statuses, photos, scraps — are one-to-many from the user side. The schema should enforce referential integrity on email identifiers, support efficient lookups by user and by time, and allow us to surface feeds, notifications, and profile views without excessive joins.
+
+We'll need indexes on email foreign keys, posting/upload times, and approval status for friend requests. Soft deletes or archival flags would be a plus for content moderation down the line.

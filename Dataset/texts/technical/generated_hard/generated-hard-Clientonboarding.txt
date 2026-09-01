@@ -1,0 +1,7 @@
+The database schema supports a system for managing client onboarding and compliance processes. The core entities include **Client**, **Document**, **OnboardingTask**, **Account**, **RiskAssessment**, **ComplianceCheck**, and **Employee**.  
+
+The **Client** entity stores client-specific information, including a unique identifier (client_id), first and last names (composite attribute), date of birth, and address. Each client may have multiple associated **Documents**, which are linked via a one-to-many relationship (Client to Document). Each client also owns one or more **Accounts**, with a one-to-many relationship, and is assigned multiple **OnboardingTasks** through a one-to-many relationship. Clients undergo multiple **ComplianceChecks** and have one **RiskAssessment**, which is a weak entity dependent on the client.  
+
+**Documents** are categorized by type and include metadata such as upload and expiry dates. **OnboardingTasks** are defined by name, description, due date, and status, and are managed by **Employees** through a ternary relationship that links an employee to multiple tasks and a single client. **ComplianceChecks** are performed by employees and recorded with a result and date, while **RiskAssessments** include a risk score and level, tied to a specific client.  
+
+**Employees** are identified by a unique ID and assigned to a department, and they perform compliance checks and manage onboarding tasks. All entities are structured to ensure data integrity and traceability across client lifecycle processes.

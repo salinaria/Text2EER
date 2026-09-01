@@ -1,0 +1,9 @@
+We require a database schema to support the functionality of an AI-driven tutoring system. The system must manage users, AI tutors, learning modules, concepts, questions, user sessions, feedback, and progress tracking. 
+
+The primary entities include **User**, which stores user credentials and registration details; **AI_Tutor**, which captures the specialization and model version of each AI tutor; **Learning_Module**, which outlines the available tutoring modules with details such as title, description, and estimated time; **Concept**, representing foundational ideas within modules; and **Question**, which stores questions for assessments, linking them to concepts and tracking their difficulty.
+
+Weak entities include **User_Session**, which tracks the duration and timing of user interactions with the system, and **Feedback**, which associates user feedback with specific sessions. **Progress** is another weak entity that records a user's progress in a module over time.
+
+Key relationships must connect these entities logically. For example, **User** interacts with **AI_Tutor**, where a user can engage with multiple tutors but is associated with one tutor at a time. **AI_Tutor** recommends **Learning_Module**, enabling tutors to suggest resources to users. Each **Learning_Module** covers multiple **Concepts**, which are assessed through **Questions**. A user initiates a **User_Session**, during which they may provide **Feedback** and track their **Progress** in relevant modules.
+
+This schema ensures that the system can efficiently manage user interactions, tutoring content, and performance tracking, providing a robust foundation for a learning experience powered by AI.

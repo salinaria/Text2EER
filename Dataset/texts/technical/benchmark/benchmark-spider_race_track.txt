@@ -1,0 +1,7 @@
+The database schema is designed to capture information about races and their associated tracks, enabling systematic management of race scheduling and track utilization. Two primary entity sets form the core of this schema: **race** and **track**.  
+
+The *race* entity represents individual racing events, with each instance uniquely identified by its **Race_ID**. Additional attributes include **Name** (the race title), **Class** (categorizing the race type), **Date** (when the race occurs), and **Track_ID** (a foreign key linking to the hosting track). The **Race_ID** serves as the primary key to ensure each race is distinctly catalogued.  
+
+The *track* entity describes the venues where races take place, with **Track_ID** as its primary key. Each track has a **Name**, **Location** (geographic details), **Seating** (capacity metrics), and **Year_Opened** (infrastructure age). These attributes support operational planning and facility management.  
+
+A relationship named **References_race_to_track** connects the two entities. This relationship enforces that each race is associated with exactly one track (a "1" cardinality on the track side), while a single track can host multiple races (an "N" cardinality on the race side). This design reflects real-world scenarios where tracks serve as recurring venues for diverse racing events, ensuring data integrity and logical consistency in representing race-track pairings.

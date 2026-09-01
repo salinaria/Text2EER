@@ -1,0 +1,19 @@
+The database must model a structured environment for project management, incorporating entities and relationships to track projects, meetings, students, tasks, resources, discussion topics, and documents. Each entity has defined attributes and constraints:  
+- **Project** is uniquely identified by `project_id` and includes `project_name`, `description`, and `deadline`.  
+- **Meeting** is uniquely identified by `meeting_id` and includes `date`, `start_time`, `end_time`, and `location`.  
+- **Student** is uniquely identified by `student_id` and includes `name`, `email`, and `major`.  
+- **Task** is a weak entity, uniquely identified by `task_id` alongside a foreign key from its parent entity, with attributes `description`, `status`, and `priority`.  
+- **Resource** is uniquely identified by `resource_id` and includes `resource_name`, `resource_type`, and `url`.  
+- **DiscussionTopic** is a weak entity, uniquely identified by `topic_id` alongside a foreign key from its parent entity, with attributes `topic_name`, `content`, and `time_discussed`.  
+- **Document** is uniquely identified by `document_id` and includes `file_name` (a composite attribute comprising `name` and `extension`), `upload_date`, and `author`.  
+
+Relationships enforce specific cardinalities:  
+- A **Project** **includes** multiple **Meetings** (1:N).  
+- A **Meeting** is **attended** by multiple **Students** (1:N).  
+- A **Student** is **assigned** to one or more **Tasks** (1:N).  
+- A **Project** is **worked on** by multiple **Students** (1:N).  
+- A **Project** **utilizes** multiple **Resources** (1:N).  
+- A **Meeting** **covers** multiple **DiscussionTopics** (1:N).  
+- A **Project** **has** multiple **Documents** (1:N).  
+
+All relationships are enforced with foreign key constraints, and weak entities depend on their parent entities for unique identification. The schema ensures data integrity through primary keys, composite attributes, and explicit relationship multiplicities.

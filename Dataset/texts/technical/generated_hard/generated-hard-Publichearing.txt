@@ -1,0 +1,35 @@
+I am seeking a freelance database designer to develop an E/R diagram for a public hearing registry platform. The system must track public hearings, citizens, government officials, discussion topics, public comments, organizations, and presentations.
+
+The primary entities to be modeled are:
+
+• PublicHearing – with attributes hearing_id (primary key), date, time, location, and agenda. Each hearing may cover multiple topics.
+
+• Citizen – containing citizen_id (primary key), name, and address. Citizens may submit comments on topics.
+
+• GovernmentOfficial – with official_id (primary key), title, and department. Officials may attend hearings and oversee topics.
+
+• Topic – with topic_id (primary key), description, and status. Each topic may be associated with a presentation and may have multiple comments.
+
+• Comment – a weak entity with comment_id (primary key), text, and timestamp. Each comment is submitted by one citizen on one topic.
+
+• Organization – with organization_id (primary key), name, and headquarters. Organizations may have citizens representing them.
+
+• Presentation – a weak entity with presentation_id (primary key), duration, and summary. Each presentation is associated with one topic and may be featured in multiple hearings.
+
+Key relationships to capture include:
+
+• A one-to-many relationship where a PublicHearing covers multiple Topics.
+
+• A one-to-many relationship where a PublicHearing is attended_by multiple GovernmentOfficials.
+
+• A ternary relationship where a Citizen comments_on a Comment on a Topic, with one Topic and one Comment per Citizen.
+
+• A one-to-many relationship where an Organization is represented by multiple Citizens.
+
+• A many-to-many relationship where GovernmentOfficials oversee Topics.
+
+• A one-to-one relationship where a Topic includes a Presentation.
+
+• A one-to-many relationship where a PublicHearing features multiple Presentations.
+
+Please design the E/R diagram with explicit keys and annotated multiplicities for each relationship. The final diagram should clearly represent the structure of the public hearing registry platform.

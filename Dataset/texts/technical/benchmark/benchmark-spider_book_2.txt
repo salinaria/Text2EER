@@ -1,0 +1,5 @@
+The system must support the capture of publication and book information. The publication entity will be identified by a unique Publication_ID, which also serves as its primary key. Each publication record will contain a Book_ID, Publisher, Publication_Date, and Price. The Book_ID links the publication to a specific book, and this attribute will be constrained as a foreign key to enforce the defined relationship.
+
+The book entity will be identified by its Book_ID, which is the primary key for that entity. In addition to the identifier, each book record will store its Title, the number of Issues, and the Writer’s name.
+
+A many‑to‑one relationship exists between publications and books: a single book can be associated with multiple publication records (for example, different editions or printings), while each publication record refers to exactly one book. This relationship will be modeled through the foreign key constraint on the Book_ID attribute of the publication entity, guaranteeing referential integrity and preventing orphaned publication records.

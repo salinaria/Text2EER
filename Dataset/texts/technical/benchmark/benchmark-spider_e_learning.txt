@@ -1,0 +1,48 @@
+**Project Brief – Database Requirements for an Online Learning Platform**
+
+The system must store and manage data for authors, tutors, students, subjects, courses, enrolments, and test results. The following entities and relationships define the logical model.
+
+---
+
+### Entities
+
+1. **Course_Authors_and_Tutors**  
+   Stores details about individuals who author or tutor courses. Each record is uniquely identified by `author_id`. The table records authentication data (`login_name`, `password`) and biographical information (`personal_name`, `middle_name`, `family_name`, `gender_mf`, `address_line_1`).  
+
+2. **Students**  
+   Holds information about learners. The primary key is `student_id`. Additional attributes capture registration and login activity (`date_of_registration`, `date_of_latest_logon`) and personal data (`login_name`, `password`, `personal_name`, `middle_name`, `family_name`).  
+
+3. **Subjects**  
+   Represents academic subjects. Each subject is identified by `subject_id` and has a descriptive name (`subject_name`).  
+
+4. **Courses**  
+   Defines individual courses. The primary key is `course_id`. Each course references an author/tutor (`author_id`) and a subject (`subject_id`). Course-specific data includes the name (`course_name`) and a detailed description (`course_description`).  
+
+5. **Student_Course_Enrolment**  
+   Records the enrolment of a student in a course. `registration_id` is the primary key. The table links a student (`student_id`) to a course (`course_id`) Receipt of enrolment and completion dates (`date_of_enrolment`, `date_of_completion`) are stored here.  
+
+6. **Student_Tests_Taken**  
+   Logs tests taken by a student. Each record is linked to a specific enrolment via `registration_id`. It contains the date the test was taken (`date_test_taken`) and the resulting score or outcome (`test_result`).  
+
+---
+
+### Relationships and Cardinalities
+
+- **Courses → Subjects**  
+  Each course is associated with exactly one subject, but a subject can have many courses. (N:1)
+
+- **Courses → Course_Authors_and_Tutors**  
+  Each course is authored or tutored by exactly one author/tutor, while an author/tutor can create or tutor many courses. (N:1)
+
+- **Student_Course_Enrolment → Students**  
+  Each enrolment record belongs to one student, but a student can enrol in multiple courses. (N:1)
+
+- **Student_Course_Enrolment → Courses**  
+  Each enrolment record refers to one course, while a course can have many enrolled students. (N:1)
+
+- **Student_Tests_Taken → Student_Course_Enrolment**  
+  Each test record is tied to one enrolment record, but an enrolment can have multiple tests. (N:1)
+
+All foreign key constraints must enforce these cardinalities to preserve referential integrity. Password fields should be stored securely (e.g., hashed), and login names must be unique across the relevant tables.
+
+The database should provide efficient queries for retrieving a student’s enrolments, course details, author/tutor information, subject listings, and test results, supporting the platform’s reporting and analytics needs.

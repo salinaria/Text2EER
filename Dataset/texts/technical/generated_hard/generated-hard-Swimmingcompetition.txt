@@ -1,0 +1,21 @@
+Our swimming management application requires a robust database schema to accurately capture and manage the relevant information as follows:
+
+Entities:
+• Swimmer: Each swimmer is uniquely identified by a swimmer_id and includes attributes such as name, date_of_birth, and nationality.
+• Coach: Identified by a coach_id, each coach record contains name and experience_years, in addition to a composite address field comprising street, city, and zip_code.
+• Event: Each event is uniquely defined by an event_id, and includes attributes event_type, distance, and stroke.
+• Competition: With a unique competition_id, each competition record includes name, location, start_date, and end_date.
+• Team: Each team is uniquely identified by a team_id and contains attributes team_name and headquarters.
+• Performance: As a weak entity, each performance is uniquely identified by a performance_id and includes swim_time and ranking.
+• Sponsor: Each sponsor is uniquely identified by a sponsor_id, with attributes sponsor_name and contribution_amount.
+
+Relationships:
+• Member_of: Connects a Swimmer to a Team. The cardinality is N:1, meaning that a swimmer can belong to multiple teams, but each swimmer is a member of one team.
+• Coached_by: Connects a Swimmer to a Coach. The cardinality is N:1, indicating that a swimmer can be coached by multiple coaches, but each swimmer is coached by one coach.
+• Participates_in: Connects a Swimmer to both an Event and a Competition. The cardinality is N:N:1, signifying that a swimmer can participate in multiple events within a single competition.
+• Sponsored_by: Connects a Competition to a Sponsor. The cardinality is 1:N, indicating that a competition can have one sponsor, but a sponsor can fund multiple competitions.
+• achieves: Connects a Swimmer to a Performance. The cardinality is 1:N, meaning that a swimmer can achieve multiple performances, but each performance is associated with one swimmer.
+• pertains_to: Connects a Performance to an Event. The cardinality is 1:1, indicating that each performance pertains to exactly one event.
+• Hosts: Connects a Competition to an Event. The cardinality is 1:N, signifying that a competition can host multiple events, but each event is hosted by one competition.
+
+This schema will ensure that we capture and manage all necessary data points for our swimming management application, including the relationships between swimmers, coaches, teams, events, competitions, performances, and sponsors. The careful design of the relationships and the inclusion of a weak entity for performance ensure the integrity and flexibility of the data, supporting our application's functionality.

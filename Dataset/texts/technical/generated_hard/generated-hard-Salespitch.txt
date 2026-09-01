@@ -1,0 +1,12 @@
+The database must support entities and relationships relevant to a sales and marketing workflow. A Salesperson entity includes salesperson_id (primary key), name, commission_rate, and a composite address with street, city, state, and zip_code. A Customer entity includes customer_id (primary key), name, and contact_name. A Product entity contains product_id (primary key), name, description, and cost. A SalesPitch entity includes pitch_id (primary key), date, duration, and outcome. PresentationMaterial, a weak entity, has material_id (primary key), type, format, and content, dependent on SalesPitch. LeadSource includes source_id (primary key), name, and description. Competitor includes competitor_id (primary key), name, strengths, and weaknesses. Feedback, a weak entity, has feedback_id (primary key), comment, and rating, dependent on SalesPitch.  
+
+Relationships include:  
+- A Salesperson *delivers* a SalesPitch to one or more Customers, with each SalesPitch linked to one Salesperson and one Customer.  
+- A SalesPitch *features* one or more Products, with each Product linked to one SalesPitch.  
+- A Customer *sourced_from* one LeadSource, with each Customer linked to one LeadSource.  
+- A SalesPitch *uses* one or more PresentationMaterials, with each material linked to one SalesPitch.  
+- A Customer *considers* one or more Competitors, with each competitor linked to one Customer.  
+- A SalesPitch *generates* one Feedback, with each Feedback linked to one SalesPitch.  
+- A Salesperson *sells* one or more Products, with each Product linked to one Salesperson.  
+
+All relationships enforce referential integrity, with primary keys explicitly defined and multiplicities adhering to the specified cardinalities. Weak entities are identified and contextualized within their parent relationships.

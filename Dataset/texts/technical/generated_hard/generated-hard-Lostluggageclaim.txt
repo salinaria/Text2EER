@@ -1,0 +1,21 @@
+The database schema should support a system for managing passenger data, luggage, flights, and lost luggage claims within an airline context. It must include the following entities and relationships:  
+- **Passenger**: Stores passenger details, with unique identifiers, full name, and contact information.  
+- **Luggage**: Tracks luggage information, including descriptions, brands, weights, and colors, each uniquely identified by a luggage ID.  
+- **Flight**: Represents flight schedules, with details such as flight numbers, departure and arrival airports, and timestamps, uniquely identified by the flight number.  
+- **Claim**: Manages lost luggage claims, capturing claim dates, statuses, and amounts, with each claim uniquely identified by a claim ID.  
+- **AirlineEmployee**: Records employee details, including names and departments, uniquely identified by an employee ID.  
+- **LostReport**: Documents lost luggage reports as weak entities, containing descriptions, locations, and timestamps, with each report uniquely identified by a report ID.  
+- **Location**: Categorizes locations such as airports and reporting sites, with unique identifiers, names, and types.  
+- **Airport**: Represents airline airports, including names and codes, uniquely identified by an airport ID.  
+
+The system must enforce the following relationships:  
+- A **Passenger** can own **N** pieces of **Luggage**.  
+- A **Passenger** can take **N** flights.  
+- A **Claim** is filed by exactly one **Passenger**.  
+- A **Claim** is handled by exactly one **AirlineEmployee**.  
+- A **Claim** pertains to exactly one piece of **Luggage**.  
+- A **Flight** departs from and arrives at exactly one **Airport** each.  
+- A piece of **Luggage** can be reported as exactly one **LostReport**.  
+- A **LostReport** is associated with exactly one **Location** where the report was filed.  
+
+The schema should ensure referential integrity for all relationships and enforce cardinality constraints to maintain data consistency.

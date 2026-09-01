@@ -1,0 +1,13 @@
+We need a database to manage a social dining event where hosts prepare dishes for guests with various dietary needs. The core entities are **Person**, **Guest**, and **Host**, where both Guest and Host are specialized roles derived from Person. Each Guest has an RSVP status, while each Host has an associated address.
+
+The **Dish** entity tracks every prepared meal, including its name and recipe reference. **Ingredient** stores details about food components, including allergen information. A **SeatingArrangement** defines table configurations, while **DietaryRestriction** captures guest dietary requirements such as allergies or preferences.
+
+Key relationships include:
+- A **Host** prepares one or more **Dishes** (one-to-many).
+- A **Dish** contains multiple **Ingredients** (one-to-many).
+- A **Host** organizes a **SeatingArrangement** (one-to-one).
+- A **SeatingArrangement** is assigned to multiple **Guests** (one-to-many).
+- A **Guest** may have multiple **DietaryRestrictions** (many-to-many).
+- A **Guest** eats multiple **Dishes** (many-to-many).
+
+The schema must enforce referential integrity across all relationships while supporting efficient queries for meal planning, seating, and dietary compliance.

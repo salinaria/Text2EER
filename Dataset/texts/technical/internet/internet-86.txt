@@ -1,0 +1,17 @@
+The database requirements encompass a library management system designed to track users, administrative personnel, book inventory, and book issuance processes. The core entities include User, Login, Admin, Book, and Book Record, each with distinct attributes to support operational functionality.  
+
+Users are central to the system, with each record storing their Name, Branch, Address, Mobile No., Library ID, and the number of books currently issued. Each User must be associated with a Login, which provides secure access through a unique Login ID and Password. The Login entity also establishes a mandatory connection to an Admin, ensuring administrative oversight of user accounts.  
+
+Administrative personnel are managed through the Admin entity, capturing their Admin ID, Name, and Phone no. Admins play a pivotal role in multiple relationships: they issue books to Users, maintain Book Records, and oversee the connection between Logins and Users.  
+
+Books are tracked via the Book entity, which records the Author, Status (e.g., available or issued), Place (location in the library), Title, and a unique Book barcode no. Each Book is issued by an Admin, linking it directly to administrative activity.  
+
+The Book Record entity supports inventory management, with attributes for Total Books Available, and capabilities to Add, Delete, or Update Record. This entity is maintained exclusively by Admins, who ensure the Book database remains accurate and up to date.  
+
+Key relationships include:  
+- Users must Have to Logins, and Logins must Have to Admins, forming a hierarchical access structure.  
+- Users can Borrow Books, while Books are Issued by Admins.  
+- Admins Maintain Book Records, ensuring inventory data reflects additions, deletions, or updates.  
+- Users can get books issued from Admins, linking borrowing activity to administrative records.  
+
+All relationships enforce mandatory participation, and the schema ensures data integrity through unique identifiers (Library ID, Login ID, Admin ID, Book barcode no) and structured dependencies between entities.

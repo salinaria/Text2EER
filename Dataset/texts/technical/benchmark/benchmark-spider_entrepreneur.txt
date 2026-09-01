@@ -1,0 +1,5 @@
+Werequire a database to manage information about entrepreneurs and the individuals associated with them. The system must store each entrepreneur’s unique identifier, the identifier of the related person, the name of the entrepreneur’s company, the amount of money they are requesting, and details about any investors involved. Each entrepreneur record will be uniquely identified by its Entrepreneur_ID. 
+
+In addition, the database must keep track of personal data for every person involved, including a unique People_ID, the person’s full name, height, weight, and date of birth. The People_ID will serve as the primary key for the person records. 
+
+Finally, the design must include a relationship that links each entrepreneur to exactly one person, allowing many entrepreneurs to reference the same individual when appropriate. This relationship ensures that entrepreneur records can be reliably connected to their corresponding personal information while maintaining data integrity.

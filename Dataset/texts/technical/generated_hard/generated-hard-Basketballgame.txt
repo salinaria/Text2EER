@@ -1,0 +1,9 @@
+We need a database to support a basketball league’s operations, capturing core entities and their interrelationships. At the top level, teams are identified by a unique team ID, with each team having a name and a home city. Players belong to exactly one team, and each player is uniquely identified by a player ID, with attributes including first and last name (combined as player_name), position, and jersey number. Each team is led by a single head coach, who is uniquely identified by a coach ID and includes the coach’s name and years of experience.  
+
+Games are scheduled events, each with a unique game ID, date, and location. Two teams participate in each game, and a game is officiated by one or more referees, each identified by a referee ID, name, and years of experience.  
+
+Scoring and performance statistics are tracked per game. Scores are weak entities tied to specific games, with each score entry identified by a score ID and recording the quarter, in-game time, and points scored. Every score is associated with exactly one player who made the basket, and each player may make multiple scores in a game.  
+
+Player statistics—such as rebounds, assists, steals, and blocks—are also captured as weak entities, linked to both the player and the specific game in which they occurred. Each statistic entry is uniquely identified by a stat ID and may include zero or more non-zero values across the listed metrics.  
+
+The schema must enforce that a player cannot be assigned to multiple teams simultaneously, that each game involves exactly two teams, and that all scores and statistics are explicitly tied to both a game and a player.

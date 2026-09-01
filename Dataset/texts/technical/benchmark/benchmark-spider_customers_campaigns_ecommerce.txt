@@ -1,0 +1,9 @@
+Construct an E/R schema to support our customer ordering and mailshot marketing operations. The design must account for several key entities: Premises, Products, Customers, Mailshot Campaigns, Customer Addresses, Customer Orders, Mailshot Customers, and Order Items.
+
+For our customer management, please define a Customers entity containing the customer's name, phone, email, address, login credentials, password, and preferred payment method, using customer_id as the primary key. We also need to track customer locations through a Customer_Addresses entity, which links multiple addresses to a single customer and a single premise. Each Premise should include a premise_id, type, and specific details.
+
+The ordering system must be robust. We require a Customer_Orders entity to capture order status, shipping methods, timestamps for placement and delivery, and shipping charges, all linked back to a specific customer. Individual items within those orders should be managed via an Order_Items entity, which tracks the item status, quantity, and delivery timing by referencing both the parent order and the specific Product. Products themselves should be categorized by name and category, identified by a unique product_id.
+
+Finally, we need to manage our marketing efforts through Mailshot_Campaigns, which will track campaign names, targeted product categories, and start and end dates. We must be able to link these campaigns to specific customers through a Mailshot_Customers entity that records the date of contact and the resulting outcome. 
+
+Please ensure all primary keys are explicitly defined and that all many-to-one relationships—specifically those between addresses, orders, order items, and marketing targets—are clearly annotated.

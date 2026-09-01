@@ -1,0 +1,12 @@
+The database schema must model entities and relationships for an educational application. Entities include Student, Teacher, Course, Classroom, Textbook, Assignment, Language, and Grade. Each entity has specific attributes and constraints. Students are identified by student_id, with name, email, and major attributes. Teachers are identified by teacher_id, with name (composed of first_name and last_name), email, department, and rank. Courses are identified by course_id, with title and credits. Classrooms are identified by room_number, with capacity. Textbooks are identified by ISBN, with title and author. Assignments are weak entities identified by assignment_id, with title, due_date, and points. Languages are identified by language_code, with language_name and proficiency_levels. Grades are weak entities with composite primary key (student_id, course_id), and include grade_value.  
+
+Relationships include:  
+- **receives**: Connects Student, Course, and Grade, with Student and Course as many (N) and Grade as one (1).  
+- **teaches**: Connects Teacher and Course, with Teacher as one (1) and Course as many (N).  
+- **held_in**: Connects Course and Classroom, with both as one (1).  
+- **uses**: Connects Course and Textbook, with Course as one (1) and Textbook as many (N).  
+- **includes**: Connects Course and Assignment, with Course as one (1) and Assignment as many (N).  
+- **taught_in**: Connects Course and Language, with both as one (1).  
+- **studies**: Connects Student and Language, with both as many (N).  
+
+All relationships enforce cardinalities and participation constraints as specified, ensuring data integrity and logical coherence.

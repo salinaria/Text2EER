@@ -1,0 +1,39 @@
+The system will maintain a comprehensive view of personnel, facilities, commerce, and travel operations across the airport network.  
+
+**Personnel**  
+A table called **Worker** stores each employee’s unique identifier, name, age, payment information, the names of the stores they are associated with, their job role, and the airport where they work. The primary key is the worker’s ID.  
+
+**Facilities**  
+An **Airport** entity records each airport’s name, identification code, and city, with the airport name serving as its primary key.  
+
+**Retail Outlets**  
+Each **Store** is identified by a unique name and holds details such as its physical location, type of store, the airport it belongs to, and the product category it sells. Store names are the primary key.  
+
+**Air Travel**  
+The **Flight** entity captures a flight’s unique number, departure hour, departure airport, and arrival airport, with the flight number as the primary key.  
+
+**Ticketing**  
+Tickets are represented by the **Ticket** entity, which includes the order number, the flight company issuing the ticket, seat class, price, the flight number it is linked to, and the passenger’s name. The order number uniquely identifies each ticket.  
+
+**Suppliers**  
+A **Supplier** entity records each supplier’s ID and type, with the ID serving as the primary key.  
+
+**Booking Agents**  
+The **Booking Agent** entity stores the agent’s ID, name, and the booking company they represent, using the ID as the primary key.  
+
+**Flight Companies**  
+Flight companies are tracked in the **Flight Company** entity, which lists the company name and an associated ID.  
+
+**Relationships**  
+
+- **Employed** links workers to airports in a many‑to‑many fashion, reflecting that workers can be assigned to multiple airports and each airport can employ many workers.  
+- **IsAt** connects airports to stores, also many‑to‑many, indicating that a store can operate in multiple airports and an airport can host multiple stores.  
+- **In/Out** associates flights with airports in a many‑to‑many relationship, capturing both arrival and departure connections.  
+- **Purchase** ties suppliers to flights and tickets, with a supplier purchasing multiple flights and tickets, but each ticket being purchased by a single supplier.  
+- **Book** relates booking agents to tickets, allowing a booking agent to handle many tickets and each ticket to be booked by multiple agents.  
+- **IsEmployee** connects stores to workers, many‑to‑many, indicating that workers can be employed by multiple stores and stores can have multiple workers.  
+
+**Specialization**  
+The **Booking Agent** and **Flight Company** entities are specialized forms of **Supplier**. Thus, every booking agent or flight company is also a supplier, inheriting the supplier’s attributes while adding their own specific details.  
+
+This schema provides a robust foundation for managing airport operations, retail partnerships, travel logistics, and the commercial relationships that underpin the entire ecosystem.

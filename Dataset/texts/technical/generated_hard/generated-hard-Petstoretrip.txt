@@ -1,0 +1,33 @@
+We require a database schema that captures the following entities and relationships for our pet store operations.
+
+Entities:
+• Veterinary Clinic: The clinic provides services to pets and is staffed by employees and veterinarians.
+• Pet Owners: Customers who own pets and make purchases.
+• Pets: Animals that receive care and services.
+• Products: Items available for purchase by pet owners.
+• Purchases: Transactions where customers buy products.
+• Visits: Occasions when pets receive check-ups or treatments.
+• Employees: Staff members responsible for processing purchases and conducting visits.
+• Veterinarians: Medical professionals who administer vaccinations and oversee visits.
+• Vaccinations: Health treatments administered to pets by veterinarians.
+
+Each entity will have its own record with unique identifiers and relevant attributes. For example:
+• Customer (customer_id, name, address composed of street, city, state, zip_code, and phone_number)
+• Pet (pet_id, name, species, breed, birthdate)
+• Product (product_id, name, description, price, stock_quantity)
+• Purchase (purchase_id, purchase_date, total_amount)
+• Visit (visit_id, date, reason)
+• Employee (employee_id, name, title, salary)
+• Veterinarian (veterinarian_id, name, specialty)
+• Vaccination (vaccination_id, vaccine_name, date_administered, next_due_date)
+
+Relationships:
+• A Pet Owner (Customer) owns one or more Pets.
+• A Customer may make multiple Purchases.
+• Each Purchase may include multiple Products.
+• A Pet may have multiple Visits, each conducted by a Veterinarian and assisted by an Employee.
+• A Pet can require several Vaccinations, each administered by a Veterinarian.
+• An Employee processes one or more Purchases.
+• A Veterinarian is a specialized type of Employee.
+
+The schema should clearly define primary keys for each entity and enforce the cardinality constraints as described above.

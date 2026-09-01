@@ -1,0 +1,13 @@
+The proposed database must capture a hierarchical view of global automotive data, beginning with the geographic dimension and extending through manufacturers, models, specific name variants, and detailed vehicle specifications. The first entity is **continents**, which is identified by a surrogate key `ContId` and described by the attribute `Continent`. This entity serves as the root of the geographic hierarchy.  
+
+The **countries** entity represents sovereign nations, each distinguished by a primary key `CountryId`, a name field `CountryName`, and a reference to the continent to which it belongs via the `Continent` attribute. The relationship **References_countries_to_continents** is many‑to‑one, meaning a single continent can be associated with many countries, while each country belongs to exactly one continent.  
+
+**Car makers** are modeled as the `car_makers` entity, keyed by `Id` and described by `Maker`, `FullName`, and `Country`. The `Country` attribute establishes a many‑to‑one link to the `countries` entity through the **References_car_makers_to_countries** relationship, ensuring each manufacturer is tied to one country and each country can host multiple manufacturers.  
+
+The **model_list** entity captures vehicle models offered by makers, using `ModelId` as its primary key and including `Maker` and `Model` attributes. The **References_model_list_to_car_makers** relationship ties each model to a single maker, with a many‑to‑one cardinality that reflects the fact that a maker can produce many models while each model belongs to one maker.  
+
+The **car_names** entity represents specific name variants of models, identified by `MakeId` as its primary key and populated with `Model` and `Make` fields. The **References_car_names_to_model_list** relationship links each car name to one model, again following a many‑to‑one pattern, so a model may have multiple name variations but each name points to a single model.  
+
+Finally, the **cars_data** entity holds detailed performance metrics for individual vehicles, keyed by `Id` and populated with attributes such as `MPG`, `Cylinders`, `Edispl`, `Horsepower`, `Weight`, `Accelerate`, and `Year`. The **References_cars_data_to_car_names** relationship establishes a many‑to‑one connection from cars data to car names, ensuring that each vehicle record corresponds to a single name variant while a name variant can describe multiple vehicle instances.  
+
+All primary keys are defined as non‑null and unique identifiers for their respective entities. Foreign‑key relationships are enforced by the many‑to‑one cardinalities described above, guaranteeing referential integrity across the geographic, manufacturing, and vehicle‑spec dimensions of the model.

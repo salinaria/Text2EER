@@ -1,0 +1,25 @@
+**Project Brief: Employee Time Tracking and Project Management Database**
+
+I need a database schema designed to track employee information, project assignments, overtime records, and associated approvals within a corporate environment. The system must accurately reflect how employees are organized, their roles, the projects they contribute to, and the financial and administrative processes tied to their work.
+
+**Core Employee and Organizational Structure**
+The database must capture basic employee details, including a unique identifier, name, hire date, and address information (street, city, state, and ZIP code). Employees will be linked to departments, with each employee belonging to exactly one department, while departments can have multiple employees. This relationship ensures proper organizational hierarchy and resource allocation.
+
+**Project and Task Management**
+Projects will be tracked with unique identifiers, names, start dates, and end dates. Each project will consist of multiple tasks, each with a description and a due date. The schema must allow employees to be assigned to multiple projects, and each project can have several tasks, but each task will belong to only one project. This structure supports flexible project planning and workload distribution.
+
+**Overtime and Approval Workflow**
+Overtime records will be recorded as weak entities, meaning they cannot exist independently—they must be tied to an employee who submits them. Each overtime record will include a date, hours worked, and a reason for the overtime. However, overtime cannot be approved without managerial intervention. The system must enforce a mandatory approval process where each overtime record requires a single approval, associated with a specific manager. Approvals will have their own unique identifiers, dates, and statuses (e.g., pending, approved, rejected), and managers will be identified by a performance rating tied to their role.
+
+**Compensation and Pay Structure**
+Employees will have pay rates that may change over time, with each rate defined by an hourly wage, an overtime multiplier, and an effective date. An employee can have multiple pay rates over their tenure, reflecting promotions or policy changes. The schema must ensure that each employee is linked to at least one active pay rate at any given time.
+
+**Managerial Hierarchy**
+The database must also model managerial relationships, where employees can be designated as managers with performance ratings. Each manager will oversee one or more employees, establishing a clear chain of command. This ensures accountability and supports performance evaluations.
+
+**Key Requirements**
+- All entities must have explicit primary keys, and weak entities (e.g., overtime records, approvals, managers) must be properly linked to their owning entities.
+- Relationships must enforce cardinalities as described (e.g., one-to-many, many-to-many where applicable).
+- The schema should support querying for project assignments, overtime history, approval statuses, and compensation details while maintaining data integrity.
+
+The goal is to create a flexible yet structured database that supports administrative workflows, payroll processing, and project tracking. If there are any ambiguities or additional constraints, I’d appreciate clarification to ensure the design aligns with operational needs.

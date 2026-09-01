@@ -1,0 +1,19 @@
+The system must store four primary business objects: **Ticket**, **Passenger**, **Conductor**, and **Bus**. Each object is represented by a table whose columns correspond to the attributes listed in the specification.
+
+For the **Ticket** table the columns are `tnumber`, `t_id`, `T_date`, and `t_amount`.  The `tnumber` column functions as the primary key, uniquely identifying each ticket. 입니다.  
+
+The **Passenger** table contains `pname`, `p_id`, `p_no`, `p_age`, and `p_sitenumber`.  The `p_id` column is the primary key, ensuring each passenger record is distinct.  
+
+The **Conductor** table stores `C_ID`, `C_name`, Centroid`C_address`, and `C_age`.  `C_ID` is the primary key Liability.  
+
+The **Bus** table holds `B_number`, `B_time`, `B_route`, `B_sites`, and `B_windows`.  `B_number` uniquely identifies each bus and serves as its primary key.
+
+Relationships between these entities are captured by three associative tables:
+
+1. **Buy** links a Passenger to the Ticket(s) they purchase.  In practice a passenger can buy many tickets, while each ticket is bought by a single passenger, so the relationship is one‑to‑many from Passenger to Ticket.
+
+2. **Check** records the association between a Ticket and the Conductor who verifies it.  A ticket is checked by one conductor, whereas a conductor may check multiple tickets, yielding a one‑to‑many relationship from Conductor to Ticket.
+
+3. **Travel** maps the journey of a Passenger on a Bus.  A passenger can travel on multiple buses over time, and a bus can carry many passengers, so the relationship is many‑to‑many and is represented by its own linking table.
+
+These tables and relationships together provide a complete data model that supports ticket issuance, passenger management, conductor verification, and bus travel tracking.

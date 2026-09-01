@@ -1,0 +1,13 @@
+Our university requires a robust database schema to manage its academic operations. The schema must encompass the following entities and relationships:
+
+First, we need a central Person entity with attributes person_id, name, and address, where person_id serves as the primary key. This entity will be specialized into two subtypes: Student and Teacher. A Student is characterized by student_id, major, and GPA, with student_id as the primary key. The Teacher entity includes teacher_id, department, and rank, with teacher_id as the primary key. The teacher's name will be stored as a composite attribute consisting of first_name and last_name.
+
+Courses offered by the university are represented by the Course entity, which has course_id, course_name, and credits as attributes, with course_id as the primary key. Each course is composed of multiple lectures, captured by the weak Lecture entity. A lecture is identified by lecture_id and includes attributes date, start_time, and end_time.
+
+The Lecture entity also participates in several relationships. It is linked to a Course through the Includes relationship, indicating that a course comprises multiple lectures. A lecture is conducted by one teacher, established via the Given_by relationship, and held in a single classroom through the Held_in relationship. Classrooms are represented by the Classroom entity, which contains room_number as the primary key along with capacity and building attributes.
+
+Student enrollment in courses is managed through the Enrolls_in relationship, which connects a student to multiple courses. Correspondingly, teachers are associated with courses via the Teaches relationship, where a teacher can instruct multiple courses. Additionally, a teacher may advise a course, captured by the Advises relationship.
+
+To track attendance, we have the Attendance entity, a weak entity dependent on both Student and Lecture. It contains student_id, lecture_id, and attendance_status, with the combination of student_id and lecture_id serving as the primary key. The Records relationship ties Attendance to both Student and Lecture, ensuring a lecture's attendance is recorded for each student who attended.
+
+This schema is designed to comprehensively capture the academic structure, course offerings, scheduling, and attendance tracking required by the university.

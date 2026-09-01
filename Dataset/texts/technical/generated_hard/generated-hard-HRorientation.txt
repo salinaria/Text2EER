@@ -1,0 +1,21 @@
+We are designing a database schema to support an employee onboarding and development program. The schema must accurately represent the following entities and relationships:
+
+Entities:
+• Employee: Each employee can be uniquely identified by an employee_id. Additionally, we record their first_name and last_name (which together form a composite name), job_title, and start_date.
+• Department: Each department is uniquely identified by a department_id and also has a department_name and location.
+• OrientationSession: Each session is uniquely identified by a session_id and has associated session_date, session_time, and room_number.
+• Topic: Each topic is uniquely identified by a topic_id and has a topic_name, description, and duration.
+• Trainer: Each trainer is uniquely identified by a trainer_id and has a first_name and last_name (forming a composite name) along with their specialty.
+• FeedbackForm: Each feedback form is uniquely identified by a form_id. Note that FeedbackForm is a weak entity that depends on OrientationSession for its existence. It includes a submission_date, overall_rating, and comments.
+• BenefitsPackage: Each package is uniquely identified by a package_id and has a package_name, description, cost, and type.
+
+Relationships:
+• works_in: An employee (Employee) is assigned to one department (Department), and a department may host multiple employees.
+• attends: An employee (Employee) may attend multiple orientation sessions (OrientationSession), and a session may be attended by multiple employees.
+• covers: An orientation session (OrientationSession) covers one or more topics (Topic), and each topic may be covered in multiple sessions.
+• leads: A trainer (Trainer) may lead multiple orientation sessions (OrientationSession), and each session is led by one trainer.
+• receives: An orientation session (OrientationSession) may receive multiple feedback forms (FeedbackForm), and each feedback form is associated with one session.
+• selects: An employee (Employee) selects one benefits package (BenefitsPackage), and each benefits package may be selected by multiple employees.
+• belongs_to: A trainer (Trainer) belongs to one department (Department), and a department may have multiple trainers.
+
+Please ensure that your database schema design clearly reflects these entities, their attributes, primary keys (including composite names), weak entity dependency, and the specified relationship cardinalities.

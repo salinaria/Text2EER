@@ -1,0 +1,33 @@
+We require a database schema to support the management of pet-related services. The schema must include the following entities and relationships:
+
+1. Person: Each individual is identified by a unique person_id. Additional attributes include name and address, where address itself comprises street, city, state, and zip. The primary key is person_id.
+
+2. Pet: Each pet is uniquely identified by pet_id. Attributes include name, breed, and date_of_birth. The primary key is pet_id.
+
+3. Toy: Each toy is identified by a unique toy_id, with attributes name and material. The primary key is toy_id.
+
+4. Vet: Veterinary professionals are identified by a unique vet_id, with attributes name and specialty. The primary key is vet_id.
+
+5. Appointment: Appointments serve as a weak entity, identified by appointment_id, and include attributes date, time, reason, and pet_id. The primary key is appointment_id.
+
+6. Species: Each species is uniquely identified by species_id, with attributes name and typical_lifespan. The primary key is species_id.
+
+7. Trick: Each trick is identified by a unique trick_id, with attributes name and difficulty_level. The primary key is trick_id.
+
+The schema must also capture the following relationships:
+
+• A Person may own zero or more Pets, with each Pet owned by exactly one Person.
+
+• Each Pet is associated with exactly one Species, and conversely, each Species may correspond to multiple Pets.
+
+• A Pet may play with multiple Toys, and a Toy may be played with by multiple Pets.
+
+• Each Pet is connected to exactly one Vet and one Appointment, implying that each appointment is specifically for one pet and one vet.
+
+• A Vet may schedule multiple Appointments, with each Appointment scheduled by exactly one Vet.
+
+• A Person may teach multiple Tricks to multiple Pets, with each Trick being taught by exactly one Person and each Pet being taught by exactly one Person.
+
+• A Pet can learn multiple Tricks, and a Trick may be known by multiple Pets.
+
+Please ensure that all primary keys are correctly established and that the relationships reflect the specified cardinalities.

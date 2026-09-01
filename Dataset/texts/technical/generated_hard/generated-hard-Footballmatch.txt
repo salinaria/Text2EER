@@ -1,0 +1,9 @@
+**Database Requirements for a Football Match Management System**
+
+The system must track football matches, including their dates, locations, and participating teams. Each team should be identified by a unique team ID, have a name, and be associated with a coach. Players need to be recorded with a unique player ID, their full name (split into first and last names), position, and date of birth. Matches should link to exactly two teams via a “played by” relationship.
+
+Goals scored during matches must be stored as goal records, each identified by a unique goal ID, and include the minute of occurrence, goal type, and assist information. Fouls should also be tracked with a foul ID, minute, type, and description. Goals are weak entities dependent on matches and players, while fouls are similarly weak entities dependent on players and matches.
+
+Referees must be captured with a referee ID, name, and experience level. Each match should be officiated by one or more referees through an “officiated by” relationship. Stadiums need to be recorded with a stadium ID, name, capacity, and location, and each match should be hosted at exactly one stadium via a “hosted at” relationship.
+
+Additional relationships include “plays for,” linking players to their respective teams, “scored in,” linking goals to the player and match, and “committed in,” linking fouls to the player and match. Finally, a “leads to” relationship should connect goals to fouls, indicating any fouls that may have directly resulted in a goal.

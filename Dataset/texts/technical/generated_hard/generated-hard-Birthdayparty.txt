@@ -1,0 +1,23 @@
+Here’s a clear and professional brief for your party planning database schema:
+
+---
+
+This schema will track the core components of a social gathering—including guests, invitations, parties, gifts, and activities—along with the relationships between them. The system must efficiently manage the logistics of hosting and attending events while accommodating children and special requests like cake preferences.
+
+**Key entities and relationships:**
+Guests are the primary attendees, each assigned a unique identifier along with their name and contact details. Guests may bring gifts, so the system must support a one-to-many relationship where each guest can contribute multiple gifts, each with a description and estimated monetary value.
+
+Since parties are central to this system, they require their own entity, storing details like date, time, and location. A party is always hosted by a single individual (the host), who provides their name and address—split into first and last name to allow for full identification. Parties may include multiple activities, such as games or talks, each with a description and duration, and a party might feature one cake with specific flavors and decorations.
+
+Children are a specialized subset of guests, so the schema must incorporate an ISA hierarchy where a *Child* inherits basic guest attributes but also includes an age field. Children will participate in activities, and the system needs to reflect this via a one-to-many relationship where each child can join multiple party activities.
+
+Invitations are critical for tracking RSVPs and timing. Each guest receives one invitation per party, which includes their RSVP status and the date it was sent. The system should enforce a strict one-to-one relationship between guests and invitations to avoid duplicates or omitted confirmations.
+
+The schema must model the dependency of cakes on parties, ensuring each party has exactly one cake while allowing for variations in flavor and style. Finally, the system should capture the connection between hosts and parties, with each host organizing exactly one event (or multiple, if expanded later), though the initial scope focuses on a single party per host.
+
+**Design considerations:**
+- Weak entity relationships (e.g., cakes) must be properly handled with discriminators (flavor as the primary key).
+- All primary keys should be explicitly defined, and cardinalities must be enforced to maintain data integrity, such as ensuring no guest can be tied to multiple invitations for the same party.
+- The ISA hierarchy for children ensures child-specific data (like age) is stored without redundancy.
+
+The database should prioritize clarity for event organizers, allowing them to track guest commitments, gifts, activities, and logistics efficiently. Any future expansions (such as recurring events or additional host parties) should be accommodatable without major schema overhauls.

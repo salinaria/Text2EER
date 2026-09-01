@@ -1,0 +1,7 @@
+Design a schema to track sleep patterns, bedroom furnishings, and personal belongings. Every person in the system has a unique identifier, a full name, and an age, along with a complete mailing address. Each person is assigned ownership of exactly one bedroom, and each bedroom contains exactly one bed.
+
+Each bed is described by a unique identifier, its size, and the material from which it is made. Every bed supports one or more pillows, each of which is described by a unique identifier, the type of filling, and its firmness level; pillows are treated as weak entities dependent on their parent bed. Similarly, each bed can be covered by one or more blankets, each identified by a unique blanket identifier, material, and thickness; blankets are also weak entities tied to a specific bed.
+
+Sleep sessions are recorded under a unique sleep identifier, with start and end timestamps to mark the duration of each rest period. A sleep session is associated with exactly one person and exactly one bed, reflecting where and by whom it was experienced. Each sleep session may generate one or more dreams, each recorded with a unique dream identifier, a textual description, and a measure of lucidity; dreams are weak entities dependent on a specific sleep session.
+
+Bedrooms may also contain one or more nightstands, each described by a unique identifier, the number of drawers, and its construction material. The relationship between a bedroom and its nightstands is one-to-many, reflecting that a bedroom can furnish multiple nightstands.

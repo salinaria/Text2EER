@@ -1,0 +1,48 @@
+**Database Requirements Brief – Insurance Claims Management System**
+
+The system must capture and manage all information related to customers, staff, policies, claims, associated documents, and processing workflows. The database schema will comprise the following entity sets, attributes, keys, and relationships:
+
+**Entity Sets and Attributes**
+
+1. **Customers** – Stores basic customer information.  
+   *Attributes:* `Customer_ID` (primary key), `Customer_Details`.
+
+2. **Staff** – Stores employee records.  
+   *Attributes:* `Staff_ID` (primary key), `Staff_Details`.
+
+3. **Policies** – Represents insurance policies issued to customers.  
+   *Attributes:* `Policy_ID` (primary key), `Customer_ID` (foreign key to Customers), `Policy_Type_Code`, `Start_Date`, `End_Date`.
+
+4. **Claim_Headers** – Holds the core claim record.  
+   *Attributes:* `Claim_Header_ID` (primary key), `Claim_Status_Code`, `Claim_Type_Code`, `Policy_ID` (foreign key to Policies), `Date_of_Claim`, `Date_of_Settlement`, `Amount_Claimed`, `Amount_Paid`.
+
+5. **Claims_Documents** – Contains documents submitted with a claim.  
+   *Attributes:* `Claim_ID` (primary key), `Document_Type_Code`, `Created_by_Staff_ID` (foreign key to Staff), `Created_Date`.
+
+6. **Claims_Processing_Stages** – Defines the stages a claim can pass through.  
+   *Attributes:* `Claim_Stage_ID` (primary key), `Next_Claim_Stage_ID`, `Claim_Status_Name`, `Claim_Status_Description`.
+
+7. **Claims_Processing** – Records the progress of a claim through its stages.  
+   *Attributes:* `Claim_Processing_ID` (primary key), `Claim_ID` (foreign key to Claim_Headers), `Claim_Outcome_Code`, `Claim_Stage_ID` (foreign key to Claims_Processing_Stages), `Staff_ID` (foreign key to Staff).
+
+**Relationships and Cardinalities**
+
+- **References_Policies_to_Customers** – Links each policy to the customer who owns it.  
+  *Cardinality:* One customer can have many policies (N:1 from Policies to Customers).
+
+- **References_Claim_Headers_to_Policies** – Associates each claim header with the policy it relates to.  
+  *Cardinality:* One policy can generate many claim headers (N:1 from Claim_Headers to Policies).
+
+- **References_Claims_Documents_to_Staff** – Indicates which staff member created a claim document.  
+  *Cardinality:* One staff member can create many documents (N:1 from Claims_Documents to Staff).
+
+- **References_Claims_Documents_to_Claim_Headers** – Connects each document to the claim header it supports.  
+  *Cardinality:* One claim header can have many documents (N:1 from Claims_Documents to Claim_Headers).
+
+- **References_Claims_Processing_to_Staff** – Records the staff member handling a claim decretive step.  
+  *Cardinality:* One staff member can manage many claim processing records (N:1 from Claims_Processing to Staff).
+
+- **References_Claims_Processing_to_Claim_Headers** – Links each processing record to the claim it belongs to.  
+  *Cardinality:* One claim header can have_mapping many processing records (N:1 from Claims_Processing to Claim_Headers).
+
+These entities, attributes, keys,}>{}} and relationships form a comprehensive data model that supports the entire lifecycle of insurance claims—from policy issuance through documentation and stage-by-stage processing to final settlement. The schema must enforce referential integrity across all foreign key links and maintain the specified cardinalities to ensure accurate and consistent data capture.

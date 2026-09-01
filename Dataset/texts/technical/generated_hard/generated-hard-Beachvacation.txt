@@ -1,0 +1,23 @@
+I need a database schema designed for a vacation destination management system. The system will track vacationers, their accommodations, dining, equipment rentals, and activities—particularly those offered at beaches and led by tour guides.
+
+Here are the entities and relationships the schema must support:
+
+**Vacationer.** Each vacationer is identified by a unique vacationer_id and has a name and address on file.
+
+**Hotel.** Hotels are stored with a hotel_id, name, location, and star_rating. A hotel can host many vacationers, but each vacationer stays at only one hotel. Hotels also contain many rooms.
+
+**Room.** Rooms are a weak entity dependent on hotels. Each room has a room_number, room_type, and price. A room cannot exist independently of a hotel.
+
+**Beach.** Beaches have a beach_id, name, location, and sand_quality. Each beach can offer many activities, but each activity is offered by only one beach.
+
+**Activity.** Activities have an activity_id, name, description, and duration. Vacationers can participate in many activities, and each activity can have many vacationers participating—this is a many-to-many relationship.
+
+**Rental_Equipment.** Equipment items have an equipment_id, type, hourly_rate, and deposit. Vacationers can rent many types of equipment, and each piece of equipment can be rented by many vacationers over time—another many-to-many relationship.
+
+**Restaurant.** Restaurants have a restaurant_id, name, cuisine type, and price_range. The address is stored as a composite of street, city, and zip_code. Vacationers can eat at many restaurants, and each restaurant serves many vacationers—a many-to-many relationship.
+
+**TourGuide.** Tour guides have a tour_guide_id, name, and specialty. This is also a weak entity. Importantly, tour guides are a specialization of vacationers—every tour guide is also a vacationer, but not every vacationer is a tour guide. Tour guides lead activities: each tour guide can lead many activities, and each activity is led by exactly one tour guide.
+
+**Ternary relationship (takes_on).** There is also a three-way relationship connecting vacationers, tour guides, and activities. A vacationer can take on many activities with a tour guide, a tour guide can take on many activities with vacationers, and an activity can be taken on by many vacationers through a tour guide.
+
+Please provide the full E/R diagram with all entities, attributes, primary keys, weak entity markers, ISA hierarchy, relationships with cardinalities and participation constraints, and a brief explanation of your design assumptions.

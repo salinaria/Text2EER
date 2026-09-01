@@ -1,0 +1,37 @@
+The objective is to design a database schema that effectively models the data related to police procedures during arrests. The database should capture information about individuals involved in an arrest, including persons, police officers, witnesses, and vehicles. It should also track details of the arrest itself, evidence collected, and the subsequent court case.
+
+The schema must include the following entities: 
+
+1. **Person**: This entity will store information about individuals involved in an arrest, capturing their unique identifier, name, and address. The primary key for this entity will be `person_id`.
+
+2. **PoliceOfficer**: This entity will represent the officers involved in an arrest, with attributes for a unique identifier, badge number, and rank. The primary key will be `officer_id`.
+
+3. **Arrest**: This entity will serve as the central record for each arrest event, containing attributes such as a unique identifier, the date of the arrest, the location, and the charge. The primary key will be `arrest_id`.
+
+4. **Evidence**: This entity will track evidence collected during an arrest. It will include attributes for a unique identifier, a description of the evidence, the date it was seized, and a reference to the arrest it is associated with. The primary key will be `evidence_id`. This entity is weak, as it depends on the `Arrest` entity for its existence.
+
+5. **Witness**: This entity will capture information about witnesses who provide statements in connection with an arrest. Attributes include a unique identifier, name, and statement. The primary key will be `witness_id`.
+
+6. **Vehicle**: This entity will store details about vehicles involved in an arrest, such as the make, model, and license plate number. The primary key will be `vehicle_id`.
+
+7. **CourtCase**: This entity will represent legal proceedings resulting from an arrest. Attributes include a unique identifier, the date of the court case, the judge presiding, and a reference to the arrest. The primary key will be `case_id`. This entity is weak, as it depends on the `Arrest` entity.
+
+The schema must also define relationships between these entities to establish how they interact. The relationships include:
+
+- **makes**: Connects `PoliceOfficer` to `Arrest`, indicating which officer made the arrest. The cardinality is one officer to many arrests.
+  
+- **isArrestedIn**: Connects `Person` to `Arrest`, indicating which person was arrested. The cardinality is one person to many arrests.
+
+- **contains**: Connects `Arrest` to `Evidence`, indicating which evidence was collected during the arrest. The cardinality is one arrest to many pieces of evidence.
+
+- **testifiesIn**: Connects `Witness` to `Arrest`, indicating which witness testified in connection with the arrest. The cardinality is many witnesses to many arrests.
+
+- **involvedIn**: Connects `Vehicle` to `Arrest`, indicating which vehicle was involved in the arrest. The cardinality is one vehicle to one arrest.
+
+- **resultsIn**: Connects `Arrest` to `CourtCase`, indicating which arrest led to which court case. The cardinality is one arrest to one court case.
+
+- **investigates**: Connects `Arrest` to `Person` and `PoliceOfficer`, indicating which individuals or officers are investigating the arrest. The cardinality is many to many.
+
+Additionally, the schema should reflect that `PoliceOfficer` specializes in `Person`, indicating that all police officers are classified as individuals.
+
+The design must ensure that all primary keys are explicitly defined and that relationships are clearly articulated with appropriate cardinalities. The database should be capable of supporting queries that retrieve information about arrests, the individuals and officers involved, evidence collected, witnesses, vehicles, and associated court cases.

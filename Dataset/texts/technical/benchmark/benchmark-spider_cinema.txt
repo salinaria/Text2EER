@@ -1,0 +1,5 @@
+We're looking to build a database that tracks films, cinema venues, and the daily screening schedules that link them. Each film needs to be identified by a unique Film_ID and should carry its series rank, season number, title, director, original air date, and production code. Cinemas are identified by Cinema_ID and require their name, opening year, seating capacity, and location.
+
+The schedule is the core operational entity — it records, for a given cinema on a specific date, which film is showing, how many screenings run that day, and the ticket price. A schedule row is tied to exactly one cinema and one film, but a cinema can have many schedule entries over time, and a film can appear on many schedules across different venues and dates. The primary key on the schedule table is Cinema_ID, which reflects the current requirement that each cinema has one active schedule per day.
+
+We need referential integrity enforced so that every schedule references a valid cinema and a valid film. The relationships are many-to-one from schedule to cinema and from schedule to film. No additional entities or relationships are required at this stage.

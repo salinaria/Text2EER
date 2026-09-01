@@ -1,0 +1,7 @@
+Weneed a database to manage our employee insurance program. The core of the system revolves around three things: our employees, the insurance policies they purchase, and the dependents covered under those policies.
+
+Each employee is identified by their SSN, and we'll track their name and parking lot assignment. Policies have a unique PolicyID and an associated cost. An employee can purchase multiple policies, and each policy is purchased by exactly one employee — that's the Purchaser relationship.
+
+Dependents are a bit different. They don't have independent identifiers; they're only meaningful in the context of a policy. Each dependent has a name and age, but their name alone serves as a key only within a given policy. The Beneficiary relationship ties dependents to the policies that cover them. A policy can cover multiple dependents, but each dependent is linked to exactly one policy.
+
+We need to enforce that dependents cannot exist without a policy, and that every policy has a purchaser. The schema should reflect these constraints cleanly.

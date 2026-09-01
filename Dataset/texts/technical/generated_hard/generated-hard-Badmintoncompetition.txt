@@ -1,0 +1,13 @@
+I need a relational database schema designed for a tennis tournament management system. Here are the entities and relationships I need captured.
+
+The system tracks players, each identified by a unique player ID and described by their name, date of birth, and gender. Players are associated with teams — specifically, each team has one player, but a player can play for multiple teams. Teams themselves are identified by a team ID and include a team name and formation date.
+
+Matches are the central event in the system. Each match has a unique match ID along with a match date, start time, and location. Each match takes place at exactly one court, and each court hosts exactly one match at a time. Courts are identified by a court ID and include a court number and surface type. Matches also belong to tournaments — each tournament includes many matches, but each match is part of only one tournament. Tournaments are identified by a tournament ID and include a tournament name, start date, and end date.
+
+Every match is overseen by a single referee, and each referee is assigned to exactly one match. Referees are identified by a referee ID and include a referee name and certification level. A referee's address is stored as a composite of street, city, and zip code.
+
+Scores are recorded for each match and are dependent on the match — they cannot exist independently. A score record captures how many points a team scored in a particular set, identified by the combination of match ID, team ID, and set number. Each match can have multiple score records, but each score record belongs to exactly one match.
+
+I also need to capture the relationship between teams, matches, and scores — specifically, which team achieved which score in which match. This is a ternary relationship among Team, Match, and Score, with both ends of each relationship being many-to-many.
+
+Please make all primary keys explicit, annotate relationship cardinalities, and note that Score is a weak entity. Feel free to justify any design decisions you make.

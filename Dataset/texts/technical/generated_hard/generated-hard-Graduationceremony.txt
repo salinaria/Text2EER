@@ -1,0 +1,20 @@
+We require a database schema to manage information for university graduation ceremonies, graduates, and related entities. The schema should include an entity for Graduation_Ceremony with attributes ceremony_id, date, and location; ceremony_id will serve as the primary key. 
+
+For graduates, a Graduate entity is needed with graduate_id as the primary key, along with name (which consists of first_name and last_name), major, and gpa. Guest information should be stored in a Guest entity that includes guest_id as the primary key, along with name and relationship.
+
+Speech details require a Speech entity with speech_id as the primary key, along with topic and duration. Information on the individuals delivering speeches will be captured in a Speaker entity that has speaker_id as the primary key, name, and title.
+
+Awards presented during ceremonies should be recorded in an Award entity, which is designated as a weak entity. This entity should include award_id, name, and description, with award_id serving as its primary key. Similarly, Ticket information should be managed in a Ticket entity, also a weak entity, with ticket_id as the primary key along with seat_number and section.
+
+Department details will be stored in a Department entity with dept_id as the primary key, name, and location.
+
+Several relationships must be defined to connect these entities:
+• The celebrates relationship links Graduation_Ceremony and Graduate, with each ceremony associated with one or more graduates.
+• The invites relationship connects Graduate, Guest, and Ticket, indicating that each graduate can invite multiple guests, each guest having one ticket.
+• The features relationship associates Graduation_Ceremony with Speech, allowing each ceremony to include multiple speeches.
+• The delivers relationship connects Speaker and Speech, with each speaker delivering one speech.
+• The receives relationship links Graduate and Award, noting that graduates may receive multiple awards.
+• The belongs_to relationship connects Graduate and Department, establishing that each graduate belongs to one department.
+• The includes relationship connects Graduation_Ceremony and Department, indicating that each ceremony may include graduates from multiple departments.
+
+This schema will support the necessary data management requirements for organizing and tracking graduation ceremony information.

@@ -1,0 +1,122 @@
+**Project Brief – University Course Management Database**
+
+The objective of this project is to deliver a relational database that supports the administration of a university’s academic programmes. The system must record the physical layout of the campus, the departments that organise courses, the courses themselves, the academic staff who teach them, the students who enrol, and all supporting entities such as classroom schedules, prerequisites, and advisory relationships. The database must allow for efficient querying of enrolment status, room utilisation, departmental budgeting, and faculty workload.
+
+---
+
+### Core Entities and Attributes
+
+1. **Classroom**  
+   - *Attributes:* `building` (PK), `room_number`, `capacity`  
+   - *Purpose:* Stores every teaching venue on campus. The building name uniquely identifies the classroom, so it serves as the primary key.
+
+2. **Department**  
+   - *Attributes:* `dept_name` (PK), `building`, `budget`  
+   - *Purpose:* Represents each academic department. The department name is the natural key.
+
+3. **Course**  
+   - *Attributes:* `course_id` (PK), `title`, `dept_name`, `credits`  
+   - *Purpose:* Holds catalogue information for each course. The course ID uniquely identifies a course.
+
+4. **Instructor**  
+   - *Attributes:* `ID` (PK), `name`, `dept_name`, `salary`  
+   - *Purpose:* Stores faculty members. The instructor ID is the primary key.
+
+5. **Section**  
+   - *Attributes:* `course_id`, `sec_id`, `semester`, `year`, `building`, `room_number`, `time_slot_id`  
+   - *Primary Key:* `course_id` (this appears to be a mistake; a composite key of `course_id, sec_id, semester, year` would normally be used).  
+   - *Purpose:* Captures each offering of a course, including where and when it runs.
+
+6. **Teaches**  
+   - *Attributes:* `ID`, `course_id`, `sec_id`, `semester`, `year`  
+   - *Primary Key:* `ID`  
+   - *Purpose:* Records which instructor teaches which section.
+
+7. **Student**  
+   - *Attributes:* `ID` (PK), `name`, `dept_name`, `tot_cred`  
+   - *Purpose:* Contains student personal and academic information.
+
+8. **Takes**  
+   - *Attributes:* `ID`, `course_id`, `sec_id`, `semester`, `year`, `grade`  
+   - *Primary Key:* `ID`  
+   - *Purpose:* Logs enrolment and performance of students in sections.
+
+9. **Advisor**  
+   - *Attributes:* `s_ID`, `i_ID`  
+   - *Primary Key:* `s_ID`  
+   - *Purpose:* Associates a student with an academic advisor.
+
+10. **Time_Slot**  
+    - *Attributes:* `time_slot_id` (PK), `day`, `start_hr`, `start_min`, `end_hr`, `end_min`  
+    - *Purpose:* Defines the temporal availability of classroom usage.
+
+11. **Prereq**  
+    - *Attributes:* `course_id`, `prereq_id`  
+    - *Primary Key:* `course_id`  
+    - *Purpose:* Lists prerequisite relationships between courses.
+
+---
+
+### Relationships and Cardinalities
+
+| Relationship | Entities | Cardinality | Notes |
+|--------------|----------|-------------|-------|
+| **References_course_to_department** | Course ↔ Department | Course: N, Department: 1 | Every course belongs to one department, but a department hosts many courses. |
+| **References_instructor_to_department** | Instructor ↔ Department | Instructor: N, Department: 1 | Instructors are assigned to a single department. |
+| **References_section_to_classroom** | Section ↔ Classroom | Section: N, Classroom: 1 | Each section is held in one classroom. |
+| **References_section_to_course** | Section ↔ Course | Section: N, Course: 1 | Each section is an instance of one course. |
+| **References_teaches_to_instructor** | Teaches ↔ Instructor | Teaches: N, Instructor: 1 | A teaching assignment belongs to one instructor. |
+| **References_teaches_to_section** | Teaches ↔ Section | Teaches: N, Section: 1 | A teaching assignment is for one section. |
+| **References_student_to_department** | Student ↔ Department | Student: N, Department: 1 | Students belong to a single department. |
+| **References_takes_to_student** | Takes ↔ Student | Takes: N, Student: 1 | A course enrolment record is for one student. |
+| **References_takes_to_section** | Takes ↔ Section | Takes: N, Section: 1 | An enrolment record is for one section. |
+| **References_advisor_to_student** | Advisor ↔ Student | Advisor: N, Student: 1 | Each advisor record points to a single student. |
+| **References_advisor_to_instructor** | Advisor ↔ Instructor | Advisor: N, Instructor: 1 | Each advisor record points to a single instructor. |
+| **References_prereq_to_course** | Prereq ↔ Course | Prereq: N, Course: 1 | Each prerequisite record belongs to one course. |
+
+These explicit cardinalities will guide the creation of foreign‑key constraints and the enforcement of referential integrity.
+
+---
+
+### Functional Requirements
+
+1. **Course Catalog Management** – Add, update, and remove courses, ensuring that each course has a unique `course_id` and is linked to an existing department.
+
+2. **Section Scheduling** – Create sections with unique identifiers (`course_id`, `sec_id`, `semester`, `year`) and assign them to existing classrooms and time slots. Validate that room capacity and schedule conflicts are handled.
+
+3. **Faculty Assignment** – Record which instructor teaches each section, validating that the instructor belongs to the same department that offers the course.
+
+4. **Student Enrolment** – Allow students to enroll in sections, recording grades after examinations. Ensure students meet prerequisite requirements before enrolment.
+
+5. **Advisory Relationships** – Link each student to an advisor (an instructor) and maintain these associations for advising purposes.
+
+6. **Prerequisite Management** – Manage the list of prerequisite courses for each course, preventing circular dependencies.
+
+7. **Reporting** – Generate reports such as:
+   - Class occupancy by department
+   - Faculty workload per semester
+   - Student transcript with cumulative credits
+   - Budget compliance per department
+
+8. **Security & Access Controls** – Restrict data modifications to authorized personnel (e.g., department chairs, registrars) and enforce read‑only views for students.
+
+---
+
+### Design Constraints & Assumptions
+
+- The `building` field is used as a unique identifier for classrooms, implying that each building houses only one classroom; if this is unrealistic, a composite key should replace it.
+- The primary key of `section` is listed as `course_id` alone; however, a realistic design would use a composite key comprising `course_id, sec_id, semester, year` to uniquely identify a section.
+- The primary key of `prereq` is `course_id` alone; a composite key of `course_id, prereq_id` would be more appropriate.
+- All foreign‑key references will enforce cascading updates where logical (e.g., updating a department’s name should propagate to courses and students).
+
+---
+
+### Deliverables
+
+1. **Entity‑Relationship Diagram** – Visual representation of all entities, attributes, keys, and relationships, annotated with cardinalities.
+2. **Relational Schema** – SQL `CREATE TABLE` statements with primary keys, foreign keys, and necessary constraints.
+3. **Data Dictionary** – Detailed description of each attribute, its data type, constraints, and business rules.
+4. **Sample Data & Test Cases** – Example inserts that populate the schema and demonstrate functional requirements.
+5. **Documentation** – User guide for database administrators, outlining how to maintain the catalog, schedule sections, and manage enrolment.
+
+This specification provides a comprehensive blueprint for implementing a robust university course management database that satisfies academic administration needs while ensuring data integrity and scalability.

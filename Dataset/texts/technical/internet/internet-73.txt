@@ -1,0 +1,5 @@
+Develop a high-level database design for a point-of-sale system. The design must support the storage and retrieval of information regarding Users, POS transactions, Suppliers, Products, and Bills. 
+
+Specifically, the Users entity should track the USERID, Username, Password, Name, and Designation. The Supplier entity must capture the SupplierID, SupplierName, Address, Material, and Contact No., while the Product entity needs to store the Product Name, ProductID, Last Updated date, Stock levels, Unit Price, and Selling Price. The POS entity must record the INV No, ProductID, supplierID, BILL_AMT, Price, Quantity, and SubTotal.
+
+Regarding the relationships, the system must account for a Login process where many Users can be associated with one POS. Additionally, the design should reflect that one User generates many Bills. Finally, there is a complex relationship connecting Suppliers, POS, Products, and Bills, where one POS is linked to one or more Suppliers, many Products, and one or more Bills. Please draw the E/R diagram and explain your assumptions.

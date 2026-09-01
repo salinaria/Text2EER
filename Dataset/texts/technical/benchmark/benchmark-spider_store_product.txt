@@ -1,0 +1,18 @@
+The database schema presented here supports a retail management system for tracking products, stores, and their associated districts. The core entities are structured to capture detailed information about products, store locations, and administrative regions, while junction tables facilitate relationships between stores and their products or districts.  
+
+The **product** entity contains attributes such as product_id (its primary key), product name, dimensions, dpi, pages per minute for color printing, maximum page size, and interface type. Each product is uniquely identified by its product_id, which serves as the sole identifier for this entity.  
+
+The **store** entity represents retail locations, with attributes including Store_ID (primary key), Store_Name, Type (e.g., physical, online), Area_size, Number_of_product_category, and Ranking. Store_ID uniquely distinguishes each store, ensuring accurate tracking of their operational details and performance metrics.  
+
+The **district** entity captures administrative regions, with District_ID as its primary key. It includes District_name, Headquartered_City, City_Population, and City_Area. This entity enables the system to organize stores by geographical districts and analyze regional metrics.  
+
+To resolve many-to-many relationships between stores and products, the **store_product** junction table is introduced. It contains Store_ID and Product_ID as attributes, with Store_ID serving as its primary key. This structure allows stores to associate with multiple products while ensuring each store-product pairing is uniquely tracked.  
+
+Similarly, the **store_district** junction table links stores to their districts. It includes Store_ID and District_ID, with Store_ID as the primary key. This table facilitates the representation of a store’s district affiliation, supporting queries about regional store distributions.  
+
+Relationships are defined as follows:  
+- The **References_store_product_to_store** relationship connects store_product to store, enforcing a cardinality of "N" (multiple products per store) from store_product and "1" (one store) from store. This ensures each product-store association is tied to a single store while allowing flexibility for multiple products per store.  
+- The **References_store_district_to_district** relationship links store_district to district, with "N" (multiple store entries per district) from store_district and "1" (one district) from district. This enables districts to encompass multiple store entries.  
+- The **References_store_district_to_store** relationship connects store_district to store, maintaining a cardinality of "N" (multiple district entries per store) from store_district and "1" (one store) from store. This reflects the system’s ability to map stores to their respective districts.  
+
+Overall, the schema supports comprehensive tracking of retail operations, enabling analysis of product availability, store performance, and regional management through structured relationships and defined constraints.

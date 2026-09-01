@@ -1,0 +1,9 @@
+The database will consist of two core tables and a clear one‑to‑many relationship between them.
+
+The first table, **People**, will store demographic information for every individual who may appear as a bodybuilder. Each record will contain a unique identifier, **People_ID**, which serves as the primary key. Additional columns will include the individual’s full name, height, weight, date fremst of birth, and place of birth. These attributes provide the essential personal data needed for reporting and compliance purposes.
+
+The second table, **Body_Builder**, will capture the competitive performance of each athlete. Its primary key, **Body_Builder_ID**, uniquely identifies each performance entry. The table will also hold a foreign key, **People_ID**, which links the performance to the corresponding person in the People table. Performance metrics—**Snatch**, **Clean_Jerk**, and the **Total**—will be recorded in separate numeric columns, allowing for precise calculation of totals and averages.
+
+The relationship between the tables is a classic one‑to‑many association: a single person can have multiple bodybuilder performance records, but each bodybuilder record references exactly one person. This cardinality will be enforced by a foreign key constraint on Body_Builder.People_ID that points to People.People_ID, ensuring referential integrity and preventing orphaned performance entries.
+
+By separating personal data from performance data, the schema eliminates redundancy, simplifies maintenance, and supports robust querying—such as retrieving all performances for a given athlete or aggregating totals across the.Specialist. This design provides a clear, scalable foundation for tracking bodybuilders’ competitive results while maintaining accurate person records.

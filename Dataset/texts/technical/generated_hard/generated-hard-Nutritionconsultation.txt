@@ -1,0 +1,39 @@
+We are seeking a database schema design to support a nutrition consulting application. The database must capture detailed information about patients, nutritionists, consultations, diet plans, meals, food items, measurements, and goals. 
+
+The schema should include the following entities: 
+
+- **Patient**: This entity will store patient details, including a unique identifier, first name, last name, date of birth, phone number, and address. The address will be represented as a composite attribute containing street, city, state, and zip code. The name will be a composite attribute consisting of first and last names.
+
+- **Nutritionist**: This entity will include nutritionists' unique identifiers, first name, last name, and specialty.
+
+- **Consultation**: This entity will represent individual consultations and will be a weak entity with a unique identifier, date, time, notes, and a reference to the patient. Each consultation is linked to one patient and can be conducted by one nutritionist.
+
+- **DietPlan**: This entity will store details of diet plans, with a unique identifier, name, description, and duration in weeks.
+
+- **Meal**: This entity will classify meals by type and time of day, with a unique identifier, meal type, and time of day.
+
+- **Food**: This entity will contain information about food items, including a unique identifier, name, calories, protein, carbs, and fat content.
+
+- **Measurement**: This entity will track patient measurements over time, with a unique identifier, date, weight, height, and BMI.
+
+- **Goal**: This entity will represent health goals for patients, including a unique identifier, goal description, target date, and status.
+
+The schema must also define the following relationships:
+
+- **has**: This relationship connects patients to nutritionists, indicating who provides the service. Each patient can have multiple nutritionists, and each nutritionist can consult with multiple patients.
+
+- **attends**: This relationship links patients to consultations, indicating participation. Each patient can attend one consultation, and each consultation can involve one patient.
+
+- **conducts**: This relationship connects nutritionists to consultations, indicating who leads the consultation. Each consultation is conducted by one nutritionist, and each nutritionist can conduct multiple consultations.
+
+- **recommends**: This relationship links consultations to diet plans, indicating the recommended plan. Each consultation results in one diet plan, and each diet plan can be recommended for multiple consultations.
+
+- **includes**: This relationship connects diet plans to meals, indicating the meals included in the plan. Each diet plan includes one or more meals, and each meal can be part of multiple diet plans.
+
+- **consists_of**: This relationship links meals to food items, indicating the components of a meal. Each meal consists of one or more food items, and each food item can be part of multiple meals.
+
+- **records**: This relationship connects patients to measurements, indicating the measurements taken for a patient. Each patient has one or more measurements, and each measurement is recorded for one patient.
+
+- **sets**: This relationship links patients to goals, indicating the goals set by a patient. Each patient has one or more goals, and each goal is associated with one patient.
+
+The schema should ensure data integrity through appropriate primary and foreign keys, and it should support efficient querying and reporting of nutrition-related data.

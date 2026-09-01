@@ -1,0 +1,11 @@
+The database requirements center on modeling a system for tracking film market estimations across global markets. The schema defines three core entity sets to capture films, markets, and the estimations linking them.  
+
+The **film** entity represents individual movies, with Film_ID as its primary key. Each film record includes Title, Studio, Director, and Gross_in_dollar to capture essential production and financial details.  
+
+The **market** entity tracks geographic regions where films are analyzed, identified by Market_ID. Attributes include Country and Number_cities to represent the market’s location and scale.  
+
+The **film_market_estimation** entity captures estimation data for a film’s performance in a specific market and year. Its primary key, Estimation_ID, ensures uniqueness. Attributes Low_Estimate and High_Estimate store projected revenue ranges, while Type and Year classify and timestamp the estimation.  
+
+Two relationship sets connect film_market_estimation to the other entities. The **References_film_market_estimation_to_film** relationship links each estimation to a single film (cardinality 1 on the film side), allowing multiple estimations per film (cardinality N on the estimation side). Similarly, the **References_film_market_estimation_to_market** relationship ties each estimation to one market (cardinality 1), supporting multiple estimations per market (cardinality N).  
+
+This design accommodates scenarios where a film may have estimations in multiple markets over different years, and a single market may track numerous films. The separation of estimations into their own entity allows for granular tracking of projections, type classifications, and temporal data while maintaining referential integrity through foreign keys.

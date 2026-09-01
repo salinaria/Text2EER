@@ -1,0 +1,19 @@
+**Database Requirements Description**
+
+To support a mountain trekking platform, the database must capture detailed information about trekkers, guides, mountains, trails, equipment, emergency contacts, trips, and reviews. The schema should be designed to efficiently manage and query relationships between these entities while ensuring data integrity and scalability.
+
+1. **Trekker Information**: The system must track individual trekkers, including their unique identifier, full name, phone number, and any medical conditions. This information is essential for communication and safety planning during trips.
+
+2. **Guide Information**: Guides are critical for leading trekkers and must be uniquely identifiable by their license number. Attributes such as years of experience will help users assess a guide’s qualifications.
+
+3. **Mountain and Trail Details**: Mountains and trails are core elements of the platform. Each mountain should have a unique identifier, a name, elevation, and geographic location. Trails, which are specific paths within a mountain, should also have a unique identifier, a name, difficulty level, distance, and a reference to the mountain they are located on.
+
+4. **Emergency Contacts**: Trekkers may have emergency contacts who are linked to them via their unique identifier. Emergency contacts should include the contact’s name, relationship to the trekker, phone number, and a unique identifier.
+
+5. **Trips and Group Management**: Trips represent planned trekking adventures and must include a unique identifier, start and end dates, group size, and references to the guide leading the trip and the trail being followed. Each trip is associated with a single guide but can involve multiple trekkers and equipment.
+
+6. **Equipment Rental and Usage**: The system should track available equipment, such as tents or backpacks, and their daily rental costs. Each piece of equipment must have a unique identifier, a name, a type, and a cost per day.
+
+7. **Reviews and Ratings**: Trekkers should be able to leave reviews and ratings for trips they have participated in. These reviews should include a unique identifier, a rating, a comment, and a reference to the trip being reviewed.
+
+The schema must include relationships to link these entities meaningfully. For example, trekkers participate in trips, guides lead trips, trips follow trails, trekkers have emergency contacts, trips involve equipment, trails are contained within mountains, and trips receive reviews. These relationships must support the specified cardinalities to ensure accurate representation of real-world interactions within the mountain trekking domain.

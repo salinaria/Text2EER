@@ -1,0 +1,12 @@
+We need a relational database that captures the core entities involved in our clinical operations and the interactions among them.  
+
+**Entities**  
+- **Doctors** – Each doctor is identified uniquely by their name. The table will store the doctor’s name (primary key) and their address.  
+- **Patients** – Each patient is identified by a patient type. The patient type field will serve as the primary key, and the table will also hold a details field for any additional patient information.  
+- **Tests** – Each test is identified by a test type. The test type field will be the primary key and the table will include a description of the test.  
+
+**Relationships**  
+- **Treats** – This relationship records which doctors are treating which patients. It will be implemented as a many‑to‑many link between the Doctors and Patients tables, ensuring that every treatment instance is tracked.  
+- **Log** – This relationship captures which tests are logged for which patients. It will be a many‑to‑many link between the Patients and Tests tables, allowing us to maintain a comprehensive log of all tests performed or scheduled for each patient.  
+
+The design should enforce referential integrity so that every entry in the Treats relationship references valid doctor and patient records, and every entry in the Log relationship references existing patient and test records. Indexes on the primary keys (Name for Doctors, Type for Patients, and Type for Tests) will support fast look‑ups, and composite indexes on the linking tables will accelerate join queries for treatment and test logs.

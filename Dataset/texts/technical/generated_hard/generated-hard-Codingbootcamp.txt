@@ -1,0 +1,37 @@
+We require a database schema to support the management of a training program's information. The schema must represent the following entities and relationships:
+
+1. Person: A general entity for individuals, with attributes person_id and name. The person_id serves as the primary key. This entity will be specialized by two subtypes.
+
+2. Student: A weak entity that specializes Person. It must include attributes student_id, enrollment_date, and previous_education, with student_id as the primary key.
+
+3. Instructor: Another weak entity that specializes Person. It should have attributes instructor_id, expertise, years_of_experience, and a composite address comprised of street, city, and zip_code. The instructor_id will be the primary key.
+
+4. Course: An entity with attributes course_code, course_name, and credits, where course_code is the primary key.
+
+5. Module: An entity with attributes module_id, module_name, and duration, using module_id as the primary key.
+
+6. Assignment: A weak entity with attributes assignment_id, title, due_date, and max_score, where assignment_id is the primary key.
+
+7. Submission: A weak entity including attributes submission_id, submission_date, score, and feedback, with submission_id as the primary key.
+
+8. Bootcamp: An entity with attributes bootcamp_id, name, start_date, and end_date, using bootcamp_id as the primary key.
+
+9. Material: A weak entity with attributes material_id, type, and content, where material_id is the primary key.
+
+The following relationships must be captured in the schema:
+
+10. Enrolls_in: Connects Student and Course, where a Student can enroll in multiple Courses and a Course can have multiple Students enrolled.
+
+11. Teaches: Connects Instructor and Course, with each Course being taught by one Instructor, while an Instructor can teach multiple Courses.
+
+12. Contains: Connects Course and Module, where each Course contains multiple Modules.
+
+13. Includes: Connects Module and Assignment, with each Module including multiple Assignments.
+
+14. Submits: Connects Student, Assignment, and Submission, indicating that a Student submits one Submission per Assignment.
+
+15. Offers: Connects Bootcamp and Course, where a Bootcamp can offer multiple Courses.
+
+16. Uses: Connects Module and Material, where a Module can use multiple Materials.
+
+This schema will serve as the foundation for tracking and managing the various aspects of the training program.

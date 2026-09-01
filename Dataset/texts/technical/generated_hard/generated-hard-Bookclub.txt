@@ -1,0 +1,39 @@
+---
+
+**Project Brief: Database Schema for a Book Club Management System**
+
+We need an E/R schema designed for a book club application. The system should track members, books, meetings, discussions, genre classifications, reader reviews, and literary awards. Please clearly define all entity sets, relationship sets, cardinalities, and participation constraints needed to represent this data, and justify your design choices.
+
+Here are the entities and attributes the schema must capture:
+
+**Members** are the primary users of the system. Each member is identified by a unique member ID and also stores their name, address, and join date.
+
+**Books** form the core catalog. Each book has a unique book ID, a title, an author, and an ISBN.
+
+**Meetings** represent the scheduled gatherings of the club. Each meeting has a unique meeting ID, along with its date, time, and location.
+
+**Discussions** are a weak entity dependent on meetings. Each discussion has a unique discussion ID and a summary of what was discussed. Because discussions only exist in the context of a specific meeting, they cannot exist independently — the schema should model this identifying relationship clearly.
+
+**Genres** provide classification for books. Each genre has a unique genre ID and a genre name (e.g., "Science Fiction," "Mystery").
+
+**Reviews** are another weak entity, this time dependent on books. Each review has a unique review ID, a rating, and a comment. Reviews cannot exist without an associated book, so the identifying relationship should be explicit in the design.
+
+**Awards** capture literary honors. Each award has a unique award ID, an award name, and the year it was given.
+
+The relationships between these entities are as follows:
+
+A **Member** borrows a **Book**. This is a one-to-many relationship — a member can borrow many books, but each book is borrowed by only one member at a time.
+
+A **Meeting** features a **Book**. This is a one-to-one relationship — each meeting focuses on exactly one book, and each book is featured in at most one meeting.
+
+A **Book** belongs to a **Genre**. This is a many-to-one relationship — a genre can be associated with many books, but each book belongs to exactly one genre.
+
+A **Meeting** creates a **Discussion**. This is a one-to-one relationship — each meeting creates exactly one discussion, and each discussion is created by exactly one meeting.
+
+A **Member** participates in a **Discussion**. This is a many-to-one relationship — a discussion can have many members participating, but each member participates in only one discussion at a time.
+
+A **Book** receives **Reviews**. This is a one-to-many relationship — a book can receive many reviews, but each review is associated with only one book.
+
+A **Book** wins an **Award**. This is a many-to-many relationship — a book can win multiple awards, and an award can be won by multiple books.
+
+Please ensure the E/R diagram accurately reflects all of the above, including proper treatment of the two weak entities and their identifying relationships.

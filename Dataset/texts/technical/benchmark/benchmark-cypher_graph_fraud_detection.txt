@@ -1,0 +1,7 @@
+The system must maintain a persistent record of each financial account, every transaction that occurs against those accounts, and the devices used to initiate activity. An **Account** entity is required, identified uniquely by an `accountId`. For each account the database must store the date and time it was opened (`openedAt`) and a calculated `riskScore` that reflects the assessed risk profile of the account.
+
+Every movement of funds must be captured as a **Transaction** entity. Each transaction is uniquely identified by a `transactionId`. The record must include the monetary `amount` transferred and the exact `timestamp` of when the transaction was processed.
+
+To support device‑level monitoring, a **Device** entity is needed. Each device is uniquely identified by a `deviceId` and must have an associated `fingerprint` attribute that stores a cryptographic representation of the device’s characteristics.
+
+The primary key for each entity is the identifier field (`accountId`, `transactionId`, and `deviceId` respectively). All three entities should be defined with these keys to enforce uniqueness and to serve as the basis for any future foreign‑key relationships or referential integrity constraints.

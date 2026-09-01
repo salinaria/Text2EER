@@ -1,0 +1,15 @@
+The system must store patient information in an entity Patient whose primary key is P_ID. Each patient record contains the attributes name, sex, and address, together with a composite attribute group date_admitted and date_discharged that together describe the stay.  
+
+A separate entity Employee serves as a superclass for the specialized types Doctor, Receptionist, and Nurse. Employee has the primary key EID and includes the attributes salary, E_address, sex, NID, and history.  The Doctor entity is itself extended by two subclasses: Trainee and Permanent, each representing a distinct employment category within the medical staff.  
+
+The Record entity holds clinical documentation; its primary identifier is record_no, and each record is linked to a patient via the patient_id attribute, together with fields appointment and description.  
+
+Room management is captured by the Rooms entity, whose primary key is rooms_id and which also stores a period attribute to denote occupancy intervals.  The Medicine entity tracks inventory and pricing, with attributes price, code, and quantity.  
+
+Treatment is modeled as a weak entity, implying that its identifier is determined by its relationship to other entities.  The bill relationship connects Treatment, Patient, and Medicine in a many‑to‑many pattern between treatments and patients, and a many‑to‑one link to medicine, ensuring that each treatment can involve multiple patients and multiple medicines while each medicine is associated with a single bill line.  
+
+Patients are assigned to rooms through the assigned relationship, which enforces a one‑to‑one correspondence between a patient and a specific room.  Clinical care is recorded via the attends relationship, establishing a one‑to‑one link between a patient and the physician (Doctor) who provides treatment.  
+
+Nursing supervision of rooms is represented by the governs relationship, which ties a single room to many nurses, reflecting that multiple nursing staff may oversee the same room.  Administrative handling of records is captured by the maintains relationship, linking a receptionist (a subclass of Employee) to many records, indicating that each receptionist is responsible for a portfolio of patient files.  
+
+Collectively, these entities, attributes, keys, relationships, cardinalities, and inheritance hierarchies define the complete data model required for the hospital application.

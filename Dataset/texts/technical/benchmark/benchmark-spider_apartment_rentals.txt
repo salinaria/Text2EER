@@ -1,0 +1,33 @@
+# Database Requirements for Apartment Management and Booking System
+
+## Overview
+
+The database must support a comprehensive apartment management system that handles building information, individual apartment units, facility tracking, guest management, booking operations, and unit status monitoring. This system will serve as the foundation for managing residential properties and their rental activities.
+
+## Core Entities and Attributes
+
+### Apartment Buildings
+The system must maintain detailed records for each apartment building in the portfolio. Each building requires a unique identifier (building_id), along with descriptive information including a short name, full name, detailed description, complete address, manager assignment, and contact phone number. The building_id serves as the primary key for uniquely identifying each structure.
+
+### Apartments
+Individual apartment units must be tracked within the system, with each unit possessing its own identifier (apt_id). Apartments are associated with specific buildings through a building_id reference, and they require classification by type code, unit number, and room configuration details including counts for bathrooms, bedrooms, and total rooms. Each apartment is uniquely identified by its apt_id.
+
+### Apartment Facilities
+The system must capture the various facilities and amenities available within each apartment unit. This relationship-based entity links apartments to their specific facility codes, creating a many-to-one relationship where multiple facility records can exist for a single apartment. The apt_id functions as the primary key for this entity.
+
+### Guests
+Guest information must be maintained for all individuals who book apartments. Each guest record contains personal details including gender code, first name, last name, and date of birth. The guest_id serves as the primary key to uniquely identify each person in the system.
+
+### Apartment Bookings
+The core booking functionality requires tracking reservation details including the unique booking identifier (apt_booking_id), references to both the specific apartment and guest involved, booking status codes, and the scheduled start and end dates for each reservation. The apt_booking_id acts as the primary key for booking records.
+
+### View Unit Status
+The system must monitor and record the availability status of apartment units over time. This entity captures historical and current status information through references to both apartments and bookings, along with the specific status date and an availability indicator (available_yn). The status_date serves as the primary key for this temporal tracking entity.
+
+## Relationship Structure
+
+The database design establishes several critical relationships between entities. Apartments relate to buildings in a many-to-one cardinality, reflecting that multiple apartment units can exist within a single building. Apartment facilities also follow a many-to-one relationship with apartments, allowing for multiple facility records per unit. Booking records connect to both guests and apartments in many-to-one relationships, enabling guests to make multiple bookings while ensuring each booking references exactly one apartment and one guest. The view unit status entity maintains many-to-one relationships with both bookings and apartments, supporting the tracking of status changes over time while linking back to specific booking and apartment records.
+
+## Design Assumptions
+
+The schema assumes that building information remains relatively static while apartment configurations may change over time. Booking information represents active and historical reservations, while the view unit status provides temporal visibility into apartment availability. The many-to-one relationships reflect real-world constraints where individual units belong to single buildings, and each transaction involves one guest and one apartment unit.

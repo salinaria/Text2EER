@@ -1,0 +1,23 @@
+You are required to define a conceptual data model for a ride‑hailing service that tracks users, customers, drivers, vehicles, rides, offers, work shifts and the ways these elements interact.  
+
+The model begins with a **User** entity that represents any person interacting with the system. Each user is identified by a unique **User_ID** and possesses a composite name consisting of **FirstName** and **LastName**. Additional personal details include **Phone**, **Address**, **Email**, **User_Type** (to distinguish between different roles such as customer or driver) and **DateOfBirth**.  
+
+Two specialized kinds of users are identified through ISA relationships: **Customer** and **Driver**. A customer inherits all user attributes and is the party that requests and pays for rides. A driver also inherits the user attributes and is further characterized by a **License_no**, its **License_Expiry** date, and a **Rating_Score** that reflects service quality.  
+
+The fleet is represented by a **Cab** entity. Each cab is uniquely identified by its **VIN** and also carries a registration number (**Reg_no**), seating capacity, colour, and a **Taxi_Status** indicating whether it is available, in service, or out of operation. The cab type is captured as a composite attribute that can take one of three predefined values: **Economy**, **Standard**, or **Premium**.  
+
+Promotional or discount information is stored in an **Offers** entity, where each offer is distinguished by an **Offer_ID** and described by an **Offer_Type**.  
+
+Work schedules for drivers are modeled with a **Shifts** entity. Each shift has a unique **Shift_ID**, a start time (**Start_time**) and an end time (**End_time**).  
+
+Ride activity is captured by a **Ride** entity. Every ride receives a distinct **Ride_ID** and is linked to a booking identifier (**Booking_ID**). The ride records the travelled **Distance**, the charged **Fare**, a passenger‑provided **Rating**, timestamps for the start and end of the trip (**Start_time**, **End_time**), and the geographic points of pickup and drop‑off (**Pickup_Location**, **Drop_Location**).  
+
+Relationships among these entities are as follows:  
+
+- A **Customer** books a **Ride** through the **Books** relationship, which is one‑to‑one: each booking involves exactly one customer and exactly one ride.  
+- A **Customer** may also be the party that **Is selected For** a particular ride, again a one‑to‑one association indicating which customer is assigned to which ride.  
+- Payment handling is expressed by the **Pays for** relationship, which is many‑to‑many: a customer can pay for multiple rides (e.g., splitting fares) and a ride may involve payments from several customers (e.g., shared rides).  
+- A **Driver** owns one or more cabs via the **Owns** relationship, establishing that each driver is associated with a single cab record while a cab can be linked to many drivers over time (reflecting possible changes in assignment).  
+- Drivers are assigned to work periods through the **Works for** relationship, where each driver can undertake many shifts, but each shift is staffed by exactly one driver.  
+
+All primary keys are explicitly defined (User_ID, License_no, VIN, Offer_ID, Shift_ID, Ride_ID) to guarantee entity uniqueness, and foreign‑key implications arise naturally from the described relationships. This structure captures the essential data needed to manage user profiles, service requests, vehicle assignments, driver scheduling, promotional offers, and ride transactions within the system.

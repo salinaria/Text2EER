@@ -1,0 +1,9 @@
+We need a high-level database design for a community publishing platform. The system must store and retrieve information about users, their articles, comments, photos, article categories, buddy connections, and private messages.
+
+Each user has a username, a unique ID number, gender, and a mailbox. Users can author many articles; each article carries its own ID, title, content, and a reference to its type. Article types are maintained in a separate lookup with an ID and a type name. Users may also upload multiple photos, each identified by an ID, a picture name, the uploader, and the file path.
+
+Readers can comment on articles. Every comment has an ID, its content, a link to the article it belongs to, and the commentator. Comments are visible to other registered users. Users can also leave private messages for one another; each message records an ID, content, the commentator, and the intended respondent. These messages are likewise accessible to other registered users.
+
+A buddy system lets each user maintain a list of friends; each buddy entry stores an ID, the owner's username, and the friend's name. Articles can be read by many registered users, and both comments and private messages can be published to or shared with many registered users.
+
+Please deliver an E/R diagram that captures these entities, attributes, and relationships, along with a brief explanation of any assumptions you make.

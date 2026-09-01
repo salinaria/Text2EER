@@ -1,0 +1,20 @@
+We require a database schema to manage a wardrobe inventory and outfit planning system. The schema will consist of the following entities and relationships:
+
+Entities:
+• Closet: Each closet will be uniquely identified by a closet_id and will have attributes for its location and size.
+• Item: Each individual clothing item will be uniquely identified by an item_id and will have a description, color, and size.
+• ClothingType: Clothing items will be categorized by their type using a ClothingType entity with a unique type_id and a type_name attribute.
+• Material: The material composition of clothing items will be tracked via a Material entity with a unique material_id and material_name.
+• Color: Colors will be managed in a separate Color entity, with a unique color_id, color_name, and hex_code to accurately represent shades.
+• Season: A Season entity, identified by a season_id, will be used to categorize items and outfits by season_name.
+• Outfit: Outfits will be represented by an Outfit entity with a unique outfit_id, a name, and an occasion.
+
+Relationships:
+• An Item can be classified under one ClothingType (is_a relationship). Each Item corresponds to exactly one ClothingType, while a ClothingType may be associated with multiple Items.
+• An Item may be made of one or more Materials (made_of relationship). Each Material may be used in multiple Items, but each Item is linked to at least one Material.
+• An Item can have one or more Colors (has_color relationship). Each Color may be associated with multiple Items, but each Item must have at least one Color.
+• An Item is stored in exactly one Closet (stored_in relationship). A Closet may contain multiple Items.
+• An Outfit consists of multiple Items (consists_of relationship). Each Outfit is composed of one or more Items, and an Item may be part of multiple Outfits.
+• An Item may be appropriate for one or more Seasons (worn_in relationship). This relationship allows an Item to be linked to multiple Seasons. Similarly, an Outfit may also be associated with multiple Seasons through the same worn_in relationship, although each Outfit is primarily intended for a single season.
+
+This schema design ensures that all wardrobe items are systematically organized by type, material, color, storage location, and seasonal appropriateness, while also supporting the creation and management of complete outfits.

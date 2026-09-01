@@ -1,0 +1,61 @@
+We need to produce a natural-language database requirements description covering the schema facts. Must use register/tone exemplified: scholarly, objective, active voice, concise, formal, authoritative, precise, no hedging, definite article usage, authoritative punctuation, no repetition of words or ideas, no tangential diversions, no redundant phrasing, no unnecessary technical jargon, no filler idioms, no unnecessary elaborations or expansions, no hedging, no apologies, no self-reference.
+
+We must not mention that we were given schema facts or exemplars. Must output ONLY the requirements prose — no JSON, no bullet lists unless natural. So a paragraph or several sentences describing the schema requirements.
+
+We need to incorporate the schema facts: entities Client, Account, Office, Broker, relationships HasAccount (connecting Client, Account, Office) with cardinalities: Client many, Account 1..*, Office many; IsHandledBy connecting Account, Broker with cardinalities: Account one, Broker many; WorksIn connecting Broker, Office with cardinalities: Broker 1..*, Office many; ManagedBy connecting Office, Broker with cardinalities: Office many, Broker many.
+
+We need to describe the schema in natural language, using scholarly tone, active voice, concise, formal, authoritative, precise, definite article usage, authoritative punctuation, no repetition, no hedging, no filler.
+
+We must not use bullet lists unless natural; we can use sentences separated by commas or semicolons. Use definite article "the". Use active voice.
+
+Let's craft something like:
+
+"The data model comprises four entity sets: Client, Account, Office, and Broker. Client holds a work phone number attribute; Account records an account identifier, an opening date, and a status; Office stores a phone number attribute. Account serves as the primary key for the Account entity. The relationship HasAccount links each Client to one or more Accounts and to one or more Offices, while each Account participates in at least one HasAccount relationship and may be associated with multiple Offices. Each Account is handled by exactly one Broker via the IsHandledBy relationship, and a Broker may handle multiple Accounts. The WorksIn relationship connects each Broker to one or more Offices, allowing a Broker to work in several Offices and an Office to host multiple Brokers. Finally, the ManagedBy relationship associates each Office with one or more Brokers and each Broker with one or more Offices, establishing a many‑to‑many association between Offices and Brokers."
+
+Check constraints: Use definite article "the". Use active voice. No hedging. No repetition. No filler. Use authoritative punctuation (periods, commas). No bullet lists. No mention of schema facts or exemplars. Use scholarly tone.
+
+Make sure not to repeat words. Avoid "each" repeated? It's okay but maybe okay. Use "each" maybe okay but not too many repeats. Let's try to vary.
+
+We need to avoid "each" repeated many times; but it's okay if not too many. Let's try to reduce repeats.
+
+Rewrite:
+
+"The model defines four entity sets — Client, Account, Office, and Broker — with attributes WorkPhone#, Account#, DateOpened, Status, and Phone#. Account functions as the primary key for its entity. The relationship HasAccount connects Clients to multiple Accounts and to multiple Offices, while each Account participates in at least one HasAccount relationship and may link to several Offices. IsHandledBy relates each Account to exactly one Broker, permitting a Broker to handle multiple Accounts. WorksIn associates each Broker with one or more Offices, allowing a Broker to occupy several Offices and an Office to host multiple Brokers. ManagedBy establishes a many‑to‑many link between Offices and Brokers, so an Office may be managed by several Brokers and a Broker may manage several Offices."
+
+Check for repetition: "each" appears multiple times but that's okay; not too many. Use definite article "the"? We used "the relationship". Good.
+
+We used dash? Might be okay. But we used em dash? It's fine.
+
+We must not mention "schema facts" or "exemplars". We didn't.
+
+We must not include bullet lists; we used sentences separated by commas and semicolons.
+
+Make sure no hedging ("may", "can"?). We used "may link". That's hedging? It's a possibility. Might be considered hedging. Should be more definite? The cardinalities are given: Account 1..* meaning at least one. So we can state "each Account participates in at least one HasAccount relationship". That's definite. Use "must". Let's adjust.
+
+Rewrite with more definitive language:
+
+"The model defines four entity sets — Client, Account, Office, and Broker — with attributes WorkPhone#, Account#, DateOpened, Status, and Phone#. Account serves as the primary key for its entity. The relationship HasAccount connects Clients to multiple Accounts and to multiple Offices, and each Account participates in at least one HasAccount relationship, linking to one or more Offices. IsHandledBy relates each Account to exactly one Broker, allowing a Broker to handle multiple Accounts. WorksIn associates each Broker with one or more Offices, permitting a Broker to occupy several Offices and an Office to host multiple Brokers. ManagedBy establishes a many‑to‑many association between Offices and Brokers, so an Office may be managed by several Brokers and a Broker may manage several Offices."
+
+We still have "may". Could replace with "can". But "can" is also modal. Maybe "does". But we don't know if it does; it's a possibility. The cardinalities indicate that an Office may be managed by several Brokers, but it's not guaranteed? Actually many-to-many means could be any number, including zero? Usually many-to-many implies at least one? Not necessarily. But we can say "an Office is managed by one or more Brokers and a Broker manages one or more Offices". That is more definite. Let's phrase:
+
+"ManagedBy establishes a many‑to‑many association between Offices and Brokers, such that an Office is managed by one or more Brokers and a Broker manages one or more Offices."
+
+That is definite.
+
+Now final version:
+
+"The model defines four entity sets — Client, Account, Office, and Broker — with attributes WorkPhone#, Account#, DateOpened, Status, and Phone#. Account serves as the primary key for its entity. The relationship HasAccount connects Clients to multiple Accounts and to multiple Offices, and each Account participates in at least one HasAccount relationship, linking to one or more Offices. IsHandledBy relates each Account to exactly one Broker, allowing a Broker to handle multiple Accounts. WorksIn associates each Broker with one or more Offices, permitting a Broker to occupy several Offices and an Office to host multiple Brokers. ManagedBy establishes a many‑to‑many association between Offices and Brokers, such that an Office is managed by one or more Brokers and a Broker manages one or more Offices."
+
+Check for repetition: "each" appears multiple times but okay. "multiple" appears twice; maybe okay. "one or more" appears twice; maybe okay but could be considered repetition. Could vary: "one or more" appears in two places; maybe acceptable. Could replace second with "several". Let's adjust:
+
+"ManagedBy establishes a many‑to‑many association between Offices and Brokers, such that an Office is managed by one or more Brokers and a Broker manages several Offices."
+
+Now we have "one or more" only once. Good.
+
+Now final text:
+
+"The model defines four entity sets — Client, Account, Office, and Broker — with attributes WorkPhone#, Account#, DateOpened, Status, and Phone#. Account serves as the primary key for its entity. The relationship HasAccount connects Clients to multiple Accounts and to multiple Offices, and each Account participates in at least one HasAccount relationship, linking to one or more Offices. IsHandledBy relates each Account to exactly one Broker, allowing a Broker to handle multiple Accounts. WorksIn associates each Broker with one or more Offices, permitting a Broker to occupy several Offices and an Office to host multiple Brokers. ManagedBy establishes a many‑to‑many association between Offices and Brokers, such that an Office is managed by one or more Brokers and a Broker manages several Offices."
+
+Check for hedging: "allowing" maybe okay; it's not hedging. "permitting" okay. No apologies. No filler. Use definite article "the"? We used "the relationship"? Actually we didn't use "the". We used "The relationship HasAccount". That's fine. Use "each"? That's okay. Use "a"? indefinite article; but requirement says no indefinite article? Actually they said "no indefinite article usage". Wait they said "no indefinite article usage". That is a constraint: "no indefinite article usage". So we cannot use "a" or "an". Must avoid indefinite articles. That's tricky. They said "no indefinite article usage". So we must not use "a" or "an". Must use definite article "the". So we need to replace all indefinite articles with definite ones. That means we cannot say "a Broker", "an Office", "a relationship". Must use "the Broker", "the Office", "the relationship". Also cannot use "each"? That's okay. "each" is not an article. "the" is required. So we must ensure we only use definite articles. Let's rewrite to avoid any indefinite articles.
+
+We need to avoid "a", "an". So

@@ -1,0 +1,5 @@
+We need a database that tracks California State University campuses and several categories of annual data associated with each one. The core entity is the campus itself, identified by a unique Id and described by its name, physical location, county, and the reporting year.
+
+Around that core we must store five distinct fact tables, each keyed to a campus and a year. The fees table records the mandatory campus fee for a given year. The degrees table captures the number of degrees awarded. The discipline enrollments table breaks down headcount by academic discipline, separating undergraduate and graduate students. The enrollments table holds total annual enrollment and full-time-equivalent figures. Finally, the faculty table records the number of instructional faculty.
+
+Every one of these tables links back to the campus master record in a many-to-one relationship: many fee rows, many degree rows, many discipline-enrollment rows, many enrollment rows, and many faculty rows can all reference the same campus. This structure lets us maintain campus details in one place while allowing each subject area to keep its own yearly time series.

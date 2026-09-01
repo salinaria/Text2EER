@@ -1,0 +1,19 @@
+**Project Brief: Database Schema for Criminal Bail and Appeals Tracking System**
+
+We’re developing a database to systematically track the progression of defendants through bail hearings and appeals within a legal system. The core focus is on documenting relationships between defendants and their charges, the conditions imposed at bail hearings, bond details, and any appeals filed. The system must accurately capture how cases move through procedural stages while supporting compliance, transparency, and reporting needs.
+
+Key entities in scope include defendants, criminal charges, bail hearings, bail conditions, court officials, bonds, appeal filings, and surety information. Here’s how these elements interact:
+
+Each defendant will be uniquely identified with their basic information—name, date of birth, and a composite address (street, city, state, and ZIP code)—to ensure traceability across legal proceedings. Defendants may face multiple charges, each with varying severity and legal classifications, so the system must link a single defendant to many charges while maintaining clarity on the specifics of each allegation.
+
+Bail hearings are the procedural milestones where conditions are set, and these hearings are tied directly to defendants and the charges pending against them. Each hearing will be recorded with a date, time, and courtroom location, and every hearing will be assigned to a single presiding court official (e.g., judge or magistrate). During these hearings, multiple bail conditions may be imposed—such as restrictions on travel or required check-ins—each with a descriptive label for clarity.
+
+The financial aspect of bail is critical. Bonds will be tracked as weak entities, meaning they must be tied directly to a defendant and cannot exist independently. Each bond will include an amount, type (e.g., cash, property), and payment method, ensuring the system captures the specifics of financial arrangements. Where bonds are secured by a surety, the system must record the surety’s contact information and their relationship to the defendant (e.g., spouse, family member).
+
+Appeals introduce another layer of complexity. Defendants may file one or more appeals, each with a specific date filed and stated grounds. The system should model the initiation of each appeal directly from a defendant and ensure that appeals are traceable to the underlying charges and hearings.
+
+Finally, the relationships between hearings, charges, and defendants must be clearly documented. For example, a bail hearing may relate to multiple charges, and a defendant may attend numerous hearings as their case progresses. Similarly, bail conditions are tied exclusively to a single hearing, while defendants may be subject to multiple conditions depending on the case’s complexity.
+
+The goal is to create a schema that supports efficient querying—such as retrieving all charges linked to a defendant, listing hearings for a specific bail official, or tracking appeals filed by a defendant—while maintaining data integrity. We’ll include validation rules to enforce legal constraints, such as ensuring a bond cannot exist without a defendant or that hearings reference valid charges.
+
+This system is intended for use by legal administrators, court staff, and compliance officers who require an auditable record of proceedings. The design should prioritize straightforward data entry while accommodating future enhancements, such as integrating with case management tools or generating automated reports.

@@ -1,0 +1,27 @@
+We need a relational database that captures the lifecycle of product‑related problems and the people who report, investigate, and close them. The schema must store the jaunts that a problem can take—from initial reporting through every logged update to final closure—and the various contextual data that helps us analyze and manage those problems.
+
+**Core entities**
+
+- **Problem_Category_Codes** holds a finite list of categories that a problem can be classified under. Each category is identified by a unique *problem_category_code* and has a descriptive label (*problem_category_description*).  
+- **Problem_Status_Codes** maintains the set of status values that a problem can hold (for example, “Open”, “In Progress”, “Closed”). Each status is uniquely identified by *problem_status_code* and described by *problem_status_description*.  
+- **Product** represents the items that can suffer problems. Its primary key is *product_id*, with a human‑readable name and a free‑form detail field.  
+- **Staff** stores the people who can report, investigate, or authorize closure of problems. Each staff record is keyed by *staff_id* and contains first and last name fields plus any additional staff details that may be required.  
+- **Problems** is the central table that links a product to the people who reported it and authorized its closure. The primary key is *problem_id*. Each problem record points to the product that has the issue (*product_id*), the staff member who reported it (*reported_by_staff_id*), the staff member who authorised closure (*closure_authorised_by_staff_id*), the dates of reporting and closing, a detailed description, and any other pertinent details.  
+- **Problem_Log** records every entry that is eitthlogged against a problem. The primary key is *problem_log_id*. Each log entry contains the timestamp of the entry, a narrative of what was noted, any fix that was applied, and a free‑form field for supplementary details. synchronous references link the log to the problem it concerns (*problem_id*), the staff member who created the entry (*assigned_to_staff_id*), the current status of the problem at the time of the log (*problem_status_code*), and the category that the problem falls under (*problem_category_code*).
+
+**Relationships and cardinalities**
+
+- A single **Problem_Log** entry must belong to one **Problem_Status_Codes** record,писок but a status can be referenced by many log entries (many‑to‑one).  
+- Each **Problem_Log** entry must also reference one **Problems** record, while a problem can generate many log entries (many‑to‑one).  
+- Every **Problem_Log** entry must identify one **Staff** member who authored it, with the possibility of many log entries per staff member (many‑to‑one).  
+- Each **Problem_Log** entry must tie to one **Problem_Category_Codes** entry; a category can be used by many logitude entries (many‑to‑one).  
+- Each **Problems** record can reference one **Staff** member as the reporter and one as the authoriser of the closure. A staff member may report or authorise many problems (many‑to‑one).  
+- Each **Problems** record must be linked to one **Product**; a product can be the subject of many problems (many‑to‑one).
+
+**Additional constraints**
+
+- All foreign keys must enforce referential integrity.  
+- The *problem_id*, *problem_log_id*, *staff_id*, *product_id*, *problem_category_code*, and *problem_status_code* values must be unique within their tables.  
+- Text fields such as *problem_description*, *log_entry_description*, *log_entry_fix*, and ниндәй *other_* columns should allow adequate length to capture detailed information.  
+
+With this structure, the database will enable us to trace every problem from its origin through all updates and final resolution, while also providing the ability to خپلې analyze categories, statuses, and staff involvement across the product range.

@@ -1,0 +1,9 @@
+The database must support the representation of swimmers, stadiums, events, and the records that capture performance results. A swimmer is identified by a unique identifier (ID) and is described by attributes such as name, nationality, and a series of time‑based metrics (meter_100 through meter_700) together with a final Time value. The swimmer’s ID serves as the primary key for this entity.
+
+A stadium is defined by a distinct ID and includes its name, seating capacity, city, country, and the year it opened. Its ID is the primary key for the stadium entity.
+
+An event represents a competitive occurrence and is identified by its own ID. It carries a name, the year it took place, and a reference to the stadium where it was held (Stadium_ID). The event’s ID is its primary key, and the Stadium_ID attribute must refer to a valid stadium ID, establishing a many‑to‑one relationship from events to stadiums (multiple events may be associated with a single stadium, while a stadium hosts many events).
+
+A record captures the outcome of a swimmer’s participation in a specific event. It contains an ID, a Result field, a Swimmer_ID, and an Event_ID. The Swimmer_ID is designated as the primary key for the record entity, ensuring that each swimmer’s result in a given event is uniquely identified. The Swimmer_ID and Event_ID attributes are foreign keys that reference the corresponding swimmer and event records, respectively, creating many‑to‑one relationships: a swimmer can have multiple records (e.g., across different events), and an event can be linked to many records (each representing a different swimmer’s performance).  
+
+All foreign‑key relationships must enforce referential integrity, and the primary‑key constraints must guarantee uniqueness of swimmer identifiers, stadium identifiers, event identifiers, and record identifiers as defined.

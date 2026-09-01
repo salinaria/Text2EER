@@ -1,0 +1,5 @@
+Construct an E/R schema for a retail staffing and performance tracking system. Clearly define all entity sets and relationship sets needed to represent employees, shops, hiring records, and evaluations, and justify your design choices. 
+
+The schema must track employees using their unique Employee_ID, along with their name, age, and city. For the shops, please include the Shop_ID as the primary key, supplemented by the shop's name, location, district, the total number of products, and the manager's name. 
+
+Regarding the operational logic, the system needs to manage hiring data—indexed by Employee_ID—which should capture the start date and full-time status. This hiring entity must maintain a many-to-one relationship with both the employee and the shop. Additionally, the schema must account for employee evaluations (indexed by Employee_ID) to track the year awarded and the bonus amount, maintaining a many-to-one relationship with the employee.

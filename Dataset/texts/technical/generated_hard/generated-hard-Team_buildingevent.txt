@@ -1,0 +1,9 @@
+We require a database schema to manage data for team-based events. The schema must capture detailed information about participants, teams, activities, locations, events, suppliers, sponsors, and awards.
+
+The data model should include entities for Participant, Team, Activity, Location, Event, Supplier, Sponsor, and Award. Within Participant, we need attributes for participant_id, first_name, last_name, and phone_number, with participant_id serving as the primary key. The Team entity requires team_id, team_name, and score, using team_id as the primary key. Activities will be characterized by activity_id, activity_name, description, and duration, with activity_id as the primary key.
+
+For tracking venues, the Location entity will include location_id, street, city, zip, and capacity, with location_id as the primary key. Each event will be recorded in the Event entity with attributes event_id, event_date, theme, and total_cost, and event_id as the primary key. Suppliers and sponsors will be represented by separate entities, each with their respective IDs, names, and additional contact information. Awards will be modeled as a weak entity, dependent on events and teams.
+
+The relationships between these entities must enforce the following cardinalities: each participant belongs to exactly one team; teams can participate in multiple activities and an activity can be joined by multiple teams; each event includes one or more activities; each event takes place at a single location, and each location hosts one event; an event can use multiple suppliers; and an event receives funding from one or more sponsors. Lastly, teams can win one or more awards during an event, with each award tied to a specific team and event.
+
+The schema should reflect these requirements with appropriate constraints and keys to ensure data integrity and support efficient querying and reporting.

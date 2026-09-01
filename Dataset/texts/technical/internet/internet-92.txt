@@ -1,0 +1,24 @@
+To support the academic environment described, the database must contain a set of entity types that capture the core objects and the relationships among them.  
+
+The **Person** entity shall store a person’s last name and age. This entity serves as the supertype for both **Student** and **Professor**; each Professor is a Person, and a Person may or may not hold a Professor role.  
+
+The **Student** entity, derived from Person, shall be linked to a **City** through the **Resident** relationship, indicating the city in which the student resides. A student also participates in the **Enrolled** relationship, which connects Student to **Course**, allowing a student to be registered in multiple courses and a course to have many enrolled students.  
+
+The **Graduate Student** entity is a specialization of Student. Each Graduate Student must be linked to a **Professor** via the **Advised by** relationship, meaning a graduate student is advised by a single professor while a professor may advise many graduate students.  
+
+The **Course** entity shall store a title, description, and credit value. Every course is taught by a **Professor** through the **Taught by** relationship, establishing that a professor can teach multiple courses but each course has exactly one instructor. The **Meets** relationship ties a Course to a specific **Time** (day and hour) and a **Room** (number and building), indicating where and when the course occurs. A course may have multiple meeting instances, each defined by a distinct Time‑Room pair.  
+
+The **Time** entity records the day and hour of a meeting, while the **Room** entity records the room number and the building in which the meeting takes place. Both entities are referenced by the **Meets** relationship.  
+
+The **City** entity holds a name and a state. It is linked to **Student** via the **Resident** relationship, indicating the student’s city of residence, and to **Person** via the **Birth Place** relationship, indicating the city where a person was born.  
+
+All relationships must enforce appropriate cardinalities:  
+- **Belongs to** (Person ↔ Professor) – each Professor is a Person; a Person may or may not be a Professor.  
+- **Taught by** (Course ↔ Professor) – one Course is taught by one Professor; a Professor may teach many Courses.  
+- **Advised by** (Graduate Student ↔ Professor) – one Graduate Student is advised by one Professor; a Professor may advise many Graduate Students.  
+- **Resident** (Student ↔ City) – each Student resides in one City; a City may have many Students.  
+- **Birth Place** (Person ↔ City) – each Person has a birth city; a City may be the birth place of many Persons.  
+- **Enrolled** (Student ↔ Course) – many‑to‑many relationship, allowing multiple Students to enroll in multiple Courses.  
+- **Meets** (Course ↔ Time ↔ Room) – each Course meeting is associated with one Time and one Room; a Course may have multiple meeting records.  
+
+The database design therefore requires the above entity sets with their specified attributes and the relationships that connect them, ensuring that all required data about persons, students, graduate students, courses, time slots, rooms, and cities are captured and linked according to the stated business rules.

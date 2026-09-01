@@ -1,0 +1,33 @@
+The healthcare information system must store and manage data about all key personnel, facilities, and clinical activities required for day‑to‑day operations and clinical decision support.  
+The schema is organized around the following core entities, each identified by a primary key that guarantees uniqueness and enforces integrity.
+
+**Physician** – identified by an *EmployeeID*, the entity captures the physician’s name, position, and social security number.  
+**Department** – identified by a *DepartmentID*, it records the department’s name and head.  
+**Affiliated_With** – a linking table that associates a *Physician* with a *Department* and records whether the affiliation is primary. Its primary key is the *Physician* identifier, ensuring that each physician can have at most one primary affiliation record.  
+**Procedures** – each procedure is uniquely identified by a *Code* and stores the procedure’s name and cost.  
+**Trained_In** – records the relationship between a *Physician* and a *Procedures* entry, including the certification date and expiration date. The primary key is the physician identifier, so each physician has one training record per procedure.  
+**Patient** – uniquely identified by a *SSN*, it stores the patient’s name, address, phone, insurance identifier, and primary care physician.  
+**Nurse** – identified by an *EmployeeID*, it stores the nurse’s name, position, registration status, and social security number.  
+**Appointment** – each appointment has a unique *AppointmentID* and records the patient, the preparing nurse, the attending physician, the start and end times, and the examination room.  
+**Medication** – identified by a *Code*, it stores the medication’s name, brand, and description.  
+**Prescribes** – records the prescription of a medication to a patient by a physician during an appointment, including the prescription date, dose, and the appointment reference. The primary key is the physician, ensuring one prescription record per physician per medication.  
+**Block** – identified by a *BlockFloor* and *BlockCode*, it represents a building block that may contain multiple rooms.  
+**Room** – uniquely identified by a *RoomNumber*, it stores the room type, the block floor and code it belongs to, and an unavailable flag.  
+**On_Call** – associates a *Nurse* with a *Block* and records the on‑call start and end times. The primary key is the nurse identifier.  
+**Stay** – Mekt a unique *StayID* for each patient’s hospitalization, storing the patient, the room assigned, and the stay start and end dates.  
+**Undergoes** – records the performance of a procedure by a patient during a stay, including the date, physician, and assisting nurse. The primary key is the patient identifier, ensuring one record per patient per procedure.
+
+The relationships between these entities are defined with explicit cardinalities:
+
+- A **Department** can reference many **Physician** records, but each **Physician** is linked to only one **Department**.  
+- An **Affiliated_With** record connects a **Physician** to a **Department**, with a many‑to‑one relationship from **Affiliated_With** to **Department** and from **Affiliated_With** to **Physician**.  
+- A **Trained_In** record linksანგ **Physician** to a **Procedure**, with many **Trained_In** rows per **Physician** and many **Trained_In** rows per **Procedure**.  
+- A **Patient** can be associated with many **Physician** records (e.g., multiple specialists), but each **Physician** is referenced by many **Patient** records.  
+- An **Appointment** involves one **Physician** and one **Nurse**, but each **Physician** and **Nurse** can participate in many appointments.  
+- A **Prescribes** record links a **Physician** to a **Medication** for a **Patient** during an **Appointment**, with many prescriptions per **Physician**, per **Medication**, per **Patient**, and per **Appointment**.  
+- A **Room** belongs to one **Block**, while a **Block** can contain many **Rooms**.  
+- An **On_Call** record associates a **Nurse** with a **Block**, with many on‑call assignments perवी **Nurse** and many per **Block**.  
+- A **Stay** involves one **Patient** and one **Room**, but each **Patient** can have many stays and each **Room** can host many stays over time.  
+- An **Undergoes** record links a **Patient** to a **Procedure** performed during a **Stay**, with the performing **Physician** and assisting **Nurse** recorded, and many such records per **Patient**, per **Procedure**, and per **Stay**.
+
+These entities, attributes, primary keys, and relationships collectively provide a comprehensive, normalized data model that supports clinical workflow, staffing coordination, resource allocation, and regulatory reporting for the healthcare organization.

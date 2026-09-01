@@ -1,0 +1,22 @@
+We require a database schema to manage information about television viewing environments and related interactions. The schema must include the following entities and relationships:
+
+Entities:
+- Person: Each person will be uniquely identified by a person_id and will also have a name attribute.
+- Remote: Remotes will be tracked by a remote_id and will have a brand attribute.
+- TV: Televisions will have a tv_id as their primary identifier along with brand and screen_size attributes.
+- Channel: Channels will be identified by channel_number and will include name and genre attributes.
+- LivingRoom: Living rooms will be uniquely identified by a room_id with additional attributes for size and color.
+- Sofa: Sofas, which are treated as a weak entity dependent on the LivingRoom, will have a sofa_id along with material and num_seats attributes.
+- Program: Programs will be uniquely identified by program_id and will have title, duration, and air_time attributes. The air_time attribute will be a composite attribute composed of time and day.
+
+Relationships:
+- uses: This relationship connects a Person to a Remote. Each person may use multiple remotes, while each remote is used by one person.
+- controls: This relationship links a Remote to a TV. Each remote controls exactly one TV, and each TV is controlled by one remote.
+- broadcasts: This relationship connects a TV to multiple Channels. A TV may broadcast several channels, but each channel is broadcast by one TV.
+- watches: This relationship connects a Person to a TV. Each person watches one TV, and each TV is watched by one person.
+- located_in: This relationship connects a TV to a LivingRoom. Each TV is located in one living room, and each living room contains one TV.
+- sits_on: This relationship connects a Person to a Sofa. Each person may sit on one sofa, and each sofa may be used by one person.
+- shows: This relationship connects a Channel to multiple Programs. Each channel may show several programs, but each program is shown on one channel.
+- chooses: This relationship connects a Person, a Program, and a TV. A person may choose multiple programs using one TV; however, each program is chosen by one person using one TV.
+
+The schema should accurately represent these entities and their interrelationships, ensuring that all primary keys and cardinalities are properly enforced.

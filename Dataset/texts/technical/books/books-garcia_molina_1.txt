@@ -1,0 +1,11 @@
+The system shall maintain a catalog of films identified by a composite key consisting of the film’s title together with its release year. For each film the record must store the title, the year of release, the duration of the motion picture, and its classification type.  
+
+The database shall also retain information about individuals who appear in the films. Each star is described by a unique name and a residential address; the name serves as the primary identifier for that entity.  
+
+Production entities are represented by studios, each of which is uniquely identified by its name and may be associated with an address. The studio name functions as its primary key.  
+
+A relationship links each film to the studio that owns it. This relationship enforces a one‑to‑many cardinality: a single studio may own multiple films, while each film is owned by exactly one studio.  
+
+Another relationship connects films to the performers who appear in them. This relationship is many‑to‑many, allowing any number of stars to be associated with a given film and any star to be linked to multiple films.  
+
+All primary keys and foreign key dependencies must be preserved to ensure referential integrity, and any additional business rules governing the storage of length, filmType, or address data should be documented in the schema definition.

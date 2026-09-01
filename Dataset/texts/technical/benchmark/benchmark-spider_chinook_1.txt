@@ -1,0 +1,47 @@
+The database must support a media‑commerce application that tracks music recordings, sales, customers, employees and playlists.  
+
+An **Album** entity records each album’s identifier, title and the artist who created it; AlbumId serves as the primary key.  
+
+An **Artist** entity stores the artist’s identifier and name, with ArtistId as its primary key.  
+
+A **Customer** entity holds contact and billing details — CustomerId, first and last name, company, address, city, state, country, postal code, phone, fax, e‑mail and the identifier of the employee who provides support; CustomerId is the primary key.  
+
+An **Employee** entity contains personnel information — EmployeeId, last and first name, job title, the identifier of the employee to whom they report, birth date, hire date, address, city, state, country, postal code, phone, fax and e‑mail; EmployeeId is the primary key.  
+
+A **Genre** entity lists music genres, identified by GenreId and described by a Name field; GenreId is the primary key.  
+
+An **Invoice** entity captures each sale transaction, including InvoiceId, the customer to whom it is billed, the invoice date, billing address components and the total amount; InvoiceId is the primary key.  
+
+An **InvoiceLine** entity represents the individual items on an invoice, storing InvoiceLineId, the invoice it belongs to, the track purchased, unit price and quantity; InvoiceLineId is the primary key.  
+
+A **MediaType** entity distinguishes the format of recordings (e.g., MPEG audio, AAC) with MediaTypeId and Name; MediaTypeId is the primary key.  
+
+A **Playlist** entity stores user‑defined collections, identified by PlaylistId and named by a Name attribute; PlaylistId is the primary key.  
+
+A **PlaylistTrack** entity records the many‑to‑many association between playlists and tracks, using PlaylistId and TrackId as a composite primary key.  
+
+A **Track** entity holds details of each individual recording — TrackId, name, the album it appears on, media type, genre, composer, length in milliseconds, file size in bytes and unit price; TrackId is the primary key.  
+
+Relationships among these entities are defined as follows:  
+
+Each **Album** is associated with exactly one **Artist**, while an artist may have many albums (References_Album_to_Artist, N:1).  
+
+Each **Customer** is assigned to one support **Employee**, and an employee may support many customers (References_Customer_to_Employee, N:1).  
+
+Employees may report to another employee, forming a hierarchical reporting structure where each employee has at most one manager (References_Employee_to_Employee, 1:1).  
+
+Each **Invoice** belongs to a single **Customer**, and a customer can generate many invoices (References_Invoice_to_Customer, N:1).  
+
+Each **InvoiceLine** references exactly one **Track**, and a track can appear on many invoice lines (References_InvoiceLine_to_Track, N:1).  
+
+Each **InvoiceLine** also belongs to exactly one **Invoice**, and an invoice contains many invoice lines (References_InvoiceLine_to_Invoice, N:1).  
+
+Tracks are linked to playlists through the **PlaylistTrack** junction: a playlist can contain many tracks, and a track can be included in many playlists (References_PlaylistTrack_to_Playlist, N:1 and References_PlaylistTrack_to_Track, N:1).  
+
+Each **Track** is associated with one **MediaType**, and a media type can be used by many tracks (References_Track_to_MediaType, N:1).  
+
+Each **Track** is associated with one **Genre**, and a genre can classify many tracks (References_Track_to_Genre, N:1).  
+
+Each **Track** belongs to exactly one **Album**, and an album may contain many tracks (References_Track_to_Album, N:1).  
+
+Together, these entities, attributes, primary keys and relationships constitute the required conceptual schema for the application.

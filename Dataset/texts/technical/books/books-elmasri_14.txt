@@ -1,0 +1,19 @@
+The database will model a university’s academic and administrative environment through a set of relational entities, each identified by a primary key and enriched with descriptive attributes. 
+
+At the core is the **Person** entity, uniquely identified by the Social‑Security Number (SSN). Each person record stores a birth date and sex, and two composite attributes: **Name** (first name, middle initial, last name) and **Address** (street number, street name, apartment number, city, state, and ZIP).  
+
+**Faculty** and **Student** are subclasses of Person, inheriting the SSN key and the composite attributes. Faculty members carry additional attributes—rank, faculty office, faculty phone, and salary—while student records contain a class indicator.  A further specialization, **Grad_student**, extends Faculty (and therefore Person) with a composite **Degrees** attribute that records the college attended, degree type, and year of completion.  Graduated students are also treated as **Instructor_researcher** entities, inheriting all faculty characteristics.
+
+The **Department** entity is identified by its name (Dname) and stores a phone number and office address.  Each department is associated with a single college, represented by the **College** entity, whose primary key is the college name (Cname).  College records hold the dean’s name and college office location.  The relationship **CD** links one college to many departments, enforcing that each department belongs to exactly one college.
+
+Academic offerings are captured by **Course** (primary key C#) with a chien code, title, and description, and **Section** (primary key Sec#) with a section identifier, year, and quarter.  Sections are specialized into **Current_section** to distinguish those currently in session.  The relationship **CS** connects one course to many nand the relationship **CS** ensures that each section is associated with a single course.  
+
+Research activity is represented by **Grant** (primary key No) with a title, funding agency, and start date.  Grants may be supported by many instructor‑researchers and may have a single faculty member as principal investigator.  Accordingly, the **PI** relationship binds a grant to one faculty member (one‑to‑many from grantavelength to faculty) and the **Support** relationship allows many-to-many connections between grants and instructor‑researchers.
+
+Faculty members belong to departments through a many‑to‑many **Belongs** link, and may chair a department via the **Chairs** relationship, which is one‑to‑one.  Faculty can also serve on committees with graduate students, expressed through the **Committee** relationship (many‑to‑many).  Faculty may advise graduate students through the **Advisor** relationship, one‑to‑many from faculty to grad students.
+
+Students enroll in courses through the **Registered** relationship, linking many students to many current sections.  Their academic performance is recorded via the **Transcript** relationship, a many‑to‑many link between students and sections.  Academic majors and minors are capturedibel via the **Major** and **Minor** relationships, each connecting a student to a single department (many‑to‑one).
+
+Finally, the relationships **DC** (many courses to one department) and **Chairs** (one faculty to one department) provide additional context for departmental structure, while the ISA hierarchies ensure that the database schema reflects the real‑world inheritance of attributes among Person, Faculty, Student, Grad_student, and Instructor_researcher entities, and between Section and Current_section.
+
+All entities and relationships are designed to enforce referential integrity consistent with the specified cardinalities, providing a robust foundation for storing and retrieving comprehensive information about persons, academic programs, faculty roles, research activity, and student progress within the university.

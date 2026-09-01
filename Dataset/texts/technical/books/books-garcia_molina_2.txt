@@ -1,0 +1,15 @@
+箇所のデータベース要件は、映画制作会社の契約管理を目的としたシステムです。  
+主な実体は **Movies、Stars、Studios、Contracts** であり、各実体は次の属性を持ちます。  
+
+- **Movies** は「title」と「year」を主キーとして持ち、さらに長さ (length) と映画種別 (filmType) を記録します。  
+- **Stars** は「Name」を主キーにし、住所 (addr) を保持します。  
+- **Studios** は「Name」を主キーとし、住所 (addr) を保持します。  
+- **Contracts** は給与 (Salary) を属性とする弱い実体で、存在は関連する Star、Studio、Movie に依存します。  
+
+契約は、Star、Studio、Movie の三者間で結ばれるため、以下の関係が定義されます。  
+
+- **Star_of**：Star が複数の契約を結ぶことができ、各契約は一つの Star にのみ紐付けられます。  
+- **Studio_of**：Studio が複数の契約に関わることができ、各契約は一つの Studio にのみ紐付けられます。  
+- **Movie_of**：Movie が複数の契約に関与することができ、各契約は一つの Movie にのみ紐付けられます。  
+
+この設計により、各映画、俳優、

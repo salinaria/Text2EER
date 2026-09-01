@@ -1,0 +1,21 @@
+The database schema supports the management of legal depositions, including entities such as deposition records, witnesses, legal professionals, and associated materials.  
+
+**Entities and Attributes**  
+- **Deposition**: Contains unique identifiers, dates, locations, and case names. The primary key is `deposition_id`.  
+- **Witness**: Stores personal details, including name, address (composite of street, city, state, zip_code), and phone number. The primary key is `witness_id`.  
+- **Lawyer**: Includes name, law firm, bar number, and composite address. The primary key is `lawyer_id`.  
+- **Question**: A weak entity dependent on `Deposition`, with attributes for text content and topic. The primary key is `question_id`.  
+- **Answer**: A weak entity dependent on `Deposition`, with attributes for text content and a composite timestamp (date and time). The primary key is `answer_id`.  
+- **Exhibit**: Records descriptions and file paths for evidence. The primary key is `exhibit_id`.  
+- **CourtReporter**: Maintains reporter details, including name and certification number. The primary key is `reporter_id`.  
+
+**Relationships**  
+- **Conducts**: Links a `Lawyer` to a `Deposition`, indicating the lawyer oversees the deposition. A lawyer may conduct multiple depositions, but each deposition is conducted by one lawyer.  
+- **Testifies_in**: Connects a `Witness` to a `Deposition`, specifying participation. A witness may testify in multiple depositions, but each deposition involves one witness.  
+- **Recorded_by**: Associates a `Deposition` with a `CourtReporter`, ensuring each deposition is recorded by one reporter.  
+- **Asked_of**: Links a `Question` to a `Witness` and `Deposition`, indicating the question is directed at a witness during a deposition. Each question is tied to one witness and one deposition.  
+- **Leads_to**: Establishes a direct connection between a `Question` and its corresponding `Answer`, ensuring each question has one answer.  
+- **Includes**: Relates a `Deposition` to multiple `Exhibit`s, allowing depositions to include multiple pieces of evidence.  
+- **Refers_to**: Connects an `Answer` to one or more `Exhibit`s, enabling answers to reference evidence.  
+
+This design ensures all legal documentation, participant roles, and evidence are logically interconnected while maintaining data integrity and accessibility.

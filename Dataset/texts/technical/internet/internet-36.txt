@@ -1,0 +1,5 @@
+Design an E/R diagram for a system that manages customers, orders, invoices, items, and categories. Make your keys explicit and annotate multiplicities on relationships. 
+
+The schema should include a Customer entity with a CustomerID, Name, and Address, linked to an Order entity via a one-to-many relationship. Each Order must track an OrderID, Date, and amount. Orders should have a one-to-one relationship with an Invoice entity, which contains an invoiceNo and deliveryDate.
+
+Furthermore, represent a many-to-many relationship between Orders and Items. The Item entity must include an itemCode, name, reOrderLevel, unit, unitPrice, and qtyOnHand. Finally, establish a relationship where many Items belong to one Category, with the Category entity defined by a categoryCode and Name.

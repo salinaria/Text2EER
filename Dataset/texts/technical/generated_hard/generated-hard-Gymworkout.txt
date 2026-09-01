@@ -1,0 +1,15 @@
+We are tasked with developing a database schema to support a fitness application that tracks members, workouts, exercises, equipment, trainers, sessions, and sets. The schema must capture the relationships between these entities and enforce appropriate constraints. 
+
+The core entities include **Member**, **Trainer**, **WorkoutRoutine**, **Exercise**, **Equipment**, **WorkoutSession**, and **Set**. 
+
+- **Member** is identified by a unique member_id and has attributes for name (split into first_name and last_name) and join_date. 
+- **Trainer** is similarly identified by trainer_id and includes a name (split into first_name and last_name) and specialty. 
+- **WorkoutRoutine** represents a named routine with a description, uniquely identified by routine_id. 
+- **Exercise** defines a specific activity, targeting a muscle_group and described in detail, with exercise_id as the primary key. 
+- **Equipment** categorizes tools by name, type, and condition, with equipment_id as the primary key. 
+- **WorkoutSession** represents a scheduled workout session with a date, duration, and is marked as a weak entity with session_id as the primary key. 
+- **Set** represents a group of repetitions and weight, identified by set_id and linked to individual exercises within a workout session.
+
+The relationships between these entities are critical for data integrity. A **Member** can follow multiple **WorkoutRoutines**, but each **WorkoutRoutine** is associated with only one **Member**. A **WorkoutRoutine** consists of multiple **Exercises**, but each **Exercise** belongs to only one **WorkoutRoutine**. An **Exercise** may require the use of specific **Equipment**, but each piece of equipment is designed for one **Exercise**. A **Member** can be trained by multiple **Trainers**, but each **Trainer** trains only one **Member**. A **Member** can attend multiple **WorkoutSessions**, but each **WorkoutSession** is attended by only one **Member**. Each **WorkoutSession** corresponds to one **WorkoutRoutine**, and a **WorkoutSession** includes multiple **Sets**, although each **Set** is tied to only one **WorkoutSession** and one **Exercise**.
+
+This schema ensures that all relationships are properly captured and constraints are enforced to maintain data consistency.

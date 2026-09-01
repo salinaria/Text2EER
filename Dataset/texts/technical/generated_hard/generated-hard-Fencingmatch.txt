@@ -1,0 +1,39 @@
+As a freelance developer, I am tasked with designing a database schema to support a fencing competition management system. The system must handle the storage and retrieval of data related to fencers, tournaments, weapons, bouts, referees, teams, venues, and touches. The primary goal is to create a structured and efficient database that can support the operational needs of the competition, including tracking participant details, event schedules, match outcomes, and officiation.
+
+The database will include the following entities:
+
+1. **Fencer**: Represents a participant in the competition. Each fencer will have a unique identifier (`fencer_id`), a name, and a rating. This entity will store all details about individual competitors.
+
+2. **Weapon**: Represents the type of weapon used in the competition. Each weapon will have a unique identifier (`weapon_id`), a type (e.g., foil, épée, sabre), and the hand primarily used (e.g., left, right, both).
+
+3. **Bout**: Represents a single match within a tournament. Each bout will have a unique identifier (`bout_id`), a bout number (to indicate the sequence within a tournament), and a touch limit (the maximum number of valid touches allowed in the bout). This entity will also serve as a container for touch data.
+
+4. **Touch**: Represents a valid or invalid touch within a bout. Each touch will have a unique identifier (`touch_id`), a timestamp indicating when the touch occurred, and a flag to indicate whether it was valid. This entity is weak and depends on the Bout entity.
+
+5. **Tournament**: Represents a fencing competition event. Each tournament will have a unique identifier (`tournament_id`), a name, a location, a start date, and an end date. This entity will also track which fencers and referees are participating.
+
+6. **Referee**: Represents an official overseeing a tournament. Each referee will have a unique identifier (`referee_id`), a name, and a certification level. Composite attributes for the referee's first and last names will also be included for clarity.
+
+7. **Team**: Represents a group of fencers competing together. Each team will have a unique identifier (`team_id`), a name, and a division (e.g., senior men's, junior women's). This entity will link to the fencers who are part of the team.
+
+8. **Venue**: Represents the location where the tournament is held. Each venue will have a unique identifier (`venue_id`), an address, and the number of strips (lanes) available for competition.
+
+The relationships between these entities are as follows:
+
+- A **Fencer** can use multiple **Weapons**, but each **Weapon** is associated with only one type of weapon. This relationship is labeled as "uses" and has a cardinality of one-to-many (1:N).
+  
+- A **Fencer** can participate in multiple **Bouts**, but each **Bout** involves exactly one fencer. This relationship is labeled as "participates in" and has a cardinality of many-to-one (N:1).
+
+- Each **Bout** can contain multiple **Touches**, but each **Touch** belongs to only one bout. This relationship is labeled as "contains" and has a cardinality of one-to-many (1:N).
+
+- A **Tournament** can involve multiple **Fencers**, but each fencer may participate in multiple tournaments. This relationship is labeled as "features" and has a cardinality of many-to-many (N:N).
+
+- A **Tournament** is officiated by one or more **Referees**, but each referee may officiate multiple tournaments. This relationship is labeled as "employs" and has a cardinality of many-to-many (N:N).
+
+- Each **Bout** is officiated by exactly one **Referee**, and each **Referee** can officiate multiple bouts. This relationship is labeled as "is officiated by" and has a cardinality of one-to-many (1:N).
+
+- A **Team** can consist of multiple **Fencers**, but each fencer can belong to only one team at a time. This relationship is labeled as "consists of" and has a cardinality of one-to-many (1:N).
+
+- A **Tournament** takes place at one **Venue**, and each **Venue** can host multiple tournaments. This relationship is labeled as "takes place at" and has a cardinality of one-to-many (1:N).
+
+The schema will be designed to ensure data integrity, efficient querying, and scalability as the competition grows. The inclusion of attributes such as timestamps, certification levels, and touch validity will provide a comprehensive view of the competition's data.

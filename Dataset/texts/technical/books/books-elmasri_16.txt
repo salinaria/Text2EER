@@ -1,0 +1,7 @@
+Design a comprehensive database schema for an organization's personnel and project management system. The model must support a hierarchical structure for employees, starting with a base Employee entity identified by a unique SSN. This entity should store the individual's birth date, address, and a composite name consisting of a first name, middle initial, and last name.
+
+The schema must utilize specialization to categorize different roles within the company. Specifically, the system needs to distinguish between Managers, Secretaries, Technicians, and Engineers, all of whom are specialized subtypes of the Employee entity. Within the Secretary role, the system must track typing speed, while Technicians require a grade attribute and Engineers require an engineering type attribute.
+
+Furthermore, the schema must account for different compensation structures. We require a Salaried_Employee entity that includes a salary attribute, and an Hourly_Employee entity that includes a pay scale attribute. Please note the specific inheritance requirements: both Hourly_Employees and all other Employees specialize the Salaried_Employee category.
+
+Finally, the model must capture organizational relationships. We need to represent the connection where a Manager manages a Project. Additionally, the system must track union membership, specifically documenting which Hourly_Employees belong to which Trade_union. Please ensure all primary keys are explicit and all multiplicities are clearly annotated.

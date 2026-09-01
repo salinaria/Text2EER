@@ -1,0 +1,11 @@
+The solution must capture a bank as an entity with the attributes branch_ID, bname, no_of_customers, city, and state; branch_ID serves as the entity’s primary key and uniquely identifies each bank branch.  
+
+Each customer is modeled as an entity that includes the attributes cust_ID, cust_name, acc_type, acc_bal, no_of_loans, credit_score, branch_ID, and state. cust_ID is the primary key for the customer entity, ensuring that every customer can be uniquely referenced throughout the system.  
+
+Loans are represented by an entity that contains the attributes loan_ID, loan_type, cust_ID, branch_ID, and amount. loan_ID functions as the primary key for this entity, guaranteeing a distinct identifier for every loan record.  
+
+A many‑to‑one relationship exists between customers and the bank, denoted by References_customer_to_bank. This relationship reflects that a single bank branch can serve multiple customers, while each customer is associated with exactly one branch.  
+
+Similarly, a many‑to‑one relationship links loans to the bank through References_loan_to_bank, indicating that a bank branch may issue numerous loans, but each loan is tied to a single branch.  
+
+These definitions, along with the specified primary keys and cardinalities, provide the complete conceptual model required for the database.
