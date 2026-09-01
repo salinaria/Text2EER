@@ -1,0 +1,77 @@
+The system shall store information about persons.  
+Each person shall have a unique identifier defined as a social security number.  
+The social security number shall uniquely identify each person.  
+Person records shall not be duplicated in the system.  
+Each person shall have a birth date attribute.  
+Each person shall have a sex attribute.  
+Each person shall have a full name.  
+The full name shall consist of first name, middle initial, and last name.  
+Each person shall have an address.  
+The address shall include zip code.  
+The address shall include state.  
+The address shall include city.  
+The address shall include apartment number.  
+The address shall include street name.  
+The address shall include street number.  
+Faculty members shall be modeled as a subtype or role of person.  
+Each faculty member shall have a rank.  
+Each faculty member shall have an office number.  
+Each faculty member shall have an office phone.  
+Each faculty member shall have a salary.  
+Graduate students shall be modeled as a subtype or role of person.  
+Graduate students shall have educational background records.  
+Educational background shall include college attended.  
+Educational background shall include degree earned.  
+Educational background shall include year completed.  
+Undergraduate students shall be modeled as a subtype or role of person.  
+Undergraduate students shall have a class level.  
+Departments shall be modeled as entities in the system.  
+Each department shall have a unique name.  
+The department name shall uniquely identify a department.  
+Each department shall have a phone number.  
+Each department shall have an office location.  
+Colleges shall be modeled as entities in the system.  
+Each college shall have a unique name.  
+The college name shall uniquely identify a college.  
+Each college shall have a dean name.  
+Each college shall have a college office number.  
+Courses shall be modeled as entities in the system.  
+Each course shall have a unique course number.  
+The course number shall uniquely identify a course.  
+Each course shall have a course name.  
+Each course shall have a description.  
+Sections shall be modeled as entities associated with courses.  
+Each section shall have a section number.  
+Each section shall have a year attribute.  
+Each section shall have a quarter attribute.  
+Each section shall belong to exactly one course.  
+A course shall be able to have multiple sections.  
+Grants shall be modeled as entities in the system.  
+Each grant shall have a unique grant number.  
+The grant number shall uniquely identify a grant.  
+Each grant shall have a title.  
+Each grant shall have a funding agency.  
+Each grant shall have a start date.  
+Faculty shall teach sections.  
+A faculty member shall be able to teach multiple sections.  
+Each section shall be taught by faculty members.  
+Students shall be enrolled in sections.  
+A student shall be able to enroll in multiple sections.  
+A section shall be able to have multiple students enrolled.  
+Faculty shall be able to serve as advisors to graduate students.  
+A faculty member shall be able to advise multiple graduate students.  
+A graduate student shall be able to have one or more faculty advisors.  
+Faculty shall be able to belong to multiple departments.  
+A department shall be able to have multiple faculty members.  
+Departments shall belong to colleges.  
+Each department shall be linked to exactly one college.  
+Courses shall be offered by departments.  
+A department shall be able to offer multiple courses.  
+Courses offered by departments shall be able to have multiple sections.  
+Faculty shall be able to participate in research projects supported by grants.  
+Grants shall support research projects involving faculty.  
+Each department shall have one faculty member serving as chair.  
+Each department shall have exactly one chair.  
+A faculty member shall be able to serve as department chair.  
+Faculty shall be able to be members of a graduate student’s committee.  
+Each graduate student shall have a committee composed of faculty members.

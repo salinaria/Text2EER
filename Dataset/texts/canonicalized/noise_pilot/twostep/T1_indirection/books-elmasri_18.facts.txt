@@ -1,0 +1,43 @@
+1. Entity: Person.
+2. Attribute of Person: social security number (unique).
+3. Attribute of Person: name.
+4. Attribute of Person: sex.
+5. Attribute of Person: address.
+6. Attribute of Person: birth date.
+7. Entity: Employee is a subtype of Person.
+8. Not all Persons are Employees (partial participation).
+9. Attribute of Employee: salary.
+10. Entity: Faculty is a subtype of Employee.
+11. Attribute of Faculty: rank (e.g., professor, associate professor).
+12. Entity: Staff is a subtype of Employee.
+13. Attribute of Staff: position (e.g., administrative, technical).
+14. Entity: Alumni.
+15. Alumni are former students.
+16. Alumni have an academic history record.
+17. Academic history includes: graduation year.
+18. Academic history includes: degree earned.
+19. Academic history includes: major.
+20. Entity: Student is a subtype of Person.
+21. Attribute of Student: major department.
+22. Entity: Graduate Student is a subtype of Student.
+23. Attribute of Graduate Student: degree program (e.g., master's, PhD).
+24. Entity: Undergraduate Student is a subtype of Student.
+25. Attribute of Undergraduate Student: class standing (e.g., freshman, sophomore).
+26. Entity: Student Assistant is a subtype of Student.
+27. Attribute of Student Assistant: work time percentage.
+28. Some Students are Student Assistants (partial participation).
+29. Entity: Research Assistant is a subtype of Student (implied by context of student roles).
+30. Research Assistants are associated with a specific research project.
+31. Entity: Teaching Assistant is a subtype of Research Assistant.
+32. Teaching Assistants support a specific course.
+33. Staff grouping includes Faculty.
+34. Staff grouping includes Student Assistants.
+35. Staff grouping includes other Employees.
+36. Graduate Student grouping includes Undergraduate Students (overlapping categorization).
+37. Graduate Student grouping includes current Students in certain contexts.
+38. Alumni are tracked within an employee-like network.
+39. Students are tracked within an employee-like network.
+40. Persons are tracked within an employee-like network.
+41. Every Student is considered a Student Assistant (total participation).
+42. Research Assistants have two subtypes: Teaching Assistants and those who assist students.
+43. Research Assistants can assist students (non-teaching subtype).

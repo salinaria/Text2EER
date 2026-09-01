@@ -1,0 +1,36 @@
+Player is an entity.  
+Player has attribute origin.  
+Player has attribute signaturemove.  
+Player has attribute nickname.  
+Each Player must be associated with exactly one Team.  
+Team is an entity.  
+A Team can have many Players on its roster.  
+Each Player belongs to one and only one Team.  
+Team has attribute identity.  
+Team has attribute specialplayernumber that is shared among its members.  
+Each Team must have an associated Picture.  
+Picture is an entity.  
+Each Picture is associated with exactly one Team.  
+Each Picture is also associated with the Players on that Team’s roster.  
+ShotDispersion is an entity representing a player’s aim pattern.  
+Each Player has exactly one ShotDispersion record.  
+Each ShotDispersion record belongs to exactly one Player.  
+ShotDispersion has attribute driftafterthirdshot.  
+ShotDispersion has attribute closerangeaccuracy.  
+ShotDispersion has attribute longrangeaccuracy.  
+GlossaryTerm is an entity.  
+GlossaryTerm has attribute termname.  
+Examples of GlossaryTerm.termname include “wind drift” and “fatigue fade”.  
+A ShotDispersion record can be described by one or more GlossaryTerms.  
+A GlossaryTerm can describe many ShotDispersion records.  
+A GlossaryTerm can be reused across different Players.  
+A GlossaryTerm can be reused across different Teams.  
+Game is an entity.  
+A Game must have at least one Referee and at most three Referees.  
+Referee is an entity.  
+Referee has attribute gamescalledcount.  
+Referee has attribute reputation.  
+A Referee can officiate many Games.  
+A Game involves one or two Teams.  
+A Team can participate in many Games.  
+Players participate in Games through their Team membership.

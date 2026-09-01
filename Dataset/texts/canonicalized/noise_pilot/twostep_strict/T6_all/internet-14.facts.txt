@@ -1,0 +1,80 @@
+1. Entity Person exists.
+2. Attribute Person has unique identifier SocialSecurityNumber.
+3. SocialSecurityNumber uniquely identifies each Person.
+4. Constraint: No two Person entities share the same SocialSecurityNumber.
+5. Attribute Person has BirthDate.
+6. Attribute Person has Sex.
+7. Attribute Person has FirstName.
+8. Attribute Person has MiddleInitial.
+9. Attribute Person has LastName.
+10. Attribute Person has ZipCode.
+11. Attribute Person has State.
+12. Attribute Person has City.
+13. Attribute Person has ApartmentNumber.
+14. Attribute Person has StreetName.
+15. Attribute Person has StreetNumber.
+16. Entity FacultyMember is a subtype of Person.
+17. Entity GraduateStudent is a subtype of Person.
+18. Entity UndergraduateStudent is a subtype of Person.
+19. Attribute FacultyMember has Rank.
+20. Attribute FacultyMember has OfficeNumber.
+21. Attribute FacultyMember has OfficePhone.
+22. Attribute FacultyMember has Salary.
+23. Attribute GraduateStudent has EducationalBackgroundCollege.
+24. Attribute GraduateStudent has EducationalBackgroundDegree.
+25. Attribute GraduateStudent has EducationalBackgroundYearCompleted.
+26. Educational background for a GraduateStudent may include multiple records.
+27. Attribute UndergraduateStudent has ClassLevel.
+28. Entity Department exists.
+29. Attribute Department has Name.
+30. Department Name uniquely identifies each Department.
+31. Attribute Department has PhoneNumber.
+32. Attribute Department has OfficeLocation.
+33. Entity College exists.
+34. Attribute College has Name.
+35. College Name uniquely identifies each College.
+36. Attribute College has DeanName.
+37. Attribute College has OfficeNumber.
+38. Entity Course exists.
+39. Attribute Course has CourseNumber.
+40. CourseNumber uniquely identifies each Course.
+41. Attribute Course has CourseName.
+42. Attribute Course has Description.
+43. Entity Section exists.
+44. Attribute Section has SectionNumber.
+45. Attribute Section has Year.
+46. Attribute Section has Quarter.
+47. Relationship Section belongs to Course.
+48. A Course can have multiple Sections.
+49. Entity Grant exists.
+50. Attribute Grant has GrantNumber.
+51. GrantNumber uniquely identifies each Grant.
+52. Attribute Grant has Title.
+53. Attribute Grant has FundingAgency.
+54. Attribute Grant has StartDate.
+55. Relationship FacultyMember teaches Section.
+56. Relationship Student (GraduateStudent or UndergraduateStudent) enrolls in Section.
+57. Relationship FacultyMember advises GraduateStudent.
+58. A GraduateStudent can have multiple FacultyMember advisors.
+59. A FacultyMember can advise multiple GraduateStudents.
+60. Relationship FacultyMember belongs to Department.
+61. A FacultyMember can belong to multiple Departments.
+62. A Department can have multiple FacultyMembers.
+63. Relationship Department belongs to College.
+64. Each Department is associated with one College.
+65. A College can have multiple Departments.
+66. Relationship Department offers Course.
+67. A Department can offer multiple Courses.
+68. A Course is offered by a Department.
+69. Relationship FacultyMember participates in Grant-supported research projects.
+70. A FacultyMember can participate in multiple Grants.
+71. A Grant can involve multiple FacultyMembers.
+72. Relationship Department has Chair FacultyMember.
+73. Each Department has exactly one FacultyMember as Chair.
+74. A FacultyMember can serve as Chair of a Department.
+75. Relationship FacultyMember is member of GraduateStudent committee.
+76. A GraduateStudent can have multiple FacultyMembers on their committee.
+77. A FacultyMember can serve on multiple GraduateStudent committees.
+78. Relationship Person is associated with the university.
+79. Relationship Person participates in classes (Sections).
+80. Relationship Person may be involved in Grants.

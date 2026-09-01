@@ -1,0 +1,82 @@
+The system shall include an entity named Person.  
+The Person entity shall have an attribute social security number.  
+The social security number shall uniquely identify each Person.  
+The Person entity shall have an attribute birth date.  
+The Person entity shall have an attribute gender with allowed values male or female.  
+The Person entity shall have a composite attribute name.  
+The name attribute shall include a first name component.  
+The name attribute shall include a middle initial component.  
+The name attribute shall include a last name component.  
+The Person entity shall have a composite attribute address.  
+The address attribute shall include a zip code component.  
+The address attribute shall include a state component.  
+The address attribute shall include a city component.  
+The address attribute shall include an apartment number component.  
+The address attribute shall include a street component.  
+The address attribute shall include a house number component.  
+The system shall define Faculty as a subtype of Person.  
+The Faculty subtype shall have an attribute rank.  
+The Faculty subtype shall have an attribute office location.  
+The Faculty subtype shall have an attribute office phone.  
+The Faculty subtype shall have an attribute salary.  
+The system shall define Student as a subtype of Person.  
+The Student subtype shall have an attribute class level such as senior or sophomore.  
+The system shall define Graduate Student as a subtype of Student.  
+The Graduate Student subtype shall have an attribute past degree.  
+The past degree attribute shall include a college name component.  
+The past degree attribute shall include a degree type component.  
+The past degree attribute shall include a year component.  
+The system shall include an entity named Department.  
+The Department entity shall have an attribute name.  
+The Department name shall uniquely identify each Department.  
+The Department entity shall have an attribute phone.  
+The Department entity shall have an attribute office.  
+The system shall include an entity named College.  
+The College entity shall have an attribute name.  
+The College name shall uniquely identify each College.  
+The College entity shall have an attribute dean.  
+The College entity shall have an attribute dean office.  
+The system shall include an entity named Course.  
+The Course entity shall have an attribute course number.  
+The course number shall uniquely identify each Course.  
+The Course entity shall have an attribute name.  
+The Course entity shall have an attribute description.  
+The system shall include an entity named Section.  
+The Section entity shall have an attribute section number.  
+The Section entity shall have an attribute year.  
+The Section entity shall have an attribute quarter.  
+The system shall include an entity named Grant.  
+The Grant entity shall have an attribute grant number.  
+The grant number shall uniquely identify each Grant.  
+The Grant entity shall have an attribute title.  
+The Grant entity shall have an attribute funding agency.  
+The Grant entity shall have an attribute start date.  
+The system shall define Instructor Researcher as a subtype of Faculty.  
+The system shall define Current Section as a subtype of Section.  
+The system shall include a relationship named Faculty manages Grant.  
+Each Grant shall be managed by exactly one Faculty.  
+Each Faculty shall manage many Grants.  
+The system shall include a relationship named Faculty mentors Graduate Student.  
+Each Graduate Student shall have exactly one Faculty mentor.  
+Each Faculty shall mentor many Graduate Students.  
+The system shall include a relationship named Instructor Researcher works on Grant.  
+Each Instructor Researcher shall work on many Grants.  
+Each Grant shall have many Instructor Researchers.  
+The system shall include a relationship named Faculty belongs to Department.  
+Each Faculty shall belong to many Departments.  
+Each Department shall have many Faculty.  
+The system shall include a relationship named Instructor Researcher teaches Section.  
+Each Section shall be taught by exactly one Instructor Researcher.  
+Each Instructor Researcher shall teach many Sections.  
+The system shall include a relationship named Student enrolls in Current Section.  
+Each Student shall enroll in many Current Sections.  
+Each Current Section shall have many Students.  
+The system shall include a relationship named Student receives grade in Section.  
+Each Student shall have grades in many Sections.  
+Each Section shall appear in many student transcripts.  
+The system shall include a relationship named Student majors in Department.  
+Each Student shall have exactly one major Department.  
+Each Department shall have many Students majoring in it.  
+The system shall include a relationship named Student minors in Department.  
+Each Student shall have exactly one minor Department.  
+Each Department shall have many Students minoring in it.

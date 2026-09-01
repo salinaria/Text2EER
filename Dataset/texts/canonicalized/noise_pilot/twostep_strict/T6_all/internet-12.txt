@@ -1,0 +1,60 @@
+A Computer entity shall exist.  
+A Laptop entity shall exist.  
+A Desktop entity shall exist.  
+Laptop shall be defined as a subtype of Computer.  
+Desktop shall be defined as a subtype of Computer.  
+Computer shall have an attribute named size.  
+Computer shall have an attribute named build.  
+A Program entity shall exist.  
+A SystemSoftware entity shall exist.  
+SystemSoftware shall be defined as a type of Program.  
+Computer shall run SystemSoftware.  
+Each Computer shall run exactly one SystemSoftware instance.  
+A SystemSoftware instance shall be capable of running on many Computers.  
+SystemSoftware shall have an attribute named version.  
+A Component entity shall exist.  
+Component shall be contained within a Computer.  
+A Computer shall be capable of containing many Components.  
+Each Component shall belong to exactly one Computer.  
+A Memory entity shall exist.  
+A SoundCard entity shall exist.  
+A VideoCard entity shall exist.  
+Memory shall be defined as a subtype of Component.  
+SoundCard shall be defined as a subtype of Component.  
+VideoCard shall be defined as a subtype of Component.  
+Component shall have an attribute named model.  
+Memory shall have an attribute named capacity.  
+Program shall be installable on Computer.  
+A Computer shall be capable of having many Programs installed.  
+A Program shall be capable of being installed on many Computers.  
+Program and Computer shall have a many-to-many relationship.  
+Program shall use Component.  
+A Program shall be capable of using one or more Components.  
+A Component shall be capable of being used by many Programs.  
+Program and Component shall have a many-to-many relationship.  
+An Accessory entity shall exist.  
+A Monitor entity shall exist.  
+A Keyboard entity shall exist.  
+A Mouse entity shall exist.  
+Monitor shall be defined as a subtype of Accessory.  
+Keyboard shall be defined as a subtype of Accessory.  
+Mouse shall be defined as a subtype of Accessory.  
+Computer shall be associated with Accessory.  
+A Computer shall be capable of having one or more Accessories.  
+An Accessory shall be capable of being associated with a Computer.  
+Accessories shall be grouped with Computers at distribution time.  
+A MemoryArrangement entity shall exist.  
+MemoryArrangement shall be associated with Computer.  
+A Computer shall be capable of having multiple MemoryArrangements over time.  
+MemoryArrangement shall represent a configuration of memory.  
+MemoryArrangement shall be tracked historically for a Computer.  
+An OptionalComponentChoice entity shall exist.  
+OptionalComponentChoice shall apply to Desktop.  
+A Desktop shall be capable of having multiple OptionalComponentChoices.  
+OptionalComponentChoice shall reference Component.  
+OptionalComponentChoice shall record Components that could be included in a Desktop.  
+OptionalComponentChoice shall represent non-standard Components.  
+Components in a Desktop shall be classified as either standard or optional.  
+Computers shall be tracked as owned inventory.  
+Programs shall be tracked as used software inventory.  
+Components shall be tracked individually within Computers.

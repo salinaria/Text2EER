@@ -1,0 +1,96 @@
+Person is an entity with attribute SocialSecurityNumber as its primary identifier.  
+Person has attribute BirthDate.  
+Person has attribute Gender with values male or female.  
+Person has attribute FirstName.  
+Person has attribute MiddleInitial.  
+Person has attribute LastName.  
+Person has attribute HouseNumber.  
+Person has attribute StreetName.  
+Person has attribute Apartment.  
+Person has attribute City.  
+Person has attribute State.  
+Person has attribute ZipCode.
+
+Student is a subtype of Person.  
+Student has attribute ClassStanding with values freshman, sophomore, junior, or senior.
+
+Faculty is a subtype of Person.  
+Faculty has attribute Rank with values assistant, associate, or full.  
+Faculty has attribute OfficeLocation.  
+Faculty has attribute OfficePhone.  
+Faculty has attribute Salary.
+
+InstructorResearcher is a subtype of Faculty.  
+InstructorResearcher has a multivalued attribute Degree.  
+Degree has attribute DegreeCollege.  
+Degree has attribute DegreeType.  
+Degree has attribute DegreeYear.
+
+GraduateStudent is a subtype of Student.  
+GraduateStudent transitions into InstructorResearcher upon completion of a doctorate.
+
+College is an entity.  
+College has attribute Dean.  
+College has attribute OfficeSuite.
+
+Department is an entity.  
+Department has attribute DepartmentShortName.  
+Department has attribute DepartmentPhone.  
+Department has attribute DepartmentOffice.
+
+Department belongs to exactly one College.  
+College contains one or more Departments.
+
+Course is an entity.  
+Course has attribute CourseNumber.  
+Course has attribute CourseTitle.  
+Course has attribute CourseDescription.
+
+Course is housed in exactly one Department.  
+Department offers one or more Courses.
+
+Section is an entity.  
+Section has attribute ScheduleDescription.  
+Section has attribute Semester.  
+Section has attribute Year.  
+Section has attribute IsCurrent.  
+
+Section is derived from exactly one Course.  
+Course has one or more Sections.
+
+Grant is an entity.  
+Grant has attribute GrantNumber.  
+Grant has attribute FundingSource.  
+Grant has attribute GrantTitle.  
+Grant has attribute StartDate.
+
+Each Grant has exactly one Faculty member as PrincipalInvestigator.  
+InstructorResearcher participates in Grant as Contributor.  
+A Grant can have multiple InstructorResearchers as Contributors.
+
+Faculty participates in a works-in relationship with Department.  
+Faculty can be associated with multiple Departments.  
+Department can have multiple Faculty members.
+
+Faculty may chair a Department.  
+Each Department may have a Faculty chair.
+
+Faculty participates in committees with GraduateStudents.  
+Committees are cross-campus associations between Faculty and GraduateStudents.
+
+Faculty acts as AcademicAdviser for GraduateStudents.  
+One Faculty member can advise multiple GraduateStudents.
+
+Student registers for Section.  
+Registration associates Student with Section.  
+Registration has attribute Grade.
+
+Student is linked to Course through Section via Registration.
+
+Student has a MajorDepartment relationship to Department.  
+Each Student has exactly one MajorDepartment.  
+
+Student has a MinorDepartment relationship to Department.  
+A Student may have multiple MinorDepartment relationships.
+
+Each Section corresponds to exactly one Course offering.

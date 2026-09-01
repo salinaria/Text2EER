@@ -1,0 +1,97 @@
+1. Entity Person exists.
+2. Person has attribute social security number.
+3. Social security number uniquely identifies Person.
+4. Person has attribute birth date.
+5. Person has attribute gender (male or female).
+6. Person has composite attribute name.
+7. Name includes first name.
+8. Name includes middle initial.
+9. Name includes last name.
+10. Person has composite attribute address.
+11. Address includes zip code.
+12. Address includes state.
+13. Address includes city.
+14. Address includes apartment number.
+15. Address includes street.
+16. Address includes house number.
+17. Entity Faculty is a subtype of Person.
+18. Faculty has attribute rank.
+19. Faculty has attribute office location.
+20. Faculty has attribute office phone.
+21. Faculty has attribute salary.
+22. Entity Student is a subtype of Person.
+23. Student has attribute class level (e.g., senior, sophomore).
+24. Entity Graduate Student is a subtype of Student.
+25. Graduate Student has attribute past degree.
+26. Past degree includes college name.
+27. Past degree includes degree type.
+28. Past degree includes year.
+29. Entity Department exists.
+30. Department has attribute name.
+31. Department name uniquely identifies Department.
+32. Department has attribute phone.
+33. Department has attribute office.
+34. Entity College exists.
+35. College has attribute name.
+36. College name uniquely identifies College.
+37. College has attribute dean.
+38. College has attribute dean office.
+39. Entity Course exists.
+40. Course has attribute course number.
+41. Course number uniquely identifies Course.
+42. Course has attribute name.
+43. Course has attribute description.
+44. Entity Section exists.
+45. Section has attribute section number.
+46. Section has attribute year.
+47. Section has attribute quarter.
+48. Entity Grant exists.
+49. Grant has attribute grant number.
+50. Grant number uniquely identifies Grant.
+51. Grant has attribute title.
+52. Grant has attribute funding agency.
+53. Grant has attribute start date.
+54. Entity Instructor Researcher is a subtype of Faculty.
+55. Entity Current Section is a subtype of Section.
+56. Relationship Faculty manages Grant exists.
+57. Each Grant is managed by exactly one Faculty.
+58. Each Faculty manages many Grants.
+59. Relationship Faculty mentors Graduate Student exists.
+60. Each Graduate Student has exactly one Faculty mentor.
+61. Each Faculty mentors many Graduate Students.
+62. Relationship Instructor Researcher works on Grant exists.
+63. Each Instructor Researcher works on many Grants.
+64. Each Grant has many Instructor Researchers.
+65. Relationship Faculty belongs to Department exists.
+66. Each Faculty belongs to many Departments.
+67. Each Department has many Faculty.
+68. Relationship Instructor Researcher teaches Section exists.
+69. Each Section is taught by exactly one Instructor Researcher.
+70. Each Instructor Researcher teaches many Sections.
+71. Relationship Student enrolls in Current Section exists.
+72. Each Student enrolls in many Current Sections.
+73. Each Current Section has many Students.
+74. Relationship Student receives grade in Section exists.
+75. Each Student has grades in many Sections.
+76. Each Section appears in many student transcripts.
+77. Relationship Student majors in Department exists.
+78. Each Student has exactly one major Department.
+79. Each Department has many Students majoring in it.
+80. Relationship Student minors in Department exists.
+81. Each Student has exactly one minor Department.
+82. Each Department has many Students minoring in it.
+83. Relationship College contains Department exists.
+84. Each Department belongs to exactly one College.
+85. Each College contains many Departments.
+86. Relationship Department offers Course exists.
+87. Each Course belongs to exactly one Department.
+88. Each Department offers many Courses.
+89. Relationship Course has Section exists.
+90. Each Section belongs to exactly one Course.
+91. Each Course has many Sections.
+92. Relationship Faculty chairs Department exists.
+93. Each Department has exactly one Faculty chair.
+94. Each Faculty chairs one Department.
+95. Relationship Faculty serves on committee with Graduate Student exists.
+96. Each Faculty works with many Graduate Students on committees.
+97. Each Graduate Student works with many Faculty on committees.

@@ -1,0 +1,65 @@
+1. Entity Community exists.
+2. Entity Category exists.
+3. Entity User exists.
+4. Entity Actor exists.
+5. Entity Process exists.
+6. Entity Media exists.
+7. Entity MediaType exists.
+8. Entity ProcessType exists.
+9. Entity ActorType exists.
+10. Entity Address exists.
+11. Entity Role exists.
+12. A Community can have many Categories.
+13. A Category belongs to exactly one Community.
+14. A Category can have subcategories.
+15. A Category can have a parent Category.
+16. Category-to-Category relationship forms a hierarchy.
+17. Categories represent topics.
+18. Categories can be broad or specific.
+19. Communities represent groups or organizations.
+20. Users can join Communities.
+21. A User can belong to many Communities.
+22. A Community can have many Users.
+23. Actors are associated with Communities.
+24. A Community can have many Actors.
+25. Each Actor belongs to exactly one Community.
+26. Actors can represent people, organizations, groups, or tools.
+27. Actors perform actions within a Community.
+28. Actors interact with Processes.
+29. An Actor can perform a Process.
+30. An Actor can be affected by a Process.
+31. A Process represents a step-by-step task.
+32. Processes can involve Media.
+33. Media are tools or methods used in Processes.
+34. A Process can use multiple Media.
+35. Media can be linked to Processes.
+36. Media can be linked to other Media.
+37. Media-to-Media relationship exists.
+38. Media-to-Process relationship exists.
+39. Media can have multiple MediaTypes.
+40. MediaType is a Category.
+41. ProcessType is a Category.
+42. Categories can specialize into subcategories.
+43. MediaTypes form a hierarchy via Category specialization.
+44. ProcessTypes form a hierarchy via Category specialization.
+45. A Media item can belong to multiple MediaTypes.
+46. Actor has an ActorType.
+47. ActorType classifies Actors (e.g., student, teacher).
+48. An Actor can have multiple Addresses.
+49. An Actor can have multiple Roles.
+50. Role is associated with Actor.
+51. Address is associated with Actor.
+52. Users and Actors are distinct entities.
+53. Users are connected to Communities.
+54. Actors are connected to Communities.
+55. Communities organize Categories.
+56. Communities organize Actors.
+57. Communities organize Users.
+58. The relationship between Users and Communities is many-to-many.
+59. The relationship between Community and Category is one-to-many.
+60. The relationship between Community and Actor is one-to-many.
+61. The relationship between Actor and Process includes multiple participation types (performer, affected).
+62. Categories support hierarchical specialization.
+63. The system supports traceability from subcategories to parent Categories.
+64. The system supports traceability from Categories to Communities.
+65. The system supports interconnected relationships across entities.

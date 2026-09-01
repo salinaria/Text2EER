@@ -1,0 +1,15 @@
+Person is an entity identified by SocialSecurityNumber. Person has attributes BirthDate, Gender, FirstName, MiddleInitial, LastName, and MailingAddress composed of HouseNumber, StreetName, Apartment (optional), City, State, and ZipCode. Student and Faculty are subtypes of Person sharing this base information. Student has attribute ClassLevel with values such as freshman, sophomore, junior, or senior. Faculty has attributes Rank, OfficeLocation, OfficePhone, and Salary.
+
+InstructorResearcher is a subtype that carries all Faculty attributes and additionally maintains a multivalued set of earned Degrees, where each Degree is described by GrantingCollege, DegreeType, and GraduationYear. A graduate student who completes a doctorate transitions into the InstructorResearcher role and thereby acquires Faculty attributes.
+
+College is an entity with attributes including Dean and OfficeSuite. Department is an entity with attributes DepartmentName (short name), DepartmentPhone, and OfficeLocation. Each Department belongs to exactly one College, and a College contains multiple Departments.
+
+Course is an entity with attributes CourseNumber, Title, and Description. Each Course is offered by exactly one Department, and a Department can offer multiple Courses. Section is an entity representing a specific offering of a Course, with attributes including Schedule (e.g., meeting days and time) and Term (e.g., semester and year), and a boolean or status indicator CurrentSection marking sections occurring in the current term. Each Section is derived from exactly one Course, and a Course can have multiple Sections.
+
+Grant is an entity with attributes GrantNumber, FundingSource, Title, and StartDate. Each Grant has exactly one Faculty member serving as PrincipalInvestigator. InstructorResearchers (and thus Faculty) may participate in Grants in a many-to-many relationship beyond the single PrincipalInvestigator.
+
+Faculty may be associated with Departments in multiple ways: a Faculty member can be affiliated with multiple Departments, may chair a Department (implying at most one chair per Department), and may participate in cross-campus Committees alongside graduate students (Committee is an entity implied by participation). Faculty may also act as AcademicAdvisors to multiple graduate Students, forming a one-to-many advisory relationship.
+
+Student registers for Sections in a many-to-many relationship. A GradeReport associates a Student with a Section and records performance for that specific course offering. Each Student has a MajorDepartment and a MinorDepartment (each a relationship to Department), with the possibility that many Students share the same Department for major or minor.
+
+All stated relationships and attributes are explicitly maintained, and cardinalities are as specified or implied above.

@@ -1,0 +1,67 @@
+1. Entity Player exists.
+2. Entity Team exists.
+3. Entity ShotDispersionProfile exists.
+4. Entity GlossaryTerm exists.
+5. Entity Game exists.
+6. Entity Referee exists.
+7. Entity Picture exists.
+8. Player has attribute Pid.
+9. Pid uniquely identifies Player.
+10. Team has attribute Tid.
+11. Tid uniquely identifies Team.
+12. GlossaryTerm has attribute Gid.
+13. Gid uniquely identifies GlossaryTerm.
+14. Picture has attribute Picid.
+15. Picid uniquely identifies Picture.
+16. Player has attribute name.
+17. Player has attribute age.
+18. Player has attribute shooting percentage.
+19. Player has attribute position.
+20. Team has attribute home field.
+21. Team has attribute founding year.
+22. Relationship "In" exists between Player and Team.
+23. Each Player belongs to exactly one Team.
+24. Each Team can have many Players.
+25. Player participation in "In" is total (every Player must belong to a Team).
+26. Team participation in "In" is partial (a Team can exist with zero or more Players).
+27. Player is a dependent (weak) entity on Team.
+28. Player existence depends on belonging to a Team.
+29. Team has attribute captainPid referencing a Player’s Pid.
+30. Each Team references one Player as captain or main contact.
+31. Relationship exists between Player and ShotDispersionProfile.
+32. Each Player has exactly one ShotDispersionProfile.
+33. Each ShotDispersionProfile belongs to exactly one Player.
+34. The relationship between Player and ShotDispersionProfile is one-to-one.
+35. Player participation in this relationship is total.
+36. ShotDispersionProfile participation in this relationship is total.
+37. Relationship exists between ShotDispersionProfile and GlossaryTerm.
+38. Each ShotDispersionProfile references exactly one GlossaryTerm.
+39. A GlossaryTerm can be referenced by many ShotDispersionProfiles.
+40. The relationship between ShotDispersionProfile and GlossaryTerm is many-to-one.
+41. Relationship "Used" exists between Team and GlossaryTerm.
+42. Each Team references exactly one GlossaryTerm.
+43. A GlossaryTerm can be referenced by many Teams.
+44. The relationship between Team and GlossaryTerm is many-to-one.
+45. Relationship exists between Game and Referee.
+46. Each Game has at least one Referee.
+47. Each Game has at most three Referees.
+48. A Referee can officiate many Games.
+49. The relationship between Game and Referee is one-to-many (Referee to Game).
+50. Relationship exists between Game and Team.
+51. Each Game involves at least one Team.
+52. Each Game involves at most two Teams.
+53. A Team can participate in many Games.
+54. The relationship between Team and Game is many-to-many with cardinality constraint (1–2 Teams per Game).
+55. Relationship exists between Player and Player (opposition in games).
+56. A Player can oppose many other Players.
+57. A Player can be opposed by many other Players.
+58. The Player–Player opposition relationship is many-to-many.
+59. Relationship exists between Picture and Player.
+60. Each Picture is linked to exactly one Player.
+61. Each Player has exactly one Picture.
+62. The relationship between Picture and Player is one-to-one.
+63. Relationship exists between Picture and Team.
+64. Each Picture is linked to exactly one Team.
+65. Each Team has exactly one Picture.
+66. The relationship between Picture and Team is one-to-one.
+67. Each Picture simultaneously links one Player and one Team.

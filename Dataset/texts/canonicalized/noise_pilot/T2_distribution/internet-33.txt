@@ -1,0 +1,10 @@
+Entity: Team (Tid, Pid) with Tid as primary key; Player (Pid) as weak entity with Pid as primary key, linked to Team via In (1,N) relationship.  
+Entity: ShotDispersion (Pid) with Pid as primary key, linked to Player via Of (1,1) relationship.  
+Entity: Glossary (Gid) with Gid as primary key, linked to ShotDispersion via Use (1,1) and to Team via Used (many,1) relationship.  
+Entity: Referee (Refereeid) with Refereeid as primary key, linked to Game via Guide (0,3) to (1,N) relationship.  
+Entity: Game (Gameid) with Gameid as primary key, linked to Team via Participate (1,2) to (1,N) relationship.  
+Entity: Picture (Picid, Pid, Tid, Pic) with Picid as primary key, linked to Player via Use (1,1) and to Team via Use (one,1,1) relationship.  
+Entity: Player (Pid) as weak entity, linked to Picture via Use (1,1) relationship.  
+Relationship Oppose (many) connects Player to Player, constrained within Game context.  
+All entities enforce mandatory participation: Player must belong to Team, ShotDispersion must reference Player, Game must involve Team, and Picture must exist for Player or Team.  
+Cardinalities: ShotDispersion–Glossary (1,1 to many), Team–Glossary (many to 1,1), Referee–Game (0,3 to 1,N), Player–Team (1,N to 1,1), Team–Game (1,2 to 1,N), Player–Picture (1,1 to 1,1), Team–Picture (one to 1,1).

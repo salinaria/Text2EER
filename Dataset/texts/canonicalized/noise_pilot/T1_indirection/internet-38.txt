@@ -1,0 +1,9 @@
+The system comprises entities and relationships structured as follows:  
+- Publisher (Publishercode [PK], Publishername, Publishercountry) connects to Books via the Publish relationship (1:many).  
+- Vendor (Vendorcode [PK], Contactno) connects to Books via the Sales relationship (1:many).  
+- Author (Code, Name, Subject) connects to Books via the Written by relationship (1:many).  
+- Books (BookID [PK], Bookprice, Bookstatus) are linked to Library via the Has relationship (1:many) and to Employee via the Issue/Receive relationship (many:1).  
+- Library (Libraryname [PK], Contactno, Libraryaddress) is managed by Admin (Adminid [PK], Adminname, Contactno) via the Manage relationship (1:1).  
+- Member (Memid [PK], Memtype, Contactno) has a composite name (Fname, Lname) and composite address (State, State, Pincode), and connects to Employee via the Send request relationship (many:many).  
+- Employee (Empid [PK], Empname, Designation) is assigned by Admin via the Add relationship (1:many).  
+- All relationships enforce cardinality constraints as specified, ensuring unique associations for entities like Publisher, Vendor, Author, and Library while allowing multiplicity for connected entities.

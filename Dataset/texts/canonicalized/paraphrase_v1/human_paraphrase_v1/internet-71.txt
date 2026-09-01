@@ -1,0 +1,11 @@
+The system defines a Patient entity with primary key PID and attributes name, sex, address, and contact number. Each Patient also has a composite attribute Pdetails consisting of dateadmitted and datedischarged, which together describe a single hospital stay.
+
+An Employee entity is defined with primary key EID and attributes salary, Eaddress, sex, NID, and history. Employee is specialized via ISA relationships into Doctor, Nurse, and Receptionist subtypes. Doctor is further specialized into Trainee and Permanent subtypes through an additional ISA hierarchy.
+
+A Record entity stores patient-related documentation with attributes recordno (identifier), patientid, appointment, and description. A Receptionist maintains Record entries through a maintains relationship, where one Receptionist is associated with one or more Record instances (1 to 1..*).
+
+Rooms is an entity with primary key roomsid and attribute period, representing the duration of a patient’s stay in a room. Patients are linked to Rooms via the assigned relationship with one-to-one cardinality (each Patient is assigned to exactly one Rooms instance at a time, and each Rooms instance is assigned to one Patient at a time). Rooms are governed by Nurse through a governs relationship, where one Rooms instance may be associated with many Nurse instances, and Nurse is modeled as a weak entity.
+
+A Doctor attends a Patient via the attends relationship with one-to-one cardinality, indicating each visit involves exactly one Doctor and one Patient.
+
+Medicine is an entity with attributes code, price, and quantity, where quantity represents inventory levels. Treatment is modeled as a weak entity that does not exist independently and is associated with care delivery. The bill relationship connects Treatment, Patient, and Medicine with cardinalities such that many Treatment instances and many Patient instances can be associated with a single Medicine instance, while each Medicine entry in this context is linked to exactly one bill occurrence.

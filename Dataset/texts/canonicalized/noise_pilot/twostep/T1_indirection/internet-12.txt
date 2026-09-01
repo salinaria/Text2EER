@@ -1,0 +1,34 @@
+The system shall model Computer as an entity.  
+The system shall model Software as an entity.  
+The system shall model Component as an entity.  
+Computer shall have subtypes.  
+Laptop shall be a subtype of Computer.  
+Desktop shall be a subtype of Computer.  
+A Computer shall have a one-to-many relationship to Software indicating it can run multiple Software programs.  
+Software shall require specific Component instances to function.  
+The model shall include an explicit relationship between Software and required Components.  
+A Component shall participate in a many-to-many relationship with Software such that a Component can be required by multiple Software programs.  
+Component shall include instances such as memory sticks, sound cards, and video cards.  
+Components shall be associated to Software via requirement relationships and are not modeled as standalone with respect to functionality requirements.  
+The system shall support explicit linking of Software to specific Components to determine compatibility.  
+Desktop shall support configurable options during setup.  
+Desktop configuration options shall include selection of Components such as graphics cards and memory.  
+Desktop configuration options shall be represented as entities or records distinct from the base Desktop entity.  
+Desktop configuration choices shall have an effect on machine performance captured in the model.  
+The system shall track the set of available configuration options for each Desktop.  
+The system shall track which Components are included in each Desktop configuration option.  
+Desktops shall be associated with bundles for sales.  
+A bundle shall include one Desktop and may include Accessories.  
+Accessory shall include items such as monitor, keyboard, and mouse.  
+The system shall track which Accessories are included in each bundle.  
+Bundles shall be modeled for sales purposes.  
+The model shall represent relationships between Computers and included Accessories within bundles.  
+The system shall track memory upgrades for Desktops.  
+Memory upgrades shall involve replacing or adding RAM Components.  
+The system shall maintain compatibility information for Desktop configurations after memory upgrades.  
+A Desktop shall be associated with multiple possible compatible configurations.  
+The system shall support queries to determine whether a Software program can run on a specific Computer.  
+The system shall support queries to determine which Components a Desktop allows.  
+The system shall support queries to determine bundle composition.  
+The model shall represent compatibility relationships among Computers, Software, and Components.  
+The system shall ensure that connections between available hardware Components and Software requirements are recorded.

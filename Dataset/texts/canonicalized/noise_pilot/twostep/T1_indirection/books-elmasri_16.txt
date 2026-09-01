@@ -1,0 +1,30 @@
+Worker is an entity representing a person in the organization.  
+Worker has an attribute Social Security Number (SSN).  
+SSN uniquely identifies each Worker.  
+Worker has an attribute birth date.  
+Worker has an attribute address.  
+Worker has a composite name attribute consisting of first name, middle initial, and last name.  
+Worker has subtypes Manager, Secretary, Technician, and Engineer.  
+Secretary has an attribute typing speed.  
+Technician has an attribute grade level.  
+Engineer has an attribute engineering type.  
+There exists an entity or grouping called Salaried Employee.  
+Workers are categorized under the Salaried Employee group.  
+Salaried Employee includes a subtype of employees with a fixed salary.  
+Fixed-salary employees have an attribute salary amount.  
+Salaried Employee includes a subtype of hourly-paid employees.  
+Hourly-paid employees have an attribute pay scale.  
+Hourly-paid employees are included in the Salaried Employee group.  
+Other regular workers are included in the Salaried Employee group.  
+Technician, Engineer, and regular Worker are also treated as subtypes of Secretary.  
+The Secretary category therefore includes Technician, Engineer, and regular Worker.  
+The typing speed attribute is recorded for all entities under the Secretary category.  
+Project is an entity.  
+There is a relationship where Manager manages Project.  
+A Manager can be associated with multiple Projects.  
+The manages relationship denotes that the Manager is responsible for ensuring Project completion.  
+Hourly Worker is defined as a subtype of Worker.  
+Trade Union is an entity.  
+There is a relationship where an Hourly Worker has membership in a Trade Union.  
+Each Hourly Worker is associated with exactly one particular Trade Union.  
+The organization explicitly tracks cardinality constraints for relationships, including the number of Projects per Manager.

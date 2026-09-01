@@ -1,0 +1,11 @@
+The system defines a Call Center entity with attributes Logo, Name, and Address. A Call Center has a relationship “Has” with Department, where a call center is associated with one or more departments. The Department entity includes Dept ID, Dept Name, and No. of Emp, and each Department has a “Has” relationship with Employee. The Employee entity includes Emp ID, Name, Address, City, State, Zip Code, and Dept ID, and each employee belongs to a department via Dept ID. Employees also participate in a “Receive” relationship with Call, indicating that an employee receives calls.
+
+The Customer entity includes Cust ID, Name, Address, City, State, and Zip Code. A Customer has a “Has” relationship with Problem, where a customer is associated with one or more problems. The Problem entity includes Problem ID, Problem Type, Problem Desc, and Specialist ID. Problems participate in a “Send” relationship with Solution Desk, indicating assignment to a specialist for resolution.
+
+The Call entity includes Call ID, Cust ID, Phone No, Problem ID, and Operator ID. A Customer “Make”s Call, linking customers to the calls they initiate. Each Call is associated with a Problem via Problem ID and is received by an Employee via the “Receive” relationship. Call also has a “Has” relationship with Call Log, where each call can have corresponding log entries. The Call Log entity includes Call Log ID, Call ID, Date, Time, and Duration, and each log entry is linked to exactly one call.
+
+The Solution Desk entity includes Specialist ID and Solution ID. A Call Center has a “Has” relationship with Solution Desk, indicating that solution desks are associated with specific call centers. Problems are linked to Solution Desk through the “Send” relationship to identify the responsible specialist.
+
+The User entity includes User ID, User Name, and Password. User participates in a “Log In” relationship with Call Center, defining user authentication and access to a specific call center.
+
+All entities are uniquely identified by their respective IDs, and all relationships are explicitly defined to support storage, retrieval, and tracking of customer interactions, problem resolution, department staffing, and user access.

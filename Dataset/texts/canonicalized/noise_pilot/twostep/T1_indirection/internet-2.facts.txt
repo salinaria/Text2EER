@@ -1,0 +1,49 @@
+1. Entity: Person.
+2. Person has attribute username.
+3. Person has attribute unique number (identifier).
+4. Person has attribute gender.
+5. Person has attribute email address.
+6. Username is described as a nickname.
+7. Unique number distinguishes each person.
+8. Entity: Article (also called post).
+9. Article has attribute title.
+10. Article has attribute text content.
+11. Article has attribute category.
+12. Entity: Category.
+13. Category has attribute number (identifier).
+14. Category has attribute name.
+15. Article belongs to a Category.
+16. Relationship: Person writes Article.
+17. Role: Person is the author of an Article.
+18. One Person can write many Articles.
+19. Relationship: Person reads Article.
+20. Only registered Persons can read Articles.
+21. One Article can be read by many Persons.
+22. Entity: Comment.
+23. Comment has attribute number (identifier).
+24. Comment has attribute text content.
+25. Comment is linked to an Article.
+26. Comment is created by a Person.
+27. One Article can have multiple Comments.
+28. Entity: Photo.
+29. Photo has attribute name.
+30. Photo has attribute number (identifier).
+31. Photo has attribute file path.
+32. Photo is uploaded by a Person.
+33. Relationship: Person uploads Photo.
+34. Entity: Buddy (friend/contact entry).
+35. Buddy has attribute number (identifier).
+36. Buddy has attribute owner’s username.
+37. Buddy has attribute friend’s name.
+38. Buddy is linked to the Person who owns it.
+39. Relationship: Person has Buddy entries.
+40. Entity: Message.
+41. Message has attribute number (identifier).
+42. Message has attribute text.
+43. Message has sender (Person).
+44. Message has recipient (Person).
+45. Messages are only visible to registered users.
+46. Relationship: Message is sent from one Person to another Person.
+47. System tracks connections between Persons, Articles, Comments, Photos, Buddies, and Messages.
+48. Each action (posting, commenting, uploading, adding buddy, messaging) is recorded.
+49. Records are traceable via numbers and links between entities.

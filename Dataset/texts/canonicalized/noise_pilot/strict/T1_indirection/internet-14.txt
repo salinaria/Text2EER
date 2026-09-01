@@ -1,0 +1,86 @@
+Person is an entity with attribute SocialSecurityNumber as a unique identifier.  
+Person has attribute BirthDate.  
+Person has attribute Gender with values male or female.  
+Person has composite attribute Name consisting of FirstName, MiddleInitial, and LastName.  
+Person has composite attribute Address consisting of ZipCode, State, City, ApartmentNumber, Street, and HouseNumber.  
+
+Faculty is a subtype of Person.  
+Faculty has attribute Rank.  
+Faculty has attribute OfficeLocation.  
+Faculty has attribute OfficePhone.  
+Faculty has attribute Salary.  
+
+Student is a subtype of Person.  
+Student has attribute ClassStanding.  
+
+GraduateStudent is a subtype of Student.  
+GraduateStudent has attribute PreviousCollege for past degrees.  
+GraduateStudent has attribute PreviousDegree for past degrees.  
+GraduateStudent has attribute DegreeYear for past degrees.  
+
+Department is an entity with attribute DepartmentName as identifier.  
+Department has attribute Phone.  
+Department has attribute Office.  
+
+College is an entity with attribute CollegeName as identifier.  
+College has attribute Dean.  
+College has attribute DeanOffice.  
+
+Course is an entity with attribute CourseNumber as a unique identifier.  
+Course has attribute CourseName.  
+Course has attribute Description.  
+
+Section is an entity with attribute SectionNumber.  
+Section has attribute Year.  
+Section has attribute Quarter.  
+
+Grant is an entity with attribute GrantNumber as identifier.  
+Grant has attribute Title.  
+Grant has attribute FundingAgency.  
+Grant has attribute StartDate.  
+
+InstructorResearcher is a subtype of Faculty.  
+
+CurrentSection is a subtype of Section representing sections open for sign-ups.  
+
+Faculty supervises Grant in a one-to-many relationship where one Faculty is the boss of many Grants.  
+Grant is supervised by exactly one Faculty.  
+
+Faculty mentors GraduateStudent in a one-to-many relationship where one Faculty mentors many GraduateStudents.  
+GraduateStudent is mentored by exactly one Faculty.  
+
+Grant is assisted by InstructorResearcher in a many-to-many relationship.  
+InstructorResearcher contributes to many Grants.  
+
+Faculty is associated with Department in a many-to-many relationship where Faculty belong to multiple Departments.  
+Department hosts multiple Faculty.  
+
+InstructorResearcher teaches Section in a one-to-many relationship where one InstructorResearcher leads many Sections.  
+Section is led by exactly one InstructorResearcher.  
+
+Student enrolls in CurrentSection in a many-to-many relationship.  
+CurrentSection contains many Students.  
+
+Student has a transcript relationship with Section in a many-to-many relationship capturing grades.  
+Section appears in many Student transcripts.  
+
+Student has a major in Department in a many-to-one relationship where each Student selects exactly one major Department.  
+Department is the major for many Students.  
+
+Student has a minor in Department in a many-to-one relationship where each Student selects exactly one minor Department.  
+Department is the minor for many Students.  
+
+College contains Department in a one-to-many relationship where one College has many Departments.  
+Department belongs to exactly one College.  
+
+Department offers Course in a one-to-many relationship where one Department offers many Courses.  
+Course belongs to exactly one Department.  
+
+Course has Section in a one-to-many relationship where one Course has many Sections.  
+Section belongs to exactly one Course.  
+
+Faculty chairs Department in a one-to-one relationship where one Faculty chairs one Department.  
+Department has exactly one Faculty as chair.  
+
+Faculty participates in committee with GraduateStudent in a many-to-many relationship.  
+GraduateStudent participates in committee with many Faculty.

@@ -1,0 +1,21 @@
+The system shall model the following entities and relationships with precise cardinalities and attributes.  
+
+Entity Publisher shall have attributes Publishercode (primary key), Publishername, and Publishercountry.  
+Entity Vendor shall have attributes Vendorcode (primary key) and Contactno.  
+Entity Author shall have attributes Code (primary key), Name, and Subject.  
+Entity Books shall have attributes BookID (primary key), Bookprice, and Bookstatus.  
+Entity Library shall have attributes Libraryname (primary key), Contactno, and Libraryaddress.  
+Entity Member shall have attributes Memid (primary key), Memtype, Contactno; a composite attribute Name composed of Fname and Lname; and a composite attribute Address composed of two State fields and Pincode.  
+Entity Employee shall have attributes Empid (primary key), Empname, and Designation.  
+Entity Admin shall have attributes Adminid (primary key), Adminname, and Contactno.  
+
+Relationship Publish connects Publisher to Books with cardinality one-to-many: each Publisher publishes many Books, and each Book is published by exactly one Publisher.  
+Relationship Sales connects Vendor to Books with cardinality one-to-many: each Vendor sells many Books, and each Book is sold by exactly one Vendor.  
+Relationship Written by connects Author to Books with cardinality one-to-many: each Author writes many Books, and each Book is written by exactly one Author.  
+Relationship Has connects Library to Books with cardinality one-to-many: each Library holds many Books, and each Book is located in exactly one Library.  
+Relationship Issue/Receive connects Books to Employee with cardinality many-to-one: many Books may be issued by one Employee, and each Book is issued by exactly one Employee.  
+Relationship Manage connects Library to Admin with cardinality one-to-one: each Library is managed by exactly one Admin, and each Admin manages exactly one Library.  
+Relationship Send request connects Member to Employee with cardinality many-to-many: a Member may send multiple requests to multiple Employees, and an Employee may receive requests from multiple Members.  
+Relationship Add connects Admin to Employee with cardinality one-to-many: each Admin may assign many Employees to tasks, and each Employee is assigned by exactly one Admin.  
+
+Each entity shall be uniquely identifiable by its primary key.

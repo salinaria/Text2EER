@@ -1,0 +1,42 @@
+The system models entities including Person, Course, Department, College, Section, and Grant.  
+Person is an entity identified by a unique Social Security Number (SSN).  
+Person has attributes birth date, gender, first name, middle initial, last name, street number, street name, apartment number, city, state, and ZIP code.  
+Person is specialized into subtypes Faculty and Student.  
+Faculty is a subtype of Person.  
+Student is a subtype of Person.  
+Faculty has attributes job title, office location, phone number, and salary.  
+Student has attribute class level.  
+Graduate Student is a subtype of Student.  
+Graduate Student has attributes colleges attended, degrees earned, and degree completion date.  
+Graduate Student also fulfills the role of Instructor-Researcher.  
+Instructor-Researcher participates in teaching classes.  
+Instructor-Researcher participates in research.  
+Department is an entity with attributes name, phone number, and office location.  
+College is an entity with attributes name, dean, and central office.  
+A College is related to Department in a one-to-many relationship where one College has many Departments.  
+Each Department belongs to exactly one College with total participation in the many-to-one relationship.  
+Course is an entity with a unique code, title, and description.  
+Section is an entity representing an offering of a Course.  
+A Course has a one-to-many relationship with Section such that one Course can have multiple Sections.  
+Section has attributes time information, date information, and status indicating running or planned.  
+Faculty participates in a teaching relationship with Section.  
+A Faculty member can teach multiple Sections in a one-to-many relationship.  
+Sections can be led by Instructor-Researchers.  
+Grant is an entity representing a funding source for research.  
+Grant has a many-to-many association with Person such that a Grant can be associated with multiple People and a Person can be associated with multiple Grants.  
+Each Grant has exactly one main leader who is a Person.  
+Each Grant can have multiple contributing Persons.  
+Faculty can work on multiple Grants.  
+Students can participate in Grants.  
+Faculty has a many-to-many relationship with Department allowing membership in multiple Departments.  
+Some Faculty lead a Department.  
+Faculty can serve on committees.  
+Graduate Students can serve on committees.  
+Faculty can advise Graduate Students.  
+Student participates in an enrollment relationship with Course.  
+Enrollment is a many-to-many relationship between Student and Course.  
+Enrollment has attribute grade.  
+Student can declare majors.  
+Student can declare minors.  
+Majors are associated with Students.  
+Minors are associated with Students.

@@ -1,0 +1,7 @@
+A system organizes entities through categories, communities, users, actors, processes, and media. A category (Categ) belongs to exactly one community (Community), while a community may contain many categories. A community may include many users (User), and a user may belong to many communities. A community may also include many actors (Actor), and each actor is tied to exactly one community. A community may rank many users, and a user may be ranked by many communities.
+
+A learning category (Learning category) may consist of many sub‑learning categories (SubLC). A medium (Medium) may be linked to other mediums (Medium). A medium may belong to many processes (Process), and a process may involve many mediums. A medium has one or more media types (MType), and a media type may be associated with many mediums. A process has one or more process types (PType), and a process type may be associated with many processes.
+
+An actor may perform many processes, and a process may be performed by many actors. A process may affect many actors, and an actor may be affected by many processes. An actor has one or more actor types (AType), and an actor type may be associated with many actors. An actor may have many addresses.
+
+Categories may specialize into learning categories. Process types may specialize into more specific process types. Actor types may specialize into more specific actor types. Media types may specialize into more specific media types.

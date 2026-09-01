@@ -1,0 +1,72 @@
+1. The system tracks entities including people, courses, departments, and others.
+2. Person is an entity.
+3. Each Person is identified by a unique Social Security Number (SSN).
+4. Person has attribute birth date.
+5. Person has attribute gender.
+6. Person has attribute first name.
+7. Person has attribute middle initial.
+8. Person has attribute last name.
+9. Person has attribute street number.
+10. Person has attribute street name.
+11. Person has attribute apartment number.
+12. Person has attribute city.
+13. Person has attribute state.
+14. Person has attribute ZIP code.
+15. Person has subtypes Faculty and Student.
+16. Faculty is a subtype of Person.
+17. Student is a subtype of Person.
+18. Faculty has attribute job title.
+19. Faculty has attribute office location.
+20. Faculty has attribute phone number.
+21. Faculty has attribute salary.
+22. Student has attribute class level.
+23. Graduate Student is a subtype of Student.
+24. Graduate Student has attribute colleges attended.
+25. Graduate Student has attribute degrees earned.
+26. Graduate Student has attribute degree completion date.
+27. Graduate Student is also an Instructor-Researcher role.
+28. Instructor-Researcher participates in teaching classes.
+29. Instructor-Researcher participates in research.
+30. Department is an entity.
+31. Department has attribute name.
+32. Department has attribute phone number.
+33. Department has attribute office location.
+34. College is an entity.
+35. College has attribute name.
+36. College has attribute dean.
+37. College has attribute central office.
+38. A College has many Departments (1-to-many).
+39. Each Department belongs to exactly one College (many-to-1, total participation).
+40. Course is an entity.
+41. Course has a unique code.
+42. Course has attribute title.
+43. Course has attribute description.
+44. Section is an entity.
+45. Section represents an offering of a Course.
+46. A Course can have multiple Sections (1-to-many).
+47. Section has time information.
+48. Section has date information.
+49. Section has status (running or planned).
+50. Faculty can teach Sections.
+51. A Faculty member can teach multiple Sections (1-to-many).
+52. Sections can be led by Instructor-Researchers.
+53. Grant is an entity.
+54. Grant represents a funding source for research.
+55. Grant can be associated with multiple People (many-to-many).
+56. A Person can be associated with multiple Grants (many-to-many).
+57. A Grant has one main leader (Person).
+58. A Grant can have multiple contributing Persons.
+59. Faculty can work on multiple Grants.
+60. Students can participate in Grants.
+61. Faculty can belong to multiple Departments (many-to-many).
+62. Some Faculty lead a Department.
+63. Faculty can serve on committees.
+64. Graduate Students can serve on committees.
+65. Faculty can advise Graduate Students.
+66. Student can enroll in Courses.
+67. Enrollment relates Student and Course (many-to-many).
+68. Enrollment includes grade as an attribute.
+69. Student can declare majors.
+70. Student can declare minors.
+71. Majors are associated with Students.
+72. Minors are associated with Students.

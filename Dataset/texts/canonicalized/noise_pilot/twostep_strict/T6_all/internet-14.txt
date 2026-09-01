@@ -1,0 +1,76 @@
+The system shall define an entity named Person.  
+The Person entity shall include an attribute SocialSecurityNumber designated as a unique identifier.  
+The SocialSecurityNumber shall uniquely identify each Person instance.  
+The system shall enforce a constraint that no two Person entities share the same SocialSecurityNumber.  
+The Person entity shall include an attribute BirthDate.  
+The Person entity shall include an attribute Sex.  
+The Person entity shall include an attribute FirstName.  
+The Person entity shall include an attribute MiddleInitial.  
+The Person entity shall include an attribute LastName.  
+The Person entity shall include an attribute ZipCode.  
+The Person entity shall include an attribute State.  
+The Person entity shall include an attribute City.  
+The Person entity shall include an attribute ApartmentNumber.  
+The Person entity shall include an attribute StreetName.  
+The Person entity shall include an attribute StreetNumber.  
+The system shall define FacultyMember as a subtype of Person.  
+The system shall define GraduateStudent as a subtype of Person.  
+The system shall define UndergraduateStudent as a subtype of Person.  
+The FacultyMember subtype shall include an attribute Rank.  
+The FacultyMember subtype shall include an attribute OfficeNumber.  
+The FacultyMember subtype shall include an attribute OfficePhone.  
+The FacultyMember subtype shall include an attribute Salary.  
+The GraduateStudent subtype shall include an attribute EducationalBackgroundCollege.  
+The GraduateStudent subtype shall include an attribute EducationalBackgroundDegree.  
+The GraduateStudent subtype shall include an attribute EducationalBackgroundYearCompleted.  
+The system shall allow multiple educational background records for each GraduateStudent.  
+The UndergraduateStudent subtype shall include an attribute ClassLevel.  
+The system shall define an entity named Department.  
+The Department entity shall include an attribute Name.  
+The Name attribute of Department shall uniquely identify each Department.  
+The Department entity shall include an attribute PhoneNumber.  
+The Department entity shall include an attribute OfficeLocation.  
+The system shall define an entity named College.  
+The College entity shall include an attribute Name.  
+The Name attribute of College shall uniquely identify each College.  
+The College entity shall include an attribute DeanName.  
+The College entity shall include an attribute OfficeNumber.  
+The system shall define an entity named Course.  
+The Course entity shall include an attribute CourseNumber.  
+The CourseNumber shall uniquely identify each Course.  
+The Course entity shall include an attribute CourseName.  
+The Course entity shall include an attribute Description.  
+The system shall define an entity named Section.  
+The Section entity shall include an attribute SectionNumber.  
+The Section entity shall include an attribute Year.  
+The Section entity shall include an attribute Quarter.  
+Each Section shall belong to a Course.  
+A Course shall be capable of having multiple Sections.  
+The system shall define an entity named Grant.  
+The Grant entity shall include an attribute GrantNumber.  
+The GrantNumber shall uniquely identify each Grant.  
+The Grant entity shall include an attribute Title.  
+The Grant entity shall include an attribute FundingAgency.  
+The Grant entity shall include an attribute StartDate.  
+The system shall support a relationship where a FacultyMember teaches a Section.  
+The system shall support a relationship where a Student, defined as either a GraduateStudent or UndergraduateStudent, enrolls in a Section.  
+The system shall support a relationship where a FacultyMember advises a GraduateStudent.  
+A GraduateStudent shall be allowed to have multiple FacultyMember advisors.  
+A FacultyMember shall be allowed to advise multiple GraduateStudents.  
+The system shall support a relationship where a FacultyMember belongs to a Department.  
+A FacultyMember shall be allowed to belong to multiple Departments.  
+A Department shall be allowed to have multiple FacultyMembers.  
+The system shall support a relationship where a Department belongs to a College.  
+Each Department shall be associated with exactly one College.  
+A College shall be allowed to have multiple Departments.  
+The system shall support a relationship where a Department offers a Course.  
+A Department shall be allowed to offer multiple Courses.  
+Each Course shall be offered by a Department.  
+The system shall support a relationship where a FacultyMember participates in research projects supported by Grants.  
+A FacultyMember shall be allowed to participate in multiple Grants.  
+A Grant shall be allowed to involve multiple FacultyMembers.  
+The system shall support a relationship where a Department has a Chair who is a FacultyMember.  
+Each Department shall have exactly one FacultyMember serving as Chair.  
+A FacultyMember shall be allowed to serve as Chair of a Department.  
+The system shall support a relationship where a FacultyMember is a member of a GraduateStudent committee.  
+A GraduateStudent shall be allowed to have multiple FacultyMember committee members.

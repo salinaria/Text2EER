@@ -1,0 +1,49 @@
+The system shall define an entity Person.  
+Person shall have an attribute username.  
+Person shall have an attribute unique number as an identifier.  
+Person shall have an attribute gender.  
+Person shall have an attribute email address.  
+Username shall be defined as a nickname.  
+The unique number shall uniquely distinguish each Person.  
+The system shall define an entity Article, also called post.  
+Article shall have an attribute title.  
+Article shall have an attribute text content.  
+Article shall have an attribute category.  
+The system shall define an entity Category.  
+Category shall have an attribute number as an identifier.  
+Category shall have an attribute name.  
+Each Article shall belong to exactly one Category.  
+There shall be a relationship where a Person writes an Article.  
+In this relationship, the Person shall have the role of author of the Article.  
+One Person shall be able to write many Articles.  
+There shall be a relationship where a Person reads an Article.  
+Only registered Persons shall be permitted to read Articles.  
+One Article shall be readable by many Persons.  
+The system shall define an entity Comment.  
+Comment shall have an attribute number as an identifier.  
+Comment shall have an attribute text content.  
+Each Comment shall be linked to exactly one Article.  
+Each Comment shall be created by exactly one Person.  
+One Article shall have zero or more Comments.  
+The system shall define an entity Photo.  
+Photo shall have an attribute name.  
+Photo shall have an attribute number as an identifier.  
+Photo shall have an attribute file path.  
+Each Photo shall be uploaded by exactly one Person.  
+There shall be a relationship where a Person uploads a Photo.  
+The system shall define an entity Buddy representing a friend or contact entry.  
+Buddy shall have an attribute number as an identifier.  
+Buddy shall have an attribute owner’s username.  
+Buddy shall have an attribute friend’s name.  
+Each Buddy shall be linked to exactly one owning Person.  
+There shall be a relationship where a Person has Buddy entries.  
+The system shall define an entity Message.  
+Message shall have an attribute number as an identifier.  
+Message shall have an attribute text.  
+Each Message shall have a sender which is a Person.  
+Each Message shall have a recipient which is a Person.  
+Messages shall be visible only to registered users.  
+There shall be a relationship where a Message is sent from one Person to another Person.  
+The system shall track connections between Persons, Articles, Comments, Photos, Buddies, and Messages.  
+Each action including posting, commenting, uploading, adding a buddy, and messaging shall be recorded.  
+All records shall be traceable via identifiers and explicit links between entities.

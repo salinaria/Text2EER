@@ -1,0 +1,89 @@
+1. Entity PlayerAccount exists.
+2. PlayerAccount has attribute accountName.
+3. PlayerAccount.accountName is unique.
+4. PlayerAccount has attribute password.
+5. PlayerAccount has attribute lastSignInTimestamp.
+6. PlayerAccount has attribute accountCreationTimestamp.
+7. PlayerAccount has attribute subscriberName.
+8. PlayerAccount has attribute subscriberAddress.
+9. PlayerAccount has attribute subscriberEmail.
+10. PlayerAccount has attribute subscriberPhoneNumber.
+11. Entity Character exists.
+12. Character has attribute characterName.
+13. Character.characterName is unique.
+14. Character has attribute currentLevel.
+15. Character has attribute experiencePoints.
+16. Character has attribute characterType.
+17. Character has attribute currentMana.
+18. Character has attribute maxMana.
+19. Character has attribute currentHitPoints.
+20. Character has attribute maxHitPoints.
+21. A PlayerAccount can create one or more Characters.
+22. Each Character is associated with exactly one PlayerAccount.
+23. Relationship PlayerAccount-to-Character is one-to-many.
+24. Character participation in PlayerAccount relationship is mandatory.
+25. Entity Region exists.
+26. Region has attribute regionName.
+27. Region.regionName is unique.
+28. Region has attribute climate.
+29. Region has attribute averagePrecipitation.
+30. A Character is placed in a Region.
+31. Each Character is located in exactly one Region.
+32. A Region can contain many Characters.
+33. Relationship Region-to-Character is one-to-many.
+34. Entity ItemType exists.
+35. ItemType has attribute itemName.
+36. ItemType.itemName is unique.
+37. ItemType has attribute itemTypeCategory.
+38. ItemType has attribute damageValue.
+39. Entity CreepType exists.
+40. CreepType has attribute creepName.
+41. CreepType.creepName is unique.
+42. CreepType has attribute hitPoints.
+43. CreepType has attribute mana.
+44. CreepType has attribute attackPower.
+45. Entity ItemCopy exists.
+46. ItemCopy is a copy/instance of an ItemType.
+47. ItemCopy has an identifier that is not based on name.
+48. ItemCopy identifier is a temporary numeric or numbered identifier.
+49. Each ItemCopy references exactly one ItemType.
+50. An ItemType can have many ItemCopies.
+51. Relationship ItemType-to-ItemCopy is one-to-many.
+52. Entity CreepCopy exists.
+53. CreepCopy is a copy/instance of a CreepType.
+54. CreepCopy has an identifier that is not based on name.
+55. CreepCopy identifier is a temporary numeric or numbered identifier.
+56. Each CreepCopy references exactly one CreepType.
+57. A CreepType can have many CreepCopies.
+58. Relationship CreepType-to-CreepCopy is one-to-many.
+59. ItemCopy can have extra modifiers.
+60. Modifiers alter base properties of ItemType for a given ItemCopy.
+61. CreepCopy does not have extra modifiers.
+62. A Character can carry many ItemCopies.
+63. Each ItemCopy can be carried by at most one Character at a time.
+64. Relationship Character-to-ItemCopy is one-to-many.
+65. ItemCopy participation in Character relationship is optional.
+66. A CreepCopy can carry many ItemCopies.
+67. Each ItemCopy can belong to at most one CreepCopy at a time.
+68. Relationship CreepCopy-to-ItemCopy is one-to-many.
+69. ItemCopy participation in CreepCopy relationship is optional.
+70. An ItemCopy cannot simultaneously belong to more than one carrier entity.
+71. Carrier of ItemCopy can be either a Character or a CreepCopy.
+72. A Character can encounter CreepTypes.
+73. Relationship exists between Character and CreepType for encounters.
+74. A Character can encounter many CreepTypes.
+75. A CreepType can be encountered by many Characters.
+76. Relationship Character-to-CreepType is many-to-many.
+77. Encounter relationship is recorded multiple times (repeating occurrences allowed).
+78. A CreepCopy is located in a Region.
+79. Each CreepCopy is located in exactly one Region.
+80. A Region can contain many CreepCopies.
+81. Relationship Region-to-CreepCopy is one-to-many.
+82. System must support retrieving PlayerAccount information.
+83. System must support retrieving Character statistics.
+84. System must support retrieving Region environmental details.
+85. System must support retrieving ItemType details.
+86. System must support retrieving CreepType details.
+87. System must support retrieving ItemCopy instances.
+88. System must support retrieving CreepCopy instances.
+89. System must support retrieving encounter records between Characters and Creeps.

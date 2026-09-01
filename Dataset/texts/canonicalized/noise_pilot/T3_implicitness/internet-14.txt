@@ -1,0 +1,22 @@
+The system models a university’s administrative structure with normalized entities and explicit relationships to represent roles, academic programs, and funding. A Person entity serves as the foundational record, storing a unique Social Security Number (SSN) as the primary key, alongside birth date, gender, and a Name attribute decomposed into first name, middle initial, and last name. Address information is normalized into a composite structure: street number, street name, city, state, ZIP code, and optional apartment number.
+
+The Faculty entity extends Person, adding role-specific attributes: rank (e.g., associate professor), office location, phone number, and salary. The Gradstudent entity also extends Person, with a composite Degrees attribute tracking each degree earned, including the granting institution, degree type, and year awarded. The Student entity further specializes Person, introducing a class level attribute (e.g., freshman, senior).
+
+Departments and colleges are modeled as hierarchical administrative units. The Department entity includes a name (primary key), phone number, and office location, while the College entity includes a name (primary key), dean, and office location. A College-Department (CD) relationship enforces a one-to-many hierarchy, where each college oversees multiple departments.
+
+Academic offerings are represented by Course (with a unique course number as primary key, name, and description) and Section (with a unique section number, year, and quarter as primary key). A Course-Section (CS) relationship ensures each course may have multiple sections, while a Section may belong to only one course.
+
+Funding mechanisms are captured by the Grant entity, storing a unique grant number (primary key), title, funding agency, and start date. The Instructorresearcher entity specializes Person, representing faculty engaged in research or instruction, and participates in relationships with grants, courses, and sections.
+
+Relationships enforce cardinalities as follows:
+- A Faculty member may belong to many Departments (many-to-many), and a Department may host multiple faculty members.
+- A Grant may be led by one Principal Investigator (PI), who is a Faculty member (many-to-one).
+- A Grant may support many Instructorresearchers, and an Instructorresearcher may work on multiple grants (many-to-many).
+- An Instructorresearcher may teach many Sections, and each Section is taught by one instructor (one-to-many).
+- A Student may register for many Currentsections (many-to-many), and a Section may have multiple registrants.
+- A Student may earn credit for many Sections (many-to-many), forming their academic transcript.
+- A Student may have one primary Department as their major (many-to-one) and optionally one minor Department (many-to-one).
+- A Department may have one Chair, who is a Faculty member (one-to-one).
+- A Faculty member may serve on many Graduatestudent committees, and a Gradstudent may be advised by one Faculty member (advisor) and belong to multiple committees (many-to-many).
+
+The Course-Department (DC) relationship ensures each Course is tied to one Department (many-to-one), while Courses are prerequisites for Sections via the CS relationship.

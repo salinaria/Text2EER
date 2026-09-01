@@ -1,0 +1,30 @@
+The system shall define an entity Community.  
+The system shall define an entity Category.  
+The system shall define an entity User.  
+The system shall define an entity Actor.  
+The system shall define an entity LearningCategory.  
+The system shall define an entity Subcategory.  
+The system shall define an entity Media.  
+The system shall define an entity Process.  
+The system shall define an entity Type.  
+The system shall define an entity Address.  
+The system shall define an entity Action.  
+A Community shall have a one-to-many relationship with Category.  
+Each Category shall have a many-to-one relationship to exactly one Community.  
+A User shall have a many-to-many relationship with Community.  
+A Community shall have a many-to-many relationship with User.  
+An Actor shall have a many-to-many relationship with Community.  
+A Community shall have a many-to-many relationship with Actor.  
+A Community may reference zero or one Actor as its main Actor.  
+An Actor may serve as the main Actor for zero or more Communities.  
+A LearningCategory shall have a many-to-many relationship with Subcategory allowing multiple Subcategories per LearningCategory.  
+A Subcategory shall have a many-to-many relationship with LearningCategory allowing membership in multiple LearningCategories.  
+Media shall have a many-to-many relationship with Process.  
+A Process shall have a many-to-many relationship with Media.  
+Entities such as Media and Process shall be associated with Type.  
+Type shall support a hierarchical self-referential relationship where a Type can be specialized under a broader Type.  
+An Actor shall have a one-to-many relationship with Action indicating the Actor performs Actions.  
+Each Action shall occur within exactly one Process.  
+An Actor shall have a many-to-many relationship with Process indicating the Actor can be affected by Processes.  
+An Actor shall have a one-to-many relationship with Address.  
+Each Actor shall have exactly one designated primary Address.

@@ -1,0 +1,72 @@
+User is an entity representing a person who signs up for the system.  
+User has attribute userid which is a unique identifier for each user.  
+User has attribute username used for display and identification by others.  
+User has attribute pronouns.  
+User has attribute email used for login and updates.  
+
+Inbox is an entity representing a private mailbox associated with a user.  
+Inbox is associated with exactly one User.  
+User has zero or one Inbox.  
+Inbox stores messages and notes.  
+
+Article is an entity representing a written piece created by a user.  
+Article has an implicit unique identifier for system tracking.  
+Article has attribute title.  
+Article has attribute fulltext.  
+Article has attribute categorycode as a reference to its category.  
+
+Category is an entity representing a classification of articles.  
+Category has attribute categorycode which uniquely identifies the category.  
+Category has attribute categoryname such as "Opinion", "How-To", "Storytelling", "Travel", or "Tech".  
+Category is related to Article such that one Category can classify many Articles.  
+Each Article is assigned to exactly one Category.  
+
+User writes Article as an authorship relationship.  
+Each Article has exactly one author User.  
+A User can write zero or many Articles.  
+
+Photo is an entity representing an uploaded image.  
+Photo has attribute photoid which is a unique identifier.  
+Photo has attribute photoname.  
+Photo has attribute storagelocation indicating where the file is stored.  
+
+User uploads Photo as a relationship.  
+Each Photo is uploaded by exactly one User.  
+A User can upload zero or many Photos.  
+
+Comment is an entity representing a note left on an article.  
+Comment has attribute commentid which is a unique identifier.  
+Comment has attribute contenttext representing what was said.  
+Comment has attribute timestamp representing when it was created.  
+
+Comment is associated with Article such that each Comment belongs to exactly one Article.  
+An Article can have zero or many Comments.  
+
+User writes Comment as a relationship.  
+Each Comment is authored by exactly one User.  
+A User can write zero or many Comments.  
+
+Comment is visible to all logged-in users.  
+
+Message is an entity representing a private communication between users.  
+Message has attribute message_id which is a unique identifier.  
+
+User sends Message as a relationship.  
+Each Message has exactly one sender User.  
+
+Message is received by User as a relationship.  
+Each Message is addressed to one or more recipient Users.  
+
+Message visibility is restricted to its intended recipient Users and optionally additional Users if shared.  
+
+Message can be stored in the recipient User’s Inbox.  
+
+Friendship is a self-referential relationship on User representing a buddy list.  
+Friendship associates one User with another User.  
+Friendship is many-to-many between Users.  
+Friendship list is private to the owning User.  
+
+System supports sharing of Comment with other Users beyond its original context.  
+System supports sharing of Message with additional Users beyond original recipients.  
+
+Article is visible to all logged-in users.

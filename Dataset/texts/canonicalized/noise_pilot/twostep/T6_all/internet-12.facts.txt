@@ -1,0 +1,32 @@
+1. There is an entity type Computer (computing device).
+2. Computer includes subtypes Laptop and Desktop.
+3. Each Computer has attributes such as size or build.
+4. There is an entity type Program (software).
+5. Programs range from small apps to large software.
+6. Each Computer runs exactly one main system software.
+7. The same system software version can run on multiple Computers.
+8. There is a many-to-many relationship between Computer and Program (installation).
+9. A single Computer can have many Programs installed.
+10. A single Program can be installed on many Computers.
+11. There is an entity type Component (internal hardware piece).
+12. Component includes subtypes such as Memory, Sound Card, and Video Card.
+13. Each Component has attributes such as capacity (for memory) or model.
+14. Computers contain Components.
+15. A Program may depend on or use a Component.
+16. There is a relationship between Program and Component indicating requirement or usage.
+17. A Program may require specific types or specifications of Components (e.g., certain video card or memory).
+18. Desktop Computers can be assembled with optional Components.
+19. Optional Components for a Desktop are tracked as selectable choices.
+20. There is an entity type Accessory.
+21. Accessory includes types such as Monitor, Keyboard, and Mouse.
+22. Computers can be associated with one or more Accessories when distributed.
+23. There is a relationship between Computer and Accessory indicating which accessories are provided with a device.
+24. A Computer can have multiple Accessories.
+25. There is tracking of which specific Accessories are paired with which Computer.
+26. There is an entity or concept of Memory Configuration (memory arrangement).
+27. A Computer can have multiple Memory Configurations over time.
+28. Memory Configurations represent different setups due to upgrades or reconfiguration.
+29. Memory Configurations are associated with a specific Computer.
+30. Component choices for Desktops include tracking of non-standard (optional) parts.
+31. The system tracks what components could have been included in a Desktop configuration.
+32. The system tracks historical associations of Programs, Components, Accessories, and Configurations with Computers.

@@ -1,0 +1,75 @@
+1. The system shall define an entity named User.  
+2. The User entity shall include an attribute named userid.  
+3. The userid attribute shall uniquely identify each User.  
+4. The User entity shall include an attribute named username.  
+5. The User entity shall include an attribute named pronouns.  
+6. The User entity shall include an attribute named email.  
+7. The email attribute shall be used for user login.  
+8. The email attribute shall be used for sending updates.  
+9. A User may optionally have a private inbox.  
+10. The system shall define an entity named Inbox.  
+11. The Inbox entity shall store messages and notes.  
+12. Each Inbox shall be associated with exactly one User.  
+13. A User shall have zero or one Inbox.  
+14. The system shall define an entity named Article.  
+15. The Article entity shall include an attribute named articleid.  
+16. The Article entity shall include an attribute named title.  
+17. The Article entity shall include an attribute named fulltext.  
+18. The Article entity shall include an attribute referencing a category label.  
+19. Each Article shall belong to exactly one Category.  
+20. The system shall define an entity named Category.  
+21. The Category entity shall include an attribute named categorycode.  
+22. The Category entity shall include an attribute named categoryname.  
+23. The categorycode attribute shall uniquely identify each Category.  
+24. Categories shall be stored separately from Articles.  
+25. A Category may be associated with many Articles.  
+26. Each Article shall have exactly one author.  
+27. The author of an Article shall be a User.  
+28. A User may author many Articles.  
+29. Articles shall be visible to all logged-in users.  
+30. The system shall define an entity named Photo.  
+31. The Photo entity shall include an attribute named photoid.  
+32. The photoid attribute shall uniquely identify each Photo.  
+33. The Photo entity shall include an attribute named name.  
+34. The Photo entity shall include an attribute named storagelocation.  
+35. Each Photo shall be uploaded by exactly one User.  
+36. A User may upload zero or many Photos.  
+37. The system shall define an entity named Comment.  
+38. The Comment entity shall include an attribute named commentid.  
+39. The commentid attribute shall uniquely identify each Comment.  
+40. Each Comment shall be associated with exactly one Article.  
+41. Each Comment shall be created by a User.  
+42. A User may create many Comments.  
+43. An Article may have many Comments.  
+44. Comments shall be visible to all logged-in users.  
+45. Each Comment shall store textual content representing the note.  
+46. Each Comment shall record its author as a relationship to a User.  
+47. Each Comment shall record its creation time as a timestamp.  
+48. The system shall define an entity named Message.  
+49. The Message entity shall include an attribute named messageid.  
+50. The messageid attribute shall uniquely identify each Message.  
+51. Each Message shall be sent by exactly one User designated as the sender.  
+52. Each Message shall be received by at least one User designated as a recipient.  
+53. A Message may have multiple recipients.  
+54. Messages shall be private by default.  
+55. Messages shall be visible only to their intended recipients.  
+56. Messages may be shared with additional users beyond the original recipients.  
+57. A User may send many Messages.  
+58. A User may receive many Messages.  
+59. The system shall define an entity named Friendship.  
+60. The Friendship entity shall relate one User to another User.  
+61. Each Friendship shall represent a personal buddy list entry.  
+62. A User may have many friends.  
+63. Each User’s friendship list shall be private to that User.  
+64. Friendship data shall be used to drive notifications.  
+65. The system shall include an entity or mechanism for Notification.  
+66. Notifications may be triggered by a buddy’s activity.  
+67. Buddy activity shall include writing an Article.  
+68. Buddy activity shall include leaving a Comment.  
+69. Comments may be shared by users with other users.  
+70. Messages may be shared by users with other users.  
+71. Articles are intended for public visibility among logged-in users.  
+72. Logged-in users shall be able to read Articles.  
+73. Logged-in users shall be able to view Comments.  
+74. Photos shall be tied to the uploading User through ownership.  
+75. The system shall maintain relationships between Users, Articles, Comments, Messages, Photos, and Categories.

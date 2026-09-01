@@ -1,0 +1,57 @@
+Community is an entity.  
+Category is an entity.  
+User is an entity.  
+Actor is an entity.  
+Process is an entity.  
+Media is an entity.  
+MediaType is an entity.  
+ProcessType is an entity.  
+ActorType is an entity.  
+Address is an entity.  
+Role is an entity.  
+
+Category has a hierarchical relationship with Category where a parent category can have many subcategories.  
+Each subcategory Category belongs to exactly one parent Category.  
+Category belongs to exactly one Community.  
+Community has a one-to-many relationship with Category.  
+
+Community has a many-to-many relationship with User.  
+User can belong to many Community instances.  
+Community can include many User instances.  
+
+Community has a one-to-many relationship with Actor.  
+Each Actor belongs to exactly one Community.  
+
+Actor has a relationship with ActorType.  
+Each Actor has exactly one ActorType.  
+
+Actor has a one-to-many relationship with Address.  
+Actor can have multiple Address instances.  
+
+Actor has a one-to-many relationship with Role.  
+Actor can have multiple Role instances.  
+
+Actor participates in Process.  
+Actor can perform Process.  
+Actor can be affected by Process.  
+
+Process has a relationship with Media.  
+Process can be associated with multiple Media instances.  
+
+Media can be associated with Process.  
+Media can be linked to other Media instances.  
+
+Media has a many-to-many relationship with MediaType.  
+Media can have multiple MediaType instances.  
+
+MediaType is a specialization hierarchy of Category.  
+MediaType can have subtypes forming a hierarchy.  
+
+ProcessType is a specialization hierarchy of Category.  
+ProcessType can have subtypes forming a hierarchy.  
+
+Category supports specialization into more specific Category types.  
+
+Community serves as a grouping structure for Category, User, and Actor.  
+
+The system supports traceability of relationships among Community, Category, User, Actor, Process, and Media.

@@ -1,0 +1,30 @@
+1. Entity: Community.
+2. Entity: Category.
+3. Entity: User.
+4. Entity: Actor.
+5. Entity: LearningCategory.
+6. Entity: Subcategory.
+7. Entity: Media.
+8. Entity: Process.
+9. Entity: Type.
+10. Entity: Address.
+11. Entity: Action.
+12. A Community can have many Categories.
+13. Each Category belongs to exactly one Community.
+14. A User can belong to multiple Communities.
+15. A Community can have multiple Users.
+16. An Actor can be linked to multiple Communities.
+17. A Community can have multiple Actors linked to it.
+18. Each Community may have one main Actor.
+19. An Actor can be the main Actor for multiple Communities.
+20. A LearningCategory can have multiple Subcategories.
+21. A Subcategory can belong to multiple LearningCategories.
+22. Media can belong to multiple Processes.
+23. A Process can involve multiple Media items.
+24. There are Types associated with entities such as Media and Process.
+25. A Type can be specialized under a broader Type (hierarchical relationship).
+26. An Actor can perform Actions.
+27. Actions occur within Processes.
+28. An Actor can be affected by Processes.
+29. An Actor can have multiple Addresses.
+30. An Actor has one primary (main) Address.

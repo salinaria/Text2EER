@@ -1,0 +1,31 @@
+The system comprises the following entities and relationships:  
+
+- Person (primary key: SSN) has attributes: SSN, Bdate, Sex, composite name (Fname, Minit, Lname), and composite address (Zip, State, City, Aptno, Street, No).  
+- Faculty (subordinate to Person via ISA) has attributes: Rank, Foffice, Fphone, Salary.  
+- Gradstudent (subordinate to Person via ISA) has composite attribute Degrees (College, Degree, Year).  
+- Student (subordinate to Person via ISA) has attribute Class.  
+- Department (primary key: Dname) has attributes: Dname, Dphone, Office.  
+- College (primary key: Cname) has attributes: Cname, Dean, Coffice.  
+- Course (primary key: C#) has attributes: C#, Cname, Cdesc.  
+- Section (primary key: Sec#) has attributes: Sec#, Year, Qtr.  
+- Grant (primary key: No) has attributes: No, Title, Agency, Stdate.  
+- Instructorresearcher (subordinate to Faculty via ISA) is a specialized role.  
+- Currentsection is an entity representing active course sections.  
+
+Relationships:  
+- Belongs: Many Faculty belong to many Departments (Faculty: many, Department: many).  
+- CD: One College contains many Departments (College: one, Department: many).  
+- DC: One Department offers many Courses (Department: one, Course: many).  
+- CS: One Course has many Sections (Course: one, Section: many).  
+- Teach: One Instructorresearcher teaches many Sections (Instructorresearcher: one, Section: many).  
+- Registered: Many Students are registered in many Currentsections (Student: many, Currentsection: many).  
+- Transcript: Many Students have taken many Sections (Student: many, Section: many).  
+- Major: Many Students major in one Department (Student: many, Department: one).  
+- Minor: Many Students minor in one Department (Student: many, Department: one).  
+- PI: One Grant is led by one Faculty (Grant: many, Faculty: one).  
+- Advisor: One Faculty advises many Gradstudents (Faculty: one, Gradstudent: many).  
+- Support: One Grant supports many Instructorresearchers (Grant: many, Instructorresearcher: many).  
+- Chairs: One Faculty chairs one Department (Faculty: one, Department: one).  
+- Committee: Many Faculty serve on many Gradstudents’ committees (Faculty: many, Grad_student: many).  
+
+All entities and relationships are explicitly defined with cardinality constraints as derived from the source text.

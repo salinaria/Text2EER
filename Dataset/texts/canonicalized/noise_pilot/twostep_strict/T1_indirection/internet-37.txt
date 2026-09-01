@@ -1,0 +1,65 @@
+The system shall define an entity named Community.  
+The system shall define an entity named Category.  
+The system shall define an entity named User.  
+The system shall define an entity named Actor.  
+The system shall define an entity named Process.  
+The system shall define an entity named Media.  
+The system shall define an entity named MediaType.  
+The system shall define an entity named ProcessType.  
+The system shall define an entity named ActorType.  
+The system shall define an entity named Address.  
+The system shall define an entity named Role.  
+A Community shall be capable of having many Categories.  
+Each Category shall belong to exactly one Community.  
+A Category shall be capable of having subcategories.  
+A Category shall be capable of having a parent Category.  
+The Category-to-Category relationship shall form a hierarchy.  
+Categories shall represent topics.  
+Categories shall support both broad and specific classifications.  
+Communities shall represent groups or organizations.  
+Users shall be able to join Communities.  
+A User shall be capable of belonging to many Communities.  
+A Community shall be capable of having many Users.  
+Actors shall be associated with Communities.  
+A Community shall be capable of having many Actors.  
+Each Actor shall belong to exactly one Community.  
+Actors shall be capable of representing people, organizations, groups, or tools.  
+Actors shall perform actions within a Community.  
+Actors shall interact with Processes.  
+An Actor shall be capable of performing a Process.  
+An Actor shall be capable of being affected by a Process.  
+A Process shall represent a step-by-step task.  
+Processes shall be capable of involving Media.  
+Media shall represent tools or methods used in Processes.  
+A Process shall be capable of using multiple Media items.  
+Media shall be linkable to Processes.  
+Media shall be linkable to other Media.  
+The system shall support a Media-to-Media relationship.  
+The system shall support a Media-to-Process relationship.  
+Media shall be capable of having multiple MediaTypes.  
+MediaType shall be implemented as a Category.  
+ProcessType shall be implemented as a Category.  
+Categories shall be capable of specializing into subcategories.  
+MediaTypes shall form a hierarchy via Category specialization.  
+ProcessTypes shall form a hierarchy via Category specialization.  
+A Media item shall be capable of belonging to multiple MediaTypes.  
+Each Actor shall have an ActorType.  
+ActorType shall classify Actors, including examples such as student and teacher.  
+An Actor shall be capable of having multiple Addresses.  
+An Actor shall be capable of having multiple Roles.  
+Role shall be associated with Actor.  
+Address shall be associated with Actor.  
+User and Actor shall be distinct entities.  
+Users shall be connected to Communities.  
+Actors shall be connected to Communities.  
+Communities shall organize Categories.  
+Communities shall organize Actors.  
+Communities shall organize Users.  
+The relationship between Users and Communities shall be many-to-many.  
+The relationship between Community and Category shall be one-to-many.  
+The relationship between Community and Actor shall be one-to-many.  
+The relationship between Actor and Process shall support multiple participation types including performer and affected roles.  
+Categories shall support hierarchical specialization.  
+The system shall support traceability from subcategories to their parent Categories.  
+The system shall support traceability from Categories to their Communities.  
+The system shall support interconnected relationships across all entities.

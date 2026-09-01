@@ -1,0 +1,48 @@
+The system SHALL define an entity named Community.  
+The system SHALL define an entity named Category.  
+The system SHALL define an entity named User.  
+The system SHALL define an entity named Actor.  
+The system SHALL define an entity named LearningCategory.  
+The system SHALL define an entity named Subcategory.  
+The system SHALL define an entity named Media.  
+The system SHALL define an entity named Process.  
+The system SHALL define an entity named Type.  
+The system SHALL define an entity named Address.  
+The system SHALL define an entity named Action.  
+A Community SHALL have zero or more associated Categories.  
+Each Category SHALL belong to exactly one Community.  
+The association between Community and Category SHALL be one-to-many from Community to Category.  
+Categories SHALL NOT exist independently of a Community.  
+A User SHALL be able to belong to multiple Communities.  
+A Community SHALL be able to include multiple Users.  
+The association between User and Community SHALL be many-to-many.  
+An Actor SHALL be linkable to multiple Communities.  
+A Community SHALL support designation of one main Actor.  
+An Actor SHALL be associable with many Communities.  
+The association between Actor and Community SHALL be many-to-many with an optional single primary Actor per Community.  
+A LearningCategory SHALL have zero or more Subcategories.  
+A Subcategory SHALL be able to belong to multiple LearningCategories.  
+The association between LearningCategory and Subcategory SHALL be many-to-many.  
+Media SHALL have a defined relationship to Process.  
+A Media item SHALL be able to belong to multiple Processes.  
+A Process SHALL be able to involve multiple Media items.  
+The association between Media and Process SHALL be many-to-many.  
+A Type entity SHALL categorize other entities including Media or Process.  
+A Type SHALL support specialization into subtypes.  
+Types SHALL be organized in a hierarchical structure.  
+A Type SHALL be able to belong to a broader Type category.  
+An Actor SHALL be able to perform Actions within a Process.  
+An Actor SHALL be able to be affected by Actions within a Process.  
+Actors SHALL participate in Processes through Actions.  
+An Actor SHALL be able to have multiple Addresses.  
+Each Address SHALL be associated with exactly one Actor.  
+The association between Actor and Address SHALL be one-to-many from Actor to Address.  
+An Actor MAY have one main Address designated.  
+A Process SHALL represent a sequence of Actions.  
+Media SHALL include content types such as books, videos, or other formats.  
+Subcategories SHALL represent more specific divisions within LearningCategories.  
+Categories SHALL represent topics or interests within a Community.  
+Communities SHALL represent groups where people gather.  
+Actors SHALL represent entities that perform or are affected by Actions.  
+Users SHALL represent participants in Communities.  
+The Community system SHALL consist of interconnected entities including Community, Category, User, Actor, LearningCategory, Subcategory, Media, Process, Type, Address, and Action.

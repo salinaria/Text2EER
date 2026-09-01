@@ -1,0 +1,11 @@
+Player is an entity. Team is an entity. ShotDispersion is an entity representing a player aim breakdown record. GlossaryTerm is an entity. Game is an entity. Referee is an entity. Picture is an entity.
+
+Player has attributes origin and signature move, and may have the optional attribute nickname. Team has multiple Players as its roster. Each Player belongs to exactly one Team, and this participation is mandatory for Player. A Team can have many Players.
+
+Each Player has exactly one ShotDispersion record, and each ShotDispersion record is associated with exactly one Player. ShotDispersion records are not shared between Players. A ShotDispersion record describes patterns of aim behavior.
+
+A ShotDispersion record may reference a GlossaryTerm. A GlossaryTerm can be associated with multiple ShotDispersion records. A GlossaryTerm can be reused across different Players and across different Teams.
+
+Team has an identity and may have a shared special player number. Each Team must have an associated Picture. A Picture is associated with one Team and is also associated with the Players on that Team’s roster.
+
+A Game requires at least one Referee and can have up to three Referees. A Referee can officiate multiple Games and has attributes number of games officiated and reputation. A Game involves one or two Teams, and a Team can participate in multiple Games. Players participate in Games through their Team rosters.

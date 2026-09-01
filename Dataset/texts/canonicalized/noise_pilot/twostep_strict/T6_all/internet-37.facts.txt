@@ -1,0 +1,48 @@
+1. Entity Community exists
+2. Entity Category exists
+3. Entity User exists
+4. Entity Actor exists
+5. Entity LearningCategory exists
+6. Entity Subcategory exists
+7. Entity Media exists
+8. Entity Process exists
+9. Entity Type exists
+10. Entity Address exists
+11. Entity Action exists
+12. A Community can have many Categories
+13. A Category belongs to exactly one Community
+14. The relationship between Community and Category is one-to-many
+15. Categories are not standalone entities independent of Community
+16. A User can belong to multiple Communities
+17. A Community can have multiple Users
+18. The relationship between User and Community is many-to-many
+19. An Actor can be linked to multiple Communities
+20. A Community can have one main Actor
+21. An Actor can be associated with many Communities
+22. The relationship between Actor and Community is many-to-many with a possible single primary Actor per Community
+23. A LearningCategory can have multiple Subcategories
+24. A Subcategory can belong to multiple LearningCategories
+25. The relationship between LearningCategory and Subcategory is many-to-many
+26. Media relates to Process
+27. A Media item can belong to multiple Processes
+28. A Process can involve multiple Media items
+29. The relationship between Media and Process is many-to-many
+30. A Type entity categorizes other entities such as Media or Process
+31. A Type can have subtypes or specialized Types
+32. Types can be organized hierarchically
+33. A Type can belong to a broader Type category
+34. An Actor can perform Actions within a Process
+35. An Actor can be affected by Actions within a Process
+36. Actors participate in Processes through Actions
+37. An Actor can have multiple Addresses
+38. Each Address is associated with one Actor
+39. The relationship between Actor and Address is one-to-many
+40. An Actor may have one main Address
+41. A Process represents a sequence of Actions
+42. Media can include books, videos, or other content types
+43. Subcategories represent more specific divisions within LearningCategories
+44. Categories represent topics or interests within a Community
+45. Communities represent groups where people gather
+46. Actors represent entities that perform or are affected by Actions
+47. Users are participants in Communities
+48. A Community system consists of interconnected entities including Community, Category, User, Actor, LearningCategory, Subcategory, Media, Process, Type, Address, and Action

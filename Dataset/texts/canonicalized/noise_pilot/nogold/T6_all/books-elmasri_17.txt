@@ -1,0 +1,25 @@
+College is an entity identified by its name (primary key) and has attributes main office location and phone number.
+
+Instructor is an entity identified by instructorid (primary key) and has attributes full name, rank, office location, and phone number.
+
+Department is an entity identified by the composite key (departmentname, departmentcode) and has attributes office location and phone number.
+
+Student is an entity identified by studentid (primary key) and has attributes dateofbirth, address, phone number, and full name decomposed into firstname, middlename, and lastname. A student is associated with at most one department as their major.
+
+Course is an entity identified by the composite key (coursecode, coursename) and has attributes credithours, description, and level.
+
+Section is an entity identified by sectionid (primary key) and has attributes sectionnumber, semester, academicyear, meetingdaystimes, and room defined by building and roomnumber.
+
+A College administers Departments in a one-to-many relationship where each department is administered by exactly one college and a college can administer many departments. A College has at most one Dean, and the Dean is an Instructor; an instructor can be dean of at most one college.
+
+A Department employs Instructors in a one-to-many relationship where each instructor is employed by exactly one department and a department can employ many instructors. A Department has at most one Chair, and the Chair is an Instructor; an instructor can chair at most one department.
+
+A Department offers Courses in a one-to-many relationship where each course is offered by exactly one department and a department can offer many courses.
+
+A Course has Sections in a one-to-many relationship where each section belongs to exactly one course and a course can have many sections.
+
+An Instructor teaches Sections in a one-to-many relationship where each section is taught by exactly one instructor and an instructor can teach many sections.
+
+Students enroll in Sections in a many-to-many relationship where a student can take many sections and each section must have at least five students enrolled.
+
+Students are associated with Departments in a one-to-many relationship where a student is associated with at most one department and a department can have many students.

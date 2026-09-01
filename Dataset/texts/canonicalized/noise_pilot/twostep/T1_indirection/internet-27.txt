@@ -1,0 +1,29 @@
+PlayerAccount is an entity. PlayerAccount includes the attribute accountname, which must be unique. PlayerAccount includes the attribute password. PlayerAccount includes the attribute lastsignindatetime. PlayerAccount includes the attribute accountcreationdatetime. PlayerAccount includes the attribute subscribername. PlayerAccount includes the attribute subscriberaddress. PlayerAccount includes the attribute subscriberemail. PlayerAccount includes the attribute subscriberphonenumber.
+
+PlayerAccount has a relationship creates with Character. One PlayerAccount can create one or more Character instances. Each Character is associated with exactly one PlayerAccount.
+
+Character is an entity. Character includes the attribute charactername, which must be unique. Character includes the attribute level. Character includes the attribute experience. Character includes the attribute charactertype. Character includes the attribute manacurrent. Character includes the attribute manamax. Character includes the attribute hitpointscurrent. Character includes the attribute hitpointsmax.
+
+Region is an entity. Region includes the attribute regionname, which must be unique. Region includes the attribute climate. Region includes the attribute averageprecipitation.
+
+Character has a relationship is placed in with Region. A Region can have many Character instances. Each Character is located in exactly one Region at a time.
+
+ItemType is an entity representing a base item. ItemType includes the attribute itemname, which must be unique. ItemType includes the attribute itemtype. ItemType includes the attribute damagevalue.
+
+CreepType is an entity representing a base creep. CreepType includes the attribute creepname, which must be unique. CreepType includes the attribute hitpoints. CreepType includes the attribute mana. CreepType includes the attribute attack_power.
+
+ItemCopy is an entity. CreepCopy is an entity. There can be multiple ItemCopy instances associated with a single ItemType. There can be multiple CreepCopy instances associated with a single CreepType. Each ItemCopy is identified by a temporary numeric identifier. Each CreepCopy is identified by a temporary numeric identifier.
+
+ItemCopy has a relationship references with ItemType, where each ItemCopy references exactly one ItemType. CreepCopy has a relationship references with CreepType, where each CreepCopy references exactly one CreepType.
+
+ItemCopy may include additional modifiers that alter its base properties. CreepCopy does not include additional modifiers beyond those defined by its base CreepType.
+
+Character has a relationship carries with ItemCopy. A Character can carry many ItemCopy instances. Each ItemCopy is carried by at most one Character at any given time.
+
+CreepCopy has a relationship carries with ItemCopy. A CreepCopy can carry many ItemCopy instances. Each ItemCopy belongs to at most one CreepCopy at any given time.
+
+An ItemCopy can be associated with at most one holder at a time, where the holder is either a Character or a CreepCopy.
+
+Character has a relationship encounters with Creep. A Character can encounter many Creep instances. A Creep can be encountered by many Character instances. The encounters relationship is many-to-many between Character and Creep.
+
+CreepCopy has a relationship is placed in with Region. A Region can contain many CreepCopy instances. Each CreepCopy is located in exactly one Region at a time.

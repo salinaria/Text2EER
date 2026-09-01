@@ -1,0 +1,10 @@
+The system comprises entities and relationships structured as follows:  
+- Ticketreservation (PNRno, Fromdate, Todate, FromKM, ToKM, Traincode, Fromstation, Tostation) connects to PaxInfo (Passengerid, SRLNo, Paxname, PAXage, PAXsex, Fare, Seatno) via a many-to-one relationship (Ticketreservation: many, PaxInfo: one).  
+- PaxInfo links to Refundrule (Fromtime, Totime, Refundableamt) via a one-to-one relationship (PaxInfo: one, Refundrule: one), and to Logincredential (loginid, password) and Payinfo (Insttype, Instamt, Paymentid, Paymode, Paydate, amount, SRLno, PNRno) via one-to-one relationships.  
+- Zone (Zoneid, Zonename, Zonecode) relates to Station (Stationid, Stationcode, Stationname, Zoneid) via a one-to-many relationship (Zone: one, Station: many).  
+- Train (Traincode, Distance, Trainname, Starttime, Endtime, Startstationcode, Endstationcode, Frequency) connects to Station via a many-to-many relationship (Train: many, Station: many) and to Viadetails (Detailsid, Viastationcode, Viastationname, Kmfromorigin, Reachtime) via a one-to-one relationship (Train: one, Viadetails: one).  
+- Train also has a many-to-many relationship with Class (Classid, Classcode, Classname, Seatpercoach) and a one-to-many relationship with Seatavailability (Traincode, Detailsid, Noofseats).  
+- Class links to Trainfare (Classid, FromKm, ToKm, Fromdate, Todate, Fare) via a one-to-many relationship (Trainfare: one, Class: many).  
+- Payinfo is associated with Ticketreservation via a one-to-one relationship (Payinfo: one, Ticketreservation: one).  
+- Viadetails is tied to Train and includes station-specific route details.  
+- Train_fare is determined by Class and route parameters.

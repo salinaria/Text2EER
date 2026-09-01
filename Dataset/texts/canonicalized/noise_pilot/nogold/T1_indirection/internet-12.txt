@@ -1,0 +1,11 @@
+The system manages an inventory of Computers, Software, and Components. A Computer is an entity with subtypes Laptop and Desktop. Each Computer can be associated with multiple Software instances that it is capable of running. Each Software instance specifies one or more required Components, establishing a relationship between Software and Component that defines hardware requirements.
+
+Component represents hardware parts such as memory modules, sound cards, and graphics cards. Components are not standalone in this context; they are linked to Software through requirement relationships. The system must support queries that determine whether a given Computer, through its installed or compatible Components, satisfies the requirements of a given Software instance.
+
+Desktop is a specialized subtype of Computer that supports configurable options. These options include selectable Components (e.g., upgraded graphics cards or increased memory) available at configuration time. The system must represent available configuration options for each Desktop and track how selected Component options affect the Desktop’s characteristics, including performance-related aspects.
+
+The system also models product bundles for sales purposes. A Computer, particularly a Desktop, can be associated with a bundle that includes multiple Accessories (e.g., monitor, keyboard, mouse). Each bundle defines a set of included Accessories, and the system must record which Accessories are included with each bundled Computer offering.
+
+The system must track post-deployment modifications to Desktops, specifically memory upgrades. A Desktop can have its memory Component replaced or upgraded after initial configuration. Despite such changes, the system must retain and expose all compatible memory configurations for that Desktop model, preserving the relationship between the Desktop and all supported Component configurations.
+
+Overall, the data model must support relationships among Computers, Software, Components, configuration options, and bundles such that queries can determine Software compatibility with a Computer, available and selected Components for a Desktop, and the composition of sales bundles.

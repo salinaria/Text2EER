@@ -1,0 +1,32 @@
+The system shall define an entity type Computer representing a computing device.  
+Computer shall have subtypes Laptop and Desktop.  
+Each Computer shall have attributes including size and build.  
+The system shall define an entity type Program representing software.  
+Program instances shall include both small applications and large software systems.  
+Each Computer shall be associated with exactly one main system software.  
+A given system software version may be associated with multiple Computers.  
+There shall be a many-to-many relationship between Computer and Program representing installation.  
+A single Computer may be associated with many installed Programs.  
+A single Program may be associated with many Computers on which it is installed.  
+The system shall define an entity type Component representing an internal hardware piece.  
+Component shall have subtypes including Memory, Sound Card, and Video Card.  
+Each Component shall have attributes such as capacity for Memory and model.  
+A Computer shall contain one or more Components.  
+A Program may depend on or use a Component.  
+There shall be a relationship between Program and Component indicating requirement or usage.  
+A Program may require specific types or specifications of Components, including particular video cards or memory capacities.  
+Desktop subtype Computers shall support assembly with optional Components.  
+Optional Components for a Desktop shall be tracked as selectable choices.  
+The system shall define an entity type Accessory.  
+Accessory shall include types such as Monitor, Keyboard, and Mouse.  
+A Computer may be associated with one or more Accessories when distributed.  
+There shall be a relationship between Computer and Accessory indicating which accessories are provided with a device.  
+A Computer may have multiple associated Accessories.  
+The system shall track which specific Accessories are paired with each Computer.  
+The system shall define an entity or concept Memory Configuration representing a memory arrangement.  
+A Computer may have multiple Memory Configurations over time.  
+Memory Configurations shall represent different setups resulting from upgrades or reconfiguration.  
+Each Memory Configuration shall be associated with a specific Computer.  
+For Desktop Computers, component choices shall include tracking of non-standard optional parts.  
+The system shall track which Components could have been included in a Desktop configuration.  
+The system shall maintain historical associations of Programs, Components, Accessories, and Memory Configurations with Computers.

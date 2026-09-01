@@ -1,0 +1,75 @@
+1. Entity User exists.
+2. User has attribute userid.
+3. User.userid is unique.
+4. User has attribute username.
+5. User has attribute pronouns.
+6. User has attribute email.
+7. Email is used for login.
+8. Email is used for updates.
+9. A User may have a private inbox.
+10. Entity Inbox exists.
+11. Inbox stores messages and notes.
+12. Inbox is associated with exactly one User.
+13. A User may have zero or one Inbox.
+14. Entity Article exists.
+15. Article has attribute articleid.
+16. Article has attribute title.
+17. Article has attribute fulltext.
+18. Article has attribute categorylabel reference.
+19. Article belongs to one Category.
+20. Entity Category exists.
+21. Category has attribute categorycode.
+22. Category has attribute categoryname.
+23. Category.categorycode uniquely identifies a Category.
+24. Categories are stored separately from Articles.
+25. A Category can be associated with many Articles.
+26. Each Article has exactly one author.
+27. Author is a User.
+28. A User can author many Articles.
+29. Articles are visible to all logged-in users.
+30. Entity Photo exists.
+31. Photo has attribute photoid.
+32. Photo.photoid is unique.
+33. Photo has attribute name.
+34. Photo has attribute storagelocation.
+35. Each Photo is uploaded by one User.
+36. A User can upload zero or many Photos.
+37. Entity Comment exists.
+38. Comment has attribute commentid.
+39. Comment.commentid is unique.
+40. Comment is associated with one Article.
+41. A Comment is created by a User.
+42. A User can create many Comments.
+43. An Article can have many Comments.
+44. Comments are visible to all logged-in users.
+45. Comment stores content (text of the note).
+46. Comment tracks who said it (author رابطه to User).
+47. Comment tracks when it was created (timestamp implied).
+48. Entity Message exists.
+49. Message has attribute messageid.
+50. Message.message_id is unique.
+51. Message is sent by one User (sender).
+52. Message is received by at least one User (recipient).
+53. A Message can have multiple recipients.
+54. Messages are private by default.
+55. Messages are visible only to intended recipients.
+56. Messages may be shared with additional users.
+57. A User can send many Messages.
+58. A User can receive many Messages.
+59. Entity Friendship (buddy relationship) exists.
+60. Friendship relates one User to another User.
+61. Friendship represents a personal buddy list entry.
+62. A User can have many friends.
+63. Friendship list is private to the owning User.
+64. Friendship is used to drive notifications.
+65. Entity Notification is implied.
+66. Notifications may be triggered by a buddy’s activity.
+67. Buddy activity includes writing an Article.
+68. Buddy activity includes leaving a Comment.
+69. Comments can be shared by users with others.
+70. Messages can be shared by users with others.
+71. Articles are intended for public visibility within logged-in users.
+72. Users can read Articles when logged in.
+73. Users can view Comments when logged in.
+74. Photos are tied to the uploading User via ownership.
+75. System maintains relationships between Users, Articles, Comments, Messages, Photos, and Categories.

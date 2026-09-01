@@ -1,0 +1,75 @@
+1. Entity: Person.
+2. Attribute: Person has Social Security Number (SSN) as a unique identifier.
+3. Attribute: Person has birthday.
+4. Attribute: Person has gender (male or female).
+5. Attribute: Person has first name.
+6. Attribute: Person has middle initial.
+7. Attribute: Person has last name.
+8. Attribute: Person has mailing address.
+9. Attribute: Address includes house number.
+10. Attribute: Address includes street name.
+11. Attribute: Address may include apartment.
+12. Attribute: Address includes city.
+13. Attribute: Address includes state.
+14. Attribute: Address includes ZIP code.
+15. Entity subtype: Student is a subtype of Person.
+16. Entity subtype: Faculty is a subtype of Person.
+17. Attribute: Student has class standing (freshman, sophomore, junior, senior).
+18. Attribute: Faculty has rank (assistant, associate, full, etc.).
+19. Attribute: Faculty has office location.
+20. Attribute: Faculty has office phone.
+21. Attribute: Faculty has salary.
+22. Entity subtype: Instructor-Researcher is a subtype of Faculty.
+23. Attribute: Instructor-Researcher inherits all Faculty attributes.
+24. Attribute: Instructor-Researcher has a list of degrees.
+25. Attribute: Degree includes granting college.
+26. Attribute: Degree includes degree type.
+27. Attribute: Degree includes year awarded.
+28. Relationship: One Instructor-Researcher can have multiple degrees.
+29. Relationship: A graduate student who completes a doctorate becomes an Instructor-Researcher.
+30. Entity: College.
+31. Attribute: College has a dean.
+32. Attribute: College has office suite/location.
+33. Entity: Department.
+34. Attribute: Department has a short name.
+35. Attribute: Department has a phone number.
+36. Attribute: Department has an office location.
+37. Relationship: Each Department belongs to exactly one College.
+38. Relationship: A College can have multiple Departments.
+39. Entity: Course.
+40. Attribute: Course has course number.
+41. Attribute: Course has title.
+42. Attribute: Course has description.
+43. Relationship: Each Course belongs to exactly one Department.
+44. Relationship: A Department can offer multiple Courses.
+45. Entity: Section.
+46. Relationship: Each Section is derived from exactly one Course.
+47. Relationship: A Course can have multiple Sections.
+48. Attribute: Section has schedule (days/times).
+49. Attribute: Section has semester/term.
+50. Attribute: Section has a “current” status flag.
+51. Entity: Grant.
+52. Attribute: Grant has grant number (identifier).
+53. Attribute: Grant has funding source.
+54. Attribute: Grant has title.
+55. Attribute: Grant has start date.
+56. Relationship: Each Grant has one Faculty member as principal investigator.
+57. Relationship: A Faculty member can be principal investigator on multiple Grants.
+58. Relationship: Instructor-Researchers can participate in Grants.
+59. Relationship: A Grant can have multiple Instructor-Researchers contributing (many-to-many).
+60. Relationship: Faculty can be affiliated with multiple Departments.
+61. Relationship: Departments can have multiple Faculty members.
+62. Relationship: A Faculty member can chair a Department.
+63. Entity: Committee.
+64. Relationship: Faculty can serve on Committees.
+65. Relationship: Graduate Students can serve on Committees.
+66. Relationship: Committees include both Faculty and Graduate Students (many-to-many).
+67. Relationship: Faculty can act as academic advisers.
+68. Relationship: A Faculty adviser can guide multiple Graduate Students.
+69. Relationship: Students register for Sections (many-to-many).
+70. Entity: Grade Report (associative between Student and Section).
+71. Relationship: Grade Report links a Student to a Section.
+72. Relationship: Each Student has one main major Department.
+73. Relationship: A Department can be the main major for multiple Students.
+74. Relationship: Students can have a minor Department.
+75. Relationship: Students can have multiple minor Departments.

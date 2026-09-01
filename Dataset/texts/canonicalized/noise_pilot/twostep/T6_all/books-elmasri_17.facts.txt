@@ -1,0 +1,68 @@
+1. Entity: College.
+2. Attribute: College has official name.
+3. Attribute: College has main office location.
+4. Attribute: College has phone number.
+5. Key: College official name uniquely identifies College.
+6. Entity: Instructor.
+7. Attribute: Instructor has unique ID.
+8. Attribute: Instructor has rank.
+9. Attribute: Instructor has full name.
+10. Attribute: Instructor has office location.
+11. Attribute: Instructor has phone number.
+12. Key: Instructor ID uniquely identifies Instructor.
+13. Entity: Department.
+14. Attribute: Department has name.
+15. Attribute: Department has code.
+16. Composite Key: Department (name, code) uniquely identifies Department.
+17. Attribute: Department has office location.
+18. Attribute: Department has phone number.
+19. Entity: Student.
+20. Attribute: Student has unique identifier.
+21. Attribute: Student has date of birth.
+22. Attribute: Student has address.
+23. Attribute: Student has phone number.
+24. Attribute: Student has declared major.
+25. Attribute: Student full name is composite (first name, middle name, last name).
+26. Key: Student unique identifier uniquely identifies Student.
+27. Entity: Course.
+28. Attribute: Course has code.
+29. Attribute: Course has official name.
+30. Composite Key: Course (code, official name) uniquely identifies Course.
+31. Attribute: Course has credit hours.
+32. Attribute: Course has description.
+33. Attribute: Course has level.
+34. Entity: Section.
+35. Attribute: Section has identifier.
+36. Attribute: Section has section number.
+37. Attribute: Section has semester.
+38. Attribute: Section has academic year.
+39. Attribute: Section has meeting days and times.
+40. Attribute: Section has room (building, room number).
+41. Key: Section identifier uniquely identifies Section.
+42. Relationship: College has Dean (Instructor).
+43. Constraint: Each College has at most one Dean.
+44. Constraint: Each Instructor can be Dean of at most one College.
+45. Relationship: Department has Chair (Instructor).
+46. Constraint: Each Department has at most one Chair.
+47. Constraint: Each Instructor can chair at most one Department.
+48. Relationship: Department employs Instructor.
+49. Cardinality: Department can employ many Instructors.
+50. Cardinality: Each Instructor is employed by exactly one Department.
+51. Relationship: College administers Department.
+52. Cardinality: College can administer many Departments.
+53. Cardinality: Each Department is administered by exactly one College.
+54. Relationship: Department offers Course.
+55. Cardinality: Department can offer many Courses.
+56. Cardinality: Each Course is offered by exactly one Department.
+57. Relationship: Course has Sections.
+58. Cardinality: Course can have many Sections.
+59. Cardinality: Each Section belongs to exactly one Course.
+60. Relationship: Student takes Section.
+61. Cardinality: Student can take many Sections.
+62. Constraint: Each Section must have at least five Students enrolled.
+63. Relationship: Instructor teaches Section.
+64. Cardinality: Instructor can teach many Sections.
+65. Cardinality: Each Section is taught by exactly one Instructor.
+66. Relationship: Student associated with Department (major).
+67. Cardinality: Student is associated with at most one Department.
+68. Cardinality: Department can have many Students affiliated.

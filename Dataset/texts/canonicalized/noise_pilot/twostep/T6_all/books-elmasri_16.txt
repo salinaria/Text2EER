@@ -1,0 +1,51 @@
+There exists an Employee entity.  
+Every Employee has an SSN attribute.  
+Every Employee has a birth date attribute.  
+Every Employee has a home address attribute.  
+Every Employee has a full name attribute including a middle initial.  
+The SSN attribute is stored on file for each Employee.  
+Maria is an instance of Employee.  
+Maria is also an instance of the Secretary subtype of Employee.  
+The Secretary subtype defines a typing speed attribute.  
+Typing speed for Secretaries is tracked as a distinct attribute specific to that subtype.  
+Carl is an instance of Employee.  
+Carl has a work assignment of operating floor machines.  
+Carl has a grade attribute representing skill level.  
+The Technician subtype defines a grade attribute.  
+Carl participates in a reporting relationship to a Manager.  
+There exists a relationship where an Employee reports to a Manager.  
+The narrator is an instance of Employee.  
+The narrator is also an instance of the Manager subtype, demonstrating overlapping roles.  
+The Manager subtype includes the capability to sign off on project timelines.  
+There exists a Project entity.  
+Managers oversee Projects.  
+Each Project overseen is associated with exactly one specific Manager.  
+Carl is compensated as an hourly Employee.  
+Warehouse workers are instances of Employee.  
+Warehouse workers are compensated as hourly Employees.  
+Hourly Employees have a pay scale attribute.  
+The pay scale attribute is stored in Employee records.  
+Carl has a pay scale value stored in his Employee record.  
+Warehouse workers have pay scale values stored in their Employee records.  
+All Employees are classified as salaried within the system.  
+A salary number attribute is associated with all Employees.  
+The salary classification applies to all Employees including those paid hourly.  
+The salary classification applies to part-time Employees.  
+Juan is an instance of Employee.  
+Juan has an employment start date of 1998.  
+Juan is a member of the Electricians Union.  
+There exists a Union entity.  
+Employees may belong to a Union.  
+There exists a membership relationship between Employee and Union.  
+Union membership information is stored in Employee records.  
+The Union name is stored as part of Employee data.  
+Plumbers are Employees who belong to a Union.  
+Welders are Employees who belong to a Union.  
+Each trade group is associated with its own specific Union.  
+Engineers are instances of Employee.  
+The Engineer subtype defines a specialty attribute.  
+Engineer specialty values include structural, electrical, and mechanical.  
+Secretary, Technician, Engineer, and Manager are defined as subtypes of Employee.  
+An Employee may simultaneously belong to multiple subtypes.  
+All Employees, regardless of subtype, possess SSN, birth date, and home address attributes.  
+All Employees are stored within a single unified system.

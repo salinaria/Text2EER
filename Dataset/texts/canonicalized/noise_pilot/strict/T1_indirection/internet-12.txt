@@ -1,0 +1,59 @@
+Computer is an entity.  
+Laptop is a subtype of Computer.  
+Desktop is a subtype of Computer.  
+Program is an entity.  
+Component is an entity.  
+MemoryStick is a subtype of Component.  
+SoundCard is a subtype of Component.  
+VideoCard is a subtype of Component.  
+GraphicsCard is a subtype of Component.  
+Accessory is an entity.  
+Monitor is a subtype of Accessory.  
+Keyboard is a subtype of Accessory.  
+Mouse is a subtype of Accessory.  
+Bundle is an entity.  
+Option is an entity representing selectable desktop configuration choices.  
+MemoryUpgrade is an entity.  
+RAM is a subtype of Component.  
+
+Computer has a relationship "runs" with Program.  
+The cardinality between Computer and Program is many-to-many.  
+
+Program has a relationship "requires" with Component.  
+The cardinality between Program and Component is many-to-many.  
+
+Component has a relationship "is required by" with Program.  
+
+Desktop has a relationship "has option" with Option.  
+The cardinality between Desktop and Option is one-to-many.  
+
+Option includes choices such as GraphicsCard.  
+Option includes choices such as Memory capacity.  
+
+Option has an attribute effectonperformance.  
+
+Bundle has a relationship "includes" with Accessory.  
+The cardinality between Bundle and Accessory is one-to-many.  
+
+Desktop has a relationship "is sold with" with Bundle.  
+
+System tracks which Accessory instances are included in each Bundle.  
+
+Component has a relationship "is compatible with" with Program through requirement constraints.  
+
+Desktop has a relationship "supports" with Component.  
+
+Desktop has a relationship "supports configuration" with RAM.  
+The cardinality between Desktop and RAM configurations is many-to-many.  
+
+MemoryUpgrade has a relationship "applies to" with Desktop.  
+
+MemoryUpgrade involves replacement of RAM in a Desktop.  
+
+System maintains compatibility between Desktop configurations and RAM after upgrades.  
+
+System supports queries determining whether a Program can run on a Computer based on Component requirements and Computer configuration.  
+
+System supports queries identifying which Components are allowed or supported by a Desktop.  
+
+System supports queries describing the composition of each Bundle and its included Accessories.

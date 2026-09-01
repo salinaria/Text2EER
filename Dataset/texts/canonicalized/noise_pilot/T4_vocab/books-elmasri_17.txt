@@ -1,0 +1,18 @@
+The system comprises the following entities and relationships:  
+- College (CName, COffice, CPhone) with CName as the primary key.  
+- Instructor (ID, Rank, IName, IOffice, IPhone) with ID as the primary key.  
+- Dept (Dname, Dcode, DOffice, Dphone) with a composite primary key of Dcode and Dname.  
+- Student (SID, DOB, Addr, Phone, Major) with SID as the primary key and a composite attribute SName (Fname, Mname, Lname).  
+- Course (CCode, Ccredits, CoName, CDesc, Level) with a composite primary key of CCode and CoName.  
+- Section (SecID, SecNo, Sem, Year, DaysTime) with SecID as the primary key and a composite attribute CRoom (Bldg, RoomNo).  
+
+Relationships:  
+- Dean links College to Instructor, with College having a (1,1) cardinality and Instructor a (0,1) cardinality.  
+- Chair links Instructor to Dept, with Instructor having (0,1) and Dept (1,1).  
+- Employs links Dept to Instructor, with Dept (0,N) and Instructor (1,1).  
+- Admins links College to Dept, with College (0,N) and Dept (1,1).  
+- Offers links Dept to Course, with Dept (0,N) and Course (1,1).  
+- SECS links Course to Section, with Course (0,N) and Section (1,1).  
+- Takes links Student to Section, with Student (0,N) and Section (5,N).  
+- Teaches links Instructor to Section, with Instructor (0,N) and Section (1,1).  
+- Has links Student to Dept, with Student (0,1) and Dept (0,N).

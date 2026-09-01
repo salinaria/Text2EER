@@ -1,0 +1,61 @@
+1. Entity: PlayerAccount.
+2. PlayerAccount has attribute: accountname (unique).
+3. PlayerAccount has attribute: password.
+4. PlayerAccount has attribute: lastsignindatetime.
+5. PlayerAccount has attribute: accountcreationdatetime.
+6. PlayerAccount has attribute: subscribername.
+7. PlayerAccount has attribute: subscriberaddress.
+8. PlayerAccount has attribute: subscriberemail.
+9. PlayerAccount has attribute: subscriberphonenumber.
+10. Relationship: PlayerAccount creates Character.
+11. Cardinality: one PlayerAccount can create one or more Characters.
+12. Cardinality: each Character is associated with one PlayerAccount (implied).
+13. Entity: Character.
+14. Character has attribute: charactername (unique).
+15. Character has attribute: level.
+16. Character has attribute: experience.
+17. Character has attribute: charactertype.
+18. Character has attribute: manacurrent.
+19. Character has attribute: manamax.
+20. Character has attribute: hitpointscurrent.
+21. Character has attribute: hitpointsmax.
+22. Entity: Region.
+23. Region has attribute: regionname (unique).
+24. Region has attribute: climate.
+25. Region has attribute: averageprecipitation.
+26. Relationship: Character is placed in Region.
+27. Cardinality: a Region can have many Characters.
+28. Cardinality: each Character is in one Region at a time (implied).
+29. Entity: ItemType (base item).
+30. ItemType has attribute: itemname (unique).
+31. ItemType has attribute: itemtype.
+32. ItemType has attribute: damagevalue.
+33. Entity: CreepType (base creep).
+34. CreepType has attribute: creepname (unique).
+35. CreepType has attribute: hitpoints.
+36. CreepType has attribute: mana.
+37. CreepType has attribute: attack_power.
+38. Entity: ItemCopy.
+39. Entity: CreepCopy.
+40. Fact: There can be multiple ItemCopy instances per ItemType.
+41. Fact: There can be multiple CreepCopy instances per CreepType.
+42. ItemCopy is identified by a temporary numeric identifier (implied).
+43. CreepCopy is identified by a temporary numeric identifier (implied).
+44. Relationship: ItemCopy references exactly one ItemType.
+45. Relationship: CreepCopy references exactly one CreepType.
+46. ItemCopy may have additional modifiers that alter base properties.
+47. CreepCopy does not have additional modifiers beyond its base type.
+48. Relationship: Character carries ItemCopy.
+49. Cardinality: a Character can carry many ItemCopies.
+50. Cardinality: each ItemCopy is carried by at most one Character at a time.
+51. Relationship: CreepCopy carries ItemCopy.
+52. Cardinality: a CreepCopy can carry many ItemCopies.
+53. Cardinality: each ItemCopy belongs to at most one CreepCopy at a time.
+54. Constraint: an ItemCopy can be associated with at most one holder (Character or CreepCopy) at a time (implied).
+55. Relationship: Character encounters Creep.
+56. Cardinality: a Character can encounter many Creeps.
+57. Cardinality: a Creep can be encountered by many Characters.
+58. Entity participation: encounter relationship is many-to-many.
+59. Relationship: CreepCopy is placed in Region.
+60. Cardinality: a Region can contain many CreepCopies.
+61. Cardinality: each CreepCopy is located in exactly one Region at a time.

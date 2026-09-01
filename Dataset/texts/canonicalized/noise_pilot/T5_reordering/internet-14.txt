@@ -1,0 +1,23 @@
+The university system is modeled around the core entity Person, identified by a unique Social Security Number (SSN), with attributes including birth date (Bdate), sex (Sex), and a composite name (Name) composed of first name (Fname), middle initial (Minit), and last name (Lname); the address (Address) is a composite attribute consisting of street (Street), apartment number (Aptno), city (City), state (State), zip code (Zip), and house number (No). Person specializes into Student, Faculty, and Gradstudent via ISA hierarchies.  
+
+Faculty inherits from Person and includes attributes rank (Rank), faculty office (Foffice), faculty phone (Fphone), and salary (Salary). Gradstudent inherits from Person and includes a composite attribute Degrees with components college (College), degree type (Degree), and year awarded (Year). Student inherits from Person and includes class level (Class).  
+
+Department is identified by department name (Dname), with attributes department phone (Dphone) and office location (Office). College is identified by college name (Cname), with attributes dean (Dean) and college office (Coffice). Course is identified by course number (C#), with attributes course name (Cname) and course description (Cdesc). Section is identified by section number (Sec#), with attributes year (Year) and quarter (Qtr). Grant is identified by grant number (No), with attributes title (Title), funding agency (Agency), and start date (Stdate).  
+
+Instructorresearcher is a distinct entity type, specializing via ISA into Faculty and Gradstudent, representing individuals who may teach or conduct research. Currentsection represents active course sections offered in the current academic period.  
+
+Relationships include:  
+- PI (Principal Investigator) connects Grant to Faculty, where each Grant is associated with exactly one Faculty PI, and each Faculty may serve as PI for many Grants;  
+- Advisor connects Faculty to Gradstudent, where each Faculty may advise many Gradstudents, and each Gradstudent has exactly one advisor;  
+- Support connects Grant to Instructorresearcher, where each Grant may be supported by many Instructorresearchers, and each Instructorresearcher may support many Grants;  
+- Belongs connects Faculty to Department, where each Faculty may belong to many Departments, and each Department may have many Faculty members;  
+- Teach connects Instructorresearcher to Section, where each Instructorresearcher may teach many Sections, and each Section has exactly one instructor;  
+- Registered connects Student to Currentsection, where each Student may register for many Currentsections, and each Currentsection may have many Students;  
+- Transcript connects Student to Section, where each Student may have taken many Sections, and each Section may have many Students (representing historical enrollment);  
+- Major connects Student to Department, where each Student may declare one or more majors, and each Department may serve as the department for many Students;  
+- Minor connects Student to Department, where each Student may declare one or more minors, and each Department may serve as the department for many Students;  
+- CD (College-Department) connects College to Department, where each College may contain many Departments, and each Department belongs to exactly one College;  
+- DC (Department-Course) connects Course to Department, where each Course is offered by exactly one Department, and each Department may offer many Courses;  
+- CS (Course-Section) connects Course to Section, where each Course may have many Sections, and each Section corresponds to exactly one Course;  
+- Chairs connects Faculty to Department, where each Department has exactly one chair (a Faculty member), and each Faculty may chair at most one Department;  
+- Committee connects Faculty to Gradstudent, where each Faculty may serve on many committees with many Gradstudents, and each Grad_student may have many faculty committee members.

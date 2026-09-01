@@ -1,0 +1,65 @@
+Player is an entity.  
+Player has attribute Pid as an identifier.  
+Player has attribute name.  
+Player has attribute age.  
+Player has attribute shooting percentage.  
+Player has attribute position.  
+Player has a dependent record existence on Team indicating Player is existence-dependent on Team.  
+
+Team is an entity.  
+Team has attribute Tid as an identifier.  
+Team has attribute home field.  
+Team has attribute founding year.  
+Team has attribute captainPid which references the Pid of a Player acting as captain or main contact.  
+
+There is a relationship "In" between Player and Team.  
+The "In" relationship has cardinality many Players to one Team.  
+Each Player participates in exactly one Team.  
+Each Team can have many Players.  
+
+ShotDispersion is an entity.  
+ShotDispersion stores information about shot dispersion including where the shot went.  
+ShotDispersion stores information about how the shot broke.  
+
+There is a one-to-one relationship between Player and ShotDispersion.  
+Each Player has exactly one ShotDispersion profile.  
+Each ShotDispersion profile belongs to exactly one Player.  
+
+Glossary is an entity.  
+Glossary has attribute Gid as an identifier.  
+
+There is a relationship between ShotDispersion and Glossary.  
+Each ShotDispersion references exactly one Glossary term.  
+Multiple ShotDispersion records can reference the same Glossary term.  
+
+There is a relationship "Used" between Team and Glossary.  
+Each Team references exactly one Glossary term.  
+Multiple Teams can reference the same Glossary term.  
+
+Game is an entity.  
+
+Referee is an entity.  
+
+There is a relationship between Game and Referee.  
+Each Game has at least one Referee.  
+Each Game has at most three Referees.  
+Each Referee can be associated with many Games.  
+
+There is a relationship between Team and Game.  
+Each Game involves one or two Teams.  
+Each Team can participate in many Games.  
+
+There is a many-to-many relationship between Player and Player representing opposition in games.  
+Each Player can oppose many other Players.  
+Each Player can be opposed by many other Players.  
+
+Picture is an entity.  
+Picture has attribute Pic_id as an identifier.  
+
+There is a relationship between Picture and Player.  
+Each Player is associated with exactly one Picture.  
+Each Picture is linked to exactly one Player.  
+
+There is a relationship between Picture and Team.  
+Each Team is associated with exactly one Picture.  
+Each Picture is linked to exactly one Team.

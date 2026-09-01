@@ -1,0 +1,47 @@
+Person is an entity with attributes social security number, name, sex, address, and birth date.  
+Social security number is a unique identifier for Person.  
+Every employee is a Person.  
+Not every Person is an Employee.  
+Employee is a subtype of Person.  
+Employee has an attribute salary.  
+
+Faculty is a subtype of Employee.  
+Faculty has an attribute rank.  
+
+Staff is a grouping entity that includes Faculty, StudentAssistant, and other Employee instances.  
+Staff has an attribute position.  
+
+Alumni is a subtype of Employee.  
+Alumni represents former Student instances.  
+Alumni has an associated academic history record.  
+Academic history record has attributes graduation year, degree earned, and major.  
+
+Student is a subtype of Person.  
+Student has an attribute major department.  
+
+GraduateStudent is a subtype of Student.  
+GraduateStudent has an attribute degree program.  
+
+UndergraduateStudent is a subtype of Student.  
+UndergraduateStudent has an attribute class standing.  
+
+Student is partitioned into GraduateStudent and UndergraduateStudent.  
+
+StudentAssistant is a subtype of Student.  
+StudentAssistant has an attribute percent time worked.  
+
+ResearchAssistant is a subtype of Student.  
+ResearchAssistant is associated with a ResearchProject entity.  
+Each ResearchAssistant is tied to a specific ResearchProject.  
+
+TeachingAssistant is a subtype of ResearchAssistant.  
+TeachingAssistant is associated with a Course entity.  
+Each TeachingAssistant supports a specific Course.  
+
+ResearchAssistant is partitioned into TeachingAssistant and StudentAssistingAssistant.  
+
+Every Student is considered a StudentAssistant.  
+
+GraduateStudent classification may include UndergraduateStudent and other current Student instances in certain contexts, indicating non-disjoint categorization.  
+
+Alumni, Student, and Person entities are all included in an employee-like network grouping.

@@ -1,0 +1,86 @@
+College is an entity.  
+College has attribute officialname.  
+College has attribute mainofficelocation.  
+College has attribute phonenumber.  
+College has primary key officialname.  
+
+Instructor is an entity.  
+Instructor has attribute instructorid.  
+Instructor has attribute rank.  
+Instructor has attribute fullname.  
+Instructor has attribute officelocation.  
+Instructor has attribute phonenumber.  
+Instructor has primary key instructorid.  
+
+Department is an entity.  
+Department has attribute departmentname.  
+Department has attribute departmentcode.  
+Department has attribute officelocation.  
+Department has attribute phonenumber.  
+Department has composite primary key (departmentname, departmentcode).  
+
+Student is an entity.  
+Student has attribute studentid.  
+Student has attribute dateofbirth.  
+Student has attribute address.  
+Student has attribute phonenumber.  
+Student has attribute declaredmajor.  
+Student has attribute firstname.  
+Student has attribute middlename.  
+Student has attribute lastname.  
+Student has primary key studentid.  
+
+Course is an entity.  
+Course has attribute coursecode.  
+Course has attribute coursename.  
+Course has attribute credithours.  
+Course has attribute description.  
+Course has attribute level.  
+Course has composite primary key (coursecode, coursename).  
+
+Section is an entity.  
+Section has attribute sectionid.  
+Section has attribute sectionnumber.  
+Section has attribute semester.  
+Section has attribute academicyear.  
+Section has attribute meetingdays.  
+Section has attribute meetingtimes.  
+Section has attribute building.  
+Section has attribute roomnumber.  
+Section has primary key sectionid.  
+
+Dean is a relationship between College and Instructor.  
+Each College has at most one Instructor as dean.  
+Each Instructor is dean of at most one College.  
+
+Chair is a relationship between Department and Instructor.  
+Each Department has at most one Instructor as chair.  
+Each Instructor chairs at most one Department.  
+
+Employs is a relationship between Department and Instructor.  
+A Department can employ many Instructors.  
+Each Instructor is employed by exactly one Department.  
+
+Administers is a relationship between College and Department.  
+A College can administer many Departments.  
+Each Department is administered by exactly one College.  
+
+Offers is a relationship between Department and Course.  
+A Department can offer many Courses.  
+Each Course is offered by exactly one Department.  
+
+HasSection is a relationship between Course and Section.  
+A Course can have many Sections.  
+Each Section belongs to exactly one Course.  
+
+Takes is a relationship between Student and Section.  
+A Student can take many Sections.  
+Each Section must have at least five Students enrolled.  
+
+Teaches is a relationship between Instructor and Section.  
+An Instructor can teach many Sections.  
+Each Section is taught by exactly one Instructor.  
+
+AssociatedWith is a relationship between Student and Department.  
+A Student is associated with at most one Department.  
+A Department can have many Students associated with it.

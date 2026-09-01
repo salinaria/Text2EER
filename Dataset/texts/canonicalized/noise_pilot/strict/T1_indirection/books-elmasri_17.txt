@@ -1,0 +1,87 @@
+College is an entity.  
+College has attribute name.  
+College has attribute office.  
+College has attribute phone.  
+College name is the unique identifier (primary key) for College.
+
+Instructor is an entity.  
+Instructor has attribute instructorid.  
+Instructor has attribute rank.  
+Instructor has attribute fullname.  
+Instructor has attribute office.  
+Instructor has attribute phone.  
+Instructor instructorid is the unique identifier (primary key) for Instructor.
+
+Department is an entity.  
+Department has attribute name.  
+Department has attribute code.  
+Department has attribute office.  
+Department has attribute phone.  
+The combination of Department name and Department code is the composite unique identifier (primary key) for Department.
+
+Student is an entity.  
+Student has attribute studentid.  
+Student has attribute dateofbirth.  
+Student has attribute address.  
+Student has attribute phone.  
+Student has attribute declaredmajor.  
+Student has attribute firstname.  
+Student has attribute middlename.  
+Student has attribute lastname.  
+Student studentid is the unique identifier (primary key) for Student.
+
+Course is an entity.  
+Course has attribute coursecode.  
+Course has attribute credithours.  
+Course has attribute officialname.  
+Course has attribute description.  
+Course has attribute level.  
+The combination of coursecode and officialname is the composite unique identifier (primary key) for Course.
+
+Section is an entity.  
+Section has attribute sectionid.  
+Section has attribute sectionnumber.  
+Section has attribute semester.  
+Section has attribute year.  
+Section has attribute meetingdays.  
+Section has attribute meetingtimes.  
+Section has attribute building.  
+Section has attribute roomnumber.  
+Section sectionid is the unique identifier (primary key) for Section.
+
+Instructor participates in a Dean relationship with College.  
+Each Instructor can be dean of at most one College at a time.  
+Each College has exactly one Instructor as dean.  
+
+Instructor participates in a Chair relationship with Department.  
+Each Instructor can be chair of at most one Department.  
+Each Department has exactly one Instructor as chair.
+
+Department participates in an employs relationship with Instructor.  
+A Department can employ many Instructors.  
+Each Instructor is employed by exactly one Department.
+
+College participates in an oversees relationship with Department.  
+A College can oversee many Departments.  
+Each Department is overseen by exactly one College.
+
+Department participates in an offers relationship with Course.  
+A Department can offer many Courses.  
+Each Course is offered by exactly one Department.
+
+Course participates in a has relationship with Section.  
+A Course can have many Sections.  
+Each Section belongs to exactly one Course.
+
+Student participates in an enrollsin relationship with Section.  
+A Student can enroll in many Sections.  
+A Section can have many Students.  
+Each Section must have at least five Students as a minimum participation constraint.
+
+Instructor participates in a teaches relationship with Section.  
+An Instructor can teach many Sections.  
+Each Section is taught by exactly one Instructor.
+
+Student participates in a belongsto relationship with Department.  
+Each Student belongs to exactly one Department.  
+A Department can have many Students.

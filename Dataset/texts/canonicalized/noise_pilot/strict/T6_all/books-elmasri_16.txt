@@ -1,0 +1,70 @@
+Employee is an entity.  
+Employee has attribute SSN.  
+Employee has attribute birth date.  
+Employee has attribute home address.  
+Employee has attribute full name.  
+Employee full name includes middle initial.  
+Every Employee must have an SSN.  
+Every Employee must have a birth date.  
+Every Employee must have a home address.  
+Every Employee must have a full name including middle initial.  
+
+Secretary is a subtype of Employee.  
+Maria is an instance of Employee.  
+Maria is an instance of Secretary.  
+Secretary has attribute typing speed.  
+Typing speed is tracked separately for Secretary.  
+
+Technician is a subtype of Employee.  
+Carl is an instance of Employee.  
+Carl is an instance of Technician.  
+Technician has attribute grade.  
+Grade represents a skill level.  
+
+Manager is a subtype of Employee.  
+The narrator is an instance of Employee.  
+The narrator is an instance of Manager.  
+Manager has relationship signs off on Project timelines.  
+
+Project is an entity.  
+Manager oversees Project.  
+Each Project is associated with exactly one Manager.  
+Each Manager can oversee multiple Projects.  
+Each Project is tied to the Manager who oversees it.  
+
+Employee has a relationship reports to Manager.  
+Carl reports to a Manager.  
+Multiple Employees can report to the same Manager.  
+
+HourlyEmployee is a classification of Employee.  
+Carl is an HourlyEmployee.  
+Warehouse workers are instances of Employee.  
+Warehouse workers are HourlyEmployees.  
+HourlyEmployee has attribute pay scale.  
+
+SalariedEmployee is a classification of Employee.  
+All Employees are also categorized as SalariedEmployee.  
+SalariedEmployee has attribute salary number.  
+Employees may simultaneously be HourlyEmployee and SalariedEmployee.  
+
+Employee may have attribute work schedule indicating part-time status.  
+
+Union is an entity.  
+Union has attribute union name.  
+Employee has relationship belongs to Union.  
+Juan is an instance of Employee.  
+Juan belongs to the Electricians Union.  
+Electricians Union is an instance of Union.  
+Plumbers are Employees who belong to a Union.  
+Welders are Employees who belong to a Union.  
+Each union-affiliated Employee is linked to exactly one Union.  
+
+Engineer is a subtype of Employee.  
+Engineer has attribute specialty.  
+Specialty values include structural, electrical, and mechanical.  
+
+Secretary subtype has attribute typing speed.  
+Technician subtype has attribute grade.  
+Manager subtype is associated with Projects they oversee.  
+
+All Employees, regardless of subtype, must have SSN, birth date, home address, and full name with middle initial.

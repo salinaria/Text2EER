@@ -1,0 +1,51 @@
+1. There is an Employee entity.
+2. Every Employee has an SSN.
+3. Every Employee has a birth date.
+4. Every Employee has a home address.
+5. Every Employee has a full name including middle initial.
+6. SSN is stored on file for each Employee.
+7. Maria is an Employee.
+8. Maria is also a Secretary (Employee subtype/role).
+9. Secretaries have a typing speed attribute.
+10. Typing speed for Secretaries is tracked separately.
+11. Carl is an Employee.
+12. Carl works operating floor machines.
+13. Carl has a grade attribute representing skill level.
+14. Technicians have a grade attribute.
+15. Carl reports to a Manager.
+16. There exists a reporting relationship: Employee reports to Manager.
+17. The narrator is an Employee.
+18. The narrator is also a Manager (overlapping subtype).
+19. Managers can sign off on project timelines.
+20. There exists a Project entity.
+21. Managers oversee Projects.
+22. Each Project overseen is associated with a specific Manager.
+23. Carl is paid hourly.
+24. Warehouse workers are Employees.
+25. Warehouse workers are paid hourly.
+26. Hourly Employees have a pay scale attribute.
+27. Pay scale is stored in Employee files.
+28. Carl has a pay scale listed in his file.
+29. Warehouse workers have pay scales listed in their files.
+30. All Employees are considered salaried in the system.
+31. There is a salary number associated with all Employees.
+32. Salary classification applies to all Employees, including hourly workers.
+33. Salary classification applies to part-time Employees.
+34. Juan is an Employee.
+35. Juan has been employed since 1998.
+36. Juan belongs to the Electricians Union.
+37. There is a Union entity.
+38. Employees can belong to a Union.
+39. There is a relationship between Employee and Union (membership).
+40. Union membership is stored in Employee records.
+41. Union name is stored as part of Employee data.
+42. Plumbers are Employees who belong to a Union.
+43. Welders are Employees who belong to a Union.
+44. Each trade group (e.g., electricians, plumbers, welders) is linked to its own Union.
+45. Engineers are Employees.
+46. Engineers have a specialty attribute.
+47. Engineer specialties include structural, electrical, and mechanical.
+48. Secretaries, Technicians, Engineers, and Managers are roles/subtypes of Employee.
+49. Employees can have multiple roles simultaneously (e.g., Manager and Employee).
+50. All Employees, regardless of role, have SSN, birth date, and address.
+51. All Employees are stored within a single unified system or dataset.

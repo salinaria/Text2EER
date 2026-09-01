@@ -1,0 +1,73 @@
+The system shall define an entity named Person.  
+The Person entity shall include an attribute named username.  
+The Person entity shall include an attribute named uniquenumber.  
+The uniquenumber attribute shall uniquely identify each Person.  
+The Person entity shall include an attribute named gender.  
+The Person entity shall include an attribute named email.  
+The system shall define an entity named Article.  
+The Article entity shall include an attribute named title.  
+The Article entity shall include an attribute named textcontent.  
+The Article entity shall include an attribute named categoryreference.  
+The system shall define an entity named Category.  
+The Category entity shall include an attribute named categorynumber.  
+The categorynumber attribute shall uniquely identify each Category.  
+The Category entity shall include an attribute named name.  
+The system shall define a relationship where a Person writes an Article.  
+In the Person writes Article relationship, the Person shall be the author of the Article.  
+A single Person shall be able to write many Articles.  
+Each Article shall be written by exactly one Person.  
+The system shall define a relationship where an Article belongs to a Category.  
+Each Article shall be associated with exactly one Category.  
+A single Category shall be associated with many Articles.  
+The system shall define an entity named Comment.  
+The Comment entity shall include an attribute named commentnumber.  
+The commentnumber attribute shall uniquely identify each Comment.  
+The Comment entity shall include an attribute named textcontent.  
+The Comment entity shall include an attribute named articlereference.  
+The system shall define a relationship where a Comment is linked to an Article.  
+Each Comment shall be associated with exactly one Article.  
+A single Article shall be associated with many Comments.  
+The system shall define a relationship where a Person writes a Comment.  
+Each Comment shall be written by exactly one Person.  
+A single Person shall be able to write many Comments.  
+The system shall define an entity named Photo.  
+The Photo entity shall include an attribute named photonumber.  
+The photonumber attribute shall uniquely identify each Photo.  
+The Photo entity shall include an attribute named name.  
+The Photo entity shall include an attribute named filepath.  
+The system shall define a relationship where a Person uploads a Photo.  
+Each Photo shall be uploaded by exactly one Person.  
+A single Person shall be able to upload many Photos.  
+The system shall define an entity named Buddy.  
+The Buddy entity shall include an attribute named buddynumber.  
+The buddynumber attribute shall uniquely identify each Buddy.  
+The Buddy entity shall include an attribute named ownerusername.  
+The Buddy entity shall include an attribute named friendname.  
+The system shall define a relationship where a Person owns a Buddy entry.  
+Each Buddy entry shall be associated with exactly one Person as owner.  
+A single Person shall be able to have many Buddy entries.  
+The system shall define an entity named Message.  
+The Message entity shall include an attribute named messagenumber.  
+The messagenumber attribute shall uniquely identify each Message.  
+The Message entity shall include an attribute named textcontent.  
+The Message entity shall include an attribute named senderreference.  
+The Message entity shall include an attribute named recipientreference.  
+The system shall define a relationship where a Person sends a Message.  
+Each Message shall have exactly one sender who is a Person.  
+A single Person shall be able to send many Messages.  
+The system shall define a relationship where a Message is received by a Person.  
+Each Message shall have exactly one recipient who is a Person.  
+A single Person shall be able to receive many Messages.  
+The system shall define a relationship where a Person reads an Article.  
+A single Person shall be able to read many Articles.  
+A single Article shall be able to be read by many Persons.  
+The system shall enforce that only registered Persons can read Articles.  
+The system shall enforce that only registered Persons can view Messages.  
+The system shall enforce that each Comment references an existing Article.  
+The system shall enforce that each Comment references an existing Person as its author.  
+The system shall enforce that each Photo references an existing Person as its uploader.  
+The system shall enforce that each Message references an existing Person as its sender.  
+The system shall enforce that each Message references an existing Person as its recipient.  
+The system shall enforce that each Article references an existing Category.  
+The system shall enforce that each Article references an existing Person as its author.  
+The system shall store records of actions including posts, comments, photos, buddy entries, and messages.

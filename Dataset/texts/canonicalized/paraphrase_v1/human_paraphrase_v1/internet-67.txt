@@ -1,0 +1,21 @@
+The system comprises the following entities and relationships:  
+- Company has a Name attribute.  
+- Customer has Name, E-mail, and Address attributes.  
+- Item has Name and Price attributes.  
+- Order has an Order Number attribute.  
+- Shopping Cart is an entity.  
+- Credit Card is an entity.  
+- E-Commerce is an entity.  
+- Shipping is an entity.  
+
+Relationships:  
+- Produces connects Company to Item with cardinality 1 (Company) to 1.. (Item).  
+- Orders connects Customer to Item with cardinality 0.. (Customer) to 1.. (Item).  
+- Contains connects Order to Item with cardinality 1 (Order) to 1.. (Item).  
+- Contains connects Shopping Cart to Item with cardinality 1 (Shopping Cart) to 1..* (Item).  
+- Has connects Customer to Credit Card with cardinality many (Customer) to many (Credit Card).  
+- Verifies connects Credit Card to Credit Card with cardinality 1 (Credit Card) to 1 (Credit Card).  
+- Processes connects E-Commerce to Order with cardinality many (E-Commerce) to many (Order).  
+- Creates connects Order to Shopping Cart with cardinality 1..1 (Order) to 1..1 (Shopping Cart).  
+- Ships item connects Shipping to Customer with cardinality 1 (Shipping) to many (Customer).  
+- Forwards Order connects Shipping to E-Commerce with cardinality many (Shipping) to many (E-Commerce).

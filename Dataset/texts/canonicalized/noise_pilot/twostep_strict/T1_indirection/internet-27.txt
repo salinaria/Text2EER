@@ -1,0 +1,74 @@
+Entity PlayerAccount shall exist.  
+PlayerAccount shall have an attribute accountName.  
+PlayerAccount.accountName shall be unique.  
+PlayerAccount shall have an attribute password.  
+PlayerAccount shall have an attribute lastSignInTimestamp.  
+PlayerAccount shall have an attribute accountCreationTimestamp.  
+PlayerAccount shall have an attribute subscriberName.  
+PlayerAccount shall have an attribute subscriberAddress.  
+PlayerAccount shall have an attribute subscriberEmail.  
+PlayerAccount shall have an attribute subscriberPhoneNumber.  
+Entity Character shall exist.  
+Character shall have an attribute characterName.  
+Character.characterName shall be unique.  
+Character shall have an attribute currentLevel.  
+Character shall have an attribute experiencePoints.  
+Character shall have an attribute characterType.  
+Character shall have an attribute currentMana.  
+Character shall have an attribute maxMana.  
+Character shall have an attribute currentHitPoints.  
+Character shall have an attribute maxHitPoints.  
+A PlayerAccount shall be able to create one or more Characters.  
+Each Character shall be associated with exactly one PlayerAccount.  
+The relationship between PlayerAccount and Character shall be one-to-many.  
+Character participation in the PlayerAccount relationship shall be mandatory.  
+Entity Region shall exist.  
+Region shall have an attribute regionName.  
+Region.regionName shall be unique.  
+Region shall have an attribute climate.  
+Region shall have an attribute averagePrecipitation.  
+A Character shall be placed in a Region.  
+Each Character shall be located in exactly one Region.  
+A Region shall be able to contain many Characters.  
+The relationship between Region and Character shall be one-to-many.  
+Entity ItemType shall exist.  
+ItemType shall have an attribute itemName.  
+ItemType.itemName shall be unique.  
+ItemType shall have an attribute itemTypeCategory.  
+ItemType shall have an attribute damageValue.  
+Entity CreepType shall exist.  
+CreepType shall have an attribute creepName.  
+CreepType.creepName shall be unique.  
+CreepType shall have an attribute hitPoints.  
+CreepType shall have an attribute mana.  
+CreepType shall have an attribute attackPower.  
+Entity ItemCopy shall exist.  
+ItemCopy shall be defined as a copy or instance of an ItemType.  
+ItemCopy shall have an identifier that is not based on name.  
+ItemCopy identifier shall be a temporary numeric or numbered identifier.  
+Each ItemCopy shall reference exactly one ItemType.  
+An ItemType shall be able to have many ItemCopies.  
+The relationship between ItemType and ItemCopy shall be one-to-many.  
+Entity CreepCopy shall exist.  
+CreepCopy shall be defined as a copy or instance of a CreepType.  
+CreepCopy shall have an identifier that is not based on name.  
+CreepCopy identifier shall be a temporary numeric or numbered identifier.  
+Each CreepCopy shall reference exactly one CreepType.  
+A CreepType shall be able to have many CreepCopies.  
+The relationship between CreepType and CreepCopy shall be one-to-many.  
+ItemCopy shall be able to have extra modifiers.  
+Modifiers shall alter the base properties of the ItemType for a given ItemCopy.  
+CreepCopy shall not have extra modifiers.  
+A Character shall be able to carry many ItemCopies.  
+Each ItemCopy shall be carried by at most one Character at a time.  
+The relationship between Character and ItemCopy shall be one-to-many.  
+ItemCopy participation in the Character relationship shall be optional.  
+A CreepCopy shall be able to carry many ItemCopies.  
+Each ItemCopy shall belong to at most one CreepCopy at a time.  
+The relationship between CreepCopy and ItemCopy shall be one-to-many.  
+ItemCopy participation in the CreepCopy relationship shall be optional.  
+An ItemCopy shall not simultaneously belong to more than one carrier entity.  
+The carrier of an ItemCopy shall be either a Character or a CreepCopy.  
+A Character shall be able to encounter CreepTypes.  
+A relationship shall exist between Character and CreepType for encounters.  
+A Character shall be able to enc.

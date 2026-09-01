@@ -1,0 +1,11 @@
+Person is an entity with attributes Last Name and Age. Student is a specialization of Person, and Graduate Student is a specialization of Student.
+
+Professor is an entity with attributes Tenure, Status, and Title. Department is an entity with attributes Name and Phone. The relationship Belongs to associates Professor with Department.
+
+Course is an entity with attributes Title, Description, and Credits. The relationship Taught by associates each Course with a Professor. The relationship Enrolled associates Student with Course. The relationship Planned associates Student with Course.
+
+City is an entity with attributes Name and State. The relationship Birth Place associates Person with City. The relationship Resident associates Student with City.
+
+Time is an entity with attributes Day and Hour. Room is an entity with attributes Number and Building. The relationship Meets is a ternary relationship that associates Course with Time and Room.
+
+The relationship Advised By associates Graduate Student with Professor.

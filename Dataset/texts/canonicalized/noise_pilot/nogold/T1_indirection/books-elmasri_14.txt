@@ -1,0 +1,15 @@
+The system models Person as a central entity identified by SocialSecurityNumber (SSN). Each Person has attributes: FirstName, MiddleInitial, LastName, BirthDate, Gender, and Address, where Address is a composite of StreetNumber, StreetName, ApartmentNumber, City, State, and ZIPCode.
+
+Person is specialized into Faculty and Student. Faculty has attributes JobTitle, OfficeLocation, PhoneNumber, and Salary. Student has attribute ClassLevel. Student is further specialized into GraduateStudent. GraduateStudent has attributes PreviousCollegesAttended, DegreesEarned, and DegreeCompletionDates, and also participates in instructional and research activities as an instructor-researcher.
+
+Department is an entity with attributes DepartmentName, PhoneNumber, and OfficeLocation. College is an entity with attributes CollegeName, Dean, and CentralOffice. Each Department belongs to exactly one College, and each College can have multiple Departments (one-to-many relationship).
+
+Course is an entity with attributes CourseCode (unique), Title, and Description. Section is an entity representing offerings of a Course, with attributes indicating scheduled Time and Date and a status distinguishing currently running sections from planned sections. Each Section is associated with one Course, and a Course can have multiple Sections (one-to-many relationship). Faculty can teach multiple Sections, and Sections can be taught either by Faculty or by GraduateStudents acting as instructor-researchers.
+
+Grant is an entity representing research funding. A Grant is associated with multiple Persons. Each Grant has one Person designated as the primary leader, while additional Persons contribute. Faculty can participate in multiple Grants, and Students can also participate in Grants (many-to-many relationships between Grant and Person, with a distinguished leader role).
+
+Faculty can be associated with multiple Departments, and a Department can have multiple Faculty members (many-to-many relationship). Some Faculty may serve as the head of a Department (leadership role within the Department). Faculty may also serve on Committees and advise GraduateStudents; Committees include participation by Faculty and GraduateStudents.
+
+Students can enroll in Courses (many-to-many relationship between Student and Course via enrollment), and enrollment records include Grades. Students can declare Majors and Minors (associations between Student and Department or relevant academic unit).
+
+All entities are interconnected through these relationships to support academic, instructional, and research operations.

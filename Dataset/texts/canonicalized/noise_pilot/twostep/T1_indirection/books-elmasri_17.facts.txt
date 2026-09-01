@@ -1,0 +1,73 @@
+1. Entity: College
+2. College has attribute: name
+3. College has attribute: office
+4. College has attribute: phone
+5. College primary key: name (unique)
+6. Entity: Instructor
+7. Instructor has attribute: ID
+8. Instructor has attribute: rank
+9. Instructor has attribute: full name
+10. Instructor has attribute: office
+11. Instructor has attribute: phone
+12. Instructor primary key: ID (unique)
+13. Entity: Department
+14. Department has attribute: name
+15. Department has attribute: code
+16. Department has attribute: office
+17. Department has attribute: phone
+18. Department composite key: (name, code)
+19. Entity: Student
+20. Student has attribute: student ID
+21. Student has attribute: date of birth
+22. Student has attribute: address
+23. Student has attribute: phone
+24. Student has attribute: declared major
+25. Student has attribute: first name
+26. Student has attribute: middle name
+27. Student has attribute: last name
+28. Student primary key: student ID (unique)
+29. Entity: Course
+30. Course has attribute: code
+31. Course has attribute: credit hours
+32. Course has attribute: official name
+33. Course has attribute: description
+34. Course has attribute: level
+35. Course composite key: (code, official name)
+36. Entity: Section
+37. Section has attribute: section ID
+38. Section has attribute: number
+39. Section has attribute: semester
+40. Section has attribute: year
+41. Section has attribute: meeting days
+42. Section has attribute: meeting times
+43. Section has attribute: building
+44. Section has attribute: room number
+45. Section primary key: section ID
+46. Relationship: Instructor is dean of College
+47. Cardinality: one Instructor → at most one College (as dean)
+48. Cardinality: each College → exactly one Instructor (as dean)
+49. Relationship: Instructor is chair of Department
+50. Cardinality: one Instructor → at most one Department (as chair)
+51. Cardinality: each Department → exactly one Instructor (as chair)
+52. Relationship: Department employs Instructor
+53. Cardinality: one Department → many Instructors
+54. Cardinality: each Instructor → exactly one Department
+55. Relationship: College oversees Department
+56. Cardinality: one College → many Departments
+57. Cardinality: each Department → exactly one College
+58. Relationship: Department offers Course
+59. Cardinality: one Department → many Courses
+60. Cardinality: each Course → exactly one Department
+61. Relationship: Course has Section
+62. Cardinality: one Course → many Sections
+63. Cardinality: each Section → exactly one Course
+64. Relationship: Student enrolls in Section
+65. Cardinality: one Student → many Sections
+66. Cardinality: one Section → many Students
+67. Constraint: each Section must have at least five Students
+68. Relationship: Instructor teaches Section
+69. Cardinality: one Instructor → many Sections
+70. Cardinality: each Section → exactly one Instructor
+71. Relationship: Student belongs to Department
+72. Cardinality: one Department → many Students
+73. Cardinality: each Student → exactly one Department

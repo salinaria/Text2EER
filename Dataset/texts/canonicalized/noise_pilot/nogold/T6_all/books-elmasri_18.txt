@@ -1,0 +1,11 @@
+The system maintains a Person entity identified by a unique, immutable SocialSecurityNumber, with attributes Name, Gender, Address, and DateOfBirth. A Person may participate in multiple roles simultaneously.
+
+Employee is a role of Person with attribute Salary. Employee has subtypes Faculty and Staff. Faculty has attribute Rank. Staff has attribute Position.
+
+Alumnus is a role of Person representing former students. Alumni are associated with Degree records, where each Degree includes GraduationYear, DegreeType, and Major.
+
+Student is a role of Person associated with a Department via a declared Major. Student has subtypes GraduateStudent and UndergraduateStudent. GraduateStudent has attribute DegreeProgram. UndergraduateStudent has attribute ClassStanding.
+
+StudentAssistant is a role of Student with attribute WorkPercentage. ResearchAssistant is a subtype of StudentAssistant associated with a Project. TeachingAssistant is a subtype of ResearchAssistant associated with a Course.
+
+All subtype and role relationships are overlapping, allowing a single Person to simultaneously hold multiple roles (e.g., Person, Employee, Student, StudentAssistant, ResearchAssistant, TeachingAssistant, or Alumnus).

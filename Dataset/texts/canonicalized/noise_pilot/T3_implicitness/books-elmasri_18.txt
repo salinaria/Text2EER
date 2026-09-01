@@ -1,0 +1,12 @@
+The university models individuals as instances of the Person entity, each uniquely identified by a Social Security Number (SSN), with additional attributes Name, Sex, Address, and Birthdate. Some Person instances are Employees, distinguished by the attribute Salary. Among Employees, Faculty members possess the attribute Rank (e.g., professor, associate professor), Staff members possess the attribute Position (e.g., administrative, technical), and Alumns (former students) maintain a composite attribute Degrees, each element of which includes Year, Degree, and Major.  
+
+Person instances who are currently enrolled are Students, characterized by the attribute Majordept. Students are specialized into UndergraduateStudents (with attribute Class: freshman, sophomore, etc.) and GraduateStudents (with attribute Degreeprogram: master’s, PhD, etc.). GraduateStudents further specialize into StudentAssistants, who are assigned the attribute Percenttime (indicating part-time work effort). StudentAssistants are specialized into ResearchAssistants (with attribute Project) and TeachingAssistants (with attribute Course).  
+
+The following ISA (is-a) hierarchies hold:  
+- Faculty, StudentAssistant, and Employee are all specializations of Staff;  
+- UndergraduateStudent and Student are specializations of GraduateStudent;  
+- Alumns, Student, and Person are specializations of Employee;  
+- Student is a specialization of StudentAssistant;  
+- TeachingAssistant and StudentAssistant are specializations of ResearchAssistant.  
+
+All entities and attributes listed above are retained as required schema elements.

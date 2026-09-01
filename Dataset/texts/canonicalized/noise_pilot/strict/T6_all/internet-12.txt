@@ -1,0 +1,44 @@
+A computing device entity is required to represent every owned machine.  
+A computing device includes instances of laptops and desktop computers.  
+A laptop is a subtype of computing device.  
+A desktop computer is a subtype of computing device.  
+A computing device has an attribute for physical size.  
+A computing device has an attribute for build or form factor.  
+
+A software entity is required to represent programs.  
+A software entity includes small applications and large programs.  
+
+A system software entity represents the main operating system on a computing device.  
+Each computing device runs exactly one system software instance.  
+A system software version can be associated with many computing devices.  
+
+There is an installation relationship between computing device and software.  
+A computing device can have many software programs installed.  
+A software program can be installed on many computing devices.  
+
+A component entity represents internal hardware parts of a computing device.  
+A component entity includes memory components, sound cards, and video cards.  
+Memory is a subtype of component.  
+Sound card is a subtype of component.  
+Video card is a subtype of component.  
+A component has an attribute for capacity or amount (for example memory size).  
+A component has an attribute for model.  
+
+There is a usage relationship between software and component.  
+A software program may require or use one or more components.  
+A component may be required or used by multiple software programs.  
+
+A desktop computer has optional component configurations during assembly.  
+There is a selection relationship capturing optional components chosen for a desktop computer.  
+Optional components represent parts that could have been included but are not standard.  
+
+An accessory entity represents external items associated with a computing device.  
+Accessory instances include monitors, keyboards, and mice.  
+A computing device can be associated with one or more accessories when distributed.  
+An accessory can be associated with multiple computing devices over time.  
+
+There is a tracking relationship recording which accessories are bundled with which computing device.  
+
+A memory configuration entity represents memory setup states for a computing device over time.  
+A computing device can have multiple memory configurations over time.  
+Each memory configuration records a distinct arrangement of memory for a computing device.

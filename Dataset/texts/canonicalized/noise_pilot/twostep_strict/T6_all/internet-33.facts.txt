@@ -1,0 +1,52 @@
+1. Entity Player exists.
+2. Entity Team exists.
+3. Entity ShotDispersionRecord exists.
+4. Entity GlossaryTerm exists.
+5. Entity Picture exists.
+6. Entity Game exists.
+7. Entity Referee exists.
+8. Player has attribute backstory.
+9. Player has attribute origin.
+10. Player has attribute signaturemove.
+11. Player has attribute nickname.
+12. Team has attribute identity.
+13. Team has attribute specialplayernumber.
+14. Referee has attribute gamescalledcount.
+15. Referee has attribute reputation.
+16. ShotDispersionRecord has attribute aimpatterndescription.
+17. ShotDispersionRecord has attribute driftbehavior.
+18. ShotDispersionRecord has attribute rangeaccuracybehavior.
+19. Each Player is associated with exactly one Team.
+20. Each Team can have many Players.
+21. Player participation in Team is mandatory.
+22. Team participation in Player is one-to-many.
+23. A Team has a roster composed of Players.
+24. Each Player belongs to only one Team.
+25. Each Player has exactly one ShotDispersionRecord.
+26. Each ShotDispersionRecord belongs to exactly one Player.
+27. ShotDispersionRecord cannot be shared between Players.
+28. ShotDispersionRecord existence depends on Player.
+29. GlossaryTerm has attribute termname.
+30. GlossaryTerm has attribute termdescription.
+31. A ShotDispersionRecord can reference a GlossaryTerm.
+32. A GlossaryTerm can be referenced by many ShotDispersionRecords.
+33. A GlossaryTerm can be used by multiple Players.
+34. A GlossaryTerm can be used by multiple Teams.
+35. Relationship between ShotDispersionRecord and GlossaryTerm is many-to-one.
+36. Relationship between GlossaryTerm and ShotDispersionRecord is one-to-many.
+37. Each Team requires exactly one Picture.
+38. Each Picture is associated with exactly one Team.
+39. A Picture is associated with multiple Players on the Team roster.
+40. Each Player is associated with the Team’s Picture.
+41. Relationship between Picture and Player is one-to-many.
+42. Relationship between Picture and Team is one-to-one.
+43. Each Team must have a record (cannot exist without its own file).
+44. Entity Game requires at least one Referee.
+45. Entity Game can have up to three Referees.
+46. Each Referee can officiate multiple Games.
+47. Relationship between Game and Referee is one-to-many (1 to 3).
+48. A Game involves one or two Teams.
+49. Each Team can participate in multiple Games.
+50. Relationship between Game and Team is one-to-many (1 to 2 Teams per Game).
+51. Teams participating in a Game bring their Players.
+52. Players participate in Games through their Team.

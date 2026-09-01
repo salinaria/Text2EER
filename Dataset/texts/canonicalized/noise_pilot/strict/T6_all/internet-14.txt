@@ -1,0 +1,79 @@
+Person is an entity with primary key SocialSecurityNumber.  
+Person has attribute BirthDate.  
+Person has attribute Sex.  
+Person has composite attribute FullName consisting of FirstName, MiddleInitial, and LastName.  
+Person has composite attribute Address consisting of ZipCode, State, City, ApartmentNumber, StreetName, and StreetNumber.  
+SocialSecurityNumber uniquely identifies each Person and no duplicate SocialSecurityNumber values are allowed.
+
+Faculty is a subtype of Person.  
+Faculty has attribute Rank.  
+Faculty has attribute OfficeNumber.  
+Faculty has attribute OfficePhone.  
+Faculty has attribute Salary.
+
+GraduateStudent is a subtype of Person.  
+GraduateStudent has attribute CollegeAttended.  
+GraduateStudent has attribute DegreeEarned.  
+GraduateStudent has attribute YearCompleted.
+
+UndergraduateStudent is a subtype of Person.  
+UndergraduateStudent has attribute ClassLevel.
+
+Department is an entity with primary key DepartmentName.  
+Department has attribute DepartmentPhoneNumber.  
+Department has attribute OfficeLocation.
+
+College is an entity with primary key CollegeName.  
+College has attribute DeanName.  
+College has attribute CollegeOfficeNumber.
+
+Course is an entity with primary key CourseNumber.  
+Course has attribute CourseName.  
+Course has attribute CourseDescription.
+
+Section is an entity associated with Course.  
+Section has attribute SectionNumber.  
+Section has attribute Year.  
+Section has attribute Quarter.  
+Each Section belongs to exactly one Course.  
+A Course can have multiple Sections.
+
+Grant is an entity with primary key GrantNumber.  
+Grant has attribute Title.  
+Grant has attribute FundingAgency.  
+Grant has attribute StartDate.
+
+Faculty teaches Section as a relationship between Faculty and Section.  
+A Faculty member can teach multiple Sections.  
+Each Section is taught by at least one Faculty member.
+
+Student enrollment is a relationship between Person (specifically GraduateStudent and UndergraduateStudent) and Section.  
+A Student can be enrolled in multiple Sections.  
+A Section can have multiple Students enrolled.
+
+Faculty advises GraduateStudent as a relationship between Faculty and GraduateStudent.  
+A Faculty member can advise multiple GraduateStudents.  
+A GraduateStudent can have multiple Faculty advisors.
+
+Faculty belongs to Department as a many-to-many relationship between Faculty and Department.  
+A Faculty member can belong to multiple Departments.  
+A Department can have multiple Faculty members.
+
+Department belongs to College as a relationship between Department and College.  
+Each Department belongs to exactly one College.  
+A College can have multiple Departments.
+
+Department offers Course as a relationship between Department and Course.  
+A Department can offer multiple Courses.  
+Each Course is offered by a Department.
+
+Faculty participates in research supported by Grant as a relationship between Faculty and Grant.  
+A Faculty member can be associated with multiple Grants.  
+A Grant can involve multiple Faculty members.
+
+Department has a chair relationship with Faculty.  
+Each Department has exactly one Faculty member serving as Chair.
+
+Faculty participates in GraduateStudent committee as a relationship between Faculty and GraduateStudent.  
+A Faculty member can be on committees for multiple GraduateStudents.  
+A GraduateStudent can have multiple Faculty members on their committee.

@@ -1,0 +1,50 @@
+Worker is an entity type.  
+Worker has attribute SocialSecurityNumber.  
+SocialSecurityNumber is the unique identifier (primary key) of Worker.  
+Worker has attribute BirthDate.  
+Worker has attribute Address.  
+Worker has a composite attribute Name.  
+Name consists of FirstName.  
+Name consists of MiddleInitial.  
+Name consists of LastName.  
+
+Manager is a subtype of Worker.  
+Secretary is a subtype of Worker.  
+Technician is a subtype of Worker.  
+Engineer is a subtype of Worker.  
+
+Secretary has attribute TypingSpeed.  
+Technician has attribute GradeLevel.  
+Engineer has attribute EngineeringType.  
+
+SalariedEmployee is an entity type that groups workers for pay classification.  
+All Worker instances are members of SalariedEmployee.  
+SalariedEmployee has a subtype for workers with fixed salary.  
+The fixed-salary subtype has attribute SalaryAmount.  
+SalariedEmployee has a subtype for hourly-paid workers.  
+The hourly-paid subtype has attribute PayScale.  
+
+Hourly-paid workers are a subtype of SalariedEmployee.  
+Fixed-salary workers are a subtype of SalariedEmployee.  
+
+Secretary is a supertype that includes Technician.  
+Secretary is a supertype that includes Engineer.  
+Secretary is a supertype that includes regular workers that are not otherwise specialized.  
+TypingSpeed is recorded for all instances under Secretary, including its subtypes.  
+
+Project is an entity type.  
+
+Manager participates in a relationship Manages with Project.  
+Manages associates Manager with Project.  
+A Manager can manage multiple Project instances.  
+Each Project is managed by one Manager.  
+
+TradeUnion is an entity type.  
+
+Hourly-paid workers participate in a relationship Membership with TradeUnion.  
+Membership associates each hourly-paid worker with a TradeUnion.  
+Each hourly-paid worker is a member of one TradeUnion.  
+A TradeUnion can have multiple hourly-paid worker members.  
+
+Every Worker must have exactly one SocialSecurityNumber.  
+The system records cardinality constraints for relationships, including the number of projects per manager.

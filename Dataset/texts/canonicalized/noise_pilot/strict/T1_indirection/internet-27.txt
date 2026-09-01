@@ -1,0 +1,83 @@
+PlayerAccount is an entity.  
+PlayerAccount has attribute accountname which is unique.  
+PlayerAccount has attribute password.  
+PlayerAccount has attribute lastsignindatetime.  
+PlayerAccount has attribute accountcreationdatetime.  
+PlayerAccount has attribute subscribername.  
+PlayerAccount has attribute subscriberaddress.  
+PlayerAccount has attribute subscriberemail.  
+PlayerAccount has attribute subscriberphonenumber.  
+
+Character is an entity.  
+Character has attribute charactername which is unique.  
+Character has attribute currentlevel.  
+Character has attribute experiencepoints.  
+Character has attribute charactertype.  
+Character has attribute currentmana.  
+Character has attribute maximummana.  
+Character has attribute currenthitpoints.  
+Character has attribute maximumhitpoints.  
+
+PlayerAccount has a one-to-many relationship with Character.  
+Each Character is associated with exactly one PlayerAccount.  
+Each PlayerAccount can have one or more Characters.  
+
+Region is an entity.  
+Region has attribute regionname which is unique.  
+Region has attribute climate.  
+Region has attribute averageprecipitation.  
+
+Character has a many-to-one relationship with Region.  
+Each Character is located in exactly one Region.  
+Each Region can contain many Characters.  
+
+ItemTemplate is an entity representing item types.  
+ItemTemplate has attribute itemname which is unique.  
+ItemTemplate has attribute itemtype.  
+ItemTemplate has attribute damagevalue.  
+
+CreepTemplate is an entity representing creep types.  
+CreepTemplate has attribute creepname which is unique.  
+CreepTemplate has attribute hitpoints.  
+CreepTemplate has attribute mana.  
+CreepTemplate has attribute attack_power.  
+
+ItemCopy is an entity representing instances of ItemTemplate.  
+ItemCopy has an identifier that is a temporary numeric identifier.  
+ItemCopy has a many-to-one relationship with ItemTemplate.  
+Each ItemCopy refers to exactly one ItemTemplate.  
+Each ItemTemplate can have many ItemCopy instances.  
+
+CreepCopy is an entity representing instances of CreepTemplate.  
+CreepCopy has an identifier that is a temporary numeric identifier.  
+CreepCopy has a many-to-one relationship with CreepTemplate.  
+Each CreepCopy refers to exactly one CreepTemplate.  
+Each CreepTemplate can have many CreepCopy instances.  
+
+ItemCopy can have additional modifiers that alter base properties.  
+CreepCopy does not have additional modifiers beyond its base template.  
+
+Character has a one-to-many relationship with ItemCopy.  
+Each Character can carry many ItemCopy instances.  
+Each ItemCopy is carried by at most one Character at any time.  
+
+CreepCopy has a one-to-many relationship with ItemCopy.  
+Each CreepCopy can carry many ItemCopy instances.  
+Each ItemCopy is associated with at most one CreepCopy at any time.  
+
+ItemCopy has an exclusivity constraint such that it can be associated with at most one carrier entity at a time.  
+
+Character has a many-to-many relationship with CreepTemplate representing encounters.  
+Each Character can encounter many CreepTemplate entities.  
+Each CreepTemplate can be encountered by many Characters.  
+Encounter records must be stored for each occurrence of Character meeting a CreepTemplate.  
+
+CreepCopy has a many-to-one relationship with Region.  
+Each CreepCopy is located in exactly one Region.  
+Each Region can contain many CreepCopy instances.  
+
+The system supports retrieval of PlayerAccount information along with associated Character data.  
+The system supports retrieval of Character statistics.  
+The system supports retrieval of Region environmental attributes.  
+The system supports retrieval of ItemTemplate and CreepTemplate properties.  
+The system supports retrieval of ItemCopy and CreepCopy instance details.

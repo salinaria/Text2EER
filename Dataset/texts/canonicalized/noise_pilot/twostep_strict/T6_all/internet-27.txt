@@ -1,0 +1,72 @@
+An Account entity shall exist.  
+The Account entity shall have an attribute named loginname.  
+The loginname attribute of Account shall be unique across all accounts.  
+The Account entity shall have an attribute named password.  
+The Account entity shall have an attribute named creationtimestamp.  
+The creationtimestamp attribute shall store the exact moment the account was created.  
+The Account entity shall have an attribute named lastlogintime.  
+The lastlogintime attribute shall store the most recent login moment.  
+The Account entity shall have an attribute named fullname.  
+The Account entity shall have an attribute named streetaddress.  
+The Account entity shall have an attribute named email.  
+The Account entity shall have an attribute named phonenumber.  
+A Character entity shall exist.  
+Each Account shall have a Character.  
+The Character entity shall have an attribute named charactername.  
+The charactername attribute of Character shall be unique across all characters.  
+The Character entity shall have an attribute named level.  
+The Character entity shall have an attribute named experiencepoints.  
+The Character entity shall have an attribute named charactertype.  
+The charactertype attribute shall determine character abilities.  
+The Character entity shall have an attribute named currentmana.  
+The Character entity shall have an attribute named maxmana.  
+The Character entity shall have an attribute named currenthitpoints.  
+The Character entity shall have an attribute named maxhitpoints.  
+A Region entity shall exist.  
+The Region entity shall have an attribute named regionname.  
+The Region entity shall have an attribute named climate.  
+The Region entity shall have an attribute named averagerainfall.  
+A CharacterlivesinRegion relationship shall exist.  
+Each Character shall live in exactly one Region.  
+Each Region shall be able to have many Characters.  
+An ItemDefinition entity shall exist.  
+The ItemDefinition entity shall have an attribute named basename.  
+The ItemDefinition entity shall have an attribute named classification.  
+The ItemDefinition entity shall have an attribute named damagevalue.  
+A CreepDefinition entity shall exist.  
+The CreepDefinition entity shall have an attribute named name.  
+The CreepDefinition entity shall have an attribute named hitpoints.  
+The CreepDefinition entity shall have an attribute named mana.  
+The CreepDefinition entity shall have an attribute named attackpower.  
+An ItemCopy entity shall exist.  
+The ItemCopy entity shall have an attribute named itemcopyid.  
+The itemcopyid attribute shall be numeric.  
+The itemcopyid attribute shall uniquely identify each ItemCopy.  
+The ItemCopy entity may have an attribute named specialmodifier.  
+The specialmodifier attribute shall be optional.  
+A CreepCopy entity shall exist.  
+The CreepCopy entity shall have an attribute named creepcopyid.  
+The creepcopyid attribute shall be numeric.  
+The creepcopyid attribute shall uniquely identify each CreepCopy.  
+The CreepCopy entity shall have no additional attributes beyond its ID.  
+An ItemCopyinstanceofItemDefinition relationship shall exist.  
+Each ItemCopy shall be tied to exactly one ItemDefinition.  
+Each ItemDefinition shall be able to have many ItemCopies.  
+A CreepCopyinstanceofCreepDefinition relationship shall exist.  
+Each CreepCopy shall be tied to exactly one CreepDefinition.  
+Each CreepDefinition shall be able to have many CreepCopies.  
+A CharacterholdsItemCopy relationship shall exist.  
+A Character shall be able to hold many ItemCopies.  
+Each ItemCopy held in inventory shall belong to one Character at a time.  
+A RegionspawnsCreepCopy relationship shall exist.  
+A Region shall be able to spawn many CreepCopies.  
+Each CreepCopy shall belong to exactly one Region.  
+A CreepCopycarries_ItemCopy relationship shall exist.  
+A CreepCopy shall be able to carry many ItemCopies.  
+Each carried ItemCopy shall belong to exactly one CreepCopy.  
+An Encounter entity shall exist.  
+An Encounter relationship shall link Character and CreepCopy.  
+Each Encounter shall involve one Character.  
+Each Encounter shall involve one CreepCopy.  
+The system shall record every Encounter between Characters and CreepCopies.  
+A Character shall be able to have many Encounters.

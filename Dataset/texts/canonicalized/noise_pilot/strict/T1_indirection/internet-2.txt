@@ -1,0 +1,68 @@
+Person is an entity.  
+Person has attribute username.  
+Person has attribute uniquenumber as a unique identifier.  
+Person has attribute gender.  
+Person has attribute emailaddress.  
+
+Article is an entity.  
+Article has attribute title.  
+Article has attribute textcontent.  
+Article has attribute category.  
+
+Category is an entity.  
+Category has attribute categorynumber as an identifier.  
+Category has attribute categoryname.  
+
+Person writes Article in a relationship.  
+The relationship between Person and Article has cardinality one-to-many from Person to Article.  
+Each Article has exactly one author Person.  
+
+RegisteredUser is an implied role or constraint on Person.  
+Only registered Person instances can read Article.  
+
+Person reads Article in a relationship.  
+The relationship between Person and Article for reading has many-to-many cardinality.  
+
+Comment is an entity.  
+Comment has attribute commentnumber as an identifier.  
+Comment has attribute commenttext.  
+Comment has a reference to Article.  
+
+Person creates Comment in a relationship.  
+Each Comment is associated with exactly one Person.  
+Each Comment is associated with exactly one Article.  
+An Article can have multiple Comment instances.  
+
+Photo is an entity.  
+Photo has attribute photoname.  
+Photo has attribute photonumber as an identifier.  
+Photo has attribute filepath.  
+
+Person uploads Photo in a relationship.  
+Each Photo is associated with exactly one Person.  
+A Person can upload multiple Photo instances.  
+
+Buddy is an entity.  
+Buddy has attribute buddynumber as an identifier.  
+Buddy has attribute ownerusername.  
+Buddy has attribute friendname.  
+
+Person owns Buddy in a relationship.  
+Each Buddy entry is associated with exactly one Person as owner.  
+A Person can have multiple Buddy entries.  
+
+Message is an entity.  
+Message has attribute messagenumber as an identifier.  
+Message has attribute messagetext.  
+Message has attribute senderreference.  
+Message has attribute recipient_reference.  
+
+Person sends Message in a relationship.  
+Each Message has exactly one sender Person.  
+Each Message has exactly one recipient Person.  
+The relationship between Person and Message includes two roles: sender and recipient.  
+
+Only registered Person instances can view Message.  
+
+All entities are connected through identifiers and references.  
+All actions including Article creation, Comment creation, Photo upload, Buddy addition, and Message sending are recorded with traceable identifiers.

@@ -1,0 +1,49 @@
+Entity Player is defined.  
+Player has attribute Pid as its identifier.  
+Player has attribute name.  
+Player has attribute age.  
+Player has attribute shooting percentage as a technical stat.  
+Player has attribute position as a technical stat.  
+Player is a dependent entity whose existence depends on belonging to a Team.  
+Player participates in relationship “In” with Team.  
+Each Player belongs to at most one Team.  
+Each Team can have many Players.  
+Each Player must belong to a Team.  
+Entity Team is defined.  
+Team has attribute Tid as its identifier.  
+Team has attribute home field.  
+Team has attribute founding year.  
+Team has a relationship referencing a Player as captain or main contact.  
+Team stores the Pid of the captain Player.  
+Each Team has exactly one captain Player.  
+Entity Shot Dispersion Profile is defined.  
+Shot Dispersion Profile is linked to Player via a relationship.  
+Each Player has exactly one Shot Dispersion Profile.  
+Each Shot Dispersion Profile belongs to exactly one Player.  
+Entity Glossary Term is defined.  
+Glossary Term has attribute Gid as its identifier.  
+Shot Dispersion Profile references Glossary Term via a relationship.  
+Each Shot Dispersion Profile uses exactly one Glossary Term.  
+Multiple Shot Dispersion Profiles can reference the same Glossary Term.  
+Team participates in relationship “Used” with Glossary Term.  
+Each Team references exactly one Glossary Term.  
+A Glossary Term can be used by many Teams.  
+Entity Game is defined.  
+Entity Referee is defined.  
+Referee participates in relationship “guides” with Game.  
+Each Game has at least one Referee.  
+Each Game has at most three Referees.  
+Each Referee can guide many Games.  
+Team participates in a relationship with Game indicating participation.  
+Each Game involves one or two Teams.  
+Each Team can participate in many Games.  
+Player participates in a recursive relationship opposing other Players in Games.  
+This Player-to-Player opposition relationship is many-to-many, where each Player can oppose many other Players.  
+Entity Picture is defined.  
+Picture has attribute Pic_id as its identifier.  
+Picture is linked to Player via a relationship.  
+Each Picture is linked to exactly one Player.  
+Each Player uses exactly one Picture.  
+Picture is linked to Team via a relationship.  
+Each Picture is linked to exactly one Team.  
+Each Team uses exactly one Picture.

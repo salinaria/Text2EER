@@ -1,0 +1,48 @@
+1. The system contains a User entity representing people who sign up.
+2. Each User has a unique identifier (unique number).
+3. Each User has a username.
+4. Each User has pronouns.
+5. Each User has an email address.
+6. A User may have a private inbox.
+7. An inbox stores messages and notes.
+8. The system contains an Article entity.
+9. Each Article has a title.
+10. Each Article has full text content.
+11. Each Article has a category label/type.
+12. Article categories are stored as a separate entity.
+13. Each Category has its own unique code.
+14. Categories include examples such as "Opinion," "How-To," "Storytelling," "Travel," and "Tech."
+15. Each Article is associated with exactly one Category.
+16. Each Article has an author.
+17. The author of an Article is a User.
+18. A User can author multiple Articles.
+19. The system contains an Image (Photo) entity.
+20. Each Image has a unique identifier (digital fingerprint).
+21. Each Image has a name.
+22. Each Image has a storage location (file path).
+23. Each Image is associated with a User who uploaded it.
+24. A User can upload multiple Images.
+25. The system contains a Comment entity.
+26. Each Comment has a unique identifier.
+27. Each Comment records who created it.
+28. Each Comment records when it was created.
+29. Each Comment is associated with an Article.
+30. A User can create multiple Comments.
+31. Comments are visible to all logged-in users.
+32. The system contains a Message entity.
+33. Each Message has a unique identifier.
+34. Each Message is sent from one User to another User.
+35. A Message may have multiple recipients (shared with a few others).
+36. Messages are only visible to intended recipients.
+37. Messages can be stored in a User’s inbox.
+38. The system includes a friendship (buddy) relationship between Users.
+39. A User can add other Users as buddies.
+40. The buddy list is private to the User who owns it.
+41. The friendship relationship is many-to-many between Users.
+42. The system uses buddy relationships to determine notifications.
+43. Users may receive notifications when a buddy writes an Article.
+44. Users may receive notifications when a buddy leaves a Comment.
+45. Articles are visible to all logged-in users.
+46. Comments can be shared with others.
+47. Messages can be shared with multiple recipients.
+48. Comments and Messages support sharing behavior among Users.

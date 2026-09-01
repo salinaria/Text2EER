@@ -1,0 +1,9 @@
+The system maintains an Account entity with attributes AcctName (primary key), Password, LastSignedOn, and subscriber details: SbscrbrName, SbscrbrAddress, SbscrbrEmail, SbscrbrPhone, and AcctCreatedOn. Each account is associated with exactly one Character via a Has relationship, where one account relates to many characters.  
+
+Each Character has attributes CharName (primary key), Level, ExpPoints, Type, CurrMana, CurrHitPoints, MaxMana, and MaxHitPoints. A Region entity, identified by RegionName (primary key), contains attributes Climate and Precipitation. A single region may host many characters, and each character resides in exactly one region via a Contains_Char relationship.  
+
+Item entities are defined by ItemName (primary key), ItemType, and ItemDamage. Creep entities are defined by CreepName (primary key), HitPoints, Mana, and Attack. Both items and creeps can have multiple instantiations, each with a unique numeric IDNum (primary key). ItemInstantiation is a weak entity linked to its base Item via an IsType relationship, while CreepInstantiation is a weak entity linked to its base Creep via an IsType relationship.  
+
+A Character may carry multiple ItemInstantiation entities via a Carrying relationship, and a Region may spawn multiple CreepInstantiation entities via a Contains relationship. Each CreepInstantiation may carry multiple ItemInstantiation entities via a CreepCarrying relationship.  
+
+The system records all encounters between Character and Creep entities via a RanInto relationship, with many-to-many cardinality. Each ItemInstantiation and CreepInstantiation is uniquely tied to one base definition, ensuring copies share templates but are individually identifiable.

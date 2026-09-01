@@ -1,0 +1,42 @@
+There exists an entity type Community representing groups or organizations.  
+There exists an entity type Category.  
+Categories are organized hierarchically into parent and subcategories.  
+A Category has a one-to-many self-referential relationship to subcategories.  
+Each subcategory belongs to exactly one parent Category.  
+Each Category is associated with exactly one Community.  
+A Community has a one-to-many relationship with Categories.  
+There exists an entity type User.  
+Users can join Communities.  
+The relationship between Users and Communities is many-to-many.  
+There exists an entity type Actor.  
+Actors may represent people or organizations.  
+Each Actor is associated with exactly one Community.  
+A Community has a one-to-many relationship with Actors.  
+There exists an entity type Process.  
+A Process represents a step-by-step task.  
+There exists an entity type Media.  
+Media represent tools or methods used within Processes.  
+A Process can involve Media.  
+Media are linked to Processes via a defined relationship.  
+Media have a self-referential many-to-many relationship with other Media.  
+Media have types such as video or document.  
+Media types are modeled as instances of Category.  
+A Media item can have a many-to-many relationship with Category for typing.  
+There exists an entity type ActorType such as student or teacher.  
+Each Actor has exactly one ActorType.  
+An Actor may have multiple roles.  
+An Actor may have multiple addresses.  
+Actors interact with Processes.  
+Actors can perform Processes.  
+Actors can be affected by Processes.  
+The Actor–Process relationship includes role semantics such as performer or affected participant.  
+There exist Process Types.  
+Process Types are modeled as Categories.  
+Process Types are organized hierarchically into subtypes.  
+There exist Media Types.  
+Media Types are modeled as Categories.  
+Media Types are organized hierarchically into subtypes.  
+Categories can represent multiple classification domains including learning, community activities, media types, and process types.  
+The system supports many-to-many relationships including Users to Communities and Media to Categories.  
+The system supports one-to-many relationships including Community to Categories and Community to Actors.  
+The system supports hierarchical specialization within Categories.

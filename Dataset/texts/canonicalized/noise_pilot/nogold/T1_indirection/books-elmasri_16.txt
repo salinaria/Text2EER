@@ -1,0 +1,13 @@
+Worker is an entity identified by SocialSecurityNumber (primary key). Each Worker has attributes BirthDate, Address, FirstName, MiddleInitial, and LastName.
+
+Worker is a supertype with subtypes Manager, Secretary, Technician, Engineer, and RegularWorker. Secretary has attribute TypingSpeed. Technician has attribute GradeLevel. Engineer has attribute EngineeringType.
+
+There is an additional generalization in which Secretary acts as a supertype for Technician, Engineer, and RegularWorker, such that all instances of Technician, Engineer, and RegularWorker are also treated as Secretaries and therefore may have TypingSpeed recorded.
+
+SalariedEmployee is a grouping that includes all hourly-paid workers and all other regular workers. Within this group, some employees have a fixed SalaryAmount, while others are HourlyWorkers with an associated PayScale.
+
+HourlyWorker participates in a relationship with TradeUnion in which each HourlyWorker is a member of a particular TradeUnion.
+
+Project is an entity. Manager participates in a Manages relationship with Project, where a Manager may manage multiple Projects, and each Project is managed by a Manager.
+
+All Workers must have a unique SocialSecurityNumber, and relationship cardinalities are explicitly tracked, including the number of Projects a Manager may manage.

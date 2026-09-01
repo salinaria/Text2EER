@@ -1,0 +1,11 @@
+Person is the base entity. Each Person has a unique social security number (SSN), and attributes name, sex, address, and birth date.
+
+Employee is a subtype of Person. Not all Persons are Employees, but every Employee is a Person. Each Employee has a salary.
+
+Employees are categorized into subtypes Faculty, Staff, and Alumni. Each Faculty member (subtype of Employee) has an attribute rank (e.g., professor, associate professor). Each Staff member (subtype of Employee) has an attribute position (e.g., administrative or technical). Alumni are defined as former students and are also treated as a subtype of Employee. Each Alumni record includes a single composite academic history consisting of graduation year, degree earned, and major.
+
+Student is a subtype of Person. Each Student has a relationship to exactly one major department. Students are further specialized into GraduateStudent and UndergraduateStudent. Each GraduateStudent is associated with a degree program (e.g., master’s or PhD). Each UndergraduateStudent has a class standing (e.g., freshman or sophomore).
+
+StudentAssistant is a role subtype of Student representing students who work part-time. Each StudentAssistant has an attribute work percentage indicating the proportion of time worked. All Students are considered StudentAssistants. ResearchAssistant is a subtype of StudentAssistant associated with a specific research project. TeachingAssistant is a subtype of ResearchAssistant and is additionally associated with a specific course.
+
+Staff is described as an inclusive grouping that encompasses Faculty, StudentAssistant, and other Employees, indicating overlapping classification among Employee subtypes. GraduateStudent classification may, in some contexts, include UndergraduateStudent and other current students. Alumni, Student, and Person entities are all included within a broader employee-like network, indicating overlapping or non-disjoint categorization across these entity types. ResearchAssistant instances are divided into two categories: those that are TeachingAssistants and those that assist students (non-teaching ResearchAssistants).

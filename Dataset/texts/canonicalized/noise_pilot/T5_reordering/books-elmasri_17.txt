@@ -1,0 +1,26 @@
+The University schema comprises the following entities and relationships.  
+
+A College is identified by a unique CName and has attributes COffice and CPhone.  
+An Instructor is identified by a unique ID and has attributes Rank, IName, IOffice, and IPhone.  
+A Department is identified by the composite key (Dcode, Dname) and has attributes DOffice and Dphone.  
+A Student is identified by a unique SID and has attributes DOB, Addr, Phone, and Major; the student’s full name is represented as a composite attribute SName composed of Fname, Mname, and Lname.  
+A Course is identified by the composite key (CCode, CoName) and has attributes Ccredits, CDesc, and Level.  
+A Section is identified by a unique SecID and has attributes SecNo, Sem, Year, and DaysTime; the meeting room is represented as a composite attribute CRoom composed of Bldg and RoomNo.  
+
+A Dean relationship exists between College and Instructor: each College is chaired by exactly one Instructor (cardinality (1,1) from College to Instructor), and each Instructor may serve as dean of at most one College (cardinality (0,1) from Instructor to College).  
+
+A Chair relationship exists between Instructor and Department: each Department is led by exactly one Instructor (cardinality (1,1) from Department to Instructor), and each Instructor may chair at most one Department (cardinality (0,1) from Instructor to Department).  
+
+An Employs relationship exists between Department and Instructor: each Department may employ zero or more Instructors (cardinality (0,N) from Department to Instructor), and each Instructor is employed by exactly one Department (cardinality (1,1) from Instructor to Department).  
+
+An Admins relationship exists between College and Department: each College may administer zero or more Departments (cardinality (0,N) from College to Department), and each Department is administered by exactly one College (cardinality (1,1) from Department to College).  
+
+An Offers relationship exists between Department and Course: each Department may offer zero or more Courses (cardinality (0,N) from Department to Course), and each Course is offered by exactly one Department (cardinality (1,1) from Course to Department).  
+
+An SECS relationship exists between Course and Section: each Course may have zero or more Sections (cardinality (0,N) from Course to Section), and each Section is associated with exactly one Course (cardinality (1,1) from Section to Course).  
+
+A Takes relationship exists between Student and Section: each Student may enroll in zero or more Sections (cardinality (0,N) from Student to Section), and each Section must have at least five and may have many Students enrolled (cardinality (5,N) from Section to Student).  
+
+A Teaches relationship exists between Instructor and Section: each Instructor may teach zero or more Sections (cardinality (0,N) from Instructor to Section), and each Section is taught by exactly one Instructor (cardinality (1,1) from Section to Instructor).  
+
+A Has relationship exists between Student and Department: each Student may major in at most one Department (cardinality (0,1) from Student to Department), and each Department may have zero or more Students majoring in it (cardinality (0,N) from Department to Student).

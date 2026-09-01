@@ -1,0 +1,13 @@
+The system manages a Person entity identified by a unique social security number (SSN). Each Person has attributes: first name, middle initial, last name, birth date, sex, and address components (street number, street name, apartment number, city, state, zip code). SSN is a unique identifier and no duplicate Person records are permitted.
+
+Person has subtypes Faculty, GraduateStudent, and UndergraduateStudent. Faculty has attributes rank, office number, office phone, and salary. GraduateStudent has associated educational background records, each including college attended, degree earned, and year completed. UndergraduateStudent has a class level attribute (e.g., freshman, sophomore).
+
+A Department entity is identified by a unique department name and has attributes phone number and office location. A College entity is identified by a unique college name and has attributes dean name and college office number. Each Department belongs to exactly one College, and a College can have multiple Departments. Each Department has exactly one Faculty member serving as chair.
+
+Faculty and Department participate in a many-to-many relationship, where a Faculty member can belong to multiple Departments. Faculty and GraduateStudent participate in an advisory relationship where a GraduateStudent can have multiple Faculty advisors and a Faculty member can advise multiple GraduateStudents. Faculty and GraduateStudent also participate in a committee membership relationship, where multiple Faculty members can serve on a GraduateStudent’s committee.
+
+A Course entity is identified by a unique course number and has attributes course name and description. Each Course is offered by a Department, and a Department can offer multiple Courses. A Section entity represents offerings of a Course and has attributes section number, year, and quarter; each Section belongs to exactly one Course, and a Course can have multiple Sections over time.
+
+Faculty and Section participate in a teaching relationship, where Faculty members are assigned to teach Sections. Students (both GraduateStudent and UndergraduateStudent) and Section participate in an enrollment relationship, where students enroll in Sections.
+
+A Grant entity is identified by a unique grant number and has attributes title, funding agency, and start date. Faculty and Grant participate in a many-to-many relationship indicating Faculty involvement in grant-supported research.

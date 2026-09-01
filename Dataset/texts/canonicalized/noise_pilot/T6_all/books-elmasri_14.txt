@@ -1,0 +1,55 @@
+Every person is identified by a unique social security number (SSN), which serves as the primary key; each person has a birth date (Bdate), sex (Sex), and a composite name consisting of first name (Fname), middle initial (Minit), and last name (Lname), along with a composite address comprising house number (No), street name (Street), apartment number (Aptno), city (City), state (State), and zip code (Zip).  
+
+Faculty members are a specialization of Person and possess additional attributes: rank (Rank), office location (Foffice), office phone number (Fphone), and salary (Salary).  
+
+Students are a specialization of Person and possess a class level attribute (Class) indicating whether they are freshman, sophomore, junior, or senior.  
+
+Graduate students are a specialization of both Person and Faculty and possess a composite set of earned degrees, each consisting of the awarding college (College), type of degree (Degree), and year awarded (Year).  
+
+Each department is uniquely identified by its short name (Dname) and has a department phone (Dphone) and office location (Office).  
+
+Each college is uniquely identified by its name (Cname) and has a dean (Dean) and a suite of offices (Coffice).  
+
+Each course is uniquely identified by its course number (C#) and has a title (Cname) and a detailed description (Cdesc).  
+
+Each section is uniquely identified by a section number (Sec#) and is characterized by the academic year (Year) and quarter (Qtr) in which it is offered.  
+
+Each grant is uniquely identified by a grant number (No) and includes a title (Title), funding agency (Agency), and start date (Stdate).  
+
+Instructorresearcher is a specialization of Faculty that inherits all Faculty attributes and additionally includes the composite set of earned degrees (College, Degree, Year), which is shared with Gradstudent.  
+
+Currentsection is a specialization of Section, representing only those sections currently active in the present term.  
+
+A Faculty member may serve as the principal investigator (PI) on one or more Grants, and each Grant has exactly one principal investigator; thus, the PI relationship connects Grant (many) to Faculty (one).  
+
+A Faculty member may advise multiple Gradstudents, and each Gradstudent has exactly one academic advisor; thus, the Advisor relationship connects Faculty (one) to Gradstudent (many).  
+
+An Instructorresearcher may contribute to multiple Grants, and each Grant may involve multiple Instructorresearchers; thus, the Support relationship connects Grant (many) to Instructorresearcher (many).  
+
+A Faculty member may belong to multiple Departments, and a Department may have multiple Faculty members; thus, the Belongs relationship connects Faculty (many) to Department (many).  
+
+An Instructorresearcher may teach multiple Sections, and each Section is taught by exactly one Instructorresearcher; thus, the Teach relationship connects Instructorresearcher (one) to Section (many).  
+
+A Student may register for multiple Currentsections, and each Currentsection may have multiple registered Students; thus, the Registered relationship connects Student (many) to Currentsection (many).  
+
+A Student may have a transcript record for multiple Sections, and each Section may have multiple Students on its transcript; thus, the Transcript relationship connects Student (many) to Section (many).  
+
+A Student may declare one or more primary majors, each associated with exactly one Department; thus, the Major relationship connects Student (many) to Department (one).  
+
+A Student may declare one or more minors, each associated with exactly one Department; thus, the Minor relationship connects Student (many) to Department (one).  
+
+Each Department belongs to exactly one College, and each College may contain multiple Departments; thus, the CD relationship connects College (one) to Department (many).  
+
+Each Course is offered by exactly one Department, and each Department may offer multiple Courses; thus, the DC relationship connects Course (many) to Department (one).  
+
+Each Section is derived from exactly one Course, and each Course may generate multiple Sections; thus, the CS relationship connects Course (one) to Section (many).  
+
+A Faculty member may chair exactly one Department, and each Department may have exactly one chair; thus, the Chairs relationship connects Faculty (one) to Department (one).  
+
+A Faculty member may participate in multiple committees with Gradstudents, and a Gradstudent may participate in multiple committees with Faculty members; thus, the Committee relationship connects Faculty (many) to Gradstudent (many).  
+
+Section specializes Currentsection, meaning every Currentsection is a Section with additional temporal context.  
+
+Faculty specializes Person, meaning every Faculty member is a Person with extended attributes.  
+
+Gradstudent specializes both Person and Faculty, meaning every Gradstudent is a Person and a Faculty member with additional degree records.

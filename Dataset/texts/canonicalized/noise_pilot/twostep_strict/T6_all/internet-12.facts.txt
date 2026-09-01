@@ -1,0 +1,60 @@
+1. Entity Computer exists.
+2. Entity Laptop exists.
+3. Entity Desktop exists.
+4. Laptop is a subtype of Computer.
+5. Desktop is a subtype of Computer.
+6. Computer has attribute size.
+7. Computer has attribute build.
+8. Entity Program exists.
+9. Entity SystemSoftware exists.
+10. SystemSoftware is a type of Program.
+11. Computer runs SystemSoftware.
+12. Each Computer runs exactly one SystemSoftware.
+13. A SystemSoftware instance can run on many Computers.
+14. SystemSoftware has attribute version.
+15. Entity Component exists.
+16. Component is contained within Computer.
+17. A Computer can contain many Components.
+18. Each Component belongs to a Computer.
+19. Entity Memory exists.
+20. Entity SoundCard exists.
+21. Entity VideoCard exists.
+22. Memory is a subtype of Component.
+23. SoundCard is a subtype of Component.
+24. VideoCard is a subtype of Component.
+25. Component has attribute model.
+26. Memory has attribute capacity.
+27. Program is installed on Computer.
+28. A Computer can have many Programs installed.
+29. A Program can be installed on many Computers.
+30. Program and Computer have a many-to-many relationship.
+31. Program uses Component.
+32. A Program can use one or more Components.
+33. A Component can be used by many Programs.
+34. Program and Component have a many-to-many relationship.
+35. Entity Accessory exists.
+36. Entity Monitor exists.
+37. Entity Keyboard exists.
+38. Entity Mouse exists.
+39. Monitor is a subtype of Accessory.
+40. Keyboard is a subtype of Accessory.
+41. Mouse is a subtype of Accessory.
+42. Computer is associated with Accessory.
+43. A Computer can have one or more Accessories.
+44. An Accessory can be associated with a Computer.
+45. Accessories are grouped with Computers at distribution time.
+46. Entity MemoryArrangement exists.
+47. MemoryArrangement is associated with Computer.
+48. A Computer can have multiple MemoryArrangements over time.
+49. MemoryArrangement represents a configuration of memory.
+50. MemoryArrangement is tracked historically for a Computer.
+51. Entity OptionalComponentChoice exists.
+52. OptionalComponentChoice applies to Desktop.
+53. A Desktop can have multiple OptionalComponentChoices.
+54. OptionalComponentChoice references Component.
+55. OptionalComponentChoice records components that could be included in a Desktop.
+56. OptionalComponentChoice represents non-standard components.
+57. Components can be standard or optional in a Desktop.
+58. Computers are tracked as owned inventory.
+59. Programs are tracked as used software inventory.
+60. Components are tracked individually within Computers.

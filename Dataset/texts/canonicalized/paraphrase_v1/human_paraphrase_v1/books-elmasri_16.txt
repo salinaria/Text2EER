@@ -1,0 +1,13 @@
+An organization maintains an Employee entity with a unique Social Security Number (SSN) as the primary key, storing Birthdate, Address, and a Name composite attribute composed of Firstname, Middleinitial, and Lastname. Every employee is issued a physical badge containing their name, and all employees share a foundational record regardless of role or pay structure.
+
+Employees are categorized into specialized roles, each inheriting core attributes from Employee:
+- Secretary records a Typingspeed metric (e.g., words per minute).
+- Technician holds a Tgrade classification (T1–T5).
+- Engineer includes an Engtype classification (e.g., "structural," "software").
+- Manager is a distinct subclass with no additional attributes but implies supervisory authority.
+
+Pay structures are explicitly modeled via two disjoint subclasses of Employee:
+- HourlyEmployee tracks a Payscale (hourly rate) and may optionally belong to a Tradeunion (indicated by informal markers like union stickers or verbal cues).
+- SalariedEmployee records a fixed Salary paid monthly, regardless of hours worked.
+
+A Project entity exists to represent work assignments, with a Manages relationship linking Manager to Project (one-to-many cardinality implied by managerial oversight). Employees may transition between roles (e.g., Secretary → Technician → Engineer) while retaining their original SSN, Birth_date, and Address, reflecting a dynamic but traceable career path. No formal constraints enforce role permanence; all specializations are optional and may overlap.

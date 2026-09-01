@@ -1,0 +1,62 @@
+UserAccount is an entity with attribute loginName that is unique across all users.  
+UserAccount has attribute password.  
+UserAccount has attribute accountCreationTimestamp recording the exact moment the account is created.  
+UserAccount has attribute lastLoginTimestamp recording the most recent login time.  
+UserAccount has attribute fullName.  
+UserAccount has attribute streetAddress.  
+UserAccount has attribute email.  
+UserAccount has attribute phoneNumber.  
+
+Character is an entity with attribute characterName that is unique across all characters.  
+Character has attribute level.  
+Character has attribute experiencePoints.  
+Character has attribute characterType.  
+Character has attribute currentMana.  
+Character has attribute maximumMana.  
+Character has attribute currentHitPoints.  
+Character has attribute maximumHitPoints.  
+
+Each UserAccount is associated with exactly one Character.  
+Each Character is associated with exactly one UserAccount.  
+
+Region is an entity with attribute regionName.  
+Region has attribute climate.  
+Region has attribute averageRainfall.  
+
+Each Character resides in exactly one Region at a time.  
+Each Region can contain many Character instances.  
+
+ItemDefinition is an entity with attribute baseName.  
+ItemDefinition has attribute classification.  
+ItemDefinition has attribute damageValue.  
+
+CreepDefinition is an entity with attribute name.  
+CreepDefinition has attribute hitPoints.  
+CreepDefinition has attribute mana.  
+CreepDefinition has attribute attackPower.  
+
+ItemCopy is an entity with attribute itemCopyID that is numeric and unique per copy.  
+ItemCopy may have attribute specialModifier.  
+
+CreepCopy is an entity with attribute creepCopyID that is numeric and unique per copy.  
+CreepCopy has no attributes other than creepCopyID.  
+
+Many ItemCopy instances can exist for a single ItemDefinition.  
+Each ItemCopy is associated with exactly one ItemDefinition.  
+
+Many CreepCopy instances can exist for a single CreepDefinition.  
+Each CreepCopy is associated with exactly one CreepDefinition.  
+
+Character can hold many ItemCopy instances in an inventory relationship.  
+Each ItemCopy held in inventory belongs to exactly one Character.  
+
+Region can spawn many CreepCopy instances.  
+Each CreepCopy belongs to exactly one Region.  
+
+CreepCopy can carry ItemCopy instances.  
+Each ItemCopy carried by a CreepCopy belongs to exactly one CreepCopy.  
+
+Encounter is a relationship between Character and CreepCopy.  
+The system records every Encounter between Character and CreepCopy instances.  
+A Character can participate in many Encounter instances.  
+A CreepCopy can participate in many Encounter instances.

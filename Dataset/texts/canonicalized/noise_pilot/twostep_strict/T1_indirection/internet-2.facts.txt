@@ -1,0 +1,73 @@
+1. Entity Person exists.
+2. Entity Person has attribute username.
+3. Entity Person has attribute uniquenumber.
+4. Attribute uniquenumber uniquely identifies Person.
+5. Entity Person has attribute gender.
+6. Entity Person has attribute email.
+7. Entity Article exists.
+8. Entity Article has attribute title.
+9. Entity Article has attribute textcontent.
+10. Entity Article has attribute categoryreference.
+11. Entity Category exists.
+12. Entity Category has attribute categorynumber.
+13. Attribute categorynumber uniquely identifies Category.
+14. Entity Category has attribute name.
+15. Relationship Person writes Article exists.
+16. In relationship Person writes Article, Person is the author of Article.
+17. One Person can write many Articles.
+18. Each Article is written by one Person.
+19. Relationship Article belongs to Category exists.
+20. Each Article is associated with one Category.
+21. One Category can be associated with many Articles.
+22. Entity Comment exists.
+23. Entity Comment has attribute commentnumber.
+24. Attribute commentnumber uniquely identifies Comment.
+25. Entity Comment has attribute textcontent.
+26. Entity Comment has attribute articlereference.
+27. Relationship Comment is linked to Article exists.
+28. Each Comment is associated with one Article.
+29. One Article can have many Comments.
+30. Relationship Person writes Comment exists.
+31. Each Comment is written by one Person.
+32. One Person can write many Comments.
+33. Entity Photo exists.
+34. Entity Photo has attribute photonumber.
+35. Attribute photonumber uniquely identifies Photo.
+36. Entity Photo has attribute name.
+37. Entity Photo has attribute filepath.
+38. Relationship Person uploads Photo exists.
+39. Each Photo is uploaded by one Person.
+40. One Person can upload many Photos.
+41. Entity Buddy exists.
+42. Entity Buddy has attribute buddynumber.
+43. Attribute buddynumber uniquely identifies Buddy.
+44. Entity Buddy has attribute ownerusername.
+45. Entity Buddy has attribute friendname.
+46. Relationship Person owns Buddy entry exists.
+47. Each Buddy entry is associated with one Person as owner.
+48. One Person can have many Buddy entries.
+49. Entity Message exists.
+50. Entity Message has attribute messagenumber.
+51. Attribute messagenumber uniquely identifies Message.
+52. Entity Message has attribute textcontent.
+53. Entity Message has attribute senderreference.
+54. Entity Message has attribute recipientreference.
+55. Relationship Person sends Message exists.
+56. Each Message has one sender (Person).
+57. One Person can send many Messages.
+58. Relationship Message is received by Person exists.
+59. Each Message has one recipient (Person).
+60. One Person can receive many Messages.
+61. Relationship Person reads Article exists.
+62. One Person can read many Articles.
+63. One Article can be read by many Persons.
+64. Constraint: Only registered Persons can read Articles.
+65. Constraint: Only registered Persons can view Messages.
+66. Constraint: Each Comment must reference an existing Article.
+67. Constraint: Each Comment must reference an existing Person as author.
+68. Constraint: Each Photo must reference an existing Person as uploader.
+69. Constraint: Each Message must reference an existing Person as sender.
+70. Constraint: Each Message must reference an existing Person as recipient.
+71. Constraint: Each Article must reference an existing Category.
+72. Constraint: Each Article must reference an existing Person as author.
+73. Constraint: System stores records of actions including Article creation, Comment creation, Photo upload, Buddy creation, and Message sending.

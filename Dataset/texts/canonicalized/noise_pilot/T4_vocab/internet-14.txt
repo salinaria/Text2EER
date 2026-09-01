@@ -1,0 +1,38 @@
+The university's data system consists of the following entities and relationships:
+
+1. Person: This entity represents all individuals associated with the university, including students and faculty. Each Person has a unique SSN, a birth date (Bdate), and a gender (Sex). The Name attribute is a composite of first name (Fname), middle name initial (Minit), and last name (Lname). The Address attribute is a composite of zip code (Zip), state (State), city (City), apartment number (Aptno), street (Street), and house number (No).
+
+2. Faculty: This entity represents faculty members and includes attributes for rank, office location (Foffice), phone number (Fphone), and salary. Each Faculty member is associated with a Department through the Belongs relationship, which is many-to-many.
+
+3. Gradstudent: This entity represents graduate students and includes a composite attribute for Degrees, which consists of college (College), degree (Degree), and year (Year).
+
+4. Student: This entity represents undergraduate students and includes a classification (Class) attribute.
+
+5. Department: This entity represents academic departments and includes attributes for name (Dname), phone number (Dphone), and office location (Office). Each Department is associated with a College through the CD relationship, which is one-to-many. Departments are also associated with Faculty members through the Chairs relationship, which is one-to-one.
+
+6. College: This entity represents academic colleges and includes attributes for name (Cname), dean (Dean), and office location (Coffice). Each College is associated with multiple Departments.
+
+7. Course: This entity represents academic courses and includes attributes for course code (C#), name (Cname), and description (Cdesc). Each Course is associated with a Department through the DC relationship, which is many-to-one. Courses are also associated with multiple Sections through the CS relationship, which is one-to-many.
+
+8. Section: This entity represents specific instances of a course, such as "CS101 in Fall 2023," and includes attributes for section code (Sec#), year (Year), and quarter (Qtr). Each Section is associated with a Course through the CS relationship and with multiple Students through the Transcript relationship, which is many-to-many.
+
+9. Grant: This entity represents research grants and includes attributes for grant number (No), title (Title), funding agency (Agency), and start date (Stdate). Each Grant is associated with a Faculty member through the PI relationship, which is many-to-one. Grants are also associated with multiple Instructorresearchers through the Support relationship, which is many-to-many.
+
+10. Instructorresearcher: This entity represents individuals who are both instructors and researchers. They are associated with multiple Sections through the Teach relationship, which is one-to-many.
+
+11. Relationships:
+    - Belongs: Faculty to Department (many-to-many).
+    - Chairs: Faculty to Department (one-to-one).
+    - CD: College to Department (one-to-many).
+    - DC: Course to Department (many-to-one).
+    - CS: Course to Section (one-to-many).
+    - PI: Grant to Faculty (many-to-one).
+    - Advisor: Faculty to Gradstudent (one-to-many).
+    - Support: Grant to Instructorresearcher (many-to-many).
+    - Teach: Instructorresearcher to Section (one-to-many).
+    - Transcript: Student to Section (many-to-many).
+    - Major: Student to Department (many-to-one).
+    - Minor: Student to Department (many-to-one).
+    - Committee: Faculty to Gradstudent (many-to-many).
+
+12. Instructional Schema Association (ISA): Instructorresearcher specializes in teaching. Students and Faculty are both considered types of Persons.

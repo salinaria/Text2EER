@@ -1,0 +1,56 @@
+Person is an entity.  
+Person has an attribute SSN (social security number).  
+SSN is unique for each Person.  
+SSN is immutable and never changes for a Person.  
+Person has an attribute name.  
+Person has an attribute gender with allowed values male or female.  
+Person has an attribute address representing where they live.  
+Person has an attribute date of birth.  
+
+Employee is a subtype of Person.  
+Employee has an attribute salary.  
+
+Faculty is a subtype of Employee.  
+Faculty has an attribute rank, such as full professor or associate professor.  
+
+Staff is a subtype of Employee.  
+Staff has an attribute position, such as administrative or technical.  
+
+Alumni is a subtype of Person.  
+Alumni are Persons who were previously Students.  
+Degree is an entity associated with Alumni.  
+Alumni have academic history recorded as Degrees.  
+Degree has an attribute graduation year.  
+Degree has an attribute degree earned.  
+Degree has an attribute major.  
+An Alumni can be associated with multiple Degrees.  
+
+Student is a subtype of Person.  
+Student has an attribute major department.  
+
+GraduateStudent is a subtype of Student.  
+GraduateStudent has an attribute degree program, such as master’s or PhD.  
+
+Undergraduate is a subtype of Student.  
+Undergraduate has an attribute class standing, such as freshman or sophomore.  
+
+StudentAssistant is a subtype of Student.  
+StudentAssistant works part-time.  
+StudentAssistant has an attribute work percentage representing percent of time spent working.  
+
+ResearchAssistant is a subtype of StudentAssistant.  
+ResearchAssistant is associated with a Project.  
+Each ResearchAssistant is tied to exactly one specific Project.  
+
+TeachingAssistant is a subtype of ResearchAssistant.  
+TeachingAssistant is associated with a Course.  
+Each TeachingAssistant supports exactly one specific Course.  
+
+A Person can simultaneously belong to multiple subtypes, allowing overlapping roles.  
+A Person can be both a Person and an Employee.  
+A Person can be both a Person and a Student.  
+A Student can also be a StudentAssistant.  
+A StudentAssistant can also be a ResearchAssistant.  
+A ResearchAssistant can also be a TeachingAssistant.  
+An Employee can be either Faculty or Staff.  
+An Employee may also be an Alumni, allowing overlapping roles.

@@ -1,0 +1,15 @@
+The system comprises entities: Community, User, Actor, Categ, Learningcategory, SubLC, Medium, Process, MType, PType, AType. Relationships include:  
+- belong (Community to Categ): one Community to many Categ  
+- belong (Community to User): many Community to many User  
+- belong (Community to Actor): one Community to many Actor  
+- consist (Learningcategory to SubLC): one Learningcategory to many SubLC  
+- consist (Medium to Medium): many Medium to many Medium  
+- rank (Community to User): many Community to many User  
+- belong (Medium to Process): many Medium to many Process  
+- has (Medium to MType): one Medium to many MType  
+- has (Process to PType): one Process to many PType  
+- perform (Actor to Process): many Actor to many Process  
+- has (Actor to AType): one Actor to many AType  
+- affectedby (Process to Actor): many Process to many Actor  
+- address (Actor): many Actor to many Address  
+ISA hierarchies: Categ specializes Learningcategory, AType specializes Actor, PType specializes Process, MType specializes Medium.

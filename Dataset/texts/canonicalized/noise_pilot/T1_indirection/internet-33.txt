@@ -1,0 +1,13 @@
+A Player entity exists and is identified by Pid; it carries basic information and technical statistics. Each Player is In exactly one Team entity identified by Tid and each Team must contain one or more Players.
+
+A ShotDispersion entity is identified by Pid and is Of exactly one Player; each Player has exactly one ShotDispersion profile. ShotDispersion Use exactly one Glossary entity identified by Gid; a Glossary term may be Used by many ShotDispersion profiles.
+
+A Glossary entity is identified by Gid and may be Used by zero or more Team entities; each Team Uses exactly one Glossary term.
+
+A Referee entity is identified by a surrogate key and Guide zero to three Game entities; each Game is Guided by at least one Referee.
+
+A Game entity is identified by Gameid and Participates with one or two Team entities; each Team may Participate in many Games.
+
+Players Oppose each other in Games; the Oppose relationship is many-to-many between Player entities.
+
+A Picture entity is identified by Picid and is Used by exactly one Player and exactly one Team; each Player and each Team uses exactly one Picture.

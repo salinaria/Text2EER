@@ -1,0 +1,11 @@
+The system must maintain an inventory of ComputingDevice entities, where each ComputingDevice represents a computer and is classified as either a laptop or a desktop. Each ComputingDevice has attributes describing its physical characteristics (such as size or build). Each ComputingDevice is associated with exactly one SystemSoftware instance (the primary operating system), while a single SystemSoftware instance may be associated with many ComputingDevices.
+
+The system must also maintain Software entities representing application programs. There is a many-to-many relationship between ComputingDevice and Software: a ComputingDevice may have multiple Software instances installed, and each Software instance may be installed on multiple ComputingDevices.
+
+Each ComputingDevice contains Component entities representing internal hardware parts. Component is a general entity with subtypes such as Memory, SoundCard, and VideoCard, each with subtype-specific attributes (for example, capacity for Memory or model for other components). A ComputingDevice may contain multiple Components, and each Component belongs to one ComputingDevice. Software may depend on Components; therefore, there is a relationship between Software and Component indicating which Components a given Software requires or utilizes.
+
+For desktop ComputingDevices, the system must record optional Component configurations available at assembly time. These optional Components are associated with the desktop model as selectable inclusions and must be tracked even if they are not present in a specific assembled device.
+
+The system must also maintain Accessory entities (e.g., monitor, keyboard, mouse). There is a relationship between ComputingDevice and Accessory indicating which accessories are provided with a device at the time it is issued or sold. A ComputingDevice may be associated with one or more Accessories, and each Accessory instance may be associated with one ComputingDevice in a given transaction context.
+
+Finally, the system must track multiple Memory configurations over time for each ComputingDevice. A ComputingDevice may have multiple recorded memory setups reflecting upgrades or reconfigurations, and each configuration captures a distinct arrangement of memory components associated with that device at a given point in time.

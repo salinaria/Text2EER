@@ -1,0 +1,77 @@
+1. The system stores information about persons.
+2. Each person has a unique identifier (social security number).
+3. Social security number uniquely identifies each person.
+4. Person entities cannot have duplicate records.
+5. Each person has a birth date attribute.
+6. Each person has a sex attribute.
+7. Each person has a full name.
+8. Full name consists of first name, middle initial, and last name.
+9. Each person has an address.
+10. Address includes zip code.
+11. Address includes state.
+12. Address includes city.
+13. Address includes apartment number.
+14. Address includes street name.
+15. Address includes street number.
+16. Faculty members are a subtype/role of person.
+17. Each faculty member has a rank.
+18. Each faculty member has an office number.
+19. Each faculty member has an office phone.
+20. Each faculty member has a salary.
+21. Graduate students are a subtype/role of person.
+22. Graduate students have educational background records.
+23. Educational background includes college attended.
+24. Educational background includes degree earned.
+25. Educational background includes year completed.
+26. Undergraduate students are a subtype/role of person.
+27. Undergraduate students have a class level.
+28. Departments are entities in the system.
+29. Each department has a unique name.
+30. Department name uniquely identifies a department.
+31. Each department has a phone number.
+32. Each department has an office location.
+33. Colleges are entities in the system.
+34. Each college has a unique name.
+35. College name uniquely identifies a college.
+36. Each college has a dean name.
+37. Each college has a college office number.
+38. Courses are entities in the system.
+39. Each course has a unique course number.
+40. Course number uniquely identifies a course.
+41. Each course has a course name.
+42. Each course has a description.
+43. Sections are entities associated with courses.
+44. Each section has a section number.
+45. Each section has a year attribute.
+46. Each section has a quarter attribute.
+47. A section belongs to a course.
+48. A course can have multiple sections.
+49. Grants are entities in the system.
+50. Each grant has a unique grant number.
+51. Grant number uniquely identifies a grant.
+52. Each grant has a title.
+53. Each grant has a funding agency.
+54. Each grant has a start date.
+55. Faculty teach sections.
+56. A faculty member can teach sections.
+57. Sections are taught by faculty members.
+58. Students are enrolled in sections.
+59. A student can be enrolled in sections.
+60. Sections can have multiple students enrolled.
+61. Faculty can serve as advisors to graduate students.
+62. A faculty member can advise multiple graduate students.
+63. A graduate student can have faculty advisors (possibly multiple implied).
+64. Faculty can belong to multiple departments.
+65. Departments can have multiple faculty members.
+66. Departments belong to colleges.
+67. Each department is linked to a college.
+68. Courses are offered by departments.
+69. A department can offer multiple courses.
+70. Courses offered by departments can have multiple sections.
+71. Faculty can be part of research projects supported by grants.
+72. Grants support research projects involving faculty.
+73. Each department has one faculty member serving as chair.
+74. A department has exactly one chair.
+75. A faculty member can serve as department chair.
+76. Faculty can be members of a graduate student’s committee.
+77. Graduate students have committees composed of faculty members.

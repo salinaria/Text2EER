@@ -1,0 +1,9 @@
+The system defines a Subsidiary entity with attributes SID (primary key), Sname, Address, and Area. A City entity is defined with attributes CityID (primary key) and Cname. Each Subsidiary Belongs to exactly one City, and each City is associated with exactly one Subsidiary in this relationship.
+
+A Customer entity is defined with attributes CID (primary key), Address, Contact number, and a composite Name consisting of Fname and Lname. A User entity is defined with attributes UserID (primary key), Username, Password, and Usertype. Each Customer Has exactly one User account, and each User account corresponds to exactly one Customer. Each Customer is Related to exactly one City, and each City is associated with exactly one Customer in this relationship. Additional customer-type entities include Business, Regular, Pick, and Pick & Drop.
+
+A Staff entity is defined with attributes SID (primary key), Contact number, and a composite Name consisting of Fname and Lname. A Driver entity is defined with attributes Licenceno (primary key) and Licence. A Supervisor entity is also defined.
+
+A Vehicle entity is defined with attributes Registrationno (primary key), Model, and Type. Each Subsidiary Hold relationship associates one Subsidiary with many Vehicles, and each Vehicle is held by exactly one Subsidiary. Each Vehicle is Check-ed by exactly one Supervisor, while each Supervisor checks many Vehicles.
+
+A Booking entity is defined with attributes BID (primary key), Delivery date, Return date, and Status. The Contains relationship associates each Booking with exactly one Vehicle, while each Vehicle can be associated with one or more Bookings (1..M). Each Booking is Overlooked by exactly one Supervisor, while each Supervisor can overlook many Bookings. Each Booking is Allocated to exactly one Driver, while each Driver can be allocated to many Bookings. Each Booking is Made by one Customer, while each Customer can make many Bookings.

@@ -1,0 +1,9 @@
+The system maintains a Computer entity, which is specialized through ISA relationships into Laptop and Desktop subtypes. The system also maintains a Component entity, which is specialized into Memory, SoundCard, and VideoCard subtypes. Additional entities include Software, Operatingsystem, Accessory, Monitor, Keyboard, and Mouse.
+
+A relationship Installed connects Computer to Software, recording that each computer can run different programs. A relationship InstalledOS connects Computer to Operatingsystem, recording the operating system present on a computer. A relationship SoldWith connects Computer to Accessory, recording that computers are sold with bundled accessories such as Monitor, Keyboard, and Mouse and noting which accessories are included in each sales bundle.
+
+A relationship Supports connects Software to Component, recording that each software program requires certain hardware components such as Memory, SoundCard, or VideoCard to function. For instance, a design application may require a VideoCard.
+
+A relationship Options connects Desktop to Component, recording optional components like a better VideoCard or additional Memory that can be selected during desktop setup. A relationship MemOptions connects Desktop to Memory with unspecified cardinalities, tracking how memory upgrades affect desktops and preserving all compatible memory configurations when RAM is swapped later.
+
+The schema must enable queries about whether a given Software can run on a given Computer through Installed and Supports, what Components a Desktop allows through Options, and how sales bundles are structured through SoldWith.

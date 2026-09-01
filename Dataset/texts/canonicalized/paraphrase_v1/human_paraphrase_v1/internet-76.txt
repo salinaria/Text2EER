@@ -1,0 +1,15 @@
+Each Patient entity stores Medical history and Drug history and is in a mandatory one-to-one relationship with a Patient Account; every Patient has exactly one Patient Account and each Patient Account corresponds to exactly one Patient.
+
+A Patient undergoes Procedures in a one-to-many relationship: a single Patient may undergo many Procedures over time, while each Procedure instance is associated with exactly one Patient. Each Procedure entity records a Fee and a Procedure Code.
+
+A Physician entity records Name, Specialty, and Claim Number, and participates in an orders relationship with Procedure such that one Physician may order many Procedures, while each Procedure is ordered by exactly one Physician.
+
+Patients maintain coverage through Insurance Company entities in a one-to-many relationship: each Patient is associated with one or more Insurance Companies, and each Insurance Company may cover many Patients. Each Insurance Company stores Name, Address, and Claim Policy.
+
+Patient Accounts interact with Insurance Companies via a reimburse relationship that is many-to-many: a Patient Account may submit reimbursement requests to one or more Insurance Companies, and each Insurance Company may process reimbursements for many Patient Accounts.
+
+Insurance Claim entities, each identified by a Claim Number, are related to Insurance Companies through a many-to-many Sent to relationship: a single Insurance Claim may be sent to one or more Insurance Companies, and each Insurance Company may receive many Insurance Claims.
+
+Patient Bill entities include attributes Name, Specialty, and Claim Number, and are associated with Procedures through a many-to-many Lists relationship: a Patient Bill may list multiple Procedures, and a given Procedure type may appear on many Patient Bills.
+
+Finally, Patient Bill and Insurance Claim participate in a one-to-one generates relationship: each Patient Bill generates exactly one Insurance Claim, and each Insurance Claim is generated from exactly one Patient Bill. All entities are uniquely identifiable by their respective IDs.

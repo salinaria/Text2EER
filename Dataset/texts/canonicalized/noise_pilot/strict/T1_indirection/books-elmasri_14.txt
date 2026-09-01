@@ -1,0 +1,89 @@
+Person is an entity identified by Social-Security Number (SSN) as a unique key.  
+Person has attribute birth date.  
+Person has attribute gender.  
+Person has attribute first name.  
+Person has attribute middle initial.  
+Person has attribute last name.  
+Person has attribute street number.  
+Person has attribute street name.  
+Person has attribute apartment number.  
+Person has attribute city.  
+Person has attribute state.  
+Person has attribute ZIP code.  
+
+Faculty is a subtype of Person.  
+Student is a subtype of Person.  
+
+Faculty has attribute job title.  
+Faculty has attribute office location.  
+Faculty has attribute phone number.  
+Faculty has attribute salary.  
+
+Student has attribute class level.  
+
+GraduateStudent is a subtype of Student.  
+GraduateStudent has attribute colleges attended.  
+GraduateStudent has attribute degrees earned.  
+GraduateStudent has attribute degree completion date.  
+
+GraduateStudent participates in an InstructorResearcher role.  
+InstructorResearcher role includes teaching classes.  
+InstructorResearcher role includes performing research.  
+
+Department is an entity.  
+Department has attribute name.  
+Department has attribute phone number.  
+Department has attribute office location.  
+
+College is an entity.  
+College has attribute name.  
+College has attribute dean.  
+College has attribute central office.  
+
+Department belongs to exactly one College.  
+College can have many Departments.  
+
+Course is an entity.  
+Course has attribute course code as a unique identifier.  
+Course has attribute title.  
+Course has attribute description.  
+
+Section is an entity representing offerings of a Course.  
+Section has attribute time.  
+Section has attribute date.  
+Section has attribute status indicating currently running or planned.  
+
+Course has one-to-many relationship with Section.  
+
+Faculty teaches Section.  
+Faculty can teach multiple Sections.  
+
+InstructorResearcher teaches Section.  
+
+Grant is an entity.  
+Grant represents a funding source for research.  
+
+Grant is related to multiple Persons.  
+One Person can be the main leader of a Grant.  
+Other Persons can contribute to a Grant.  
+
+Faculty works on Grant.  
+Faculty can work on multiple Grants.  
+
+Student participates in Grant.  
+
+Faculty is associated with multiple Departments.  
+Department can have multiple Faculty members.  
+
+Faculty may lead a Department.  
+
+Faculty serves on committees.  
+GraduateStudent serves on committees.  
+
+Faculty advises GraduateStudent.  
+
+Student enrolls in Course.  
+Enrollment relationship includes attribute grade.  
+
+Student declares major.  
+Student declares minor.

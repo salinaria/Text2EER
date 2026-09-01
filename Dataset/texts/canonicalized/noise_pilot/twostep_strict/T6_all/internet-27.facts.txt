@@ -1,0 +1,73 @@
+1. Entity Account exists.
+2. Entity Account has attribute loginname.
+3. Attribute loginname of Account is unique across all accounts.
+4. Entity Account has attribute password.
+5. Entity Account has attribute creationtimestamp.
+6. Attribute creationtimestamp stores the exact moment the account was created.
+7. Entity Account has attribute lastlogintime.
+8. Attribute lastlogintime stores the most recent login moment.
+9. Entity Account has attribute fullname.
+10. Entity Account has attribute streetaddress.
+11. Entity Account has attribute email.
+12. Entity Account has attribute phonenumber.
+13. Entity Character (avatar) exists.
+14. Each Account has a Character.
+15. Entity Character has attribute charactername.
+16. Attribute charactername of Character is unique across all characters.
+17. Entity Character has attribute level.
+18. Entity Character has attribute experiencepoints.
+19. Entity Character has attribute charactertype.
+20. Attribute charactertype determines character abilities.
+21. Entity Character has attribute currentmana.
+22. Entity Character has attribute maxmana.
+23. Entity Character has attribute currenthitpoints.
+24. Entity Character has attribute maxhitpoints.
+25. Entity Region exists.
+26. Entity Region has attribute regionname.
+27. Entity Region has attribute climate.
+28. Entity Region has attribute averagerainfall.
+29. Relationship CharacterlivesinRegion exists.
+30. Each Character lives in exactly one Region.
+31. Each Region can have many Characters.
+32. Entity ItemDefinition exists.
+33. Entity ItemDefinition has attribute basename.
+34. Entity ItemDefinition has attribute classification.
+35. Entity ItemDefinition has attribute damagevalue.
+36. Entity CreepDefinition exists.
+37. Entity CreepDefinition has attribute name.
+38. Entity CreepDefinition has attribute hitpoints.
+39. Entity CreepDefinition has attribute mana.
+40. Entity CreepDefinition has attribute attackpower.
+41. Entity ItemCopy exists.
+42. Entity ItemCopy has attribute itemcopyid.
+43. Attribute itemcopyid is numeric.
+44. Attribute itemcopyid uniquely identifies each ItemCopy.
+45. Entity ItemCopy may have attribute specialmodifier.
+46. Attribute specialmodifier is optional.
+47. Entity CreepCopy exists.
+48. Entity CreepCopy has attribute creepcopyid.
+49. Attribute creepcopyid is numeric.
+50. Attribute creepcopyid uniquely identifies each CreepCopy.
+51. Entity CreepCopy has no additional attributes beyond its ID.
+52. Relationship ItemCopyinstanceofItemDefinition exists.
+53. Each ItemCopy is tied to exactly one ItemDefinition.
+54. Each ItemDefinition can have many ItemCopies.
+55. Relationship CreepCopyinstanceofCreepDefinition exists.
+56. Each CreepCopy is tied to exactly one CreepDefinition.
+57. Each CreepDefinition can have many CreepCopies.
+58. Relationship CharacterholdsItemCopy exists.
+59. A Character can hold many ItemCopies.
+60. Each ItemCopy held in inventory belongs to one Character at a time.
+61. Relationship RegionspawnsCreepCopy exists.
+62. A Region can spawn many CreepCopies.
+63. Each CreepCopy belongs to exactly one Region.
+64. Relationship CreepCopycarries_ItemCopy exists.
+65. A CreepCopy can carry many ItemCopies.
+66. Each carried ItemCopy belongs to exactly one CreepCopy.
+67. Entity Encounter exists.
+68. Relationship Encounter links Character and CreepCopy.
+69. Each Encounter involves one Character.
+70. Each Encounter involves one CreepCopy.
+71. The system records every Encounter between Characters and CreepCopies.
+72. A Character can have many Encounters.
+73. A CreepCopy can have many Encounters.

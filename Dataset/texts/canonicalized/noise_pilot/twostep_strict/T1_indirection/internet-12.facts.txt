@@ -1,0 +1,75 @@
+1. The system manages Computers.
+2. The system manages Software programs.
+3. The system manages Components.
+4. The system manages Accessories.
+5. A Computer is an entity.
+6. Computer has subtypes.
+7. Laptop is a subtype of Computer.
+8. Desktop is a subtype of Computer.
+9. Laptop is a portable type of Computer.
+10. Desktop is a stationary type of Computer.
+11. A Computer can run Software programs.
+12. A Software program can run on Computers.
+13. A Software program has hardware requirements.
+14. Hardware requirements relate Software programs to Components.
+15. A Software program may require specific Components.
+16. Example Component: graphics card.
+17. Example Software: design application.
+18. A design application may require a powerful graphics card.
+19. There is a relationship between Software and Components representing requirements.
+20. There is a relationship between Computers and Software representing compatibility.
+21. Component is an entity.
+22. Examples of Components include memory sticks.
+23. Examples of Components include sound cards.
+24. Examples of Components include video cards.
+25. Components are not standalone in context.
+26. Components are tied to Software requirements.
+27. A Component can be required by multiple Software programs.
+28. A Software program can require multiple Components.
+29. The system must determine if a Software program works with a specific Component.
+30. The system must link Software programs to Components.
+31. Desktop has configurable options.
+32. Desktop configuration options are tracked.
+33. Configuration options include upgraded graphics cards.
+34. Configuration options include increased memory.
+35. Configuration options are selectable during setup.
+36. Configuration options affect Desktop performance.
+37. The system tracks configuration options separately from the base Desktop.
+38. A Desktop can have multiple configuration options.
+39. Configuration options may involve Components.
+40. The system tracks available configuration options.
+41. Accessories are entities.
+42. Examples of Accessories include monitors.
+43. Examples of Accessories include keyboards.
+44. Examples of Accessories include mice.
+45. Computers can be sold in bundles.
+46. A bundle can include a Desktop and Accessories.
+47. A bundle is a grouping of items.
+48. A Desktop can be part of a bundle.
+49. Accessories can be part of a bundle.
+50. A bundle includes multiple Accessories.
+51. The system tracks which Accessories are included in a bundle.
+52. Bundles are used by sales teams.
+53. The system supports identifying bundle contents.
+54. Desktop supports memory upgrades.
+55. Memory upgrades involve replacing or adding RAM.
+56. RAM is a type of Component.
+57. A Desktop can have its memory upgraded after initial setup.
+58. The system tracks memory upgrade changes.
+59. The system maintains compatibility information after upgrades.
+60. A Desktop has possible configurations.
+61. Memory upgrades affect possible configurations.
+62. The system tracks all compatible configurations for a Desktop.
+63. A Desktop can support multiple configurations over time.
+64. The system supports queries about Software compatibility with Computers.
+65. The system supports queries about Component requirements for Software.
+66. The system supports queries about which Components a Desktop allows.
+67. The system supports queries about bundle structures.
+68. There is a many-to-many relationship between Computers and Software.
+69. There is a many-to-many relationship between Software and Components.
+70. There is a relationship between Desktops and configuration options.
+71. There is a relationship between bundles and included items.
+72. Included items in bundles can be Accessories.
+73. Included items in bundles can be Computers.
+74. The system ensures all relationships between entities are tracked.
+75. The system ensures no missing connections between Computers, Software, Components, and Accessories.

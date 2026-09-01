@@ -1,0 +1,35 @@
+1. Entity: Player exists.
+2. Entity: Team exists.
+3. Entity: ShotDispersion (player aim breakdown record) exists.
+4. Entity: GlossaryTerm exists.
+5. Entity: Game exists.
+6. Entity: Referee exists.
+7. Entity: Picture exists.
+8. A Player has attributes: origin (where they’re from).
+9. A Player has attributes: signature move.
+10. A Player may have attribute: nickname.
+11. A Team has multiple Players (roster).
+12. A Player belongs to exactly one Team.
+13. A Team can have many Players.
+14. Participation: Player must belong to a Team (mandatory).
+15. A Player has exactly one ShotDispersion record.
+16. A ShotDispersion record is associated with exactly one Player.
+17. ShotDispersion is not shared between Players.
+18. A ShotDispersion record describes patterns of aim behavior.
+19. A ShotDispersion record may reference a GlossaryTerm.
+20. A GlossaryTerm can be associated with multiple ShotDispersion records.
+21. A GlossaryTerm can be reused across different Players.
+22. A GlossaryTerm can be reused across different Teams.
+23. A Team has an identity.
+24. A Team may have a shared special player number.
+25. A Team must have an associated Picture.
+26. A Picture is associated with a Team.
+27. A Picture is also associated with Players on that Team’s roster.
+28. A Game requires at least one Referee.
+29. A Game can have up to three Referees.
+30. A Referee can officiate multiple Games (implied by reuse).
+31. A Referee has attribute: number of games officiated.
+32. A Referee has attribute: reputation (e.g., strict or easy).
+33. A Game involves one or two Teams.
+34. A Team can participate in multiple Games.
+35. Players participate in Games through their Team rosters (implied relationship).

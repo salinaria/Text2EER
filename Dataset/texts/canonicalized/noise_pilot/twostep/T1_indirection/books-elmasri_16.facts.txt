@@ -1,0 +1,30 @@
+1. Entity: Worker (person in the organization).
+2. Attribute: Worker has Social Security Number (SSN).
+3. Constraint: SSN uniquely identifies each Worker.
+4. Attribute: Worker has birth date.
+5. Attribute: Worker has address.
+6. Attribute: Worker name is composed of first name, middle initial, and last name.
+7. Specialization: Worker has subtypes Manager, Secretary, Technician, Engineer.
+8. Attribute (Secretary): typing speed.
+9. Attribute (Technician): grade level.
+10. Attribute (Engineer): engineering type.
+11. Entity: Salaried Employee group exists.
+12. Relationship: Workers are categorized under Salaried Employee group.
+13. Subtype: Salaried Employee includes employees with a fixed salary.
+14. Attribute: Fixed-salary employees have a salary amount.
+15. Subtype: Salaried Employee includes hourly-paid employees.
+16. Attribute: Hourly employees have a pay scale.
+17. Inclusion: Hourly employees are part of Salaried Employee group.
+18. Inclusion: Other regular workers are part of Salaried Employee group.
+19. Specialization anomaly: Technician, Engineer, and regular Worker are treated as subtypes of Secretary.
+20. Implication: Secretary category includes Technician, Engineer, and regular Worker.
+21. Attribute propagation: typing speed is recorded for all under Secretary category.
+22. Entity: Project.
+23. Relationship: Manager manages Project.
+24. Participation: A Manager can be associated with multiple Projects.
+25. Relationship meaning: Manager is responsible for ensuring Project completion.
+26. Subtype: Hourly Worker (subset of Workers).
+27. Entity: Trade Union.
+28. Relationship: Hourly Worker has membership in a Trade Union.
+29. Constraint: Each Hourly Worker is associated with a particular Trade Union.
+30. Constraint: Organization tracks cardinality of relationships (e.g., number of projects per manager).

@@ -1,0 +1,68 @@
+College is an entity.  
+College has an official name attribute.  
+College has a main office location attribute.  
+College has a phone number attribute.  
+The official name uniquely identifies a College.  
+Instructor is an entity.  
+Instructor has a unique ID attribute.  
+Instructor has a rank attribute.  
+Instructor has a full name attribute.  
+Instructor has an office location attribute.  
+Instructor has a phone number attribute.  
+The Instructor ID uniquely identifies an Instructor.  
+Department is an entity.  
+Department has a name attribute.  
+Department has a code attribute.  
+The combination of Department name and code uniquely identifies a Department.  
+Department has an office location attribute.  
+Department has a phone number attribute.  
+Student is an entity.  
+Student has a unique identifier attribute.  
+Student has a date of birth attribute.  
+Student has an address attribute.  
+Student has a phone number attribute.  
+Student has a declared major attribute.  
+Student has a composite full name attribute consisting of first name, middle name, and last name.  
+The Student unique identifier uniquely identifies a Student.  
+Course is an entity.  
+Course has a code attribute.  
+Course has an official name attribute.  
+The combination of Course code and official name uniquely identifies a Course.  
+Course has a credit hours attribute.  
+Course has a description attribute.  
+Course has a level attribute.  
+Section is an entity.  
+Section has an identifier attribute.  
+Section has a section number attribute.  
+Section has a semester attribute.  
+Section has an academic year attribute.  
+Section has a meeting days and times attribute.  
+Section has a room attribute composed of building and room number.  
+The Section identifier uniquely identifies a Section.  
+There is a relationship where a College has a Dean who is an Instructor.  
+Each College has at most one Dean.  
+Each Instructor can be Dean of at most one College.  
+There is a relationship where a Department has a Chair who is an Instructor.  
+Each Department has at most one Chair.  
+Each Instructor can chair at most one Department.  
+There is a relationship where a Department employs an Instructor.  
+A Department can employ many Instructors.  
+Each Instructor is employed by exactly one Department.  
+There is a relationship where a College administers a Department.  
+A College can administer many Departments.  
+Each Department is administered by exactly one College.  
+There is a relationship where a Department offers a Course.  
+A Department can offer many Courses.  
+Each Course is offered by exactly one Department.  
+There is a relationship where a Course has Sections.  
+A Course can have many Sections.  
+Each Section belongs to exactly one Course.  
+There is a relationship where a Student takes a Section.  
+A Student can take many Sections.  
+Each Section must have at least five Students enrolled.  
+There is a relationship where an Instructor teaches a Section.  
+An Instructor can teach many Sections.  
+Each Section is taught by exactly one Instructor.  
+There is a relationship where a Student is associated with a Department as a major.  
+A Student is associated with at most one Department.  
+A Department can have many Students affiliated.

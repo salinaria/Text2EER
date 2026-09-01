@@ -1,0 +1,43 @@
+Person is an entity.  
+Person has an attribute social security number that is unique.  
+Person has an attribute name.  
+Person has an attribute sex.  
+Person has an attribute address.  
+Person has an attribute birth date.  
+Employee is a subtype of Person.  
+The specialization from Person to Employee is partial, meaning not all Persons are Employees.  
+Employee has an attribute salary.  
+Faculty is a subtype of Employee.  
+Faculty has an attribute rank with example values such as professor or associate professor.  
+Staff is a subtype of Employee.  
+Staff has an attribute position with example values such as administrative or technical.  
+Alumni is an entity.  
+Alumni are defined as former Students.  
+Alumni have an associated academic history record.  
+Academic history includes graduation year.  
+Academic history includes degree earned.  
+Academic history includes major.  
+Student is a subtype of Person.  
+Student has an attribute major department.  
+Graduate Student is a subtype of Student.  
+Graduate Student has an attribute degree program with example values such as master's or PhD.  
+Undergraduate Student is a subtype of Student.  
+Undergraduate Student has an attribute class standing with example values such as freshman or sophomore.  
+Student Assistant is a subtype of Student.  
+Student Assistant has an attribute work time percentage.  
+The participation of Student in Student Assistant is partial for some contexts.  
+Research Assistant is a subtype of Student.  
+Research Assistant is associated with a specific research project.  
+Teaching Assistant is a subtype of Research Assistant.  
+Teaching Assistant supports a specific course.  
+Staff is defined as a grouping that includes Faculty.  
+Staff is defined as a grouping that includes Student Assistants.  
+Staff is defined as a grouping that includes other Employees.  
+Graduate Student is defined as a grouping that includes Undergraduate Students under overlapping categorization.  
+Graduate Student is defined as a grouping that includes current Students in certain contexts.  
+Alumni are tracked within an employee-like network.  
+Students are tracked within an employee-like network.  
+Persons are tracked within an employee-like network.  
+Every Student participates totally in Student Assistant classification.  
+Research Assistant has two subtypes: Teaching Assistant and a non-teaching subtype that assists students.  
+Research Assistants can assist students in the non-teaching subtype.

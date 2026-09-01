@@ -1,0 +1,52 @@
+A user account has a login name.  
+The login name attribute is globally unique across all user accounts.  
+A user account has a password.  
+A user account records an exact account creation timestamp.  
+A user account records a last login timestamp.  
+A user account stores a full name.  
+A user account stores a street address.  
+A user account stores an email address.  
+A user account stores a phone number.  
+Each user account is associated with exactly one character (avatar).  
+A character has a name that is unique across all characters.  
+A character has a level attribute.  
+A character has an experience points attribute.  
+A character has a type attribute (e.g., warrior, mage).  
+A character has a current mana attribute.  
+A character has a maximum mana attribute.  
+A character has a current hit points attribute.  
+A character has a maximum hit points attribute.  
+The system models a world that contains regions.  
+A region has a name attribute.  
+A region has a climate attribute.  
+A region has an average rainfall attribute.  
+Each character is located in exactly one region at any given time.  
+A region can contain zero or many characters.  
+The system defines base item entities (item definitions).  
+A base item has a base name attribute.  
+A base item has a classification attribute.  
+A base item has a damage value attribute.  
+The system defines base creep entities (creep definitions).  
+A base creep has a name attribute.  
+A base creep has a hit points attribute.  
+A base creep has a mana attribute.  
+A base creep has an attack power attribute.  
+Base items can be instantiated as multiple item copies in the world.  
+Base creeps can be instantiated as multiple creep copies in the world.  
+Each item copy has a unique numeric identifier.  
+Each creep copy has a unique numeric identifier.  
+An item copy may include an optional special modifier attribute.  
+A creep copy has no attributes beyond its identifier with respect to modifiers.  
+A character can hold zero or many item copies in its inventory.  
+Each item copy held in an inventory is owned by exactly one character.  
+A region can spawn zero or many creep copies.  
+Each creep copy belongs to exactly one region.  
+A creep copy can carry zero or many item copies.  
+Each item copy carried by a creep copy belongs to exactly one creep copy.  
+The system records encounters between characters and creep copies.  
+An encounter associates exactly one character with exactly one creep copy.  
+Multiple encounter records can exist for the same character and creep copy pair.  
+Each item copy is associated with exactly one base item definition.  
+A base item definition can be associated with zero or many item copies.  
+Each creep copy is associated with exactly one base creep definition.  
+A base creep definition can be associated with zero or many creep copies.

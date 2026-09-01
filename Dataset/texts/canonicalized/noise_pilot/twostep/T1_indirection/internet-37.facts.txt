@@ -1,0 +1,42 @@
+1. There exists an entity type Community (also described as groups or organizations).
+2. There exists an entity type Category.
+3. Categories are organized hierarchically into parent and subcategories.
+4. A Category can have subcategories (one-to-many self-relationship).
+5. A subcategory belongs to one parent Category.
+6. Each Category belongs to exactly one Community.
+7. A Community can have many Categories (one-to-many relationship).
+8. There exists an entity type User.
+9. Users can join Communities.
+10. The relationship between Users and Communities is many-to-many.
+11. There exists an entity type Actor.
+12. Actors can be people or organizations.
+13. Each Actor is associated with exactly one Community.
+14. A Community can have many Actors (one-to-many relationship).
+15. There exists an entity type Process.
+16. A Process represents a step-by-step task.
+17. There exists an entity type Media.
+18. Media are tools or methods used within Processes.
+19. A Process can involve Media.
+20. Media can be linked to Processes (relationship between Media and Process).
+21. Media can be linked to other Media (self-referential many-to-many relationship).
+22. Media have types (e.g., video, document).
+23. Media types are modeled as Categories.
+24. A Media item can have multiple types (many-to-many between Media and Category).
+25. There exists an entity type ActorType (e.g., student, teacher).
+26. Each Actor has a type.
+27. An Actor may have multiple roles.
+28. An Actor may have multiple addresses.
+29. Actors interact with Processes.
+30. Actors can perform Processes.
+31. Actors can be affected by Processes.
+32. The relationship between Actors and Processes includes roles such as performer or affected participant.
+33. There are Process Types.
+34. Process Types are Categories.
+35. Process Types are organized hierarchically (specialization into subtypes).
+36. There are Media Types.
+37. Media Types are Categories.
+38. Media Types are organized hierarchically (specialization into subtypes).
+39. Categories can represent different classification domains (e.g., learning, community activities, media types, process types).
+40. The system supports many-to-many relationships (e.g., Users–Communities, Media–Categories).
+41. The system supports one-to-many relationships (e.g., Community–Categories, Community–Actors).
+42. The system supports hierarchical specialization within Categories.

@@ -1,0 +1,49 @@
+1. Entity: Player.
+2. Attribute of Player: Pid (identifier).
+3. Attribute of Player: name.
+4. Attribute of Player: age.
+5. Attribute of Player: shooting percentage (technical stat).
+6. Attribute of Player: position (technical stat).
+7. Player record is dependent on Team (existence depends on belonging to a team).
+8. Relationship: Player belongs to Team (“In”).
+9. Cardinality: each Player belongs to at most one Team.
+10. Cardinality: each Team can have many Players.
+11. Constraint: each Player must belong to a Team (implied by dependent record).
+12. Entity: Team.
+13. Attribute of Team: Tid (identifier).
+14. Attribute of Team: home field.
+15. Attribute of Team: founding year.
+16. Relationship: Team references a Player as captain/main contact.
+17. Attribute/relationship detail: Team stores Pid of captain Player.
+18. Constraint: each Team has exactly one captain Player (implied).
+19. Entity: Shot Dispersion Profile.
+20. Relationship: Shot Dispersion Profile is linked to Player.
+21. Cardinality: each Player has exactly one Shot Dispersion Profile.
+22. Cardinality: each Shot Dispersion Profile belongs to exactly one Player.
+23. Entity: Glossary Term.
+24. Attribute of Glossary Term: Gid (identifier).
+25. Relationship: Shot Dispersion Profile references Glossary Term.
+26. Cardinality: each Shot Dispersion Profile uses exactly one Glossary Term.
+27. Cardinality: multiple Shot Dispersion Profiles can reference the same Glossary Term.
+28. Relationship: Team uses Glossary Term (“Used”).
+29. Cardinality: each Team references exactly one Glossary Term.
+30. Cardinality: a Glossary Term can be used by many Teams.
+31. Entity: Game.
+32. Entity: Referee.
+33. Relationship: Referee guides Game.
+34. Cardinality: each Game has at least one Referee.
+35. Cardinality: each Game has at most three Referees.
+36. Cardinality: each Referee can guide many Games.
+37. Relationship: Team participates in Game.
+38. Cardinality: each Game involves one or two Teams.
+39. Cardinality: each Team can participate in many Games.
+40. Relationship: Player opposes Player in Games.
+41. Cardinality: many-to-many relationship between Players (each Player can oppose many others).
+42. Entity: Picture.
+43. Attribute of Picture: Pic_id (identifier).
+44. Relationship: Picture is linked to Player.
+45. Cardinality: each Picture is linked to exactly one Player.
+46. Cardinality: each Player uses exactly one Picture.
+47. Relationship: Picture is linked to Team.
+48. Cardinality: each Picture is linked to exactly one Team.
+49. Cardinality: each Team uses exactly one Picture.

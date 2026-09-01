@@ -1,0 +1,67 @@
+The system shall define an entity named Player.  
+The system shall define an entity named Team.  
+The system shall define an entity named ShotDispersionProfile.  
+The system shall define an entity named GlossaryTerm.  
+The system shall define an entity named Game.  
+The system shall define an entity named Referee.  
+The system shall define an entity named Picture.  
+The Player entity shall include an attribute Pid.  
+The Pid attribute shall uniquely identify each Player.  
+The Team entity shall include an attribute Tid.  
+The Tid attribute shall uniquely identify each Team.  
+The GlossaryTerm entity shall include an attribute Gid.  
+The Gid attribute shall uniquely identify each GlossaryTerm.  
+The Picture entity shall include an attribute Picid.  
+The Picid attribute shall uniquely identify each Picture.  
+The Player entity shall include an attribute name.  
+The Player entity shall include an attribute age.  
+The Player entity shall include an attribute shooting percentage.  
+The Player entity shall include an attribute position.  
+The Team entity shall include an attribute home field.  
+The Team entity shall include an attribute founding year.  
+The system shall define a relationship named "In" between Player and Team.  
+Each Player shall belong to exactly one Team.  
+Each Team shall be associated with zero or more Players.  
+Participation of Player in the "In" relationship shall be total.  
+Participation of Team in the "In" relationship shall be partial.  
+The Player entity shall be modeled as a weak entity dependent on Team.  
+The existence of a Player shall depend on its association with a Team.  
+The Team entity shall include an attribute captainPid that references a Player’s Pid.  
+Each Team shall reference exactly one Player as captain or main contact.  
+The system shall define a relationship between Player and ShotDispersionProfile.  
+Each Player shall have exactly one ShotDispersionProfile.  
+Each ShotDispersionProfile shall belong to exactly one Player.  
+The relationship between Player and ShotDispersionProfile shall be one-to-one.  
+Participation of Player in the Player–ShotDispersionProfile relationship shall be total.  
+Participation of ShotDispersionProfile in the Player–ShotDispersionProfile relationship shall be total.  
+The system shall define a relationship between ShotDispersionProfile and GlossaryTerm.  
+Each ShotDispersionProfile shall reference exactly one GlossaryTerm.  
+A GlossaryTerm shall be referenced by zero or more ShotDispersionProfiles.  
+The relationship between ShotDispersionProfile and GlossaryTerm shall be many-to-one.  
+The system shall define a relationship named "Used" between Team and GlossaryTerm.  
+Each Team shall reference exactly one GlossaryTerm.  
+A GlossaryTerm shall be referenced by zero or more Teams.  
+The relationship between Team and GlossaryTerm shall be many-to-one.  
+The system shall define a relationship between Game and Referee.  
+Each Game shall have at least one Referee.  
+Each Game shall have at most three Referees.  
+A Referee shall be able to officiate zero or more Games.  
+The relationship between Referee and Game shall be one-to-many from Referee to Game.  
+The system shall define a relationship between Game and Team.  
+Each Game shall involve at least one Team.  
+Each Game shall involve at most two Teams.  
+A Team shall be able to participate in zero or more Games.  
+The relationship between Team and Game shall be many-to-many with a constraint of one to two Teams per Game.  
+The system shall define a recursive relationship between Player and Player representing opposition in games.  
+A Player shall be able to oppose zero or more other Players.  
+A Player shall be able to be opposed by zero or more other Players.  
+The Player-to-Player opposition relationship shall be many-to-many.  
+The system shall define a relationship between Picture and Player.  
+Each Picture shall be linked to exactly one Player.  
+Each Player shall have exactly one Picture.  
+The relationship between Picture and Player shall be one-to-one.  
+The system shall define a relationship between Picture and Team.  
+Each Picture shall be linked to exactly one Team.  
+Each Team shall have exactly one Picture.  
+The relationship between Picture and Team shall be one-to-one.  
+Each Picture shall simultaneously link exactly one Player and exactly one Team.

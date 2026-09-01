@@ -1,0 +1,14 @@
+An Employee entity is the foundational record, uniquely identified by SSN (primary key) and comprising mandatory attributes: Birthdate, Address, and a Name composite of Fname, Minit, and Lname. All employee roles inherit from this entity via an ISA relationship.
+
+Three specialized employee roles—Secretary, Technician, and Engineer—extend from Employee and introduce distinct attributes:
+- Secretary records Typingspeed (applies universally to all three roles, including non-secretarial employees).
+- Technician tracks Tgrade (grade level).
+- Engineer captures Engtype (specialization).
+
+A Manager role also specializes Employee, with no additional attributes.
+
+A SalariedEmployee entity (ISA Employee) distinguishes compensation models:
+- Salary (fixed amount) for salaried employees.
+- HourlyEmployee (ISA SalariedEmployee) adds Payscale (hourly rate) and enforces a Belongsto relationship to Trade_union (one-to-many cardinality: each hourly employee may belong to one union, but unions may have multiple members).
+
+A Project entity exists independently, with a Manages relationship linking Manager to Project (one-to-many: a manager oversees zero or more projects, while each project has exactly one manager). No cardinality constraints are implied for other roles (e.g., non-managers) interacting with projects.

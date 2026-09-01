@@ -1,0 +1,52 @@
+Entity Player exists.  
+Entity Team exists.  
+Entity ShotDispersionRecord exists.  
+Entity GlossaryTerm exists.  
+Entity Picture exists.  
+Entity Game exists.  
+Entity Referee exists.  
+Player has attribute backstory.  
+Player has attribute origin.  
+Player has attribute signaturemove.  
+Player has attribute nickname.  
+Team has attribute identity.  
+Team has attribute specialplayernumber.  
+Referee has attribute gamescalledcount.  
+Referee has attribute reputation.  
+ShotDispersionRecord has attribute aimpatterndescription.  
+ShotDispersionRecord has attribute driftbehavior.  
+ShotDispersionRecord has attribute rangeaccuracybehavior.  
+Each Player is associated with exactly one Team.  
+Each Team can have many Players.  
+Player participation in Team is mandatory.  
+Team participation in Player is one-to-many.  
+A Team has a roster composed of Players.  
+Each Player belongs to only one Team.  
+Each Player has exactly one ShotDispersionRecord.  
+Each ShotDispersionRecord belongs to exactly one Player.  
+ShotDispersionRecord cannot be shared between Players.  
+ShotDispersionRecord existence depends on Player.  
+GlossaryTerm has attribute termname.  
+GlossaryTerm has attribute termdescription.  
+A ShotDispersionRecord can reference a GlossaryTerm.  
+A GlossaryTerm can be referenced by many ShotDispersionRecords.  
+A GlossaryTerm can be used by multiple Players.  
+A GlossaryTerm can be used by multiple Teams.  
+The relationship between ShotDispersionRecord and GlossaryTerm is many-to-one.  
+The relationship between GlossaryTerm and ShotDispersionRecord is one-to-many.  
+Each Team requires exactly one Picture.  
+Each Picture is associated with exactly one Team.  
+A Picture is associated with multiple Players on the Team roster.  
+Each Player is associated with the Team’s Picture.  
+The relationship between Picture and Player is one-to-many.  
+The relationship between Picture and Team is one-to-one.  
+Each Team must have a record and cannot exist without its own file.  
+A Game requires at least one Referee.  
+A Game can have up to three Referees.  
+Each Referee can officiate multiple Games.  
+The relationship between Game and Referee is one-to-many with a minimum of one and a maximum of three Referees per Game.  
+A Game involves one or two Teams.  
+Each Team can participate in multiple Games.  
+The relationship between Game and Team is one-to-many with one to two Teams per Game.  
+Teams participating in a Game bring their Players.  
+Players participate in Games through their Team.

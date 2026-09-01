@@ -1,0 +1,54 @@
+The system shall include a User entity representing people who sign up.  
+Each User shall have a unique identifier represented as a unique number.  
+Each User shall have a username.  
+Each User shall have pronouns.  
+Each User shall have an email address.  
+A User may have a private inbox.  
+An inbox shall store messages and notes.  
+
+The system shall include an Article entity.  
+Each Article shall have a title.  
+Each Article shall have full text content.  
+Each Article shall have a category label or type.  
+Article categories shall be modeled as a separate Category entity.  
+Each Category shall have a unique code.  
+Category instances shall include values such as "Opinion," "How-To," "Storytelling," "Travel," and "Tech."  
+Each Article shall be associated with exactly one Category.  
+Each Article shall have an author.  
+The author of an Article shall be a User.  
+A User shall be able to author multiple Articles.  
+
+The system shall include an Image entity.  
+Each Image shall have a unique identifier represented as a digital fingerprint.  
+Each Image shall have a name.  
+Each Image shall have a storage location represented as a file path.  
+Each Image shall be associated with a User who uploaded it.  
+A User shall be able to upload multiple Images.  
+
+The system shall include a Comment entity.  
+Each Comment shall have a unique identifier.  
+Each Comment shall record the User who created it.  
+Each Comment shall record the timestamp of when it was created.  
+Each Comment shall be associated with an Article.  
+A User shall be able to create multiple Comments.  
+Comments shall be visible to all logged-in users.  
+
+The system shall include a Message entity.  
+Each Message shall have a unique identifier.  
+Each Message shall be sent from one User to another User.  
+A Message may have multiple recipients, allowing sharing with a few additional Users.  
+Messages shall be visible only to their intended recipients.  
+Messages may be stored in a User’s inbox.  
+
+The system shall include a friendship relationship between Users.  
+A User shall be able to add other Users as buddies.  
+The buddy list shall be private to the User who owns it.  
+The friendship relationship shall be many-to-many between Users.  
+The system shall use buddy relationships to determine notifications.  
+Users may receive notifications when a buddy writes an Article.  
+Users may receive notifications when a buddy leaves a Comment.  
+
+Articles shall be visible to all logged-in users.  
+Comments can be shared with other Users.  
+Messages can be shared with multiple recipients.  
+Comments and Messages shall support sharing behavior among Users.

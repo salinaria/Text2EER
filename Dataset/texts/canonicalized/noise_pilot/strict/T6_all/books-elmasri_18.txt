@@ -1,0 +1,55 @@
+Person is an entity.  
+Person has attribute SocialSecurityNumber as a unique and immutable identifier.  
+Person has attribute Name.  
+Person has attribute Gender with values male or female.  
+Person has attribute Address.  
+Person has attribute DateOfBirth.  
+
+Employee is an entity subtype of Person.  
+Employee has attribute Salary.  
+
+Faculty is an entity subtype of Employee.  
+Faculty has attribute Rank with example values full professor or associate professor.  
+
+Staff is an entity subtype of Employee.  
+Staff has attribute Position with example values administrative or technical.  
+
+Alumnus is an entity subtype of Person representing former students.  
+Alumnus has a relationship to Degree representing academic history.  
+Degree is an entity.  
+Degree has attribute GraduationYear.  
+Degree has attribute DegreeEarned.  
+Degree has attribute Major.  
+An Alumnus can be associated with multiple Degree records.  
+Each Degree record is associated with exactly one Alumnus.  
+
+Student is an entity subtype of Person.  
+Student has a relationship with Department indicating the department they are majoring in.  
+Each Student majors in exactly one Department.  
+
+GraduateStudent is an entity subtype of Student.  
+GraduateStudent has attribute DegreeProgram with example values master's or PhD.  
+
+Undergraduate is an entity subtype of Student.  
+Undergraduate has attribute ClassStanding with example values freshman or sophomore.  
+
+StudentAssistant is an entity subtype of Student.  
+StudentAssistant has attribute WorkTimePercentage indicating percent of time spent working.  
+
+ResearchAssistant is an entity subtype of StudentAssistant.  
+ResearchAssistant has a relationship with Project.  
+Each ResearchAssistant is associated with exactly one Project.  
+
+TeachingAssistant is an entity subtype of ResearchAssistant.  
+TeachingAssistant has a relationship with Course.  
+Each TeachingAssistant supports exactly one Course.  
+
+Person specialization into Employee and Student is overlapping, allowing a Person to belong to multiple roles simultaneously.  
+Employee specialization into Faculty and Staff is overlapping.  
+Student specialization into StudentAssistant is overlapping.  
+StudentAssistant specialization into ResearchAssistant is overlapping.  
+ResearchAssistant specialization into TeachingAssistant is overlapping.  
+An Employee can also be an Alumnus.  
+A Student can also be a StudentAssistant.  
+A StudentAssistant can also be a ResearchAssistant.  
+A ResearchAssistant can also be a TeachingAssistant.

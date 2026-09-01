@@ -1,0 +1,69 @@
+The system shall manage Computers as entities.  
+The system shall manage Software programs as entities.  
+The system shall manage Components as entities.  
+The system shall manage Accessories as entities.  
+A Computer shall be defined as an entity within the system.  
+A Computer shall support subtype classification.  
+Laptop shall be defined as a subtype of Computer.  
+Desktop shall be defined as a subtype of Computer.  
+Laptop shall be characterized as a portable type of Computer.  
+Desktop shall be characterized as a stationary type of Computer.  
+A Computer shall be capable of running Software programs.  
+A Software program shall be capable of running on Computers.  
+A Software program shall define hardware requirements.  
+Hardware requirements shall relate Software programs to Components.  
+A Software program may require specific Components.  
+A graphics card shall be represented as an example of a Component.  
+A design application shall be represented as an example of Software.  
+A design application may require a powerful graphics card.  
+The system shall implement a relationship between Software and Components representing requirements.  
+The system shall implement a relationship between Computers and Software representing compatibility.  
+Component shall be defined as an entity within the system.  
+Memory sticks shall be represented as examples of Components.  
+Sound cards shall be represented as examples of Components.  
+Video cards shall be represented as examples of Components.  
+Components shall not be treated as standalone in this context.  
+Components shall be tied to Software requirements.  
+A Component may be required by multiple Software programs.  
+A Software program may require multiple Components.  
+The system shall determine if a Software program works with a specific Component.  
+The system shall link Software programs to Components.  
+Desktop shall support configurable options.  
+Desktop configuration options shall be tracked by the system.  
+Configuration options shall include upgraded graphics cards.  
+Configuration options shall include increased memory.  
+Configuration options shall be selectable during setup.  
+Configuration options shall affect Desktop performance.  
+The system shall track configuration options separately from the base Desktop.  
+A Desktop may have multiple configuration options.  
+Configuration options may involve Components.  
+The system shall track available configuration options.  
+Accessories shall be defined as entities within the system.  
+Monitors shall be represented as examples of Accessories.  
+Keyboards shall be represented as examples of Accessories.  
+Mice shall be represented as examples of Accessories.  
+Computers shall be capable of being sold in bundles.  
+A bundle may include a Desktop and Accessories.  
+A bundle shall be defined as a grouping of items.  
+A Desktop may be part of a bundle.  
+Accessories may be part of a bundle.  
+A bundle may include multiple Accessories.  
+The system shall track which Accessories are included in a bundle.  
+Bundles shall be usable by sales teams.  
+The system shall support identifying bundle contents.  
+Desktop shall support memory upgrades.  
+Memory upgrades shall involve replacing or adding RAM.  
+RAM shall be defined as a type of Component.  
+A Desktop may have its memory upgraded after initial setup.  
+The system shall track memory upgrade changes.  
+The system shall maintain compatibility information after upgrades.  
+A Desktop shall have possible configurations.  
+Memory upgrades shall affect possible configurations.  
+The system shall track all compatible configurations for a Desktop.  
+A Desktop may support multiple configurations over time.  
+The system shall support queries about Software compatibility with Computers.  
+The system shall support queries about Component requirements for Software.  
+The system shall support queries about which Components a Desktop allows.  
+The system shall support queries about bundle structures.  
+There shall be a many-to-many relationship between Computers and Software.  
+There shall be a many-to-many relationship.

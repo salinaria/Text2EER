@@ -1,0 +1,16 @@
+A Person entity exists with mandatory attributes: SSN (unique identifier), Name, Sex, Address, and Birthdate. Every individual interacting with the university is represented as a Person.
+
+A Person may also be classified as an Employee, with an additional attribute Salary. The Employee category encompasses three distinct specializations: Alumnus, Student, and Person (general individuals). An Alumnus is a former Student and carries a composite attribute Degrees, which includes Year (completion year), Degree (type), and Major (field of study).
+
+The Employee category further generalizes into Staff, which includes Faculty, StudentAssistant, and Employee (general). Faculty members have a Rank (e.g., "Professor," "Associate Professor"), while Staff have a Position (e.g., "Administrative," "Technical").
+
+A Student is a specialization of Employee and has a Majordept attribute. Student is further specialized into GraduateStudent and UndergraduateStudent, with UndergraduateStudent also implicitly classified as a GraduateStudent (per source ambiguity). GraduateStudent has a Degreeprogram (e.g., "Master’s," "PhD"), while UndergraduateStudent has a Class (e.g., "Freshman," "Sophomore").
+
+A Student may also specialize into a StudentAssistant, which includes a Percenttime attribute (part-time work percentage). StudentAssistant is a specialization of ResearchAssistant, which is linked to a specific Project. TeachingAssistant is a further specialization of ResearchAssistant and includes an additional Course attribute (the course they support).
+
+All specializations adhere to the following inheritance hierarchy:
+- Employee specializes Person, Alumnus, and Student.
+- Staff specializes Employee, with Faculty, StudentAssistant, and Employee as its subtypes.
+- Student specializes Employee and StudentAssistant.
+- GraduateStudent includes UndergraduateStudent and Student (per source).
+- ResearchAssistant specializes StudentAssistant, with Teaching_Assistant as a subtype.

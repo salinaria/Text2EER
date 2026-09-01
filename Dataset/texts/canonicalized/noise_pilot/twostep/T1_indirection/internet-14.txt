@@ -1,0 +1,101 @@
+Person is an entity.  
+Person has attribute SocialSecurityNumber.  
+SocialSecurityNumber uniquely identifies Person.  
+Person has attribute BirthDate.  
+Person has attribute Sex with values male or female.  
+Person has a composite Name consisting of FirstName, MiddleInitial, and LastName.  
+Person has address attributes ZipCode, State, City, ApartmentNumber, Street, and HouseNumber.  
+
+Faculty is a subtype of Person.  
+Faculty has attribute Rank.  
+Faculty has attribute OfficeLocation.  
+Faculty has attribute OfficePhone.  
+Faculty has attribute Salary.  
+
+Student is a subtype of Person.  
+Student has attribute Class.  
+
+GradStudent is a subtype of Student.  
+GradStudent has past degrees recorded.  
+PastDegree is an entity with attributes CollegeName, Degree, and Year.  
+
+Department is an entity.  
+Department is identified by Name.  
+Department has attribute Phone.  
+Department has attribute Office.  
+
+College is an entity.  
+College is identified by Name.  
+College has attribute Dean.  
+College has attribute DeanOffice.  
+
+Course is an entity.  
+Course has attribute CourseNumber.  
+CourseNumber uniquely identifies Course.  
+Course has attribute Name.  
+Course has attribute Description.  
+
+Section is an entity.  
+Section has attribute SectionNumber.  
+Section has attribute Year.  
+Section has attribute Quarter.  
+
+Grant is an entity.  
+Grant has attribute GrantNumber.  
+GrantNumber uniquely identifies Grant.  
+Grant has attribute Title.  
+Grant has attribute FundingAgency.  
+Grant has attribute StartDate.  
+
+InstructorResearcher is a subtype of Faculty.  
+CurrentSection is a subtype of Section.  
+
+There is a relationship Faculty manages Grant.  
+Each Faculty manages many Grants.  
+Each Grant is managed by exactly one Faculty.  
+
+There is a relationship Faculty mentors GradStudent.  
+Each Faculty mentors many GradStudents.  
+Each GradStudent has exactly one Faculty mentor.  
+
+There is a relationship InstructorResearcher works on Grant.  
+Each InstructorResearcher works on many Grants.  
+Each Grant has many InstructorResearchers.  
+
+There is a relationship Faculty associated with Department.  
+Each Faculty is associated with many Departments.  
+Each Department has many Faculty.  
+
+There is a relationship InstructorResearcher teaches Section.  
+Each InstructorResearcher teaches many Sections.  
+Each Section is taught by exactly one InstructorResearcher.  
+
+There is a relationship Student enrolls in CurrentSection.  
+Each Student enrolls in many CurrentSections.  
+Each CurrentSection has many Students.  
+
+There is a relationship Student receives grades in Section.  
+Each Student has grades in many Sections.  
+Each Section appears in many Student transcripts.  
+
+There is a relationship Student majors in Department.  
+Each Student has exactly one major Department.  
+Each Department has many Students as majors.  
+
+There is a relationship Student minors in Department.  
+Each Student has exactly one minor Department.  
+Each Department has many Students as minors.  
+
+There is a relationship College contains Department.  
+Each College has many Departments.  
+Each Department belongs to exactly one College.  
+
+There is a relationship Department offers Course.  
+Each Department offers many Courses.  
+Each Course belongs to exactly one Department.  
+
+There is a relationship Course has Section.  
+Each Course has many Sections.  
+Each Section belongs to exactly one Course.  
+
+There is a relationship Faculty chairs Department.

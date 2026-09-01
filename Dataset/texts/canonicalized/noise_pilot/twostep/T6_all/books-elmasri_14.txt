@@ -1,0 +1,69 @@
+Person is an entity.  
+Person has Social Security Number (SSN) as a unique identifier.  
+Person has a birthday attribute.  
+Person has a gender attribute with values male or female.  
+Person has a first name attribute.  
+Person has a middle initial attribute.  
+Person has a last name attribute.  
+Person has a mailing address attribute.  
+Address includes a house number component.  
+Address includes a street name component.  
+Address may include an apartment component.  
+Address includes a city component.  
+Address includes a state component.  
+Address includes a ZIP code component.  
+Student is a subtype of Person.  
+Faculty is a subtype of Person.  
+Student has a class standing attribute with values freshman, sophomore, junior, or senior.  
+Faculty has a rank attribute with values such as assistant, associate, or full.  
+Faculty has an office location attribute.  
+Faculty has an office phone attribute.  
+Faculty has a salary attribute.  
+Instructor-Researcher is a subtype of Faculty.  
+Instructor-Researcher inherits all Faculty attributes.  
+Instructor-Researcher has a list of degrees attribute.  
+Degree includes a granting college attribute.  
+Degree includes a degree type attribute.  
+Degree includes a year awarded attribute.  
+One Instructor-Researcher can have multiple degrees.  
+A graduate student who completes a doctorate becomes an Instructor-Researcher.  
+College is an entity.  
+College has a dean attribute.  
+College has an office suite or location attribute.  
+Department is an entity.  
+Department has a short name attribute.  
+Department has a phone number attribute.  
+Department has an office location attribute.  
+Each Department belongs to exactly one College.  
+A College can have multiple Departments.  
+Course is an entity.  
+Course has a course number attribute.  
+Course has a title attribute.  
+Course has a description attribute.  
+Each Course belongs to exactly one Department.  
+A Department can offer multiple Courses.  
+Section is an entity.  
+Each Section is derived from exactly one Course.  
+A Course can have multiple Sections.  
+Section has a schedule attribute specifying days and times.  
+Section has a semester or term attribute.  
+Section has a current status flag attribute.  
+Grant is an entity.  
+Grant has a grant number as an identifier.  
+Grant has a funding source attribute.  
+Grant has a title attribute.  
+Grant has a start date attribute.  
+Each Grant has exactly one Faculty member serving as principal investigator.  
+A Faculty member can be principal investigator on multiple Grants.  
+Instructor-Researchers can participate in Grants.  
+A Grant can have multiple Instructor-Researchers contributing in a many-to-many relationship.  
+Faculty can be affiliated with multiple Departments.  
+Departments can have multiple Faculty members.  
+A Faculty member can chair a Department.  
+Committee is an entity.  
+Faculty can serve on Committees.  
+Graduate Students can serve on Committees.  
+Committees include both Faculty and Graduate Students in a many-to-many relationship.  
+Faculty can act as academic advisers.  
+A Faculty adviser can guide multiple Graduate Students.  
+Students register.

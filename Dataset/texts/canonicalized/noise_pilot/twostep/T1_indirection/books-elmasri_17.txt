@@ -1,0 +1,29 @@
+College is an entity with attributes name, office, and phone. The primary key of College is name, which is unique.
+
+Instructor is an entity with attributes ID, rank, full name, office, and phone. The primary key of Instructor is ID, which is unique.
+
+Department is an entity with attributes name, code, office, and phone. The composite primary key of Department is (name, code).
+
+Student is an entity with attributes student ID, date of birth, address, phone, declared major, first name, middle name, and last name. The primary key of Student is student ID, which is unique.
+
+Course is an entity with attributes code, credit hours, official name, description, and level. The composite primary key of Course is (code, official name).
+
+Section is an entity with attributes section ID, number, semester, year, meeting days, meeting times, building, and room number. The primary key of Section is section ID.
+
+There is a relationship where Instructor is dean of College with cardinality such that one Instructor is dean of at most one College and each College has exactly one Instructor as dean.
+
+There is a relationship where Instructor is chair of Department with cardinality such that one Instructor is chair of at most one Department and each Department has exactly one Instructor as chair.
+
+There is a relationship where Department employs Instructor with cardinality such that one Department employs many Instructors and each Instructor is employed by exactly one Department.
+
+There is a relationship where College oversees Department with cardinality such that one College oversees many Departments and each Department is overseen by exactly one College.
+
+There is a relationship where Department offers Course with cardinality such that one Department offers many Courses and each Course is offered by exactly one Department.
+
+There is a relationship where Course has Section with cardinality such that one Course has many Sections and each Section belongs to exactly one Course.
+
+There is a relationship where Student enrolls in Section with cardinality such that one Student enrolls in many Sections and one Section has many Students. Each Section must have at least five Students.
+
+There is a relationship where Instructor teaches Section with cardinality such that one Instructor teaches many Sections and each Section is taught by exactly one Instructor.
+
+There is a relationship where Student belongs to Department with cardinality such that one Department has many Students and each Student belongs to exactly one Department.

@@ -1,0 +1,9 @@
+The system manages an Employee entity with mandatory attributes: SSN, full name (including middle initial), birth date, and home address. Every Employee record includes a salary value. Some Employees are additionally classified as hourly-paid and have a pay scale recorded; this includes warehouse workers and specific floor workers such as Carl. Hourly-paid Employees are still represented within the same overall salaried Employee category.
+
+Employee supports role-based subtypes. Secretary is a subtype of Employee with an additional attribute typing_speed. Engineer is a subtype with a specialty attribute (e.g., structural, electrical, mechanical). Technician (e.g., floor machine workers like Carl) is a subtype with a grade attribute representing skill level. Manager is a subtype of Employee with responsibility for overseeing projects.
+
+There is a supervisory relationship where each Employee reports to exactly one Manager, and each Manager supervises multiple Employees.
+
+A Project entity exists with a relationship to Manager such that each Project is overseen by exactly one Manager, and each Manager may oversee multiple Projects. Managers are responsible for approving or signing off on project timelines.
+
+Employees may be associated with a Union. Each Union has a name, and multiple Employees can be linked to the same Union. An individual Employee’s record may include an association to a Union (e.g., Juan to the Electricians Union), while other Employees may have no union association.

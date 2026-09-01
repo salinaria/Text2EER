@@ -1,0 +1,49 @@
+Community is an entity.  
+Category is an entity.  
+User is an entity.  
+Actor is an entity.  
+LearningCategory is an entity.  
+Subcategory is an entity.  
+Media is an entity.  
+Process is an entity.  
+Type is an entity.  
+Address is an entity.  
+Action is an entity.
+
+A Community has a relationship “has” with Category.  
+Each Community can have many Category instances.  
+Each Category belongs to exactly one Community.  
+
+A User has a relationship “participates in” with Community.  
+A User can participate in multiple Community instances.  
+A Community can include multiple User instances.  
+
+An Actor has a relationship “linked to” with Community.  
+An Actor can be linked to multiple Community instances.  
+Each Community may have one main Actor.  
+An Actor can be the main Actor for multiple Community instances.  
+
+LearningCategory has a relationship “has subcategory” with Subcategory.  
+A LearningCategory can have multiple Subcategory instances.  
+A Subcategory can belong to multiple LearningCategory instances.  
+
+Media has a relationship “associated with” Process.  
+A Media instance can belong to multiple Process instances.  
+A Process can involve multiple Media instances.  
+
+Type is associated with Media.  
+Type is associated with Process.  
+Each Media instance can have a Type.  
+Each Process instance can have a Type.  
+Type has a hierarchical relationship “specialized under” with another Type.  
+A Type can be specialized under a broader Type.  
+A broader Type can have multiple specialized Type instances.  
+
+Actor has a relationship “performs” with Action.  
+Action occurs within a Process.  
+Actor has a relationship “performs within” with Process.  
+Actor has a relationship “affected by” with Process.  
+
+Actor has a relationship “has” with Address.  
+An Actor can have multiple Address instances.  
+Each Actor has one main Address designated as primary.
