@@ -1,0 +1,39 @@
+Construct an E-R diagram for a car-insurance company.
+
+The company wishes to use the
+
+database to answer questions similar to the ones listed below. Note that these questions are a
+representative sample, and are intended to give you some guidance as you design your E-R model.
+
+• List all vehicle(s) covered by this policy
+• List all vehicle(s) owned by a given customer.
+• List owner(s) of given vehicle.
+• List drivers covered under a policy
+• List all accidents in which this vehicle has been involved
+• List vehicles involved in a particular accident
+• List drivers involved in a particular accident
+• List all accidents involving a particular driver
+• Show payments made for a policy
+• List policies written by a particular agent
+For each entity that you identify,
+1.
+
+include a reasonable number of attributes.
+
+2.
+
+Identify the primary key
+
+For each relationship that you identify,
+1.
+
+Include necessary descriptive attributes.
+
+2.
+
+Show constraints, as in one-to-many etc.
+
+State reasonable assumptions that you have made. Use a tool like SmartDraw (Trial dowload
+from http://smartdraw.com/downloads/download.asp) or Visio (available as part of MSDNA)
+to create your E-R diagram. Sorry, hand drawn diagrams are not acceptable. Printout of the
+assignment due at the start of class on Feb. 7, 2006.

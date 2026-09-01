@@ -1,0 +1,1 @@
+Draw an ER diagram that models the information in the following scenario: A manufacturing company has several assembly plants in different cities. Each plant produces one product which requires certain parts in its assembly. The parts are from appropriate suppliers, located in different cities. Obtained in bulk amounts, certain parts may be used in more than one product.
