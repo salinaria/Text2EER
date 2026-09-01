@@ -1,0 +1,103 @@
+{
+  "projection": "tables_as_entities_fks_as_binary_N1",
+  "keep_junction_tables": true,
+  "do_not_merge_into_ttd54": true,
+  "sources": {
+    "rschema": {
+      "n": 518,
+      "empty_text": 0,
+      "empty_entities": 0,
+      "conversion_notes": 4,
+      "mean_entities": 4.7008,
+      "mean_relationships": 3.8726,
+      "self_node_f1": 1.0,
+      "self_edge_f1": 1.0,
+      "self_procedure": 0.6226,
+      "fair_metrics": [
+        "node_f1",
+        "edge_f1"
+      ],
+      "unfair_without_caveat": [
+        "procedural_accuracy",
+        "constraint_accuracy"
+      ]
+    },
+    "menezes": {
+      "n": 42,
+      "empty_text": 0,
+      "empty_entities": 0,
+      "conversion_notes": 4,
+      "mean_entities": 6.5476,
+      "mean_relationships": 5.3095,
+      "self_node_f1": 1.0,
+      "self_edge_f1": 1.0,
+      "self_procedure": 0.5119,
+      "fair_metrics": [
+        "node_f1",
+        "edge_f1"
+      ],
+      "unfair_without_caveat": [
+        "procedural_accuracy",
+        "constraint_accuracy"
+      ],
+      "n_paper_split": 29,
+      "paper_ids": [
+        "menezes:paper:01",
+        "menezes:paper:02",
+        "menezes:paper:03",
+        "menezes:paper:04",
+        "menezes:paper:05",
+        "menezes:paper:06",
+        "menezes:paper:07",
+        "menezes:paper:08",
+        "menezes:paper:09",
+        "menezes:paper:10",
+        "menezes:paper:11",
+        "menezes:paper:13",
+        "menezes:paper:14",
+        "menezes:paper:15",
+        "menezes:paper:16",
+        "menezes:paper:17",
+        "menezes:paper:18",
+        "menezes:paper:19",
+        "menezes:paper:20",
+        "menezes:paper:21",
+        "menezes:paper:22",
+        "menezes:paper:23",
+        "menezes:paper:24",
+        "menezes:paper:25",
+        "menezes:paper:26",
+        "menezes:paper:27",
+        "menezes:paper:28",
+        "menezes:paper:29",
+        "menezes:paper:30"
+      ]
+    },
+    "scribbledb": {
+      "n": 174,
+      "empty_text": 0,
+      "empty_entities": 0,
+      "conversion_notes": 0,
+      "mean_entities": 10.0345,
+      "mean_relationships": 11.3678,
+      "self_node_f1": 1.0,
+      "self_edge_f1": 1.0,
+      "self_procedure": 0.6264,
+      "fair_metrics": [
+        "node_f1",
+        "edge_f1"
+      ],
+      "unfair_without_caveat": [
+        "procedural_accuracy",
+        "constraint_accuracy"
+      ],
+      "by_corpus": {
+        "imdb": 6,
+        "mimiciv": 6,
+        "tpcds": 6,
+        "tpch": 6,
+        "handcrafted": 150
+      }
+    }
+  }
+}
