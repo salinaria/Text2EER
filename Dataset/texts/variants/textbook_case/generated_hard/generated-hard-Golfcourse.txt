@@ -1,0 +1,11 @@
+Model the data requirements of a golf course management application. Your E/R diagram should accurately represent golfers, courses, holes, tee times, rounds, memberships, and equipment, including cardinalities and participation constraints. Context: Golf course
+
+A golfer is uniquely identified by a golfer_id and is described by a name, a handicap, and a composite address consisting of street, city, state, and zip_code. Each golfer holds exactly one membership, which is uniquely identified by a membership_id and characterized by a type and a fee. A golfer may own any number of pieces of equipment, each uniquely identified by an equipment_id and described by a type and a brand.
+
+A course is uniquely identified by a course_id and is described by a name and a location. Each course contains many holes; a hole is a weak entity that depends on its course for identity, so it is uniquely identified by the composite key (hole_number, course_id) and described by its par and yardage.
+
+A tee time is uniquely identified by the composite key (time_slot, date, course_id). Each tee time is available on exactly one course, and each course offers exactly one tee time per date and time slot.
+
+A round is uniquely identified by a round_id and is described by a date, a score, and the associated time_slot and course_id. A golfer may play many rounds, but each round is played by exactly one golfer. Each round includes many holes, and each hole may be included in many rounds.
+
+A round is scheduled for exactly one tee time and exactly one golfer; conversely, a tee time may be associated with many rounds, and a golfer may have many rounds scheduled. Make your keys explicit and annotate multiplicities on relationships.

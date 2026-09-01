@@ -1,0 +1,7 @@
+We’re putting together a lightweight social‑media style back‑end where people can sign up, share posts, and band together in groups. At the heart of this system is a **Person** entity that captures each user’s unique identifier (personId), their display name, and the exact moment they joined (joinedAt). The personId serves as the primary key, guaranteeing a one‑to‑one mapping between every record and its owner.  
+
+Every time a person decides to post something, we store a **Post** record that carries its own stable identifier (postId), the actual content of the message, and a timestamp of when it was created (createdAt). The postId is the primary key for posts, so we can reliably retrieve, update, or delete any individual post without ambiguity.  
+
+In addition to users and their content, we need a **Group** entity that represents interest circles, communities, or any other collections of people. Each group gets a distinct groupId as its primary key and a human‑readable name.  
+
+All of these identifiers are non‑null and unique, and the tables should enforce referential integrity where appropriate (for example, a post should always belong to a valid person, and a group membership should link to an existing person and group). This structure gives us a clean, extensible foundation for building features like timelines, group feeds, and user profiles.

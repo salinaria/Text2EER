@@ -1,0 +1,17 @@
+The system must keep track of patients, each identified by a unique patient ID (P_ID) and described by their name, sex and address; in addition, every patient has a composite attribute that records the date they were admitted and the date they were discharged.  Doctors, receptionists and nurses are all kinds of employees, so they inherit the employee attributes – an employee ID (EID) that serves as the primary key, salary, employee address, sex, national identifier (NID) and a work‑history field.  Doctors themselves are split into two sub‑types: trainees and permanent doctors.  
+
+Rooms are identified by a room ID (rooms_id) and are characterized by the period during which they are available.  Medicine items are described by a price, a code and a quantity on hand.  
+
+The treatment information is modeled as a weak entity, meaning it does not have its own independent key and must be identified through its relationships with other entities.  Similarly, nurse information is stored as a weak entity.  
+
+A record captures each interaction with a patient; it contains a record number, a reference to the patient (patient_id), the appointment time and a description of the encounter.  Each record is maintained by exactly one receptionist, while a receptionist may maintain many records (1 : many).  
+
+Relationships among the entities are as follows:  
+
+- A bill brings together many treatments, many patients and a single medicine; thus many treatments and many patients can appear on the same bill, but each bill refers to only one medicine.  
+- The assignment relationship links each patient to exactly one room and each room to exactly one patient (one‑to‑one).  
+- The attends relationship pairs each patient with one doctor and each doctor with one patient (one‑to‑one).  
+- Governance connects rooms to nurses: every room is governed by one nurse, while a nurse may govern many rooms (one‑to‑many).  
+- The maintains relationship ties receptionists to records as described above.  
+
+All primary keys are made explicit (P_ID for Patient, rooms_id for Rooms, EID for Employee, and record_no for Record), and the weak entities (Treatment and Nurse) rely on their identifying relationships for uniqueness.  This set of requirements captures the needed structure for tracking patients, staff, rooms, medicines, treatments and the associated administrative processes.

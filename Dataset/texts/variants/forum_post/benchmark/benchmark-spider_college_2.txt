@@ -1,0 +1,1 @@
+The database design for the university system centers around managing academic entities

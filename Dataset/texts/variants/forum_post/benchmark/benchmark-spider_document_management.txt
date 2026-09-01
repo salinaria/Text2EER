@@ -1,0 +1,39 @@
+Hey everyone,
+
+I'm working on a database design for a document management system and could use some eyes on it. Here's what I'm trying to model:
+
+**Users and Roles**
+
+We need a basic RBAC setup. There's a **Roles** entity with `role_code` as the PK and `role_description`. Then **Users** has `user_id` (PK), `role_code` (FK back to Roles), plus `user_name`, `user_login`, and `password`. The relationship is Users → Roles at N:1 — many users can share one role.
+
+**Document Structures**
+
+This is a recursive/hierarchical entity. **Document_Structures** has `document_structure_code` (PK), `parent_document_structure_code` (FK pointing back to itself), and `document_structure_description`. So you can build tree-like structures — a top-level structure can have children, which can have their own children, etc.
+
+**Functional Areas**
+
+Same recursive pattern as document structures. **Functional_Areas** has `functional_area_code` (PK), `parent_functional_area_code` (FK to itself), and `functional_area_description`. Think of it like departments or categories that can nest.
+
+**Images**
+
+Straightforward — **Images** has `image_id` (PK), `image_alt_text`, `image_name`, and `image_url`.
+
+**Documents**
+
+**Documents** has `document_code` (PK), `document_structure_code` (FK to Document_Structures), `document_type_code`, `access_count`, and `document_name`. Each document references exactly one document structure (N:1).
+
+**Document ↔ Functional_Areas (many-to-many)**
+
+Since a document can belong to multiple functional areas and vice versa, I'm using a junction table: **Document_Functional_Areas** with `document_code` and `functional_area_code`. It references Documents (N:1) and Functional_Areas (N:1).
+
+**Document Sections**
+
+**Document_Sections** has `section_id` (PK), `document_code` (FK), `section_sequence`, `section_code`, and `section_title`. Each document can have many sections (N:1). The `section_sequence` field controls ordering.
+
+**Sections ↔ Images (many-to-many)**
+
+To associate images with specific sections, there's a junction table **Document_Sections_Images** with `section_id` and `image_id` as the composite PK. It references Document_Sections (N:1) and Images (N:1).
+
+---
+
+Does this look solid? I'm particularly unsure about the recursive entities — is the self-referencing FK the right approach for Document_Structures and Functional_Areas? Also, should I be adding any constraints I'm missing? Thanks in advance!

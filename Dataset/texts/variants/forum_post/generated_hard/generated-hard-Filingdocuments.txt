@@ -1,0 +1,13 @@
+The database design revolves around managing documents, users, folders, and metadata. At its core are **Documents**, each uniquely identified by `document_id`, with details like `title`, `creation_date`, and `last_modified`. Documents are stored in **Folders**, which are organized hierarchically via `folder_id` and `path`. Each folder is owned by a single **User**, identified by `user_id`, and users have credentials (`username`, `password`, `email`).  
+
+Documents are categorized by **FileTypes** (e.g., PDF, DOCX) via `type_id`, and tagged with **Tags** (`tag_id`, `tag_name`) for classification. Security levels, defined by **SecurityLevel** (`level_id`, `level_name`, `description`), govern access to documents.  
+
+A **weak entity** called **AccessLog** tracks interactions, with `log_id` as its primary key. It links users to documents via `user_id` and `document_id`, recording `access_time` and `access_type` (view, edit, etc.).  
+
+Relationships define how these elements connect:  
+- A **Folder** can contain multiple **Documents** (1:N).  
+- A **User** may author multiple **Documents** (1:N), though each document is tied to one author.  
+- Each **Document** has one **FileType**, one **SecurityLevel**, and may belong to multiple **Tags** (N:N).  
+- **Folders** are exclusively owned by one **User** (1:1).  
+
+This structure ensures flexibility for organizing, securing, and tracking document interactions while maintaining clear ownership and categorization.

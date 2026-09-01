@@ -1,0 +1,7 @@
+Your E/R diagram needs to model two key activities for students: playing video games and participating in sports. Start by defining the *Student* entity to capture core student information—think of identifiers like StuID, personal details (LName, Fname, Age, Sex), academic context (Major, Advisor), and location (city_code). This entity will serve as the foundation, linking to both activities through separate relationships.
+
+Next, create a *Video_Games* entity to represent the games themselves, with attributes like GameID, GName, and GType. Students interact with these games, so you’ll need a *Plays_Games* relationship to track how much time each student spends playing (Hours_Played). Since a student can play many games and a game can be played by many students, this is a many-to-many relationship, but the *Plays_Games* relationship itself also acts as a weak entity—it only exists in the context of a specific student and game.
+
+For sports participation, introduce a *SportsInfo* entity to store details like SportName, HoursPerWeek, GamesPlayed, and whether the student is OnScholarship. Each student can engage in multiple sports, so this, too, is a many-to-one relationship from *SportsInfo* to *Student*.
+
+Finally, ensure all relationships are properly constrained: a student must exist to log game play or sports participation, and each entry in *Plays_Games* or *SportsInfo* must reference a valid student. This keeps your model consistent while capturing the interplay between students, their gaming habits, and athletic involvement.

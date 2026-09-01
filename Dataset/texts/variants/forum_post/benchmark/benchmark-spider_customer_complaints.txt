@@ -1,0 +1,19 @@
+Hey there! I've been working on a database design for a customer service system, and I wanted to walk you through the main entities and relationships I've laid out. It's pretty straightforward, but I want to make sure I've covered all the bases.
+
+First off, we have four main entities: Staff, Customers, Products, and Complaints. Each of these has some key attributes. For Staff, we need to track a unique staff_id along with their gender, first_name, last_name, email_address, and phone_number. The staff_id will serve as the primary key here.
+
+Next, we have Customers. Each customer will have a customer_id as their primary key. We'll also store their customer_type_code, address information (address_line_1, address_line_2, town_city, state), email_address, and phone_number.
+
+Products is another important entity. The product_id will be the primary key, and we'll include parent_product_id to handle any product hierarchies. Other attributes like product_category_code, date_product_first_available, date_product_discontinued, product_name, product_description, and product_price will give us a good overview of each product.
+
+Finally, we have Complaints. Each complaint will have a unique complaint_id as its primary key. We'll link complaints to the relevant product and customer using the product_id and customer_id foreign keys. We'll also track the complaint_outcome_code, complaint_status_code, complaint_type_code, date_complaint_raised, date_complaint_closed, and the staff_id of the staff member handling the complaint.
+
+Now, for the relationships between these entities:
+
+1. Each Complaint is linked to one Customer, and a Customer can have multiple Complaints. So, it's a many-to-one relationship between Complaints and Customers.
+
+2. Similarly, each Complaint is associated with one Product, while a Product can be linked to multiple Complaints. Again, this is a many-to-one relationship.
+
+3. Lastly, each Complaint is handled by one Staff member, and a Staff member can oversee multiple Complaints. This is another many-to-one relationship.
+
+I think that covers the main points. Let me know if you have any questions or suggestions!

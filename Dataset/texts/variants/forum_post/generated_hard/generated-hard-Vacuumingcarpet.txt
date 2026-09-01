@@ -1,0 +1,25 @@
+Alright, let's lay out the database needs for this system. We need to track everything from carpets and vacuum cleaners to the sessions when they’re used, the rooms they’re in, the people doing the vacuuming, maintenance logs, and cleaning solutions.  
+
+Starting with the core entities:  
+
+- **Carpet**: Each carpet has a unique ID (carpet_id) to tell them apart, plus details like material, size, and when it was last cleaned (last_cleaned_date).  
+- **VacuumCleaner**: Identified by its serial number (serial_number), we need to track the model, brand, and when it was purchased (purchase_date).  
+- **VacuumingSession**: This is a "weak" entity, meaning it doesn’t stand alone—it needs another entity to exist (like a user or vacuum cleaner). Each session has a unique ID (session_id), a date, start time, and end time.  
+- **Room**: Rooms are identified by room_id, with attributes for the name (room_name), floor type (floor_type), and area (area).  
+- **User**: Each user has a user_id (primary key), username, password, role, and a composite name made of first_name and last_name.  
+- **MaintenanceLog**: Another weak entity, this log entry (log_id) needs a date and a description of what happened. It depends on a vacuum cleaner to make sense.  
+- **CleaningSolution**: Solutions like liquid cleaners or powders are tracked by solution_id, with a name, manufacturer, and type (e.g., "all-purpose").  
+
+Now, how these things relate. A **VacuumingSession** "performs" an action *on* a specific **Carpet**—but only one session per carpet at a time (1:1). The same session also uses exactly one **VacuumCleaner** (1:1).  
+
+A **Room** "contains" many **Carpets** (1:N)—one room can have multiple carpets, but each carpet belongs to one room.  
+
+A **User** "conducts" many **VacuumingSessions** (1:N)—one person can do multiple sessions, but each session is led by one user.  
+
+A **VacuumCleaner** "requires" many **MaintenanceLogs** (1:N)—each vacuum might need multiple maintenance entries over time, but a log is tied to one vacuum.  
+
+A **VacuumingSession** also "uses" many **CleaningSolutions** (1:N)—a session might use multiple solutions (like a pre-treatment spray and a post-cleaning liquid), but each solution can be used in many sessions.  
+
+Finally, a **VacuumCleaner** can be "compatible with" many **CleaningSolutions** (N:N)—some vacuums work with specific solutions, and solutions can work with multiple vacuums.  
+
+Everything needs to tie together clearly, with keys and multiplicities specified so there’s no ambiguity. Let’s make sure the weak entities (VacuumingSession, MaintenanceLog) always link back to their parent entities to keep things consistent!

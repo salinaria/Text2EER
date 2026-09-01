@@ -1,0 +1,9 @@
+The database design centers around events, attendees, and supporting entities. At its core are **Concerts**, each identified by a unique concert_id, with details like date and start_time. Every concert is hosted at a single **Venue**, which has a venue_id, name, capacity, and address. Venues can accommodate multiple concerts, but each concert occupies one venue.  
+
+Performances at concerts are tied to **Artists**, who are uniquely identified by artist_id and have names and genres. An artist can perform at multiple concerts, but each concert features a set of artists. Additionally, each concert is managed by a team of **Staff** members, identified by staff_id and job_title. While a concert has one manager, it may involve multiple staff roles.  
+
+Tickets for concerts are tracked through the **Ticket** entity, with each ticket having a unique ticket_id, price, and seat_number. Customers, identified by customer_id and name, purchase tickets. A customer can own multiple tickets, but each ticket is linked to a single customer. Tickets are also associated with the concert they belong to, allowing tracking of sales per event.  
+
+**Customers** also have composite addresses composed of street, city, state, and zip_code, alongside a phone number. Concerts may receive support from **Sponsors**, who contribute funds and are identified by sponsor_id and sponsor_name. A single concert can have multiple sponsors, and sponsors may also support concerts through artists.  
+
+Finally, **Artists** and **Sponsors** both contribute to concerts via the supported_by relationship, which allows a concert to be backed by multiple artists and sponsors. This structure ensures comprehensive tracking of events, participants, and financial or creative contributions.

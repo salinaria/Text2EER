@@ -1,0 +1,21 @@
+We’re designing a database to support tracking repairs and maintenance operations for printers, focusing on issues, technicians, parts, and service contracts. Let’s start with the core entities.  
+
+First, the **Printer** entity needs to capture basic details and location. Each printer has a unique identifier (printer_id), a model name, and a physical location (street, city, state, zip_code). Next, the **Issue** entity tracks details of problems reported. Each issue has a unique identifier (issue_id), a description, the date it was reported (date_reported), and its current status (e.g., pending, in progress, resolved).  
+
+**Technician** is another key entity, with a unique technician_id as the primary key. They have a name, phone number, area of expertise (e.g., hardware, software), and a composite address (street, city, state, zip_code) for contact.  
+
+Then there’s the **RepairLog**, which is a weak entity since it depends on an issue to exist. It includes a unique log_id, the date the repair was completed (date_repaired), a description of what was fixed (description_of_repair), and the cost (cost).  
+
+The **Part** entity tracks components used in repairs. Each part has a unique part_number (primary key), a name, manufacturer, and price.  
+
+Customers interacting with the service also need representation through the **Customer** entity, with a customer_id (primary key), name, email, and phone number.  
+
+Finally, **ServiceContract** manages contractual coverage. Each contract has a unique contract_id (primary key), a start date (start_date), end date (end_date), and a coverage level (e.g., basic, premium) to define service terms.  
+
+Now, relationships between these entities. A single printer can have multiple issues reported over time, so there’s a "reports" relationship from Printer (1) to Issue (N). Each issue is handled by one technician, but a technician can fix many issues, so "assigned_to" links Issue (1) to Technician (N). A technician can maintain multiple repair logs (e.g., tracking each repair they complete), making "creates" a one-to-many link from Technician (1) to RepairLog (N).  
+
+Repair logs often require specific parts, so "uses" connects RepairLog (1) to Part (N) (one log might use multiple parts, or a part could be used in multiple logs). Each repair log also corresponds to exactly one reported issue, so "addresses" is a one-to-one link between RepairLog (1) and Issue (1).  
+
+A printer is covered by one service contract, and each contract serves one customer, creating a "covered_by" relationship that ties Printer (1), Customer (1), and ServiceContract (1) together. Lastly, customers can report multiple issues over time, so "files" links Customer (1) to Issue (N).  
+
+This design ensures we can track every printer’s issues, the technicians fixing them, parts used, contracts governing coverage, and customer interactions—all with clear primary keys and cardinalities to enforce data integrity.

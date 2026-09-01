@@ -1,0 +1,33 @@
+You are asked to develop a conceptual data model for a company’s sales and operations environment. The model should represent offices, employees, customers, product lines, products, orders, and payments. Identify each entity set, list its attributes, and designate the primary key that uniquely identifies instances of that set.  
+
+For the Offices entity, include the attributes officeCode, city, phone, addressLine1, addressLine2, state, country, postalCode, territory, and officeLocation, with officeCode serving as the primary key.  
+
+The Employees entity comprises employeeNumber, lastName, firstName, extension, email, reportsTo, jobTitle, and officeCode; employeeNumber is the primary key.  
+
+Customers are described by customerNumber, customerName, contactLastName, contactFirstName, phone, addressLine1, addressLine2, city, state, postalCode, country, salesRepEmployeeNumber, creditLimit, and customerLocation, where customerNumber is the primary key.  
+
+ProductLines consist of productLine, textDescription, htmlDescription, and image, with productLine as the primary key.  
+
+Products contain productCode, productName, productScale, productVendor, productDescription, quantityInStock, buyPrice, MSRP, and productLine, and are identified by the primary key productCode.  
+
+Orders include orderNumber, orderDate, requiredDate, shippedDate, status, comments, and customerNumber, using orderNumber as the primary key.  
+
+Payments are defined by checkNumber, paymentDate, amount, and customerNumber, with checkNumber as the primary key.  
+
+Next, specify the relationship sets that connect these entities and indicate their cardinalities.  
+
+A many‑to‑many association named Associates_Products_Orders links Products and Orders, allowing a product to appear in many orders and an order to contain many products.  
+
+The hierarchical reporting structure among staff is captured by References_Employees_to_Employees, which relates an employee to the employee who manages them (each employee reports to at most one manager).  
+
+Employees are assigned to offices through References_Employees_to_Offices, indicating that many employees work in a single office while each employee is associated with exactly one office.  
+
+Customers are linked to their sales representatives via References_Customers_to_Employees, showing that many customers may be served by one employee and each customer is assigned to one sales‑rep employee.  
+
+Products belong to product lines through References_Products_to_ProductLines, meaning many products can be part of one product line and each product is associated with a single product line.  
+
+Orders are placed by customers via References_Orders_to_Customers, allowing a customer to submit many orders while each order is tied to exactly one customer.  
+
+Finally, payments are recorded against customers with References_Payments_to_Customers, so a customer can make many payments and each payment is made by exactly one customer.  
+
+Your task is to identify these entities, attributes, keys, and relationships, and to depict all of the stated constraints using an E/R diagram.

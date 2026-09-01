@@ -1,0 +1,27 @@
+We need a database that can keep track of everything happening on a content‑sharing platform where people can write articles, post photos, comment on what they see, leave messages for each other and keep a list of friends.  
+
+Each user should be stored with a username, a unique ID number, their gender and a mailbox address so we can contact them. Articles belong to a user and have their own ID, a title, the full text, a reference to the article type they belong to and the ID of the author who wrote them. Article types themselves are simple look‑up records that just hold an ID and a name like “news”, “tutorial” or “review”.  
+
+Photos are another kind of user‑generated content; each photo gets an ID, a picture name, the ID of the user who uploaded it and a path where the image file is stored.  
+
+Comments let users react to articles. Every comment has an ID, the comment text, the ID of the article it is attached to and the ID of the user who wrote it (the commentator).  
+
+Users can also leave private messages for one another. A leave‑a‑message record stores an ID, the message content, the ID of the user who sent it (the commentator) and the ID of the user who is supposed to receive it (the respondent).  
+
+To model friendships we have a Buddy entity. Each buddy entry has an ID, the username of the user who owns the list and the name of the friend they have added.  
+
+Finally we need a way to represent any other registered users that might appear in relationships but don’t have a dedicated profile in our core tables – we’ll just keep an “Other registered users” entity for that purpose.  
+
+Now for the connections:  
+
+- A user can write many articles, but each article is tied to exactly one user (one‑to‑many from user to article).  
+- A user can have many buddy entries, while each buddy entry belongs to a single user (one‑to‑many from user to Buddy).  
+- Likewise a user can upload many photos, each photo belonging to one user (one‑to‑many from user to photo).  
+- A user can select many article types (think of following categories), and each article type can be selected by many users (one‑to‑many from user to Article type).  
+- A user can view many comments, and each comment is viewed by exactly one user (one‑to‑many from user to comment).  
+- Comments can be published to many other registered users, and each of those users can see many comments (many‑to‑many between comment and Other registered users).  
+- A user can view many leave‑a‑message records, each message being viewed by one user (one‑to‑many from user to leave a message).  
+- Articles can be read by many other registered users, and each of those users can read many articles (many‑to‑many between article and Other registered users).  
+- Finally, leave‑a‑message records can be published to many other registered users, and each of those users can receive many such messages (many‑to‑many between leave a message and Other registered users).  
+
+Putting all of these pieces together will give us a schema that supports storing users, their articles, photos, comments and messages, lets us organize articles by type, tracks friendships and lets any registered user interact with the content in the ways described.

@@ -1,0 +1,9 @@
+Hey everyone, I'm working on a database design for an order management system and could use some feedback on the structure. Here's what I'm dealing with:
+
+We need to track customers — each has a CustomerID, name, and address. Customers place orders, and each order gets an OrderID, a date, and we'll calculate the amount from the line items. An order can only have one invoice, and each invoice belongs to exactly one order — invoice number and delivery date on that side.
+
+Now the items: each item has a code, name, reorder level, unit of measure, unit price, and quantity on hand. Items belong to categories (category code and name), and an item sits in exactly one category, but a category can have many items.
+
+Orders and items have a many-to-many relationship since an order can contain multiple items and the same item can appear across many orders. I'm thinking a junction table for that with quantities per line.
+
+Does this sound right? Any gotchas I'm missing with the invoice-to-order one-to-one or the category setup?

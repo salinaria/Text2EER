@@ -1,0 +1,15 @@
+Hey everyone, I'm working on a database design for what's basically a group trip planning system — think of it like a camping or road trip organizer where people coordinate what they're bringing, where they're going, and what they'll do. I could really use some feedback on my approach.
+
+Here's what I'm trying to model:
+
+We've got **People** at the center of everything. Each person has a `person_id` as their primary key, plus a `name` and `phone_number`. Addresses are stored as a composite of `street`, `city`, and `zip_code` — I figured that made more sense than a single blob field.
+
+Then there are the things people bring. We track **Food** (with `food_id`, `name`, and `description`), **Drinks** (`drink_id`, `name`, `type`, and `volume`), and **Games** (`game_id`, `name`, and `rules`). Each of these has its own primary key. The relationships here are all many-to-many — a person can bring multiple foods, a food can be brought by multiple people, same pattern for drinks and games. So we've got `brings_food`, `brings_drink`, and `brings_game` connecting Person to each of those entities with N:N cardinalities.
+
+For logistics, there's **Transportation** — vehicles with a `transportation_id`, `type`, `capacity`, and a `driver_id`. Each person can provide multiple vehicles (N:1 from Transportation back to Person), and each vehicle travels to exactly one location (1:1 with Location). Speaking of which, **Locations** have a `location_id`, `name`, `latitude`, and `longitude`.
+
+**Activities** are things like "hike" or "bonfire" — they've got an `activity_id`, `name`, `description`, `start_time`, and `end_time`. The tricky relationship here is `participates_in`, which is a ternary relationship connecting Person, Location, and Activity. A person can participate in many activities, an activity can have many people, but each participation instance is tied to exactly one location (N:1:N across Person:Location:Activity).
+
+Finally, there's **Items** — and this one's a weak entity. Items have an `item_id`, `name`, `description`, and an `owner_id`, but they can't exist without being owned by someone. The `owns` relationship is 1:N from Person to Item, so the item's identity is partially dependent on its owner.
+
+I'm wondering if I'm handling the weak entity correctly and whether the ternary relationship is the right call for `participates_in`. Any thoughts or suggestions would be awesome — thanks in advance!

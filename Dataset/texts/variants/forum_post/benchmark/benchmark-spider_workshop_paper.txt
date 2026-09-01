@@ -1,0 +1,5 @@
+Hey folks, I'm trying to bang out a quick schema for a peer-reviewed workshop system and could use some eyeballs on it. The core idea is to track workshops, the papers submitted to them, and the final acceptance decisions. Each workshop is gonna have its own unique ID, a date, venue, and name—pretty straightforward stuff. Papers will also get a unique ID, along with their scores, author, and the college they're coming from.
+
+Now, the tricky bit is linking everything together. We need to know which papers were accepted to which workshops and whether they got in or not. So, I'm thinking we'll have an "Acceptance" entity that ties a paper's Submission_ID to a Workshop_ID and includes the final Result (like 'Accepted' or 'Rejected'). This way, each workshop can have multiple papers associated with it, but each paper only gets one result per workshop.
+
+Does this cover everything, or am I missing something obvious? Any suggestions on how to structure the relationships or attributes better? Cheers!

@@ -1,0 +1,11 @@
+We need a database to keep track of professors and the courses they teach, right? Let’s start with the core entities: **Professor** and **Course**.  
+
+A **Professor** should have details like their unique identification (ssn, which will be the primary key), their name, age, academic rank (like Assistant Professor or Full Professor), and their area of expertise (specialty). That covers everything we need to uniquely identify and describe a professor.  
+
+Then there’s the **Course** entity. Each course needs a unique identifier (courseid, primary key), a name (like "Introduction to Database Systems"), and the number of credits it’s worth. These attributes let us track what courses exist and what they’re worth.  
+
+Now, how do professors and courses connect? Professors teach courses, so we need a relationship called **Teaches** to link them. A single professor can teach multiple courses—for example, Dr. Smith might teach both "Algorithms" and "Databases"—so a professor can be associated with many courses. On the flip side, a single course might be taught by multiple professors, especially if it’s a large class or a seminar with multiple instructors. So the Teaches relationship should allow a course to be linked to several professors too.  
+
+To formalize this, the Teaches relationship will include foreign keys referencing the primary keys of Professor (ssn) and Course (courseid). This way, we can track exactly which professor is teaching which course, and since the multiplicities are set to "one-to-many" from Professor to Course (a professor teaches many courses) and "many-to-one" from Course to Professor (a course is taught by many professors), we cover all possible teaching scenarios.  
+
+Putting it all together, the database needs to store professor details, course details, and the teaching relationships between them—with ssn and courseid as the unique identifiers to link everything up.

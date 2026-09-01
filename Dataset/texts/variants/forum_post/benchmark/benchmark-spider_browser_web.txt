@@ -1,0 +1,11 @@
+We need a database that keeps track of web client accelerators, the browsers they work with, and the details of those compatibilities.  
+
+First, we’ll store information about each accelerator in a table called **Web_client_accelerator**. Every accelerator gets a unique identifier (**id**) that serves as the primary key, and we’ll also record its **name**, the **Operating_system** it runs on, the **Client** it belongs to, and the type of **Connection** it uses.  
+
+Next, we’ll have a **browser** table to capture the browsers we care about. Each browser is identified by its own **id** (the primary key), and we’ll keep track of the browser’s **name** and its current **market_share**.  
+
+To link accelerators with the browsers they support, we’ll create an **accelerator_compatible_browser** table. This table stores the pairing of an accelerator and a browser, using the accelerator’s **id** as **accelerator_id** and the browser’s **id** as **browser_id**. In addition, we note the **compatible_since_year** indicating when that particular accelerator first became compatible with the browser. The primary key for this table is the **accelerator_id** (meaning each accelerator can appear only once per row, while the browser_id can repeat across rows).  
+
+Finally, we need two relationships to enforce the correct linkages. The first relationship ties **accelerator_compatible_browser** to the **browser** table: many compatibility rows can point to the same browser, but each browser is represented by a single entry in its own table (an N‑to‑1 cardinality from the compatibility table to the browser table). The second relationship connects **accelerator_compatible_browser** back to the **Web_client_accelerator** table: again, many compatibility rows can refer to the same accelerator, while each accelerator appears as a single entry in its table (another N‑to‑1 cardinality from the compatibility table to the accelerator table).  
+
+Putting it all together, the schema lets us query which browsers work with which accelerators, see how long that compatibility has existed, and pull in the accelerator’s operating system, client, and connection details, as well as the browser’s name and market share. This covers all the required entities, attributes, primary keys, and relationship cardinalities.

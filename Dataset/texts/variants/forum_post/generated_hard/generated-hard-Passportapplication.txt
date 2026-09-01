@@ -1,0 +1,9 @@
+The database design revolves around tracking applicants and their associated data during a process involving forms, documents, passports, and payments. At the core is the **Applicant** entity, uniquely identified by an application ID. Each applicant provides personal details like name, date of birth, gender, and a composite address (street, city, state, zip code), along with a phone number.  
+
+Applicants must submit an **ApplicationForm**, which is tied directly to one applicant and has a unique form ID, submission date, and status. This form requires multiple **Documents**, each with a document ID, type, and upload date, establishing a one-to-many relationship between forms and documents.  
+
+Each applicant holds exactly one **Passport**, identified by a passport number, which includes issue and expiry dates and the issuing country. The **Country** entity records country codes and names, linking to passports via the issuing country. Applicants may also have multiple **EmergencyContacts**, each with a contact ID, name, relationship to the applicant, and phone number.  
+
+Financial transactions are managed through **Payments**, uniquely identified by a payment ID, with details like date, amount, and method. Each payment is linked to a single applicant.  
+
+A unique relationship connects applicants to countries through **ApplicationForms**, allowing an applicant to apply from multiple countries while associating each form with one country. Weak entities like **ApplicationForm**, **Document**, **EmergencyContact**, and **Payment** depend on their owning entities for existence, ensuring data integrity. All relationships enforce cardinality constraints, such as one applicant submitting one form or having multiple emergency contacts.

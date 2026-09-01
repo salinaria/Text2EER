@@ -1,0 +1,9 @@
+The database design includes three core entities: **players**, **matches**, and **rankings**.  
+
+The **players** entity stores personal details such as `player_id` (primary key), `first_name`, `last_name`, `hand`, `birth_date`, and `country_code`. Each player is uniquely identified by `player_id`.  
+
+The **matches** entity captures extensive tournament and match-specific data, including `tourney_date`, `tourney_name`, `surface`, `round`, `score`, and player-specific metrics for both the winner and loser. Attributes like `loser_age`, `loser_rank`, `winner_seed`, and `minutes` provide granular insights into match outcomes.  
+
+The **rankings** entity tracks players’ performance over time, with attributes such as `ranking_date`, `ranking`, `player_id`, `ranking_points`, and `tours`. This allows for historical analysis of player standings.  
+
+Relationships connect **matches** to **players** (a single match links to one player, likely the loser or winner) and **rankings** to **players** (each ranking entry corresponds to one player). These relationships ensure data integrity and support queries about player involvement in matches and their evolving rankings.

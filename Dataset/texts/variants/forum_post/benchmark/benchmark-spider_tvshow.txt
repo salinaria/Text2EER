@@ -1,0 +1,9 @@
+Hey everyone, I’m trying to design a database for tracking TV content—specifically channels, series, and cartoons—and wanted to bounce some ideas off you. Here’s what I’m thinking about:
+
+We’ll need to store details about TV channels, like their unique identifiers, the countries they’re based in, the languages they broadcast in, and whether they offer high-definition, pay-per-view, or package options. The content they carry—whether it’s standard TV shows or cartoons—should also be logged, including things like pixel aspect ratio and whether they’re part of a subscription package.
+
+Now, for the actual content itself, we’ve got two main types: regular TV series and cartoons. Both should have their own tables with unique IDs, but they’ll diverge a bit in their attributes. TV series will need episode details like air dates, ratings, audience shares, and viewer counts, while cartoons will focus on creative credits (like directors and writers) and production codes. Both should link back to the channel that originally aired them, since a single channel can host multiple series or cartoons.
+
+The key relationships here are that a TV series or cartoon belongs to exactly one channel, but a channel can have many series and cartoons. So, the "References_TV_series_to_TV_Channel" and "References_Cartoon_to_TV_Channel" relationships are both many-to-one, with the channel side being the mandatory parent. Makes sense?
+
+I’m curious if anyone sees any gaps or potential optimizations—I’m still figuring out if there’s a better way to structure this!

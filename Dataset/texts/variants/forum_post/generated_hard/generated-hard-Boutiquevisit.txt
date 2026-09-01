@@ -1,0 +1,13 @@
+Hey everyone, I'm working on a database for a thrift store and could use some fresh eyes on the design. Here's what I'm dealing with:
+
+We've got customers who come in — each has an ID, name, phone number, and a full address broken down into street, city, state, and zip. Employees are tracked with their own ID, role, salary, and their name split into first and last. 
+
+Visits are weak entities tied to customers — each visit has its own ID, date, time, and duration, but it only exists in the context of a customer. One customer can have many visits, but each visit belongs to exactly one customer. Employees assist on visits — one employee can help with many visits, each visit gets one employee.
+
+When a visit leads to a purchase, that's a one-to-one thing — each visit either results in one purchase or none, and each purchase comes from exactly one visit. Purchases are also weak entities with their own ID, date, and total amount. Customers place purchases directly too — one customer, one purchase, same deal.
+
+Purchases can include multiple items, but each item on a purchase is just listed once per purchase line. Items have their own ID, description, size, color, and price. Items come from suppliers — each item has one supplier, but a supplier can provide tons of items. Suppliers have an ID, name, contact person, and a full address like customers do.
+
+Finally, discounts can be applied to purchases — one discount per purchase max, each discount has an ID, percentage, and start/end dates.
+
+Does this structure make sense? Am I missing any obvious constraints or overcomplicating the weak entities? Thanks in advance!

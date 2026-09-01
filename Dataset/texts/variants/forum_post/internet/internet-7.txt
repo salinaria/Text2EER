@@ -1,0 +1,7 @@
+Hey everyone, I'm working on a database design for a university system and could use some feedback on the requirements. Here's what I'm dealing with:
+
+We need to track faculty members with their ID, name, position, contact info, email, password, and gender. Students have roll numbers, student IDs, usernames, names, date of birth, email, age, contact, gender, and current semester. Courses are identified by code, name, and course ID. Subjects just have a name and subject ID. Exams need room number, date, time, and an exam code. Departments have a name and department ID.
+
+For relationships: each faculty member teaches many students, but each student has one primary faculty advisor (or at least that's how the teaches relationship works). Students can enroll in multiple courses, and courses can have many students enrolled. Faculty can teach multiple subjects, but each subject is taught by one faculty member. Faculty belong to exactly one department, but a department can have many faculty members. Exams are conducted by departments — each exam belongs to one department, but a department conducts many exams. Similarly, courses are handled by departments — each course belongs to one department, but a department handles many courses.
+
+Does this structure make sense? Any obvious issues with the cardinalities or missing constraints?

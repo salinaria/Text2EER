@@ -1,0 +1,30 @@
+To model the souvenir shop system, we'll need to design a database schema that captures all the essential entities and their relationships. Here's a breakdown of the main components:
+
+First, we have the **Customer** entity, which will hold all the key details about customers. Each customer will be uniquely identified by a customer_id. Additionally, we'll store their name, phone_number, and a composite address that breaks down into street, city, state, and zip_code.
+
+Next is the **Souvenir** entity, which represents the items available for purchase. Each souvenir will have a unique souvenir_id, along with its name, a description, and its price.
+
+To categorize the souvenirs, we have a **Category** entity. Each category will have a category_id as its primary key, a category_name, and a description.
+
+The **Shop** entity will contain information about the physical shops. Each shop will have a shop_id as its primary key, a shop_name, its location, and its opening_hours.
+
+Purchases made by customers will be recorded in the **Purchase** entity. Each purchase will be uniquely identified by a purchase_id, and we'll also track the purchase_date and total_amount.
+
+Payments made for purchases will be represented by the **Payment** entity. This is a weak entity that depends on the Purchase entity. Each payment will have a payment_id, the payment_method used, the payment_date, and the amount.
+
+For online orders, we'll have an **OnlineOrder** entity, which is also a weak entity dependent on Purchase. Each online order will have an order_id, a composite shipping_address (street, city, state, zip_code), the order_date, and the expected delivery_date.
+
+Customer feedback on souvenirs will be captured in the **Review** entity, another weak entity. Reviews will have a review_id, a rating, and any comments provided by the customer.
+
+Now, let's outline the key relationships between these entities:
+
+• A Customer can make multiple Purchases, but each Purchase is made by one Customer.
+• A Purchase can include multiple Souvenirs, and each Souvenir can be part of multiple Purchases.
+• Each Souvenir belongs to one Category, but a Category can contain multiple Souvenirs.
+• A Souvenir is sold by one Shop, but a Shop can sell multiple Souvenirs.
+• Each Purchase is processed by one Payment, and each Payment is associated with one Purchase.
+• A Customer can write one Review for a Souvenir, and each Review is written by one Customer for one Souvenir.
+• A Purchase can be placed for one OnlineOrder, and each OnlineOrder is associated with one Purchase.
+• Finally, Customers can visit multiple Shops, and Shops can be visited by multiple Customers.
+
+This schema should effectively model the souvenir shop's operations, covering both in-store and online interactions.

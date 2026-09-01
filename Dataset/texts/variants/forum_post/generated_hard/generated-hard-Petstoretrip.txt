@@ -1,0 +1,13 @@
+Hey folks, I'm trying to design a database for this pet clinic and I'm kinda stuck on how to structure it all. So, we've got customers who own pets, right? Each customer has a unique ID, name, address (broken down into street, city, state, and zip code), and a phone number. Pets have their own unique IDs, names, species, breeds, and birthdates.
+
+Now, customers make purchases, which have their own IDs, purchase dates, and total amounts. Each purchase includes multiple products, which are tracked by product IDs, names, descriptions, prices, and stock quantities. So, a purchase can have many products, and a product can be part of many purchases.
+
+We also have visits, which are recorded for pets. Each visit has an ID, date, and reason. A visit involves one pet, one veterinarian, and one employee. The veterinarian has their own unique ID, name, and specialty. Employees, on the other hand, have IDs, names, titles, and salaries.
+
+Vaccinations are a bit special—they're a weak entity, meaning they depend on another entity for their existence. Each vaccination has an ID, vaccine name, date administered, and next due date. A pet can have many vaccinations, and each vaccination is associated with one veterinarian and one pet.
+
+Finally, employees process purchases, so there's a relationship where one employee can process many purchases. Also, visits are conducted by employees, so one employee can conduct many visits.
+
+Oh, and there's this ISA relationship where veterinarians and employees are specialized roles under a more general "Person" entity. I'm not entirely sure how to handle that part yet.
+
+Any help or suggestions on how to model this would be greatly appreciated!

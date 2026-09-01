@@ -1,0 +1,29 @@
+Hey everyone, I'm working on a hospital management system and could really use some design advice. Here's what I'm trying to model:
+
+**Core entities:**
+
+- **Patient** — patient_id (PK), first_name, last_name, date_of_birth, gender, phone_number
+- **Doctor** — doctor_id (PK), first_name, last_name, specialization
+- **Appointment** — appointment_id (PK), date, time, room_number
+- **MedicalTest** — test_id (PK), test_name, normal_range, test_date
+- **InsuranceProvider** — provider_id (PK), provider_name, address
+
+**Weak entities (these need owner relationships):**
+
+- **TestResult** — result_id (PK), result_value, units, interpretation
+- **Prescription** — prescription_id (PK), drug_name, dosage, frequency, start_date, end_date
+- **Payment** — payment_id (PK), payment_date, payment_amount, payment_method
+
+**Relationships:**
+
+- **Schedules** (Patient → Appointment): 1:N — one patient can have many appointments
+- **Conducts** (Doctor → Appointment): 1:N — one doctor conducts many appointments
+- **Requests** (Appointment → MedicalTest): 1:N — one appointment can request many medical tests
+- **Undergoes** (MedicalTest → TestResult): 1:N — one medical test can have many results
+- **HasInsurance** (Patient → InsuranceProvider): 1:N — one patient can have many insurance providers
+- **Writes** (Doctor → Patient → Prescription): ternary, 1:N:N — one doctor writes many prescriptions for many patients
+- **Invoices** (Patient → Payment): 1:N — one patient can have many payments
+
+My main confusion is around the weak entities — specifically how to properly represent the identifying relationships for TestResult, Prescription, and Payment. Should TestResult be weakly dependent on MedicalTest? And for Prescription, since it's a ternary relationship with Doctor and Patient, how do I handle the weak entity part there? Same question for Payment with the Invoices relationship.
+
+Thanks in advance!

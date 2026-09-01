@@ -1,0 +1,23 @@
+We need a database that can keep track of everything that goes on around an airport’s flight operations. At the core we have an **Airport** entity; each airport is identified by its unique **Airport_code** and also stores the city it’s in, the state, and a descriptive name.  
+
+Next we model the different kinds of aircraft that might be used. An **Airplane_Type** is described by a **Type_name** (which serves as its primary key), the maximum number of seats it can carry, and the company that manufactures it. Individual **Airplane** instances are then tracked by an **Airplane_id** and record the total number of seats actually installed on that particular plane.  
+
+Flights are broken down into legs. A **Flight** is identified by its flight **Number**, the days of the week it operates (**Weekdays**), and the airline that runs it. Each flight consists of one or more **Flight_Leg** segments; a leg is a weak entity identified by **Leg_no** and depends on its parent flight for identification.  
+
+For every leg we need to know where it starts and ends. The **Departure_Airport** relationship links a leg to the airport where it takes off, with each leg having exactly one departure airport while an airport can be the departure point for many legs. Likewise, the **Arrival_Airport** relationship connects a leg to its destination airport, again with a one‑to‑many pattern from airport to legs.  
+
+Legs are instantiated on specific calendar dates. A **Leg_Instance** is a weak entity whose primary key is the **Date** of that particular occurrence; it also stores how many seats are still available (**No_of_avail_seats**) for that instance. Each leg can have many instances (one per day it is scheduled), while each instance belongs to exactly one leg.  
+
+The actual airplane that operates a given leg instance is recorded through the **Assigned** relationship: an airplane is assigned to one leg instance at a time, but a leg instance gets exactly one airplane, and an airplane can be assigned to many different instances over time.  
+
+When a leg instance actually flies, it departs from and arrives at airports. The **Departs** relationship ties a leg instance to its departure airport (many instances can depart from the same airport, each instance has one departure airport), and the **Arrives** relationship does the same for the arrival airport.  
+
+Seats on an airplane are modeled as a weak entity **Seat**, identified by **Seat_no**. A seat can be reserved for at most one leg instance, and a leg instance can have at most one reservation for a given seat—this is captured by the **Reservation** relationship, which is one‑to‑one between seat and leg instance.  
+
+Finally, we need to store pricing information. A **Fare** is a weak entity identified by a **Code**, with an associated **Amount** and any **Restriction** that applies (e.g., advance purchase rules). Each flight offers many fares (different classes or promotional codes), while a fare belongs to exactly one flight, expressed by the **Fares** relationship (one flight to many fares).  
+
+To round out the model, we also capture which airplane types are capable of using which airports via the **Can_Land** relationship—many airport‑type pairs are allowed, indicating that any number of airplane types can land at any number of airports, subject to operational constraints.  
+
+And we link each physical airplane to its type with the **Type** relationship: many airplanes are of one specific airplane type, while each airplane type can be the model for many airplanes.  
+
+Putting all of these pieces together gives us a complete schema that can answer questions about which flights are scheduled on a given day, what seats are still open, what fares are available, which aircraft are assigned to each leg, and where each leg starts and ends—all while respecting the key and participation constraints outlined above.

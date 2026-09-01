@@ -1,0 +1,7 @@
+We need a database to support a content-sharing platform where users create and manage websites, populate them with pages, and interact via comments. Each user has a unique identifier, username, password, and join date, and is assigned one or more roles that define their permissions. Users can follow other users, forming a social network layer.  
+
+Websites belong to exactly one user (the owner), and each website can host multiple pages—though every page must be tied to a single website. A page includes a title, content body, and timestamp of its last update, and is considered weak because it cannot exist independently of its parent website. Each page uses exactly one template (defined by its HTML and CSS code), but templates may be reused across many pages.  
+
+Pages can display multiple images—each with a filename, size, upload date, and resolution (width and height)—and images may appear on many pages. Comments are also weak entities, tied to a specific page, and include the comment text and timestamp; any page may receive many comments, and each comment originates from one user, though a user may post many comments across different pages.  
+
+Roles provide a flexible permissions model, with each user holding at least one role, and roles can be shared among multiple users. The system must also track user-to-user follow relationships, allowing a user to follow many others while being followed by many users in turn.

@@ -1,0 +1,16 @@
+Hey folks,
+
+I’m putting together a little database to keep track of who supplies what parts to which projects, and I need to capture the quantity of each supply as well. The core ideas I have are:
+
+- A **Supplier** entity that’s just identified by its name (Sname).  
+- A **Project** entity identified by the project name (Proj_name).  
+- A **Part** entity identified by the part number (Part_no).  
+- A **Supply** entity that holds the quantity of a particular item. Supply is a weak entity, meaning it doesn’t have its own standalone key; it gets its identity from the relationships it participates in.
+
+The relationships I need to model are:
+
+- **SS** links a Supplier to its Supplies. Each Supplier can have many Supplies, but each Supply is tied to exactly one Supplier (one‑to‑many from Supplier to Supply).  
+- **SPJ** connects a Supply to the Project it’s destined for. A Supply can be used in many Projects? Actually the spec says each Supply belongs to one Project, while a Project can have many Supplies (many‑to‑one from Supply to Project).  
+- **SP** ties a Supply to the Part it represents. Again, a Supply refers to one Part, but a Part can appear in many Supplies (many‑to‑one from Supply to Part).
+
+So, in short, I need Supplier, Project, Part, and the weak Supply entity with its quantity attribute, plus the three relationships SS, SPJ, and SP with the cardinalities described above. Any thoughts on how to lay this out in an ER diagram or what constraints I should watch out for? Thanks!

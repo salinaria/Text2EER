@@ -1,0 +1,7 @@
+The database design revolves around tracking devices, apps, user accounts, and their interactions. At its core are **Device** records, which store unique identifiers, models, and OS versions. Each device is tied to an **OperatingSystem** entry, ensuring compatibility checks for app installations. Users are represented by **UserAccount** entries, linked to devices via the **uses** relationship, allowing multiple devices per account.  
+
+Apps are categorized into **FreeApp** and **PaidApp** through an ISA hierarchy, both inheriting from the base **App** entity. Free apps include advertisement support details, while paid apps specify pricing. Every app must align with operating systems via the **compatible_with** relationship, enabling cross-platform visibility.  
+
+Installation activity is logged through **InstallationLog**, a weak entity dependent on apps, capturing timestamps, statuses, and details for each install attempt. Users install apps on devices via the **installs** relationship, which links accounts, apps, and devices. Payments, tracked in **Payment** records, connect to user accounts and subscriptions, with transactions funding recurring subscriptions.  
+
+Subscriptions, defined by start/end dates and renewal rules, are tied to either free or paid apps via the **is_for** relationship. The **offers** link ensures paid apps can generate subscriptions, while **pays_for** ties payments to specific subscriptions. All these elements work together to manage app distribution, user interactions, and financial tracking seamlessly.

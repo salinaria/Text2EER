@@ -1,0 +1,11 @@
+Hey folks, I'm working on an employee management system and could use some eyes on the data model. Here's what I'm dealing with:
+
+We've got a base Employee entity, and then a whole hierarchy of specializations. First off, Secretary, Technician, and Engineer all specialize Employee — so they're subtypes carrying whatever attributes Employee has plus their own stuff. Manager also specializes Employee, which tracks.
+
+Then there's pay structure: Salaried_Employee and Hourly_Employee both specialize Employee. That gives us two parallel classification dimensions — role type and pay type — which means an Engineer could be either salaried or hourly, a Secretary could be either, etc.
+
+Now it gets interesting. Engineering_Manager specializes three things simultaneously: Manager, Engineer, and Salaried_Employee. So an Engineering Manager inherits from all three — they're a manager, they're an engineer, and they're salaried. That's a multiple inheritance situation.
+
+There are also a couple of odd ones in the spec that I want to make sure I'm reading right: Employee specializing Manager (which feels backwards but it's in the requirements), Salaried_Employee and Employee both specializing Hourly_Employee, and Technician/Engineer/Employee all specializing Secretary. Those last three especially feel like they might be typos in the requirements doc, but I've got to model what's written.
+
+Anyway, looking for thoughts on how to represent all this cleanly — especially the multiple inheritance on Engineering_Manager and those questionable ISA directions. E/R diagram suggestions welcome.

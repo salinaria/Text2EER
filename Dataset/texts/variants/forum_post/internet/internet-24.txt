@@ -1,0 +1,13 @@
+So, we’re building a little banking‑style system that tracks customers, staff, their accounts, the stuff they do (transactions and payments), and who looks after whom.  
+
+First up is the **Customer** entity – each person gets a unique **Cus_ID** (that’s the primary key), plus their name, address, mobile number, gender, date of birth, and email. Each customer can have one **Account** (and each account belongs to exactly one customer), and they also log into that account via the **Login** relationship (again a one‑to‑one link).  
+
+The **Account** itself is keyed by **Account_ID** (or you could use **Username**, whichever you prefer as the surrogate), and it stores the current balance (**Account_Amount**), a transaction limit, a secure word for extra safety, plus the login credentials (**Password**, **Username**). An account can make many **Transaction** records – think of a one‑to‑one link via the **Make** relationship (so each transaction is tied to a single account, but an account can churn out a bunch of them).  
+
+Transactions are captured in the **Transaction** entity, which has its own **Transaction_ID** as the primary key, a date stamp, the receiver’s account (**Receiver_Account**), the receiver’s name (**Receiver_Name**), the amount moved, and a **Transaction_Type** (like debit or credit).  
+
+Then there’s **Payment**, which is a bit different – it’s keyed by **Payment_ID** and holds the payment type, the amount the payer actually sent (**Payment_Amount**), the amount that ends up with the biller (**Biller_Amount**), and the biller’s name (**Biller_Name**). An account can generate many payments, so the **Make** link from **Account** to **Payment** is a one‑to‑many relationship (one account, many payments).  
+
+Staff members are the **Staff** entity, each identified by a unique **Staff_id**, and they have a name and a mobile number. Staff can look after multiple customers, and customers can be looked after by multiple staff members, so the **Manage_by** relationship is many‑to‑many – you’ll probably want a linking table or a composite key to track which staff member is handling which customer.  
+
+All the keys are explicit (Cus_ID, Staff_id, Account_ID, Transaction_ID, Payment_ID) and the multiplicities are clear: one‑to‑one for Customer‑Account (Manages and Login), one‑to‑one for Account‑Transaction (Make), one‑to‑many for Account‑Payment (Make), and many‑to‑many for Staff‑Customer (Manage_by). That covers everything we need for the schema.

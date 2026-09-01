@@ -1,0 +1,15 @@
+You are asked to design a database that keeps track of discount requests made by customers, the products those requests apply to, the discounts that are eventually granted, and the internal approval process involving employees and managers.  
+
+The system should store information about customers, giving each one a unique customer identifier, a name, and a contact number; the customer identifier serves as the primary key. Discount requests are recorded with their own request identifier, the date the request was submitted, and a brief reason for the request, with the request identifier acting as the primary key. Each request is linked to the customer who submitted it, where a single customer can submit many requests but each request belongs to exactly one customer.  
+
+Products that can be discounted are described by a product identifier (the primary key), a product name, and the original price. A discount request can apply to one or many products, while each product may be referenced by multiple requests.  
+
+When a request is approved, it results in a specific discount record. Discounts have a discount identifier as their primary key, along with a discount percentage, a discount amount (together forming a composite discount value), and the start and end dates during which the discount is valid. The relationship between a request and the discount it yields is one‑to‑one.  
+
+Employees who handle the approval process are stored with an employee identifier (primary key), an employee name, and their position. Managers are treated as a weak entity that specializes the employee entity; each manager has a manager identifier (primary key), a department, and an authority level, and every manager must correspond to an existing employee.  
+
+Approval logs capture the details of each review step. Each log entry has a log identifier (primary key), a timestamp, and a comment field. The log is a weak entity whose existence depends on the employee who creates it; an employee can create many log entries, but each log entry is created by exactly one employee.  
+
+The review process itself ties together an employee, a discount request, and an approval log in a three‑way relationship where each participant appears exactly once per review instance. Additionally, managers can approve discount requests, with a single manager able to approve many requests while each request is approved by at most one manager.  
+
+All primary keys should be made explicit, and the multiplicities described above must be reflected in the final entity‑relationship model.

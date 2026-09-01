@@ -1,0 +1,20 @@
+Here's a breakdown of the database requirements we need to capture:
+
+We need to represent several entities that store customer and council-related information. At the heart of it all, we have the **Customer_Master_Index** which serves as the central reference for all customer data. Each master customer is uniquely identified by a **master_customer_id** and contains associated details in the **cmi_details** field. 
+
+Linked to this master index, we have **CMI_Cross_References** that connect the master customer records to various source systems. Each cross-reference is uniquely identified by a **cmi_cross_ref_id** and includes the corresponding **master_customer_id** along with a **source_system_code** indicating where the data originated.
+
+Building on these cross-references, we need to capture several types of council-related records:
+- **Council_Tax** records are identified by a unique **council_tax_id** and are associated with a **cmi_cross_ref_id** to link back to the source data.
+- **Business_Rates** entries are similarly identified by a unique **business_rates_id** and linked to a **cmi_cross_ref_id**.
+- **Benefits_Overpayments** are uniquely identified by **council_tax_id** and linked to a **cmi_cross_ref_id**.
+- **Parking_Fines** are referenced by a unique **council_tax_id** and associated with a **cmi_cross_ref_id**.
+- **Rent_Arrears** records are also keyed by **council_tax_id** and tied to a **cmi_cross_ref_id**.
+
+Finally, we have **Electoral_Register** records that are identified by a unique **electoral_register_id** and linked to a **cmi_cross_ref_id**.
+
+The relationships between these entities are crucial:
+- Each **CMI_Cross_References** record references exactly one **Customer_Master_Index** record (one-to-many relationship).
+- Each **Council_Tax**, **Business_Rates**, **Benefits_Overpayments**, **Parking_Fines**, **Rent_Arrears**, and **Electoral_Register** record is associated with one **CMI_Cross_References** record (one-to-many relationships).
+
+In summary, we're building a database schema that centralizes customer information through a master index, links it to cross-references from various source systems, and connects those references to multiple types of council-related records. This structure allows us to maintain a single source of truth for customer data while capturing diverse council interactions.

@@ -1,0 +1,20 @@
+You are to design a conceptual data model for a maritime‑tracking application that records information about vessels, their movements, the types of ships, the ports they visit, and the geographic contexts of those ports. The model should include the following elements:
+
+- A **Ship** entity identified uniquely by its name (Sname) and recording the name of its owner.  
+- A **Ship_movement** weak entity that captures a vessel’s position at a specific moment; it stores longitude and latitude together with a composite timestamp made up of a Date and a Time attribute. Because it is weak, its existence depends on a related Ship.  
+- A **Ship_type** entity classified by a type code, with additional attributes for tonnage and hull construction; the type code serves as its primary key.  
+- A **Port** weak entity identified only by its name (Pname), representing a harbor or docking facility.  
+- A **Port_visit** weak entity that records a particular stay at a port, marked by a start date and an end date; the start date alone forms its primary key, and the entity depends on both the Ship and the Port involved.  
+- A **State/Country** entity described by a name and the continent on which it lies, with the name acting as the key.  
+- A **Sea/Ocean/Lake** entity that simply names the body of water, using that name as its key.
+
+Relationships among these entities are as follows:
+
+- The **History** relationship links each Ship to many Ship_movement records, indicating that a vessel can have numerous position reports while each movement belongs to exactly one ship.  
+- The **Type** relationship associates many Ships with a single Ship_type, showing that several vessels may share the same type but each type can characterize many ships.  
+- The **Home_port** relationship connects many Ships to one Port, expressing that a ship designates a single home port while a port may be the home port for many ships.  
+- The **Ship_at_port** relationship is ternary, recording that many Ships can be at many Ports during specific Port_visit instances; each visit ties together one ship, one port, and one visit record.  
+- The **IN** relationship captures that many Ports are located within a single State/Country, while each state or country can contain many ports.  
+- The **ON** relationship indicates that many Ports are situated on a given Sea/Ocean/Lake, and each such body of water can border many ports.
+
+All primary keys should be marked explicitly, weak entities identified, and participation constraints (e.g., the mandatory nature of a Ship for its movements or the optional character of a Port visit) indicated on the E/R diagram. Cardinalities for each relationship must be annotated as described.

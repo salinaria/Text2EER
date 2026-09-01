@@ -1,0 +1,28 @@
+Okay, so I need to design a database for a healthcare imaging system. Here's what I'm thinking for the structure:
+
+We'll have several main entities. First, the Patient entity will store patient information. Each patient will have a unique patient_id along with their name, birthdate, and gender. The address will be stored as a composite attribute with street, city, state, and zip_code.
+
+Next, we'll track medical Studies. Each study gets a study_id, along with an accession_number, the study_date, and a study_description. Studies are connected to patients - each patient can undergo multiple studies, but each study is for exactly one patient.
+
+Studies are performed by Radiologists, so we'll have a Radiologist entity with radiologist_id, name, and specialization. Each study is performed by one radiologist, but radiologists can perform many studies.
+
+Within each study, we'll have multiple Series. Each series gets a series_id plus series_number, series_description, and body_part_examined. One study contains many series.
+
+Each series includes multiple Images. The Image entity has image_id, image_date, image_type, and file_size. One series can have many images.
+
+For the equipment used to capture images, we'll have an Equipment entity with equipment_id, manufacturer, model, and calibration_date. Each image is captured by one piece of equipment, but equipment can capture many images.
+
+When a radiologist reviews a study, they create a Report. The Report entity (report_id, report_date, report_text) is a weak entity that depends on the Study it's for. Each report is created by one radiologist for one study.
+
+Reports can describe multiple Findings. The Finding entity (finding_id, finding_description, severity) is also a weak entity that depends on the Report. One report can have many findings.
+
+So in summary, the key relationships are:
+- Patients undergo Studies (1:N)
+- Studies are performed by Radiologists (1:N)
+- Studies contain Series (1:N)  
+- Series include Images (1:N)
+- Radiologists create Reports for Studies (1:1:1)
+- Reports describe Findings (1:N)
+- Images are captured by Equipment (N:1)
+
+I think this covers all the entities and relationships we need. Let me know if you have any questions!

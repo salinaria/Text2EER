@@ -1,0 +1,7 @@
+We’re building a simple order‑management system that needs to keep track of who buys what and when. Each customer is identified by a unique CNR and also stores a price value (maybe a credit limit or a default price). Every order gets its own ONR and records the date it was placed, while each article is identified by an ANR, has a name, and carries its own price.  
+
+A customer can place many orders, but every order is tied to exactly one customer – so the Places relationship is one‑to‑many from Customer to Order.  
+
+An order can contain many different articles, and the same article can appear in many different orders, giving us a many‑to‑many OPOS relationship between Order and Article.  
+
+The primary keys are CNR for Customer, ONR for Order, and ANR for Article, and we need to preserve those identifiers throughout the schema. All of the attributes listed for each entity must be stored, and the multiplicities described above have to be enforced in the design.

@@ -1,0 +1,11 @@
+We need a database that keeps track of students, the courses they sign up for, the lectures that are delivered, the subjects those lectures cover, and the lecturers who teach them.  
+
+Each student is identified by a unique NID and also stores their name, date of birth, telephone number, and address. An enrollment record captures when a student joins a course; it is keyed by a Student ID (which links back to the student), includes the enrollment date, and records the course name. Lectures are identified by a CC ID and contain the time, date, subject being taught, and the name of the lecturer delivering the session.  
+
+Subjects are described by a subject code, a unit value that indicates the credit weight, and a short description. Lecturers have their own lecturer ID as a primary key, along with their name, email address, telephone number, and physical address.  
+
+The system must model how students relate to enrollments and lectures through an “Enrolls” relationship. In this relationship a student can be associated with many enrollment records, each enrollment record belongs to exactly one student, and a single enrollment can link to many lectures (reflecting that an enrollment may cover multiple lecture sessions).  
+
+Additionally, lectures are connected to subjects and lecturers via a “Lectures” relationship. Here a subject can be linked to many lectures, a lecture can involve many subjects (allowing interdisciplinary sessions), and each lecture is taught by exactly one lecturer.  
+
+Overall, the design should make the primary keys explicit—NID for Student, Student ID for Enrollment, CC ID for Lecture, Subject Code for Subjects, and Lecturer ID for Lecturer—and clearly show the multiplicities described above so that the database can support queries about student enrollment histories, lecture schedules, subject offerings, and lecturer assignments.

@@ -1,0 +1,1 @@
+You are asked to design a conceptual data capture for a news reporting system. The capture should capture events, journalists, and the news reports they produce, including the type of work performed. Identify entities, attributes, keys, and relationships, and depict all constraints using an E/R diagram. Context: Press conference

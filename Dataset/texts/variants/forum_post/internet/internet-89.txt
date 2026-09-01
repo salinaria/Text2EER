@@ -1,0 +1,11 @@
+Hey everyone, I'm working on a ride-hailing platform and could use some input on the data model. Here's what I'm dealing with:
+
+We have users as the base entity — each has a User_ID, phone, address, email, user type, date of birth, and a composite name made up of first and last name. From there, users specialize into either customers or drivers. Drivers carry additional attributes: license number, license expiry, and a rating score.
+
+Cabs are tracked separately with VIN as the primary key, plus registration number, seating capacity, color, taxi status, and a composite type field covering economy, standard, and premium tiers.
+
+Rides are central — each has a Ride_ID (primary key), booking ID, distance, fare, rating, start and end times, and pickup/drop locations. Customers can book rides (one-to-one), and there's also a separate "is selected for" relationship between customers and rides that's also one-to-one. Payment gets interesting: customers and rides have a many-to-many "pays for" relationship since a customer might split fares across multiple rides or a ride could involve multiple payers.
+
+Drivers own cabs in a one-to-many setup, and they work shifts — also one-to-many with the Shifts entity, which just has shift ID, start time, and end time. Oh, and there's an Offers entity with offer ID and type for promotions.
+
+Anyone see gaps or have suggestions on normalizing this further? Especially around the dual customer-ride relationships and the payment modeling. Thanks!

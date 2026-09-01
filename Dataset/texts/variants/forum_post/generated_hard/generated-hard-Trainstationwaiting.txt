@@ -1,0 +1,41 @@
+Design an E/R diagram for a train station management platform. The diagram should include the following entities:
+
+• Passenger: Each passenger is uniquely identified by passenger_id and has attributes name and loyalty_points.
+
+• Employee: Each employee is uniquely identified by employee_id and has attributes position and start_date. Additionally, each employee has an address composed of street, city, and zip_code.
+
+• Train: Each train is uniquely identified by train_id and has attributes model and capacity.
+
+• Platform: Each platform is uniquely identified by platform_number and has attributes length and is_covered.
+
+• Station: Each station is uniquely identified by station_id and has attributes name and location.
+
+• Ticket: As a weak entity, each ticket is uniquely identified by ticket_number and has attributes seat_number, departure_time, and price. (Note: A weak entity depends on another entity for its primary key.)
+
+• Announcement: Each announcement is uniquely identified by announcement_id and has attributes text and timestamp.
+
+• WaitingArea: Each waiting area is uniquely identified by area_id and has attributes capacity and is_smoking_allowed.
+
+• SpecialAssistance: As a weak entity, each special assistance request is uniquely identified by request_id and has attributes type and description. (Note: A weak entity depends on another entity for its primary key.)
+
+The diagram must also illustrate the following relationships with their cardinalities:
+
+• arrives_at: A Train (1) arrives_at one or more Platforms (N).
+
+• stops_at: A Train (N) stops_at one Station (1).
+
+• contains: A Station (1) contains one or more Platforms (N).
+
+• purchases: A Passenger (1) purchases one Ticket (1).
+
+• travels_on: A Passenger (N) travels_on a Train (1) with a Ticket (1).
+
+• employs: A Station (1) employs one or more Employees (N).
+
+• displays: A Platform (1) displays one or more Announcements (N).
+
+• requires: A Passenger (1) requires one SpecialAssistance (1).
+
+Finally, include the ISA relationship that shows that an Employee is a specialization of a Passenger.
+
+Make sure that all keys and cardinalities are explicitly noted in the diagram.

@@ -1,0 +1,11 @@
+I need a database to track IT support issues for a product-based company. The core idea is to log problems against products, track their status, and record all actions taken to resolve them.
+
+First off, we'll need a way to categorize problems, so I'm thinking a `Problem_Category_Codes` table to store different issue types (like hardware failure, software bug, etc.) with a short code and description. Then there's `Problem_Status_Codes` to track where each issue is in the workflow (open, in progress, resolved, etc.).
+
+For the actual problems, we'll have a `Problems` table that records each reported issue, linking it to the product it's about, who reported it, who can authorize closure, and the dates it was opened and closed. Each problem will belong to one category and one product, and can be worked on by multiple staff members over time.
+
+Every action taken on a problem needs to be logged in detail, so we'll have a `Problem_Log` table that captures who did what, when, and any notes or fixes they applied. Each log entry ties back to a specific problem, the staff member involved, the problem's category and status at that time, plus any additional details.
+
+Staff information is straightforward - just a `Staff` table to store names and any other relevant details about the people handling these issues. The `Product` table keeps basic info about each product we support.
+
+The relationships are pretty standard: each problem log entry references exactly one problem, one staff member, one category, and one status code (though status can change over time), while each problem can have many log entries. Similarly, a problem belongs to one product and one category, but a product can have many problems reported against it. Problems can also be assigned to different staff members over their lifecycle, but each problem is only linked to one staff member who can authorize its closure.

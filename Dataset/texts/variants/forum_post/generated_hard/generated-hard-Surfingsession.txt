@@ -1,0 +1,9 @@
+The database captures the dynamics of surfing events, competitors, and related entities. At its core are **Surfers**, each identified by a unique `surfer_id`, with details like their name and experience level. Every Surfer can own multiple Surfboards, which are tracked by `board_id`, along with their type, length, and volume.  
+
+Surfing sessions are recorded as **Sessions**, a weak entity dependent on **Locations**. Each Session has a unique `session_id`, timestamps for start and end times, and a count of waves. A Session is tied to one Location but can host multiple Sessions. Waves, characterized by height and type, occur during a Session, though a single Wave might span multiple Sessions.  
+
+Surfers participate in Sessions, performing Tricks—skills defined by name and difficulty—that are linked to specific Sessions. A Trick can appear in many Sessions, while a Session may feature multiple Tricks. Competitions, with unique `competition_id`, date, and name, bring Surfers together, and each Surfer can compete in multiple Competitions.  
+
+Sponsors support Surfers through a many-to-many relationship, allowing both parties to have multiple connections. Judges, who specialize from the broader **Person** category (via ISA), evaluate Competitions. Each Competition is judged by one or more Judges, who have addresses composed of street, city, state, and zip code.  
+
+The design ensures flexibility: Surfers can evolve into Judges, Sessions are contextually bound to Locations, and relationships like sponsorship or trick performance allow for nuanced tracking of interactions. All entities and relationships align to reflect the interplay between surfers, their gear, environments, and competitive ecosystems.

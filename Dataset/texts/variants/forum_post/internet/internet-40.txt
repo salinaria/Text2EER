@@ -1,0 +1,19 @@
+We need a set of tables that capture the people, classes, subjects and the way they all fit together. First, the Parent table should hold an ID, a field that records the relationship with a student, and the student’s first and last names (Fname and Lname) as a composite name. The Student table will also have its own ID and the same composite name (Fname, Lname). Both tables will use their IDs as primary keys.
+
+Next, the Class table needs an ID that serves as its primary key and a composite name made up of Fname and Lname. The Subject table will reference a class via a classID attribute, and it will have its own ID as the primary key plus a Name field.
+
+For teachers we need a table with an ID primary key, an Address, a Phone#, and the teacher’s first and last names (Fname, Lname). Administrators are simpler: each one has an ID and a composite name (Fname, Lname), with the ID as the primary key.
+
+Now the relationships. The Have relationship ties a Parent to many Students, so the Student table must contain a foreign key that points to the Parent’s ID, ensuring each student is linked to exactly one parent while a parent can be linked to many students.
+
+The Enrolls relationship connects a Student to an Admin, with each side being “one”. That means we need a linking structure that records a single enrollment pair for each student–admin combination; essentially a record that references both the Student ID and the Admin ID.
+
+When a Student Takes a Class, the cardinalities are many‑to‑many, so we’ll need a join table that records each Student‑Class pairing (StudentID and ClassID). Likewise, a Class is Is assigned to many Teachers and a Teacher is assigned to many Classes, so another join table will hold the ClassID‑TeacherID pairs.
+
+A Teacher Teaches a Subject in a one‑to‑many fashion: each teacher can teach many subjects, but each subject is taught by exactly one teacher. Therefore the Subject table should include a foreign key referencing the Teacher’s ID.
+
+Administrators Hire Teachers in a one‑to‑many relationship, so each Teacher will have a foreign key to the Admin who hired them, while an Admin can hire many teachers.
+
+Finally, an Admin Adds Subjects, also a one‑to‑many link: each subject will reference the Admin who added it, and a single admin can add many subjects.
+
+All primary keys are clearly defined (Class.ID, Subject.ID, Teacher.ID, Admin.ID, Parent.ID, Student.ID) and the foreign keys enforce the cardinalities described above, giving us a complete, consistent database design.

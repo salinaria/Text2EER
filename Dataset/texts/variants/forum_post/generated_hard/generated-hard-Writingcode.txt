@@ -1,0 +1,13 @@
+Hey everyone, I'm putting together a database for a project management and code tracking system and could use some sanity checks from the group. I'm trying to model how developers, repos, commits, issues, tests, and bugs all relate to each other, but I want to make sure I'm not missing anything or overcomplicating it. Here's what I've sketched out so far.
+
+We've got a Developer entity that tracks each person with a developer_id, their experience_years, and their programming_language. Then there's CodeRepository, which holds repo_id, repo_name, creation_date, and url. A single CodeRepository can include many Commits, but a Commit is a weak entity—it doesn't exist without a repo—and it's identified by commit_hash, plus commit_message and commit_date.
+
+On the issue side, we have Issue with issue_id, issue_title, issue_description, and status. Each Issue is reported for exactly one CodeRepository, but a repo can have many Issues. Issues can also be assigned to Developers, and each Issue is assigned to exactly one Developer, while a Developer can be assigned to many Issues.
+
+We're also tracking Tests and Bugs. Test has test_id, test_name, test_description, and test_result, and each Test applies to exactly one CodeRepository (and that repo has exactly one Test). For each Test, there can be many TestCase records, which are themselves weak entities—identified by case_id, input_data, and expected_output—and each TestCase belongs to one Test.
+
+Projects tie it all together: a Project has project_id, project_name, start_date, end_date, and a composite description covering problem_statement and solution_overview. Each CodeRepository is part of exactly one Project, and each Project contains exactly one CodeRepository. Finally, Issues and Bugs are linked one-to-one via relates_to, so each Issue relates to exactly one Bug and vice versa.
+
+I'm also modeling a many-to-many relationship between Developer and CodeRepository called contributes_to, since a developer can contribute to many repos and each repo has many developers.
+
+Does this cover everything? I'm especially unsure about the weak entities and whether the one-to-one relationships between Test–CodeRepository and Issue–Bug are too restrictive. Any feedback on cardinalities or missing attributes would be awesome. Thanks!

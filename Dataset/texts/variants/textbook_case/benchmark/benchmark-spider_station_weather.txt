@@ -1,0 +1,7 @@
+Model the data requirements of a railway scheduling and monitoring system. Your E/R diagram should accurately represent trains, stations, routes, and weekly weather forecasts, including cardinalities and participation constraints.
+
+The system tracks individual trains, each identified by a unique identifier and described by a train number, a descriptive name, an origin station, a destination station, a scheduled departure time, and a service interval. Stations are also uniquely identified and characterized by a network-wide name, the services available there, and the local authority responsible for the station area.
+
+A train's journey is broken down into a sequence of route segments, each linking the train to a particular station along its path. Because a route segment cannot exist without both the train it belongs to and the station it references, the route is a weak entity that depends on both the train and the station. Each train may serve many stations along its route, and each station may be visited by many trains.
+
+Weather conditions are recorded at each station on a weekly basis. For every station, the system stores high and low temperatures, precipitation amounts, and wind speed in miles per hour for each day of the week. Since weather records are only meaningful in the context of a specific station, the weekly weather entity is weak and depends on the station entity. A single station can have many weekly weather records, but each record belongs to exactly one station.

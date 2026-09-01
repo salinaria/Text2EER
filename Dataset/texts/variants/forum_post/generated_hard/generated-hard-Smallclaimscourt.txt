@@ -1,0 +1,19 @@
+We need to design a database to support tracking legal cases, including the parties involved, case details, hearings, and related documents or settlements. Let’s break down the key components.  
+
+First, there are core entities representing people in legal contexts: **Plaintiff** (with a unique ID, name, address, and phone number) and **Defendant** (similar structure: unique ID, name, address, phone number). Then there’s the **Case** itself, which has a unique case ID, filing date, type (like contract dispute or personal injury), the amount claimed, and current status (e.g., pending, settled, closed).  
+
+Hearings are events tied to cases—each hearing has a unique ID, date, time, and location. Each hearing is led by exactly one **Judge** (with a unique ID, name, and department, like criminal or family court), so a judge can preside over multiple hearings, but one hearing needs one judge.  
+
+Witnesses are also part of cases. They have a unique ID, a composite name (first and last), and a statement. Each case can involve multiple witnesses, but each witness might be involved in multiple cases.  
+
+Then there are items that make up the case. **ClaimItems** (weak entity, meaning they can’t exist without a case) track specific claims in a case, with a unique ID, description (e.g., "breach of contract for $50k"), and monetary value. Similarly, **Documents** (weak entity) store case-related files, each with a unique ID, type (contract, police report), description, and a URL to access the document.  
+
+Settlements wrap up cases. Like claim items, they’re weak entities (tied to a case), with a unique ID, date the settlement was reached, amount paid, and terms (e.g., "payment split 50/50").  
+
+Now, how do these pieces fit together? A single **Plaintiff** can file one or more **Cases** (so Plaintiff to Case is 1:N). The same goes for a **Defendant**—they can be part of one or more Cases. Each **Case** can have one or more **Hearings** (a case might go to multiple hearings), and each **Hearing** has exactly one **Judge**.  
+
+A case also includes details like **ClaimItems** (each case might have multiple claims, like breach and damages), **Witnesses** (each case can involve multiple witnesses), and **Documents** (each case might have supporting files). Finally, a case might end with one **Settlement** (and vice versa—each settlement wraps up one case).  
+
+There’s also a three-way link: multiple Plaintiffs or Defendants can dispute the same **Case** (so Plaintiff-Defendant-Case is N:N:1), meaning a case can have several plaintiffs and several defendants.  
+
+Overall, this structure should let us track everything from who’s involved in a case to the timeline, key documents, settlements, and the people making decisions or testifying.

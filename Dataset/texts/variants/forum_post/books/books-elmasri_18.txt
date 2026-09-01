@@ -1,0 +1,17 @@
+We need a database that tracks the various people connected to a university, from generic individuals to specific roles such as employees, staff, faculty, students and their many sub‑categories. At the top level we have a Person entity, identified by a social security number, and we store each person’s name, sex, address and birth date. 
+
+Employees are a special kind of person; every employee has a salary recorded. Employees also belong to the broader Staff group, which adds a position attribute to describe the staff member’s job title or function. 
+
+Faculty members are staff members who hold an academic rank, so in addition to the inherited position they have a rank attribute (e.g., assistant professor, associate professor, professor). 
+
+Student_Assistant entities represent students who work part‑time for the university; they keep track of the percentage of time they devote to their assistantship duties. Because a Student_Assistant is also a staff member, it inherits the position attribute, and because it is a kind of research assistant (see below) it also inherits a project attribute that describes the research effort they are assigned to. 
+
+Research_Assistant is a higher‑level role that captures anyone working on a research project; it records the project name or identifier. Teaching_Assistant and Student_Assistant both specialize Research_Assistant, so they each inherit the project attribute. Teaching_Assistant adds its own attribute indicating the specific course they assist with, while Student_Assistant adds the percent‑time attribute already mentioned. 
+
+Moving to the student side, we have a Graduate_Student entity that records the degree program a graduate student is pursuing. Graduate_Student serves as a supertype for two more specific student types. Undergraduate_Student entities track the class level (freshman, sophomore, junior, senior) of students who have not yet earned a bachelor’s degree. Student entities, on the other hand, record the major department in which the student is enrolled. 
+
+Interestingly, a Student is also considered a Student_Assistant, meaning every student automatically inherits the percent‑time attribute (reflecting any assistantship work they might do) in addition to their major_dept. Furthermore, Student is a subtype of Graduate_Student, so it also inherits the degree_program attribute, and through the Employee‑Staff chain it inherits both salary and position as well. 
+
+Finally, the Alumns entity captures information about former students who have earned degrees. Instead of a simple attribute, Alumns stores a composite degree description made up of three parts: the year the degree was awarded, the degree type (e.g., B.S., M.A., Ph.D.), and the major field of study. Alumns is also an employee subtype, so alumni who work for the university inherit the salary and position attributes, and through the Staff link they also inherit the position attribute. 
+
+Putting it all together, the schema consists of these entities with their respective attributes, and a network of ISA (is‑a) relationships that define how each specialized entity inherits the properties of its more general counterparts. This structure lets us query everything from a person’s basic contact details to the specific duties, compensation and academic background of any individual role in the university system.

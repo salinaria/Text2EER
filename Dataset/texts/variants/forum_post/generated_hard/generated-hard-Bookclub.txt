@@ -1,0 +1,15 @@
+The system needs to keep track of the people who take part in the book‑club meetings, the books they read, and the various pieces of information that surround those readings.  
+
+A **Member** is identified by a member_id and stores the date they joined, their name and address. Each member can borrow many books, but at any given time a particular book is checked out to at most one member.  
+
+A **Book** is identified by a book_id and includes its title, author and ISBN. Every book belongs to exactly one **Genre**, which is identified by a genre_id and a genre_name; a genre can cover many books. Books can also be featured in meetings, win awards and receive reviews.  
+
+A **Meeting** is identified by a meeting_id and records when and where it takes place. Each meeting is centered on a single book (the one being discussed) and gives rise to exactly one **Discussion**. The discussion itself is a weak entity: it cannot exist without its meeting, and it is identified by a discussion_id together with the meeting_id of the meeting that created it. The discussion stores a short summary of what was talked about.  
+
+Members can take part in discussions; a discussion may have many participants, while a member can join any number of discussions over time.  
+
+Reviews are also weak entities. A **Review** is identified by a review_id and contains a rating and a comment, but it only makes sense in the context of a specific book, to which it is totally dependent. A book can accumulate many reviews, each review referring to just that book.  
+
+Finally, books and **Awards** share a many‑to‑many relationship. An award is identified by an award_id, an award_name and the year it was given. A book may receive several different awards, and the same award can be granted to many different books.  
+
+All of these entities and relationships together capture the core data needed to manage the book‑club’s members, its reading selections, the meetings where they are discussed, the conversations that follow, the feedback members leave, and any recognition the books receive.

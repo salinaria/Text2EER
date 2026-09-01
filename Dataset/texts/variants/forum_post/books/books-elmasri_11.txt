@@ -1,0 +1,9 @@
+I'm working on designing a database for what looks like a vehicle dealership, and I'd love some help making sure I'm capturing everything correctly. 
+
+We've got a core Vehicle entity that needs to track VIN, Price, and Model, with VIN serving as the primary key. From there, we're breaking vehicles down into specific types — Cars, Trucks, and SUVs. Cars have Engine_size, Trucks carry Tonnage, and SUVs have No_seats. There's also an ISA relationship where both Truck and SUV specialize into Car, which itself is a subtype of Vehicle.
+
+On the people side, we need a Salesperson entity with Sid as the primary key along with their Name, and a Customer entity with SSN as the primary key, plus Name and a composite address made up of City, Street, and State.
+
+The tricky part is the Sale relationship that ties Salesperson, Customer, and Vehicle together. The cardinalities here are: one Salesperson, one Customer, but many Vehicles per sale. I'm trying to make sure I'm modeling this correctly in the E/R diagram, especially with all the specialization and that ternary relationship.
+
+Does anyone see any gaps or potential issues with how I'm structuring this?

@@ -1,0 +1,5 @@
+Hey folks, I'm trying to design a database for a product catalog system and could use some help figuring out the structure. The main goal is to keep track of manufacturers and the products they produce.
+
+So, the system needs to store information about manufacturers. Each manufacturer should have a unique code, their name, where their headquarters are located, who founded them, and their annual revenue. Then, we need to track products. Each product should have a unique code, a name, its price, and the manufacturer that produces it. It's important to know which manufacturer is responsible for each product, since one manufacturer can produce many different products, but each product is made by just one manufacturer.
+
+Any thoughts on how to structure this or if I'm missing anything?

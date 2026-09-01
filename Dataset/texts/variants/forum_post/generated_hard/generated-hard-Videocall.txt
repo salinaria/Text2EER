@@ -1,0 +1,23 @@
+Alright, let’s lay out the database needs for this system. We need to track users, meetings, the people involved in them, their devices, the networks they use, recordings of meetings, screen shares during calls, and chat messages—especially in the context of user participation.  
+
+First, users. Each user should have a unique ID, a username, a password (probably hashed, but that’s implementation detail), and a status (like active, inactive, etc.). The primary key is their user ID, which makes sense for unique identification.  
+
+Then there are meetings. Each meeting needs an ID, a start and end time (to track duration), and a title for easy reference. Again, a unique meeting ID as the primary key.  
+
+Now, participants. This one’s a bit trickier—they’re a "weak entity," meaning they can’t exist on their own; they need to be linked to a meeting. So each participant has a participant ID (primary key), join and leave times (to track their presence), and a role (like "host," "attendee," "speaker"). But we’ll also need their name, split into first and last names, since the participant ID alone isn’t enough to identify them in a user-friendly way.  
+
+Devices are straightforward: each device has an ID, a type (phone, laptop, etc.), and a model (iPhone 15, ThinkPad X1 Carbon). Device ID is the primary key here too.  
+
+Networks—think Wi-Fi, Ethernet, or cellular. Each network has an ID, a type (e.g., "Wi-Fi"), and bandwidth (to note speed, maybe in Mbps). Network ID is the primary key.  
+
+Screen shares and recordings are weak entities tied to other events. A screen share needs an ID, start and end times, and the app used (e.g., Zoom, Google Meet). Recording has an ID, start and end times, and a file size (to manage storage). Both share and record IDs are their primary keys.  
+
+Chat messages are also weak, tied to a participant. Each message has an ID, a timestamp (when it was sent), and the content. Message ID is the primary key.  
+
+Now, the connections. A user schedules a meeting—so a "schedules" relationship links a single user to many meetings (1-to-N). A user can be in one meeting at a time, but a meeting can have many users and participants. The "participates_in" relationship ties a user, a meeting, and a participant (since a participant might be a user in a specific role for that meeting). Here, a user is in 1 meeting, the meeting has 1 user (as the main participant?), and a participant can be in many meetings (N).  
+
+Participants use devices—so a 1-to-1 link between a participant and a device (each participant uses one device, each device is used by one participant at a time). Similarly, a device connects through a network (1-to-1; each device uses one network, each network connects many devices—but in this case, the relationship is 1-to-1, maybe per connection instance).  
+
+Meetings can have recordings (1-to-1; each meeting might have one recording, each recording is for one meeting). Participants can share screens many times (1-to-N; one participant can share multiple times, each share is from one participant). And participants send many chat messages (1-to-N; one participant sends many messages, each message is from one participant).  
+
+Putting it all together, we need to capture user profiles, meeting details, participant roles, device usage, network connections, recordings, screen shares, and chat logs—all linked where necessary, with clear primary keys and cardinalities to enforce how these entities relate. That should cover the core data needs.

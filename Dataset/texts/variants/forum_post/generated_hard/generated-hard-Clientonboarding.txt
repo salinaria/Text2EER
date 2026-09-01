@@ -1,0 +1,21 @@
+Hey everyone, I’m trying to design a database for a client onboarding and compliance system and could use some input on the structure. Here’s what I’m working with:
+
+First off, we’re tracking **clients**—each with a unique ID, full name (composite key), date of birth, and address. Clients are the core of this system, so we need to handle their details carefully.
+
+Since clients will need to upload various documents (like IDs, proof of address, etc.), we’ve got a **Document** entity to store those. Each document has its own ID, type, upload date, and expiry date—important for tracking validity. The relationship here is straightforward: a client can have many documents, but each document belongs to one client.
+
+Now, onboarding isn’t just about documents—it’s a process. That’s where **OnboardingTask** comes in. Tasks like verifying identity, collecting tax forms, or setting up accounts will have their own IDs, names, descriptions, due dates, and statuses (e.g., pending, completed). A client can have multiple tasks assigned to them, but each task is unique. And here’s where it gets interesting: employees will manage these tasks for specific clients. So, an employee can oversee many tasks, but each task is tied to one client. That’s a ternary relationship—**Employee → OnboardingTask → Client**—to keep things clear.
+
+Speaking of employees, they’ll also be involved in **ComplianceCheck**, another key part of the system. Checks could include things like background verifications or regulatory audits. Each check has its own ID, date, the employee who performed it, and the result. An employee can perform many checks, and a client can undergo many checks too—though each check is unique.
+
+Here’s where it gets a bit more nuanced: **RiskAssessment**. This is a weak entity, meaning it doesn’t have a standalone identity—it’s defined by its relationship with a client. Each client will have exactly one risk assessment (though a client can have multiple assessments over time, they’re likely tied to specific events or periods). The assessment includes a date, a risk score, and a level (e.g., low, medium, high). This is critical for flagging clients who might need extra attention.
+
+Finally, clients will **own** accounts of various types (e.g., personal, business). Each account has its own ID, type, number, and creation date. Again, a client can have multiple accounts, but each account is unique to them.
+
+So, to summarize:
+- Clients are central, with many-to-one or one-to-many relationships to documents, tasks, checks, and accounts.
+- Employees play a role in managing tasks and performing checks.
+- Risk assessments are tied directly to clients but aren’t standalone records.
+- We need to track the lifecycle of tasks (due dates, statuses) and compliance checks (results, performers).
+
+Any thoughts on how to structure this efficiently? Should I model the weak entity differently? Or is there a better way to handle the ternary relationship between employees, tasks, and clients? Appreciate the help!

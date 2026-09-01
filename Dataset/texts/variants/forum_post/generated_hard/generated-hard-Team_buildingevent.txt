@@ -1,0 +1,11 @@
+Hey, I'm trying to design a database for a team-building event application. The system needs to keep track of participants, teams, activities, locations, events, suppliers, sponsors, and awards.
+
+First up, we've got participants who can join teams. Each participant has a unique ID, a name (split into first and last), and a phone number. Teams, on the other hand, have a unique team ID, a team name, and a score. The relationship here is that a participant belongs to one team, but a team can have many participants.
+
+Then there are activities, each with a unique activity ID, a name, a description, and a duration. Teams can participate in multiple activities, and activities can be part of multiple teams—so it's a many-to-many relationship. Events are another key entity, with details like an event ID, date, theme, and total cost. Each event includes multiple activities, but an activity can only be part of one event. Events also take place at specific locations, which have their own unique ID, address (broken down into street, city, and zip), and capacity. Each event happens at one location, and each location can host multiple events.
+
+Suppliers and sponsors are also part of the mix. Suppliers have a unique ID, a name, and a contact person, while sponsors have an ID, name, and contribution amount. Events use suppliers and receive funding from sponsors. An event can work with multiple suppliers and receive support from multiple sponsors, but each supplier and sponsor is tied to just one event.
+
+Lastly, there are awards. Each award has a unique ID, a name, and a description. Awards are a weak entity, meaning they don't stand alone and are associated with a specific event and team. The relationship here is that teams can win awards during events, and each award is given out in a single event. It's a many-to-one relationship with both Team and Event.
+
+Does that cover everything? Let me know if I missed anything or if you need more details!

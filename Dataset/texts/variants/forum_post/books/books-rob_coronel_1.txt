@@ -1,0 +1,7 @@
+Hey everyone, I'm working on a database design for a university system and could use some feedback on the structure. Here's what I'm trying to model:
+
+We've got courses that can have prerequisites — so a course might require another course before you can take it. Professors teach classes, and each class is tied to a specific course offering. Then there's this funding piece: contributors give money to funds, and those funds go to recipients. It's a three-way connection between contributors, recipients, and the funds themselves.
+
+I'm thinking through the entities: Course, Professor, Class, Contributor, Recipient, and Fund. The prerequisite thing is a self-referential relationship on Course. Teaches links Professor to Class. And CFR — that's the ternary one connecting Contributor, Recipient, and Fund.
+
+Any thoughts on cardinalities or participation constraints? Like, does every class need a professor? Can a fund exist without a contributor or recipient? Trying to make sure I'm not missing any edge cases. Thanks in advance!

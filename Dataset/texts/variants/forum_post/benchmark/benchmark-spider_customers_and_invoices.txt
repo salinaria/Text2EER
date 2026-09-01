@@ -1,0 +1,37 @@
+Hey everyone, I'm working on a database schema for a small e-commerce / invoicing system and could use some eyes on it. Here's what I'm trying to model — any feedback on whether I'm over-normalizing or missing something would be awesome.
+
+**Core entities and their attributes:**
+
+I've got a **Customers** entity with `customer_id` as the primary key. Each customer has a first name, middle initial, last name, gender, email address, login name, login password, and phone number. For address, I'm storing town/city, state/county/province, and country as separate fields.
+
+Then there's **Orders**, keyed on `order_id`. Each order references a customer via `customer_id`, plus it has a `date_order_placed` and an `order_details` field for the nitty-gritty.
+
+**Invoices** are keyed on `invoice_number` and reference the order they belong to via `order_id`, with an `invoice_date` to boot.
+
+**Accounts** (like customer accounts or payment accounts) are keyed on `account_id`, reference a `customer_id`, and store the `date_account_opened`, `account_name`, and some `other_account_details`.
+
+For the product side, I've got **Product_Categories** with `production_type_code` as the PK, a `product_type_description`, and a `vat_rating` field. Then **Products** are keyed on `product_id` and reference their category via `production_type_code`. Products also have a `parent_product_id` (for variants/bundling), `unit_price`, `product_name`, `product_color`, and `product_size`.
+
+**Financial_Transactions** don't have a declared PK in my notes — they have `transaction_id`, reference an `account_id` and an `invoice_number`, and store `transaction_type`, `transaction_date`, `transaction_amount`, `transaction_comment`, and `other_transaction_details`.
+
+For order line items, **Order_Items** are keyed on `order_item_id`, reference an `order_id` and a `product_id`, and store `product_quantity` plus `other_order_item_details`.
+
+Finally, **Invoice_Line_Items** tie things together — they reference `order_item_id`, `invoice_number`, and `product_id`, and store the actual line-level data: `product_title`, `product_quantity`, `product_price`, plus three derived fields: `derived_product_cost`, `derived_vat_payable`, and `derived_total_cost`.
+
+**Relationships:**
+
+- Customers → Orders: one-to-many (one customer can place many orders)
+- Orders → Invoices: one-to-many (one order can have many invoices)
+- Customers → Accounts: one-to-many (one customer can have many accounts)
+- Product_Categories → Products: one-to-many (one category can contain many products)
+- Accounts → Financial_Transactions: one-to-many (one account can have many transactions)
+- Invoices → Financial_Transactions: one-to-many (one invoice can have many transactions)
+- Orders → Order_Items: one-to-many
+- Products → Order_Items: one-to-many (so Order_Items is the junction)
+- Products → Invoice_Line_Items: one-to-many (junction via Invoice_Line_Items)
+- Invoices → Invoice_Line_Items: one-to-many
+- Order_Items → Invoice_Line_Items: one-to-many (this is the link that says "this order line item was invoiced")
+
+The part I'm least sure about is the **Invoice_Line_Items** table — it's referencing both Order_Items and Invoices and Products, and it's got a bunch of derived columns. Is that the right approach, or should I be flattening some of that? Also, should Financial_Transactions have a proper PK or is `transaction_id` enough even though it wasn't explicitly marked?
+
+Thanks in advance!

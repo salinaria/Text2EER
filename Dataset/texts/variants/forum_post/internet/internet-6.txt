@@ -1,0 +1,29 @@
+You need to model a system that keeps track of faculty, lecturers, students, courses, degree programs and a few supporting concepts.  
+
+Start with the Faculty entity – each faculty member is identified by a facultyID and also stores a Faculty Name, with facultyID serving as the primary key.  
+
+Next is the Lecturer entity, which only needs a lecturerID as its identifier and primary key.  
+
+Students are represented by a Student entity that holds a studentID as its sole attribute and primary key.  
+
+Degree programs are captured in a Degree Program entity; each program has a degreeID (the primary key), a DegreeName and a ProgramFee that records the cost of the program.  
+
+Course units are modelled by a Course Unit entity, identified by a courseID (primary key) and storing the NumberOfHours that the unit runs for.  
+
+There is also an EST entity that does not have any listed attributes; it acts as a linking point in the relationships described below.  
+
+Now look at the relationships.  
+
+A Has relationship links Faculty to EST. In this association many faculty members can be associated with a single EST, while each faculty member belongs to exactly one EST.  
+
+Another Has relationship connects EST to Lecturer. Here an EST can have many lecturers assigned to it, but each lecturer is tied to just one EST.  
+
+A third Has relationship involves only the Degree Program entity, indicating that a degree program can participate in this relationship multiple times (i.e., it can be related to several other instances of itself, such as sub‑programs or specialisations).  
+
+The AssignedTo relationship ties Lecturer to Course Unit. It is a many‑to‑many association: a lecturer can be assigned to many course units, and a course unit can have many lecturers assigned to it.  
+
+The offer relationship connects Faculty with Degree Program. Each faculty member can offer many different degree programs, whereas each degree program is offered by exactly one faculty.  
+
+Finally, the RegisterWith relationship links Degree Program to Student. A degree program can have many students registered in it, while each student registers for precisely one degree program.  
+
+All primary keys are as specified, and the cardinalities and participation constraints outlined above must be reflected in the final E/R diagram.

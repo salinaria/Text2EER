@@ -1,0 +1,20 @@
+Hey folks! We’re brainstorming the database structure for a platform that tracks player and team stats, and I’d love some input on how to model this effectively. Here’s what we’re dealing with:
+
+We need to capture detailed player attributes, including everything from physical traits like height and weight to performance metrics like overall rating, potential, and specific skill levels (e.g., crossing, dribbling, or goalkeeping reflexes). Each player can have multiple attribute snapshots over time—think of it like a historical record of how their stats evolve, so we’ll need a way to link these attributes to individual players while allowing for multiple entries per player. For example, a striker’s shooting accuracy might improve over time, and we want to track that progression.
+
+Players themselves are tied to unique identifiers from external APIs (like FIFA’s API), so we’ll need to store both their internal IDs and the external ones for reference. Alongside that, we’re tracking basic demographic info like birthday, height, and weight—standard stuff for a player profile.
+
+Teams are another core part of this. We need to store their names (both full and short versions) and their API identifiers, just like with players. Teams also have dynamic attributes—like their playstyle tendencies (e.g., how aggressive their defensive pressure is or how fast they build up play). These attributes can change over time too, so we’ll need a way to associate multiple snapshots of a team’s stats with their profile, similar to how we handle player attributes.
+
+Leagues are another layer here. Each league belongs to a country, so we’ll need a relationship to link them—think Premier League (UK), La Liga (Spain), etc. This means a league can’t exist without a country, but a country can have multiple leagues.
+
+Finally, there’s the `sqlite_sequence` table, which is a bit of an oddball—it’s an auto-increment counter that SQLite uses internally to manage IDs for tables that don’t have explicit auto-increment columns. We might not need to interact with this directly in our application, but it’s good to note it exists in the schema.
+
+Our goal is to make sure we can:
+- Track a player’s stats over time (e.g., how their dribbling improves or declines).
+- Associate those stats with their actual profile (name, birthday, etc.).
+- Do the same for teams, linking their playstyle attributes to their profiles.
+- Organize leagues under their respective countries without redundancy.
+- Ensure all these relationships are flexible enough to handle historical data and changes.
+
+Any thoughts on how to structure this cleanly? Should we think about normalization further, or are we already hitting a good balance between flexibility and simplicity? Let’s hash it out!

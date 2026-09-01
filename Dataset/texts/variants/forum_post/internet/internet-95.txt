@@ -1,0 +1,9 @@
+Hey everyone, I'm working on a database design for a system that tracks products, the companies that make them, and the people who buy and work for those companies. Could use some feedback on the structure.
+
+So we've got three main things to model: Products, Companies, and People. Each product has a name, a price, and a category. Companies have a name and a stock price. People have a name, address, and SSN.
+
+Here's how they connect: a company makes many products, but each product is made by exactly one company. People can buy many products, and products can be bought by many people — so that's a many-to-many. Similarly, a company employs many people, and a person can work for multiple companies (contractors, board members, that sort of thing), so that's also many-to-many.
+
+I'm thinking through the keys and constraints — SSN seems like the natural key for Person, name for Company (assuming unique), and probably name plus maker for Product? Not entirely sure on that last one. Also need to figure out participation — like, does every product have to be made by a company? Every person employed somewhere? Every product bought by someone?
+
+Appreciate any thoughts on the ER diagram, cardinalities, or if I'm missing any weak entities or attributes. Thanks!

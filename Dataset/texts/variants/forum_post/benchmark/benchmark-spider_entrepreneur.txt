@@ -1,0 +1,13 @@
+Hey everyone,
+
+I'm working on a database design for a startup/investment tracking system and could use some eyes on it. Here's what I need to model:
+
+We've got **people** — basically every individual in the system. Each person has a `People_ID` (that's their primary key), a `Name`, `Height`, `Weight`, and `Date_of_Birth`. Pretty straightforward.
+
+Then there's the **entrepreneur** entity. An entrepreneur is essentially a person who's seeking investment, so they have their own `Entrepreneur_ID` as the primary key, but they also tie back to the `people` table via `People_ID`. On top of that, each entrepreneur record tracks a `Company` name, the `Money_Requested` amount, and the `Investor` they're pitching to.
+
+The relationship between the two is that one person can be associated with up to N entrepreneurs (one person might be listed as an entrepreneur across multiple records or ventures), but each entrepreneur record references exactly one person. So it's a many-to-one relationship from entrepreneur → people.
+
+I'm thinking `People_ID` in the entrepreneur table acts as a foreign key pointing to `People`, and that's the link. Does that make sense? Any edge cases I'm missing, like what happens if someone's weight changes and we need history? Or should I just keep it simple for now?
+
+Thanks in advance!

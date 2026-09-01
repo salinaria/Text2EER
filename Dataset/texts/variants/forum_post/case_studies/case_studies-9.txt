@@ -1,0 +1,9 @@
+Hey folks, I could really use some help designing a database schema for an employee management system. I've got the rough idea but I'm a bit stuck on how to model everything properly.
+
+So here's what I'm working with. We've got **Employees**, each identified by an SSN. On top of that, each employee has a salary and a phone number. Then there are **Departments**, each with a department number, a name, and a budget.
+
+The relationships are where it gets a little interesting. Each employee **works in** a department — that's a pretty standard setup. But we also need to track who **manages** a department, and that's a one-to-one relationship (one employee manages one department, and one department has one manager).
+
+The tricky part for me is the **Has_Child** relationship. We need to store info about employees' children — their name and age — and each employee can have multiple children (one-to-many from Employee to Child). But here's the thing: a child doesn't exist independently; it only exists in the context of an employee. So it's a **weak entity** — it can't stand on its own. I'm not entirely sure how to represent that dependency in the E/R diagram and what the identifying relationship looks like.
+
+Any advice on how to draw this out, especially the weak entity part, would be awesome. Thanks in advance!

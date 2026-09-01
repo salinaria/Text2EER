@@ -1,0 +1,41 @@
+Hey everyone, long-time lurker, first-time poster. I'm trying to put together a database for what's basically a digital music store / media retail system, and I could really use some eyes on my design. I've got a pretty good handle on the entities and attributes, but I want to make sure my relationships and cardinalities are solid before I start building.
+
+So here's the deal — I've got a few core entities I need to nail down.
+
+**Artists** is straightforward: just an `id` and a `name`, with `id` as the primary key.
+
+**Albums** have an `id`, a `title`, and an `artist_id` (which I assume is a FK back to artists). Primary key is `id`.
+
+Then there's the **Employees** table — this one's got a bunch of fields: `id`, `last_name`, `first_name`, `title`, `reports_to`, `birth_date`, `hire_date`, plus the usual address stuff (`address`, `city`, `state`, `country`, `postal_code`), and contact info (`phone`, `fax`, `email`). Primary key is `id`. I'm a little unsure about `reports_to` — I think it's a self-reference so employees can have a manager, but I want to double-check how that cardinality works.
+
+**Customers** is similar in spirit: `id`, `first_name`, `last_name`, `company`, full address fields, contact info, and a `support_rep_id` that I'm guessing points to an employee. PK is `id`.
+
+On the catalog side, I've got **Genres** (`id`, `name`, PK: `id`) and **Media Types** (`id`, `name`, PK: `id`) — both simple lookup tables.
+
+**Tracks** is where it gets interesting. Fields include `id`, `name`, `album_id`, `media_type_id`, `genre_id`, `composer`, `milliseconds`, `bytes`, and `unit_price`. PK is `id`. This one ties into albums, genres, and media types, and I want to make sure I'm modeling those relationships right.
+
+For billing, I've got **Invoices** with `id`, `customer_id`, `invoice_date`, billing address fields (`billing_address`, `billing_city`, `billing_state`, `billing_country`, `billing_postal_code`), and `total`. PK is `id`. Then **Invoice Lines** break down each line item: `id`, `invoice_id`, `track_id`, `unit_price`, `quantity`. PK is `id`.
+
+And finally, **Playlists** (`id`, `name`, PK: `id`) and a junction table **Playlist Tracks** (`playlist_id`, `track_id`) with PK on `playlist_id` — this is the classic many-to-many resolver between playlists and tracks.
+
+Here's what I'm working with for relationships and I'd love feedback on these:
+
+- Albums to Artists: one artist can have many albums, but each album belongs to one artist (1:N).
+- Employees to Employees: this is the self-referencing manager relationship. I think it's 1 on the "reports_to" side but I'm not 100% sure how to express the cardinality here.
+- Customers to Employees: each customer has one support rep (an employee), but one employee can support many customers (N:1).
+- Invoices to Customers: each invoice belongs to one customer, one customer can have many invoices (N:1).
+- Tracks to Media Types: N:1 — many tracks share one media type.
+- Tracks to Genres: N:1 — many tracks share one genre.
+- Tracks to Albums: N:1 — many tracks belong to one album.
+- Invoice Lines to Tracks: N:1 — each line references one track.
+- Invoice Lines to Invoices: N:1 — each line belongs to one invoice.
+- Playlist Tracks to Playlists: N:1 — each junction record belongs to one playlist.
+- Playlist Tracks to Tracks: N:1 — each junction record references one track.
+
+My main questions:
+
+1. Is the employee self-reference modeled correctly? Should `reports_to` just be a nullable FK to `employees.id`?
+2. For the playlist_tracks junction table — is making `playlist_id` the sole PK a problem? Should it be a composite key of (`playlist_id`, `track_id`) instead?
+3. Any red flags with how I've got the invoice/invoice_line relationship set up?
+
+Thanks in advance — I really appreciate any guidance!

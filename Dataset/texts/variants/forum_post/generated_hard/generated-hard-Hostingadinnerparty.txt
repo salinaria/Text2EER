@@ -1,0 +1,13 @@
+We’re designing a database to manage social gatherings—think dinner parties, reunions, or themed suppers—where guests, meals, venues, and food/drink details all need to be tracked carefully. At the core is the *Guest* entity, uniquely identified by *guest_id*, storing each person’s name and whether they’ve RSVP’d (*rsvp_status*). Each guest can receive exactly one *Invitation*, uniquely identified by *invitation_id* and timestamped with *sent_date*, and each invitation goes to precisely one guest—so invitations and guests share a one-to-one relationship called *receives*.
+
+Meals are planned events, each with a unique *meal_id*, along with the date and time they’re scheduled (*meal_date*, *meal_time*). A meal takes place at exactly one *Venue*, identified by *venue_id* and described by its address (*venue_address*), type (*venue_type*), and maximum occupancy (*capacity*). This pairing forms the *hosted_at* relationship: one meal, one venue.
+
+Dishes are the culinary offerings—each dish (*dish_id*, *dish_name*, and a link to its recipe (*recipe_url*))—and multiple dishes can appear on a single meal menu, while each dish belongs to exactly one meal. That’s the *is_part_of* relationship, with cardinality N-to-1 from dish to meal.
+
+Every dish is built from ingredients: *Ingredient* records hold *ingredient_id*, *ingredient_name*, and *quantity* needed, and each dish requires one or more ingredients—so the *requires* relationship is 1-to-N from dish to ingredient.
+
+Guests can enjoy drinks, tracked via the *Drink* entity (*drink_id*, *drink_name*, *alcohol_content*). Since guests may consume multiple drinks and a drink may be consumed by many guests, this is a many-to-many relationship called *consumes*.
+
+Guests also express preferences about dishes, recorded in the weak entity *Guest_Dish_Preference*, which depends on both the guest and the dish (composite key: *guest_id*, *dish_id*) and adds a *preference_level*. Because preferences can’t exist without their associated guest, the *expresses* relationship ties each guest to zero or more preference records.
+
+Finally, guests attend meals—any number of guests may attend a given meal, and each meal may have multiple attendees—so the *attends* relationship is N-to-1 from guest to meal.

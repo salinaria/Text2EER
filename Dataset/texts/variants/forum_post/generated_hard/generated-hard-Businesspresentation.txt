@@ -1,0 +1,71 @@
+Here's a thinking process:
+
+1.  **Analyze User Request:**
+   - **Goal:** Write a natural-language database requirements description covering given schema facts.
+   - **Constraints:**
+     - Use retrieved style exemplars ONLY for register/tone (casual but professional, developer forum style).
+     - Do NOT copy content from exemplars.
+     - Content must come exclusively from the SCHEMA FACTS.
+     - Output ONLY the requirements prose.
+     - No JSON, no bullet lists unless natural for the register.
+     - Do not mention that I was given schema facts or exemplars.
+   - **Schema Facts (provided list of entities, attributes, keys, relationships with cardinalities):**
+     - Presentation: presentation_id, title, date, duration; PK: presentation_id
+     - Presenter: presenter_id, name, title, affiliation; PK: presenter_id; composite address: street, city, state, zip
+     - AudienceMember: member_id, name, email; PK: member_id
+     - Topic: topic_id, name, description; PK: topic_id
+     - Slide: slide_number, content, media_type, presentation_id; PK: slide_number, presentation_id; WEAK ENTITY
+     - Question: question_id, text, time_asked, presentation_id, member_id; PK: question_id; WEAK ENTITY
+     - Sponsor: sponsor_id, name, contact_person, contact_email; PK: sponsor_id
+     - Relationship presented_by: Presentation-Presenter; cardinalities: {'Presentation': '1', 'Presenter': 'N'}
+     - Relationship attended_by: Presentation-AudienceMember; cardinalities: {'Presentation': '1', 'AudienceMember': 'N'}
+     - Relationship sponsored_by: Presentation-Sponsor; cardinalities: {'Presentation': 'N', 'Sponsor': 'N'}
+     - Relationship covers: Presentation-Topic; cardinalities: {'Presentation': '1', 'Topic': 'N'}
+     - Relationship belongs_to: Slide-Presentation; cardinalities: {'Slide': 'N', 'Presentation': '1'}
+     - Relationship asked_during_by: Question-Presentation-AudienceMember; cardinalities: {'Question': 'N', 'Presentation': '1', 'AudienceMember': '1'}
+     - Relationship generated: Presentation-Question; cardinalities: {'Presentation': '1', 'Question': 'N'}
+
+   - **Tone/Style:** Casual but include all structural requirements. Developer forum style. From exemplars: "You are asked to construct...", "Model the data requirements...", etc. But I need to use ONLY the tone/register, not copy content. So I should sound like someone asking/helping design a DB on a forum, natural language, but cover all the schema facts in prose.
+
+   - **Output:** Prose only, no JSON, no bullet lists unless natural. I'll weave it into a coherent paragraph or two that describes the database requirements naturally.
+
+2.  **Deconstruct Schema Facts into Natural Prose:**
+   I need to mention all entities, their attributes (implicitly or explicitly), keys, relationships, and cardinalities, but in natural language. I must not use bullet points unless natural. I'll write something like:
+
+   "The system needs to track presentations, each identified by a unique ID with a title, date, and duration. Each presentation is delivered by a presenter who has their own ID, name, title, and institutional affiliation, along with a full address broken into street, city, state, and zip. Presentations also have an audience, consisting of members identified by ID, name, and email address. Every presentation covers one or more topics, each with its own ID, name, and description. Slides belong to presentations, numbered within each show and containing content and a media type; they're treated as weak entities tied to their parent presentation. Questions can arise during a presentation, each with a unique ID, the text of the question, and a timestamp; they link back to both the presentation and the audience member who asked them, and each presentation can generate multiple questions while each question belongs to exactly one presentation and one member. Finally, presentations may have sponsors, identified by ID, name, and contact details, with sponsorship being optional on either side."
+
+   Let me map this to the actual schema facts to ensure completeness:
+   - Presentation: presentation_id, title, date, duration; PK presentation_id ✓
+   - Presenter: presenter_id, name, title, affiliation; PK presenter_id; composite address street/city/state/zip ✓
+   - AudienceMember: member_id, name, email; PK member_id ✓
+   - Topic: topic_id, name, description; PK topic_id ✓
+   - Slide: slide_number, content, media_type, presentation_id; PK slide_number, presentation_id; weak entity ✓
+   - Question: question_id, text, time_asked, presentation_id, member_id; PK question_id; weak entity ✓
+   - Sponsor: sponsor_id, name, contact_person, contact_email; PK sponsor_id ✓
+   - presented_by: Presentation 1 - Presenter N ✓
+   - attended_by: Presentation 1 - AudienceMember N ✓
+   - sponsored_by: Presentation N - Sponsor N ✓
+   - covers: Presentation 1 - Topic N ✓
+   - belongs_to: Slide N - Presentation 1 ✓
+   - asked_during_by: Question N - Presentation 1 - AudienceMember 1 ✓
+   - generated: Presentation 1 - Question N ✓
+
+   All covered. I need to make sure I don't accidentally use bullet points in a way that feels forced. I'll write in flowing prose, maybe separated into sentences or short paragraphs.
+
+   Let's draft:
+   "The database should center on presentations, each given a unique identifier along with a title, scheduled date, and expected duration. Every presentation is delivered by a presenter who carries their own ID, name, professional title, and institutional affiliation, plus a complete postal address split into street, city, state, and zip code. The audience for each presentation consists of members identified by a member ID, name, and email address, and a single presentation can be attended by any number of them. Each presentation also covers one or more topics, tagged with a topic ID, name, and description. Within a presentation, slides are organized sequentially by number, carry their own content and a media type designation, and are treated as weak entities tied to their parent presentation by both the slide number and the presentation ID. Questions may arise during a session, each given a unique ID, the question text, and a timestamp of when it was asked; they reference both the presentation they belong to and the audience member who asked them, making them weak entities on both sides, while a single presentation can generate multiple questions and each question is tied to exactly one presentation and one member. Lastly, presentations may be sponsored, with sponsors tracked by their own ID, name, and contact person and email, and sponsorship links are optional on either side, allowing a presentation to have zero or more sponsors and a sponsor to support zero or more presentations."
+
+   Check against constraints:
+   - Natural-language prose ✓
+   - Covers all schema facts ✓
+   - No JSON ✓
+   - No bullet lists (I used none, just commas and "and") ✓
+   - Mentions weak entities, cardinalities implicitly or explicitly ✓
+   - Casual/forum tone? Let's see: "The database should center on..." is a bit formal. I can make it more casual: "Alright, so here's the gist of what the DB needs to handle..." but the user said "Write casually but include all the structural requirements." and "Use the retrieved style exemplars ONLY for register/tone — do NOT copy their content." The exemplars start with "You are asked to construct..." or "Model the data requirements...". I should adopt that kind of setup but in my own words, casual developer forum style. Maybe: "I'm putting together a DB design for a presentation tracking system, and I need to capture presentations, presenters, audience, topics, slides, questions, and sponsors. The structure needs to handle IDs, titles, dates, addresses, media types, weak entities for slides and questions, and various relationships with specific cardinalities. Let me lay out the core entities and how they connect..." But the user said "Output ONLY the requirements prose — no JSON, no bullet lists unless natural for the register." And "Do not mention that you were given schema facts or exemplars." So I should just output the requirements description in a casual tone, covering all facts, without signaling that I'm referencing schema facts.
+
+   Let re-read: "Write a natural-language database requirements description covering the schema facts above. Output ONLY the requirements prose — no JSON, no bullet lists unless natural for the register. Do not mention that you were given schema facts or exemplars."
+
+   So I'll write it as a seamless description, casual but technical enough, covering all. I'll avoid "Here are the entities..." and just describe the system requirements naturally.
+
+   Draft:
+   "I'm designing a database for a presentation platform, and the core need is to track presentations along with their titles, dates, and expected run time. Each presentation is given by a presenter who has their own ID, name, title, and institutional affiliation, plus a full address broken into street, city, state, and zip. The audience is made up of members identified by an ID, name, and email, and a single presentation can be attended by any number of them. Every presentation also covers one or more topics, each with its own ID, name, and description. Slides belong to presentations and are numbered within each show; they contain

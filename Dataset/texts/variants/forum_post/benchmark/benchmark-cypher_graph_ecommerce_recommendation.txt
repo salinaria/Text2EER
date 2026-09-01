@@ -1,0 +1,19 @@
+Hey everyone, I’m putting together a quick spec for a little e‑commerce‑style DB and I want to make sure I cover everything up front. We’ll have three core entity sets: **Customer**, **Product**, and **Order**.  
+
+A **Customer** is identified by a unique `customerId` and holds a `name` so we can address them personally. The `customerId` is the primary key for this entity, which means it must be non‑null and unique for every record.  
+
+A **Product** comes with its own stable of fields: a `productId` that serves as the primary key, a `title` to describe what’s being sold, a `category` to bucket similar items together, and a `price` that tells us how much each unit costs. All of those attributes are required, and `productId` must be unique across the board.  
+
+An **Order** captures a purchase event. It has an `orderId` as its primary key and a `placedAt` timestamp that records when the order was created. Orders are naturally linked to the customer who placed them, so there’s a foreign‑key relationship from `Order.customerId` (or whatever we call it) to `Customer.customerId`. Likewise, each order will contain one or more products, which means we need a linking entity (often called `OrderLine` or `OrderItem`) that ties `Order.orderId` to `Product.productId` and also stores how many units were bought.  
+
+Putting it all together, the structural requirements are:  
+
+* Define the **Customer** entity with `customerId` (PK) and `name`.  
+* Define the **Product** entity with `productId` (PK), `title`, `category`, and `price`.  
+* Define the **Order** entity with `orderId` (PK) and `placedAt`.  
+* Establish a many‑to‑one relationship from **Order** to **Customer** (an order belongs to exactly one customer, a customer can have many orders).  
+* Establish a many‑to‑many relationship between **Order** and **Product** via an associative entity that captures the quantity (so each order can include multiple products, and each product can appear in many orders).  
+* Enforce referential integrity on all foreign‑key links so we can’t have orphaned orders or order lines.  
+* Ensure each primary key is unique and non‑null, and consider adding a unique constraint on `Order.orderId` and `Customer.customerId` / `Product.productId` to keep things tidy.  
+
+That’s the gist of the schema I’m looking to build—let me know if you spot any gaps or think the relationships should be modeled differently. Happy to dive deeper into any piece you’re curious about!

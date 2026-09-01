@@ -1,0 +1,11 @@
+We’re building a system to manage product distribution, customer orders, and deliveries for a wholesale or B2B setup. At the core are *Products*, each with a unique ID, name, price, and description. *Customers* place orders, and each customer has a name, phone, email, payment method, and a date they became a customer. Since customers can have multiple addresses over time, we track *Customer_Addresses*—linking customers to *Addresses* (which store street-level details, city, zip/postcode, state/province/county, and country) along with start and end dates and an address type (e.g., billing, shipping).  
+
+Customers are linked to recurring order patterns via *Regular_Orders*, each identified by a unique ID and tied to a specific *Distributer* (likely an internal or partner fulfillment entity). Each regular order includes one or more *Regular_Order_Products*, which simply pair regular orders with the products they include.  
+
+When a regular order is executed, it becomes an *Actual_Order*, which has its own status (like pending, shipped, delivered), a date, and a reference back to the regular order it stems from. Like regular orders, actual orders also list the specific products being ordered via *Actual_Order_Products*.  
+
+Deliveries are managed through *Delivery_Routes*, each with a name and extra details, and broken down into specific stops via *Delivery_Route_Locations*—each stop has a unique code, belongs to one route, points to a physical *Address*, and includes a location name (e.g., “Warehouse A – Loading Dock”). These locations are where deliveries are made, and each *Actual_Order* may be delivered to one such location.  
+
+*Trucks* and *Employees* handle the logistics: trucks have a license number and descriptive details, while employees include an ID, name, phone, and an associated home address. A delivery record—stored in *Order_Deliveries*—ties together an actual order, the delivery location, the truck used, the driver (an employee), and the delivery date, plus a status code (e.g., in transit, delivered, failed).  
+
+This model ensures full traceability from customer intent (regular orders) through execution (actual orders) to fulfillment (deliveries), while cleanly separating static product and address data from time-bound relationships like customer addresses and delivery assignments.

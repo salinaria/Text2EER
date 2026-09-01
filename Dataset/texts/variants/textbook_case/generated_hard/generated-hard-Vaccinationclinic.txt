@@ -1,0 +1,9 @@
+We need to model a healthcare system where individuals are represented as *Persons*, each identified by a unique *person_id*, along with their *first_name*, *last_name*, and *date_of_birth*. Among persons, some become *Patients*—identified by *patient_id* and carrying a *medical_history*—while others become *Employees*, identified by *employee_id*, with a *position* and *salary*. Every *Patient* must be linked to exactly one *Insurance* record, identified by *insurance_id*, which includes the *provider_name*, *policy_number*, and a composite address (*street*, *city*, *state*); *Patients* may have only one insurance plan, and each insurance record belongs to a single *Patient*.  
+
+*Appointments* are weak entities—dependent on *Patients*—with attributes *appointment_id*, *date*, *time*, and *status*. Each *Appointment* is scheduled for exactly one *Patient*, and a *Patient* may have many *Appointments*. An *Appointment* must occur at a specific *Location*, identified by *location_id*, which stores *address*, *city*, *state*, *zip_code*, and *type* (e.g., clinic, hospital), and each *Location* can host many *Appointments*.  
+
+Each *Appointment* involves the administration of exactly one *Vaccine*, identified by *vaccine_id*, with attributes *name*, *manufacturer*, and *dosage*; similarly, a *Vaccine* may be administered across many *Appointments*. A *Nurse*, identified by *nurse_id* and *specialization*, can attend many *Appointments*, and each *Appointment* is typically attended by one *Nurse*.  
+
+*Employees* work at exactly one *Location*, while a *Location* may employ multiple *Employees*. The *Receives* relationship captures that a *Patient* may receive many *Vaccines* over time, but each instance of receiving is tied to a specific *Appointment* and exactly one *Vaccine*.  
+
+Crucially, *Patient* and *Employee* are subtypes of the supertype *Person*, reflecting that every patient and employee is first and foremost a person in the system.

@@ -1,0 +1,21 @@
+We're putting together a database schema for managing apartment bookings and related information. The system needs to track buildings, their individual apartments, facilities available in those apartments, guests who make bookings, and the status of units over time. Let’s start with the core entities.  
+
+**Apartment_Buildings** is the foundational entity, storing details like the building's unique identifier (`building_id`), its short and full names, a description, physical address, the manager’s name, and contact phone number. Each building is uniquely identified by `building_id`.  
+
+**Apartments** represents individual units within buildings. It includes attributes like `apt_id` (the apartment’s unique key), the building it belongs to (`building_id`), a type code for the apartment category, the apartment number, and counts for bathrooms, bedrooms, and total rooms. This entity links to **Apartment_Buildings** via `building_id`, ensuring each apartment is tied to exactly one building.  
+
+**Apartment_Facilities** captures amenities available in apartments, such as gyms or pools. It uses `apt_id` and `facility_code` as attributes, with `apt_id` serving as the primary key. This setup assumes each apartment can have multiple facilities, though the schema doesn’t yet explicitly define composite keys—this might need revisiting to avoid duplication.  
+
+**Guests** stores information about people booking apartments. Their details include `guest_id` (primary key), gender code, first and last names, and date of birth.  
+
+**Apartment_Bookings** manages reservations, with `apt_booking_id` as the primary key. It connects guests to apartments via `guest_id` and `apt_id`, along with booking status codes (e.g., confirmed, canceled), and start/end dates. Each booking is tied to one guest and one apartment, though a guest can have multiple bookings, and an apartment can be booked multiple times (subject to availability).  
+
+Finally, **View_Unit_Status** tracks the availability of units over time. It records `status_date`, whether the unit is available (`available_yn`), and links to both an apartment (`apt_id`) and a booking (`apt_booking_id`). The primary key here is `status_date`, which might need adjustment if multiple status updates occur on the same day.  
+
+The relationships enforce structure:  
+- Apartments belong to one building (1-to-N from buildings to apartments).  
+- Facilities are tied to apartments (1-to-N from apartments to facilities).  
+- Bookings connect guests and apartments (each booking is for one guest and one apartment).  
+- Status updates reference both bookings and apartments, allowing historical tracking of unit availability.  
+
+This design ensures clarity in managing apartment inventory, guest interactions, and booking workflows while accounting for temporal changes in unit status.

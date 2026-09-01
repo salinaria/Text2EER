@@ -1,0 +1,27 @@
+Let’s design a database to support tracking and managing home improvement projects, focusing on the people involved (homeowners, contractors, subcontractors), the projects themselves, the materials and tasks required, and the payments and responsibilities that keep everything running smoothly.  
+
+First, we need to represent the core participants. Homeowners are the ones who initiate projects, so we’ll start with a *Homeowner* entity. Each homeowner has a unique ID, a name, and a phone number to stay in touch—these will be their primary way of being identified in the system.  
+
+Contractors are the professionals hired to carry out projects, so we’ll add a *Contractor* entity with a unique contractor ID, the company name, and a license number (to ensure they’re qualified).  
+
+Next, the *Project* entity will track the details of each job. Each project has a unique project ID, a description (like “remodel kitchen” or “add a deck”), a start date, an end date, and an estimated cost. A project is owned by one homeowner but can involve multiple contractors, so we’ll need a relationship to link them.  
+
+Rooms are specific spaces within a project—like the kitchen, living room, or bathroom—so we’ll create a *Room* entity with a unique room ID, a name (e.g., “master bedroom”), and dimensions (length, width, height). Each project can include multiple rooms, so a project “includes” many rooms.  
+
+Materials are the supplies needed for a project—think lumber, paint, tiles, or fixtures. The *Material* entity will have a unique material ID, a name (e.g., “oak hardwood flooring”), and a unit price (per square foot, for example). A project “requires” multiple materials, so we’ll link projects to materials to track what’s needed.  
+
+Tasks are the specific work items that make up a project, like “install cabinets” or “repair drywall.” Each task has a unique task ID, a description, an estimated number of hours to complete, and the actual hours spent once done. Since tasks can’t exist without a project (they’re part of the work *within* a project), tasks are a *weak entity*—their existence depends on a project, so we’ll link them to projects with a foreign key.  
+
+Payments are the financial transactions tied to projects or contractors. The *Payment* entity will have a unique payment ID, a date when the payment was made, and the amount. Payments might be made by a contractor (e.g., for subcontractor work) or directly by a homeowner, so we’ll link contractors or homeowners to payments. Like tasks, payments are weak entities—they rely on a primary entity (contractor or project) to exist, so we’ll include a foreign key here too.  
+
+Subcontractors are specialists brought in by contractors (e.g., electricians, plumbers) to handle specific parts of a project. The *Subcontractor* entity has a unique subcontractor ID and a specialty (e.g., “electrical contractor,” “plumbing service”). A contractor can hire many subcontractors, and a subcontractor might work on multiple projects, so we’ll link contractors, subcontractors, and projects with a “hires” relationship. Also, since subcontractors are a type of contractor (with a specialty), we’ll note that all subcontractors *specialize in* contractors using an “ISA” (is-a) relationship.  
+
+Finally, there are relationships to tie everything together:  
+- A homeowner “owns” one or more projects (but each project is owned by one homeowner).  
+- A contractor “manages” one or more projects (but each project is managed by one contractor).  
+- A project “comprises” one or more tasks (each task belongs to one project).  
+- A contractor “receives” one or more payments (each payment is linked to one contractor).  
+- A homeowner, contractor, or subcontractor can “negotiate” the terms of a project (so a single homeowner might negotiate with many contractors/projects, and each contractor/project can negotiate with one homeowner).  
+- A subcontractor “performs” one or more tasks (each task is performed by one subcontractor).  
+
+Putting it all together, this database should help track who’s doing what, what materials are needed, how much work is left, and who’s getting paid—all while ensuring we know which contractors hire which subcontractors (and what their specialties are). That should cover the core structural needs for managing home improvement projects!

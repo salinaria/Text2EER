@@ -1,0 +1,33 @@
+Hey everyone, I'm working on designing a database for a comprehensive baseball statistics system and could use some input on the structure. Here's what I'm trying to capture:
+
+At the core, there's a **Player** entity with all the biographical details — player_id as the primary key, birth and death info (year, month, day, country, state, city), names (first, last, given), physical stats (weight, height), batting/throwing hands, debut and final game dates, plus external IDs like retro_id and bbref_id.
+
+**Teams** are identified by team_id and exist within a specific year and league, with franchise_id linking to a separate **TeamFranchise** table that tracks franchise names and whether they're active. Teams have a ton of season stats: wins, losses, division/league/world series wins, offensive and defensive numbers, park factors, attendance, and various ID mappings.
+
+**Parks** are straightforward — park_id, name, alias, location (city, state, country).
+
+Players connect to teams through a bunch of performance tables. **Batting** and **Pitching** both use a composite key of player_id, year, stint, team_id, league_id, with all the standard stats (at-bats, hits, home runs, ERA, strikeouts, etc.). There are also **BattingPostseason** and **PitchingPostseason** variants that add a round field.
+
+**Fielding** tracks defensive stats by position (pos), with games started, innings outs, putouts, assists, errors, double plays, and advanced metrics like zone rating. **FieldingOutfield** breaks out left/center/right field games separately. **FieldingPostseason** mirrors the regular season version but adds triple plays and removes zone rating.
+
+**Appearances** aggregates games played across all positions in a single row per player/team/year.
+
+**Managers** link players to teams for specific years with in-season flag, games managed, record, and rank. **ManagerHalf** splits this by half-season.
+
+**All-Star** game appearances track player, year, game number, game_id, team, league, games played, and starting position.
+
+Awards are split: **PlayerAward** and **ManagerAward** both link to players with award_id, year, league, tie flag, and notes. Voting details live in **PlayerAwardVote** and **ManagerAwardVote** with points won/max and first-place votes.
+
+**HallOfFame** tracks voting results per player per year — voted by, ballots, votes needed/received, inducted flag, category, and notes.
+
+**PlayerCollege** links players to **College** entities (college_id, name, location) by year.
+
+**Salary** is simple: year, team, league, player, amount.
+
+**HomeGame** records team/park/year combinations with date spans, games, openings, attendance.
+
+**Postseason** series track year, round, winner/loser teams and leagues, with wins/losses/ties.
+
+Relationships are mostly many-to-one back to Player or Team — e.g., a player has many batting records, many fielding records, many award entries, etc. Home games link to both Team and Park. PlayerCollege links to both Player and College.
+
+Does this structure make sense? Am I over-normalizing anywhere? Any obvious missing indexes or constraints I should consider? Thanks in advance for any feedback.

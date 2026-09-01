@@ -1,0 +1,13 @@
+Hey everyone, I'm working on designing a database for a university system and could use some input on the structure. Here's what I'm trying to capture:
+
+We need to track courses with their IDs, titles, and credit values. Each course belongs to a department, and departments have names, buildings they're housed in, and budgets. A department can have many courses, but each course is associated with exactly one department.
+
+Instructors have IDs, names, and salaries. They're also tied to departments — an instructor belongs to one department, but a department can have many instructors. Same deal with students: they have IDs, names, and total credits earned, and each student is linked to one department while a department can have many students.
+
+Sections are where things get interesting. Each section has a unique section ID, plus semester and year. A section is for exactly one course, but a course can have multiple sections across semesters. Each section gets assigned one time slot (which has its own ID, start/end times, and day) and one classroom (identified by building and room number, with a capacity). A time slot or classroom can serve multiple sections, but each section only gets one of each.
+
+Instructors teach sections — an instructor can teach many sections, and a section can have multiple instructors (team teaching, etc.). Students take sections — many-to-many, since a student takes multiple sections and a section has multiple students.
+
+Oh, and courses can have prerequisites, which are other courses. That's a self-referential relationship on the Course entity.
+
+Does this structure make sense? Am I missing any constraints or relationships? Any feedback on keys or normalization would be great too. Thanks!

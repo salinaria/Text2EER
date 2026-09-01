@@ -1,0 +1,9 @@
+Hey folks, I'm working on a database design for a company's HR and project tracking system and could use some eyes on the structure. Here's what I'm dealing with:
+
+We've got departments, each identified by both a name and a number — they're unique together, not separately. Every department has a manager (who's an employee) and we need to track when they started managing. Projects are similar — name and number together form the key — and each project lives at a specific location and belongs to a controlling department.
+
+Employees are keyed by SSN. We store their sex, salary, address, birth date, and which department they work in. They also have a supervisor, which is just another employee. Their name is broken into first, middle initial, and last. Then there's this works-on situation: an employee can work on multiple projects, and for each project we track hours. So that's a many-to-many with an attribute.
+
+Dependents are tied to an employee — we track the dependent's name, sex, birth date, and relationship to the employee. No separate key for dependents; they're identified in context of the employee.
+
+Trying to figure out the cleanest way to model all this, especially the recursive supervisor relationship and the composite keys. Any thoughts on normalization or whether I'm overcomplicating the department/project keys?

@@ -1,0 +1,20 @@
+To design a database for managing surgical procedures in an operating theater, we need to capture key entities involved in patient care, medical expertise, procedural logistics, and recovery tracking, along with the relationships that bind them. The core entities include **Patient**, **Doctor**, **Surgery**, **OperatingRoom**, **Nurse**, **Medication**, and **Recovery**.  
+
+- **Patient** is characterized by attributes such as patient ID (primary key), name, address, and phone number, uniquely identifying each individual undergoing care.  
+- **Doctor**, with attributes doctor ID (primary key), name, and specialization, represents medical professionals performing surgeries.  
+- **Surgery** includes details like surgery ID (primary key), type, date, and time, capturing specifics of each procedure.  
+- **OperatingRoom** has attributes room number (primary key), location, and capacity, describing the physical space where surgeries take place.  
+- **Nurse**, with nurse ID (primary key), name, role, and years of experience, denotes nursing staff assisting in procedures.  
+- **Medication** is defined by medication ID (primary key), name, dosage, and form, listing drugs required for or used during surgeries.  
+- **Recovery** is a weak entity dependent on Patient and Surgery, with attributes patient ID, surgery ID (composite primary key), and recovery time, tracking post-surgical recovery metrics for each patient-procedure pair.  
+
+Relationships further define how these entities interact:  
+- **performs** links Doctor to Surgery, where one doctor can conduct many surgeries (1:N cardinality), but each surgery is led by one doctor.  
+- **scheduled_in** connects Surgery to OperatingRoom, ensuring each surgery is assigned to exactly one room and each room hosts one surgery at a time (1:1).  
+- **undergoes** joins Patient to Surgery, showing a patient can experience multiple surgeries over time (1:N), with each surgery involving one patient.  
+- **assists** involves Nurse and Surgery, where multiple nurses may help with a single surgery, and a surgery may have multiple nurses (N:N).  
+- **requires** ties Surgery to Medication, indicating each surgery may need one or more medications, while a medication can be required for multiple surgeries (1:N).  
+- **has_recovery** links Patient, Surgery, and Recovery, with each patient-procedure pair having one unique recovery record (1:1:1).  
+- **supervises** connects Doctor to Nurse, where a doctor may oversee multiple nurses during a procedure, and a nurse may be supervised by multiple doctors (N:N).  
+
+These entities and relationships collectively form the foundation for an E/R diagram that accurately models the operational and relational dynamics of surgical care in an operating theater.

@@ -1,0 +1,7 @@
+The database design centers around tracking trips, travelers, vehicles, expenses, locations, accommodations, and activities. Each trip is uniquely identified by a trip_id and includes details like its name, start and end dates, and total distance. Travelers are tracked with a traveler_id, along with their first and last names, license number, and a composite address made up of street, city, state, and zip code. Vehicles are recorded with a vehicle_id, make, model, year, and license plate.  
+
+Expenses are weak entities, meaning they depend on a trip for their existence. Each expense has an expense_id, a date, description, amount, and type. A trip can have multiple expenses, and each expense is tied to one trip.  
+
+Locations are defined by a location_id, name, and geographic coordinates (latitude and longitude). A location can host multiple accommodations (such as hotels or lodges) and activities (like tours or events). Each accommodation has an accommodation_id, name, type, address, and rating, while activities are tracked with an activity_id, name, description, duration, and cost.  
+
+Relationships connect these entities: a trip is associated with one vehicle and multiple travelers, while each traveler may drive multiple vehicles. Trips visit multiple locations and incur multiple expenses. Locations can have many accommodations and activities. Travelers can participate in activities during trips, with participation linking a traveler to both a trip and an activity in a many-to-many relationship.

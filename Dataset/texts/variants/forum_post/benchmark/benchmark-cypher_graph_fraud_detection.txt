@@ -1,0 +1,9 @@
+Hey everyone, I'm working on a database design and could use some feedback on the core entities. Here's what I'm thinking so far:
+
+We need an **Account** entity — each account gets a unique `accountId` as the primary key, plus we track when it was opened with `openedAt` and a `riskScore` for whatever fraud or compliance modeling we end up doing.
+
+Then there's **Transaction** — straightforward, `transactionId` as the PK, an `amount` (decimal, obviously), and a `timestamp` so we know exactly when it happened.
+
+Finally, a **Device** table — `deviceId` as the key, and a `fingerprint` field to store whatever device identifier or hash we're using for tracking or security purposes.
+
+Nothing fancy with relationships yet, just want to make sure the base entities are solid before I start connecting them. Thoughts on data types, indexing strategy, or anything I'm missing on these three?

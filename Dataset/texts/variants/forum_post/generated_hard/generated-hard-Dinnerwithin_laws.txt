@@ -1,0 +1,11 @@
+We’re setting up a database to track family gatherings centered around dinner events—think holiday meals, birthday dinners, or just cozy weeknight hangs where the whole crew shows up. At the core, each event is a DinnerEvent, with its own ID, date, time, and where it’s happening. People who show up? Those are FamilyMembers, and we need to know who they are (first and last name, plus how they’re related—like spouse, child, sibling—especially useful when tracking who’s married to whom), and which event they’re attending. Attendance is straightforward: one dinner, many family members.
+
+Each dinner features multiple dishes, and every dish has an ID, a name, and a short description. When it comes to how those dishes are made, each one ties back to exactly one Recipe—so a dish like “Grandma’s Lasagna” maps to one canonical recipe, though that recipe might be reused across different dinners. Recipes themselves have an ID, a name, and step-by-step instructions.
+
+Now, recipes don’t just appear out of thin air—they call for ingredients. Every ingredient has an ID, a name, and how much of it you need (like “2 cups flour” or “1 tsp salt”), and because those quantities only make sense in the context of a specific recipe, ingredients are weak—they can’t exist on their own without being tied to a recipe.
+
+While people are eating and chatting, conversations happen. We track what topics come up during a dinner—like “work stress” or “summer vacation plans”—along with how sensitive they are (e.g., low, medium, high). Each dinner can spark multiple topics, and any given family member might jump into several of those topics over the course of the evening.
+
+Gifts are part of the scene too—someone might bring a bottle of wine or a potted plant, and we’ll log those with an ID, a description, and estimated value. Each family member brings exactly one gift to a given dinner, but the dinner itself may end up with several gifts total. That means gifts are weak entities, too—they only matter in relation to a family member and a dinner.
+
+Everything ties together: the dinner pulls in people, food, topics, and gifts, while the food is built from recipes, which in turn require ingredients. It’s all about keeping the whole evening—people, plates, stories, and presents—in one coherent picture.

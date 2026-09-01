@@ -1,0 +1,13 @@
+Hey everyone, I'm building a database for tracking concerts and could use some input on the structure. Here's what I need to capture:
+
+We've got **stadiums** — each has an ID, name, location, capacity, and then three stats: highest attendance, lowest attendance, and average attendance. The stadium ID is the key.
+
+**Singers** have their own ID, name, country, a signature song (with its release year), age, and a gender flag (Is_male). Singer_ID is the primary key.
+
+**Concerts** are the main events: each gets a concert_ID, a name, a theme, the year it happened, and which stadium hosted it (so concert references stadium, many-to-one).
+
+Then there's this **singer_in_concert** thing — it links singers to concerts. Each row has a concert_ID and a Singer_ID. The primary key is just concert_ID (which is a bit unusual, but that's the spec). This entity connects to both the singer table (many-to-one) and the concert table (many-to-one).
+
+So basically: stadiums host many concerts; concerts happen at one stadium; concerts can have multiple singers via the singer_in_concert link; each singer can perform at multiple concerts through that same link.
+
+Does this structure make sense? Any red flags with the singer_in_concert primary key being only concert_ID? Appreciate any thoughts.

@@ -1,0 +1,11 @@
+Hey everyone, I'm working on designing a database for a university system and could use some feedback on the structure. Here's what I need to model:
+
+We have departments, each with a code, name, school code, address, and extension. Each department is chaired by an employee (that's the EMP_NUM on the department), and departments offer courses. Courses have a code, description, credit value, and belong to a single department.
+
+Employees are tracked with their number, name details, job code, hire date, and date of birth. Some employees are professors — they get additional info like office, extension, and highest degree, plus they're assigned to a department. Professors teach classes, and each class is tied to one professor (via EMP_NUM) and one course. Classes have their own code, section, time, and room.
+
+Students have a student number, name, DOB, hours completed, class standing, GPA, transfer status, phone, major department, and an advisor (which is a professor, referenced by PROF_NUM). Students enroll in classes, and each enrollment records the grade. A student can enroll in many classes, and a class can have many students, but each enrollment links exactly one student to one class.
+
+So the core relationships are: departments have many courses and many students (as majors) and one chair (employee); courses belong to one department and have many classes; classes belong to one course and one professor; professors are employees assigned to one department; students belong to one department and have one advisor (professor); and enrollments connect students to classes.
+
+Does this structure make sense? Any suggestions on constraints or missing pieces?

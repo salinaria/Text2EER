@@ -1,0 +1,7 @@
+Design an E/R diagram for a university academic system that tracks professors, departments, students, semesters, courses, and the records of students’ course enrollments. The system must store each professor with a unique identifier (ID) as its primary key, and each department with a unique department identifier (DeptId) as its primary key. Likewise, each student is identified by a unique student Id, each semester by a Semcode, and each course by a CrsCode, all serving as primary keys for their respective entity sets.  
+
+The WorksIn relationship links professors to departments, indicating that a professor may be associated with one or more departments (1..* on the Professor side) while a department can employ many professors (many on the Department side). This captures the possibility of joint appointments or cross‑departmental affiliations.  
+
+The Transcript relationship records a student’s enrollment in a particular course during a specific semester, connecting the Student, Semester, and Course entities. A student can have many transcripts (1..*), a semester can contain many transcripts (many), and a course can appear in many transcripts (many), reflecting the typical many‑to‑many‑to‑many nature of course enrollment over time.  
+
+Together, these entity sets and relationships provide a complete schema for representing the core academic data needed to support queries such as listing a professor’s departments, retrieving a student’s course history, or determining which courses were offered in a given semester.

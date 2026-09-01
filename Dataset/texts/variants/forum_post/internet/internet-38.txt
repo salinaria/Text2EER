@@ -1,0 +1,35 @@
+Alright, so we’re putting together a database that has to keep track of a bunch of different things – publishers, vendors, authors, books, libraries, members, employees and admins – and the way they all fit together.  
+
+First off, the **Publisher** entity needs a primary key called **Publisher_code**, plus a **Publisher_name** and a **Publisher_country** attribute.  
+
+The **Vendor** side uses **Vendor_code** as its primary key and just a **Contact_no** attribute.  
+
+For **Author**, the primary key is the **Code** field, and we also store the **Name** and the **Subject** the author writes about.  
+
+The **Books** entity is the core of the whole thing; it’s identified by **Book_ID** (the primary key), and it also carries a **Book_price** and a **Book_status** flag.  
+
+Our **Library** entity is identified by **Library_name** (the primary key) and includes a **Contact_no** and a **Library_address**.  
+
+**Member** records are keyed by **Mem_id**, have a **Mem_type**, a **Contact_no**, and a composite name made up of **F_name** and **L_name**, plus a composite address with **State**, another **State** (maybe a typo in the schema, but we’ll keep it), and a **Pin_code**.  
+
+**Employee** is pretty straightforward: **Emp_id** is the primary key, with **Emp_name** and **Designation** as attributes.  
+
+Finally, **Admin** uses **Admin_id** as its primary key and tracks **Admin_name** and **Contact_no**.  
+
+Now the relationships. **Publish** ties a **Publisher** to **Books** – a publisher can put out many books, but each book comes from exactly one publisher (one‑to‑many).  
+
+**Sales** does the same thing for **Vendor** and **Books** – a vendor can sell many books, but each book is linked to just one vendor (one‑to‑many).  
+
+**Written by** connects **Author** to **Books** – one author can write many books, and each book has exactly one author (one‑to‑many).  
+
+**Has** links a **Library** to **Books** – a library holds many books, but any given book belongs to only one library (one‑to‑many).  
+
+The **Issue/Receive** relationship is between **Books** and **Employee** – many books can be issued or received by a single employee, meaning each book must be associated with one employee (many‑to‑one).  
+
+**Manage** is a one‑to‑one link between **Library** and **Admin** – each library is managed by exactly one admin and each admin manages exactly one library.  
+
+**Send request** connects **Member** to **Employee** – members can send many requests, and employees can handle many of those requests, so it’s a many‑to‑many relationship.  
+
+Lastly, **Add** ties **Admin** to **Employee** – an admin can add many employees, but each employee is added by just one admin (one‑to‑many).  
+
+All of those primary keys, attributes and cardinalities together give us a complete, consistent schema that captures every entity and how they relate to one another.

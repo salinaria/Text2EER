@@ -1,0 +1,9 @@
+The database is designed to track railway systems, trains, managers, and their relationships. At its core, the **railway** entity stores details about each railway, including a unique identifier (Railway_ID), its name (Railway), builder, construction date (Built), number of wheels, location, and an object number (ObjectNumber).  
+
+The **train** entity records information about individual trains, such as a unique Train_ID, a numerical identifier (Train_Num), the train’s name, departure and arrival locations, and a foreign key linking it to a railway (Railway_ID). This establishes a many-to-one relationship: multiple trains can belong to a single railway.  
+
+Managers are tracked via the **manager** entity, which includes a Manager_ID, their name, country, year they started working (Working_year_starts), age, and a hierarchical level (Level). The **railway_manage** entity links managers to railways, storing a Railway_ID and a Manager_ID, along with the year the manager began overseeing the railway (From_Year). This creates two relationships:  
+1. A many-to-one connection between railway_manage and railway (multiple railway_manage entries can reference the same railway).  
+2. A many-to-one link between railway_manage and manager (a single manager can oversee multiple railways).  
+
+All relationships ensure that railways are managed by managers, trains are assigned to railways, and managers’ roles are tied to specific timeframes. Primary keys enforce uniqueness across entities, while foreign keys maintain referential integrity between interconnected tables.

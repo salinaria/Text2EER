@@ -1,0 +1,37 @@
+Hey everyone, long-time lurker, first-time poster. I'm working on a database design for a tutoring platform and could really use some feedback. I've got a rough schema in my head but I'm not 100% confident about a few things, so I wanted to run it by the community.
+
+**The basic entities I'm working with:**
+
+We've got **Students** — each one has a `student_id` (that's their PK), along with `name`, `email`, and `major`. Then **Tutors** — they have a `tutor_id` as PK, plus `expertise` and `hourly_rate`. For the tutor's name, I'm planning to use a composite attribute made up of `first_name` and `last_name` rather than a single name field.
+
+**Courses** are their own entity with `course_id` as PK, plus `course_name`, `description`, and `credits`.
+
+Then there's **TutoringSession** — this one I'm pretty sure is a **weak entity**. It has `session_id`, `date`, `start_time`, `end_time`, `location`, and also references both the `tutor_id` and `student_id` involved.
+
+**Topics** are straightforward — `topic_id` as PK, `topic_name`, and `description`.
+
+**Payments** are another weak entity. They track `payment_date`, `amount`, `payment_method`, and link back to a `session_id`. The PK is `payment_id`.
+
+We also need a **Review** entity — `review_id` as PK, plus `rating`, `comment`, and it links to both the `student_id` and `tutor_id` who wrote it.
+
+And finally, **Administrators** — `admin_id` as PK, with `name` and `email`.
+
+**Now here's where I want to make sure I get the relationships right:**
+
+- **enrolled_in** — connects Student and Course. That's an N:M relationship (students can enroll in many courses, courses have many students).
+- **specializes_in** — connects Tutor and Course. Also N:M (tutors can specialize in multiple courses and vice versa).
+- **attends** — connects Student and TutoringSession. A session has many students attending (N), but each attendance record is for one student (1).
+- **conducts** — connects Tutor and TutoringSession. Each session is conducted by one tutor (1), but a tutor can conduct many sessions (N).
+- **covers** — connects TutoringSession and Topic. This one's 1:1 (each session covers one topic, each topic is covered by one session).
+- **funds** — connects TutoringSession and Payment. Also 1:1 (each session is funded by one payment, each payment funds one session).
+- **manages** — connects Administrator and Tutor. One administrator manages many tutors (N), each tutor has one managing administrator (1).
+
+**A couple of things I'm second-guessing:**
+
+1. Since TutoringSession is a weak entity, I know it needs a partial key and a relationship with its owner entity for identification. But I'm not totally sure which entity "owns" it here — is it the Student, the Tutor, or is it a standalone weak entity? Same question for Payment, which is also weak.
+
+2. The 1:1 relationships (covers and funds) feel a little unusual to me. Is that the right call, or should those be N:1 or something else?
+
+3. For the Tutor entity's composite name attribute — should I just store `first_name` and `last_name` as separate columns in the table, or is there a different way to represent that in the E/R model?
+
+Any thoughts or suggestions would be super appreciated. I'm happy to share a diagram if that helps. Thanks in advance!

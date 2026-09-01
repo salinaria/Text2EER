@@ -1,0 +1,13 @@
+Hey folks, I'm building out a Reddit-style platform and could use some eyes on the data model before I start throwing tables at it. Here's what I'm working with:
+
+**Core entities:** Users are the foundation — each gets a user_id, username, password hash, and join_date. Posts live in subreddits and carry a post_id, title, body content, timestamp, upvote/downvote counts, and a computed score. Comments are weak entities tied to their parent post (so comment_id only makes sense within a post), with their own text, timestamp, and vote tallies. Subreddits have an ID, name, description, creation date, and subscriber count.
+
+**Moderation layer:** Moderators are weak entities identified by moderator_id plus the subreddit they serve, tracking when they started. Bans are also weak — ban_id scoped to a subreddit, storing reason and duration. Rules belong to subreddits (weak, identified by rule_id within a subreddit) with a description and type classification.
+
+**Awards system:** Awards stand alone as a catalog — award_id, name, cost, description, image_url — but they're given by users to specific posts.
+
+**Relationships:** A user creates many posts (1:N). A user writes many comments (1:N). Each comment belongs to exactly one post (1:N from post side). Users subscribe to many subreddits, subreddits have many subscribers (M:N). Posts are posted in exactly one subreddit (N:1). Moderation is a three-way link: one user holds one moderator role in many subreddits. Giving awards is also ternary — a user gives one award to many posts. Subreddits have many rules (1:N). Bans tie a user, a ban record, and a subreddit together (each ban is for one user in one subreddit).
+
+**Weak entity identifying relationships:** Comments identified by post + comment_id. Moderators by subreddit + moderator_id. Bans by subreddit + ban_id. Rules by subreddit + rule_id.
+
+Does this structure hold water? Any glaring normalization issues or missing constraints I should bake in early?

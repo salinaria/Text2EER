@@ -1,0 +1,17 @@
+We need to design a database to support tracking of academic projects, their associated meetings, student involvement, tasks, resources, discussions, and related documents. Let’s break down the requirements:  
+
+First, we need an entity to represent individual projects. Each project should have a unique identifier (project_id), a name, a brief description, and a deadline. This will be the primary key, ensuring each project can be uniquely referenced.  
+
+Next, projects are tied to meetings—specifically, a project can host multiple meetings, but each meeting belongs to one project. Each meeting needs its own unique identifier (meeting_id), a date, start and end times, and a location.  
+
+Then there are students, who are key participants. Each student has a unique identifier (student_id), a name, email address, and their academic major. A meeting can have many students attending it, but a student might attend many meetings, so this is a one-to-many relationship from Meeting to Student.  
+
+Tasks are another critical component, representing work items tied to projects. A task has a unique identifier (task_id), a description, a status (like "pending" or "completed"), and a priority level. Tasks are weak entities, meaning they don’t stand alone—they depend on a parent, likely a Student or Project. A student can be assigned many tasks, but a task is assigned to one student at a time, making this a one-to-many relationship from Student to Task.  
+
+Projects also involve resources—things like materials, links, or tools. Each resource has a unique identifier (resource_id), a name, a type (e.g., "presentation slide" or "reference paper"), and a URL where it can be accessed. A project can use many resources, but each resource is tied to one project, so one-to-many from Project to Resource.  
+
+Discussions are captured through DiscussionTopic, which tracks topics covered in meetings. Each topic has a unique identifier (topic_id), a name, the content discussed, and the time it was addressed. A meeting can cover many topics, but a topic is specific to one meeting, so one-to-many from Meeting to DiscussionTopic.  
+
+Finally, documents are files associated with projects, like reports or notes. Each document has a unique identifier (document_id) and a composite key (file_name + extension) to avoid duplicates, along with an upload date and the student who authored it. A project can have many documents, but each document belongs to one project, making one-to-many from Project to Document.  
+
+Putting it all together, these entities and relationships should let us model how projects organize meetings, track student participation and tasks, manage resources and discussions, and archive related documents—all while ensuring each entity is uniquely identifiable and relationships are properly scoped.

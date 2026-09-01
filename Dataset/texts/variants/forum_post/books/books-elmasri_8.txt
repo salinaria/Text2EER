@@ -1,0 +1,13 @@
+Alright, so here’s the low‑down on what we need to model.  
+
+We start with a **Bank** table that holds a unique **Code**, a friendly **Name**, and the **Addr** of the head office; the **Code** is the primary key so each bank is uniquely identified.  
+
+Next up is **Bank_branch**, which is a weak entity. It gets its own **Branch_no**, an **Addr**, and it lives under a parent **Bank** via the **Branches** relationship. Because it’s weak, a branch can’t exist without a bank, and the **Branch_no** is the primary key (but it’s owned by the bank).  
+
+Then we have **Account** records – each with an **Acct_no** (the PK), a current **Balance**, and a **Type** (like checking or savings). These sit under a specific **Bank_branch** through the **Accts** link, where a branch can have many accounts but each account belongs to just one branch.  
+
+Loans are captured in the **Loan** table, keyed by **Loan_no** (the PK), with an **Amount** and a **Type** (car loan, mortgage, etc.). A loan is also tied to a **Bank_branch** via the **Loans** relationship, again one‑to‑many.  
+
+Customers are the **Customer** table, identified by their **SSN** (the PK), and we also store their **Name**, **Phone**, and **Addr**. Customers can have many accounts and many loans, and those relationships are many‑to‑many: **A_C** links customers to accounts, and **L_C** links customers to loans.  
+
+In short, we need a Bank entity, a weak Bank_branch that belongs to a Bank, Account and Loan entities, and a Customer entity, all wired together with the relationships described above and the appropriate cardinalities enforced. That should give us a solid foundation for tracking branches, accounts, loans, and the customers who use them.

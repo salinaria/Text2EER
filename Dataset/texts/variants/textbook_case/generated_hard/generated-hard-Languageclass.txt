@@ -1,0 +1,1 @@
+You are asked to formulate a conceptual data structure for

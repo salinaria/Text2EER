@@ -1,0 +1,17 @@
+Hey folks, working on a database design and need some input. Here's what I'm trying to capture in the schema:
+
+We've got a classic orders system with a pretty complete data model. Customers are the main buyers—they have company info, contact details, and address data including city, region, postal code, and country. They also have a relationship with customer demographics through a junction table called customer_customer_demo, which lets us link customers to different demographic types. The demographics themselves just have a type ID and description.
+
+Orders are the core transaction entity. Each order belongs to one customer and is handled by one employee, and there's a shipper assigned to it. The order tracks the customer who placed it, the employee who processed it, when it was ordered, when it's required, when it shipped, the shipper used, freight costs, and the full shipping address details. Each order can have multiple line items through the order_details table, which captures the product, unit price at time of order, quantity, and any discount applied.
+
+Products come from suppliers and belong to categories. Each product has supplier and category references, along with inventory tracking—units in stock, units on order, and a reorder level. There's also a discontinued flag to mark products no longer available. The category stores a name, description, and picture. Suppliers have the standard contact info and address structure, plus a homepage field.
+
+On the employee side, we track the usual personal and job info—title, birth date, hire date, address, phone, and extension. There's a self-referential relationship where employees report to other employees (the reports_to field), which creates an org chart structure. Employees are also assigned to territories through the employee_territories junction table.
+
+Territories are organized by region, with each territory belonging to exactly one region. The region table just has an ID and description. There's also a us_states table for geographic reference that stores state names, abbreviations, and which region they belong to.
+
+Shippers are pretty straightforward—just company name and phone number.
+
+One thing to note: the employee_territories and customer_customer_demo tables are junction tables that break up many-to-many relationships. Each employee can cover multiple territories and vice versa, and each customer can have multiple demographic types.
+
+Anyone see any gaps or weirdnesses in this structure? I'm particularly wondering if the address fields on orders should maybe be normalized out or if it's fine to denormalize for simplicity.

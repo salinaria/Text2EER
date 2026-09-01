@@ -1,0 +1,13 @@
+Hey there, I'm trying to design a database for a university's disciplinary system. I've got a few entities in mind that I think will cover everything I need.
+
+First off, I'll need to keep track of students, so I'll have a Student entity with attributes like student_id, name, major, and email. Each student will have a unique student_id as the primary key.
+
+Then, there's the disciplinary process. For each disciplinary meeting, I'll have a DisciplinaryMeeting entity with attributes meeting_id, date, time, and location. The meeting_id will be the primary key here. Each disciplinary meeting can involve multiple violations, so I'll need a Violation entity with violation_id, description, and severity. Each violation will have its own unique violation_id as the primary key.
+
+To manage the meetings, I'll have a Staff entity with staff_id, name, and title. Each meeting needs a staff member to lead it, and only one staff member can lead a meeting. Also, each meeting can include multiple witnesses, so I'll need a Witness entity with witness_id, name, and role. Each witness will have a unique witness_id as the primary key.
+
+After each meeting, an outcome is determined, so I'll need an Outcome entity with outcome_id, description, date_issued, and appeal_deadline. Each outcome will have a unique outcome_id as the primary key. If a student wants to appeal the outcome, I'll have an Appeal entity with appeal_id, date_filed, reason, and status. Each appeal will have a unique appeal_id as the primary key.
+
+Now, let's talk about the relationships. A disciplinary meeting can have one or more violations, so the concerns relationship between DisciplinaryMeeting and Violation will have a cardinality of 1:N from DisciplinaryMeeting to Violation. Each disciplinary meeting will have exactly one staff member leading it, so the ledBy relationship between DisciplinaryMeeting and Staff will have a cardinality of 1:1. Similarly, each disciplinary meeting can include one or more witnesses, so the includes relationship between DisciplinaryMeeting and Witness will have a cardinality of 1:N.
+
+Each disciplinary meeting results in exactly one outcome, so the resultsIn relationship between DisciplinaryMeeting and Outcome will have a cardinality of 1:1. If a student decides to appeal an outcome, each outcome can lead to exactly one appeal, so the leadsTo relationship between Outcome and Appeal will have a cardinality of 1:1. Lastly, each appeal will be reviewed by exactly one staff member, so the reviewedBy relationship between Appeal and Staff will have a cardinality of 1:1.

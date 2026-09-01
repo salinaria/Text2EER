@@ -1,0 +1,17 @@
+When designing a database schema to model a financial institution’s core operations, it is critical to capture entities such as customers, accounts, transactions, loans, branches, employees, and payment cards, along with the relationships that link them. This schema will support tracking customer accounts, financial transactions, lending activities, branch operations, and employee roles, ensuring data integrity and clarity for an E/R diagram exercise.  
+
+Starting with **Customer**, each individual account holder is identified by a unique `customer_id` (primary key) and includes personal details like `first_name`, `last_name`, a composite `address` (street, city, state, zip_code), and `date_of_birth`. A **Customer** can own one or more **Account**s, such as checking or savings accounts, which are managed by a unique `account_number` (primary key) and include attributes like `account_type`, `balance`, and `opening_date`.  
+
+Financial activities are recorded through **Transaction**, a weak entity (dependent on an account for validity) with a unique `transaction_id` (primary key) and details such as `transaction_date`, `transaction_type` (e.g., deposit, withdrawal), `amount`, and `description`. Each **Account** can generate many **Transaction**s over time, establishing a one-to-many relationship between `Account` and `Transaction`.  
+
+For lending operations, **Loan** entities capture details of money extended to customers, including `loan_id` (primary key), `loan_amount`, `interest_rate`, and `loan_term`. A **Customer** may apply for multiple **Loan**s, hence a one-to-many link between `Customer` and `Loan`.  
+
+Institutional branches, which oversee accounts and employees, are represented by **Branch** entities with `branch_id` (primary key), `branch_name`, and a composite `branch_address` (street, city, state, zip_code). Each **Branch** manages numerous **Account**s (one-to-many) and employs multiple **Employee**s (one-to-many).  
+
+**Employee**s, identified by `employee_id` (primary key), include `first_name`, `last_name`, `position`, and `salary`. A composite attribute `name` (combining `first_name` and `last_name`) is included for convenience. **Branch**s and **Employee**s are connected via an employment relationship, where one branch employs many employees.  
+
+Finally, **Card** entities (credit/debit cards) are linked to accounts via a one-to-one relationship, with `card_number` (primary key), `card_type`, `expiry_date`, and `CVV`. Each **Account** is associated with exactly one **Card** (via the `linked_to` relationship), and vice versa.  
+
+A critical ternary relationship, `processes`, connects **Customer**, **Employee**, and **Transaction**: a single **Employee** can process multiple **Transaction**s, while a **Customer** or **Employee** may participate in many **Transaction**s. This ensures all participants in a transaction are clearly tracked.  
+
+Together, these entities and relationships form a comprehensive schema that supports the institution’s operational needs, with clear keys, attributes, and cardinalities to guide the E/R diagram design.

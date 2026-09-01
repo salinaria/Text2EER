@@ -1,0 +1,9 @@
+We need a high‑level data model that can store and retrieve information about the people who take exams, the exams themselves, and the individual record cards that capture the results for each exam.  
+
+The first entity set is **Exam Attendees** – each attendee is identified by a unique **Student No.** and also has a **Name**, a **Phone** number and an **Email** address.  An attendee can sit an exam (or not), and if they do sit an exam the relationship is optional on both sides.  
+
+The second entity set is **Exam** – each exam carries its own **Exam No.** and a **Subject** description.  An exam may have zero or one attendee linked to it via the **sit** relationship, and an attendee may be linked to zero or one exam through the same relationship, making the connection essentially optional and one‑to‑one.  
+
+The third entity set is **Record Card** – each card is given a **Record No.**, a **Subject** (which aligns with the exam’s subject), the **Name** of the student (mirroring the attendee’s name) and a **Score** value.  Record cards are tied to exams through the **record** relationship: an exam can be associated with zero or one record cards, while a record card can be linked to zero or many exams, allowing the same card to be reused across multiple exam instances if needed.  
+
+All of these elements together give us a compact schema that can track who is sitting which exam, and what scores are recorded for each exam, while keeping the relationships flexible enough to handle optional participation and multiple record cards per exam.

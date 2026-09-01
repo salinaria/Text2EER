@@ -1,0 +1,9 @@
+We’re building a learning platform where users interact with AI tutors to master concepts through structured modules and assessments. At the core is the *User* entity—each user has a unique ID, a username, a password, and a registration date, with the user ID serving as the primary key. These users engage with *AI_Tutor* instances, each identified by a tutor ID, a specialization area, and a model version, where one user can interact with multiple tutors over time (1-to-many), and each tutor may support many users.
+
+Tutors recommend learning pathways in the form of *Learning_Module* entries—each with a unique module ID, title, description, and estimated completion time. A module covers one or more *Concept*s, where each concept has a unique ID, a name, and a clear explanation, and every concept is tied to exactly one module. These concepts feed into assessment: each concept is linked to multiple *Question*s (a weak entity, fully dependent on the concept), where questions carry their own ID, text, difficulty level, and topic.
+
+Users engage in *User_Session*s—another weak entity, keyed by session ID and defined by a composite time range (start and end times) plus total duration. Each session belongs to exactly one user, and a user may have many sessions. At the end of a session, the user can provide *Feedback*, a weak entity tied uniquely to that session, containing optional text and a numeric rating.
+
+To monitor growth, the system *tracks* a user’s progress across learning modules. This *Progress* entity—also weak, keyed by progress ID and including a percentage and date recorded—is linked to both the user and a specific module, allowing one user to track multiple modules, each with its own progress record.
+
+All relationships preserve the integrity of the learning journey: from interaction and recommendation, through coverage of concepts, assessment via questions, and finally, session-based feedback and progress tracking.

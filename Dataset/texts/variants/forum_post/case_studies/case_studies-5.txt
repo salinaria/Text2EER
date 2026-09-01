@@ -1,0 +1,7 @@
+Hey everyone, I'm working on a database design for a tennis match tracking system and could use some feedback. Here's what I'm trying to model:
+
+So the core entities I've got are **Player**, **Match**, and **Team**. A **Player** has a `player_id` and a `name`, with `player_id` as the primary key. A **Match** has a `match_id`, `date`, `opponent`, and `score`, with `match_id` as the primary key. A **Team** is just a `team_name` which also serves as its primary key.
+
+For relationships, I've got two: **Plays_In** connecting Player and Match (so we know which player played in which match), and **Belongs_To** connecting Player and Team (so we know which team each player is on).
+
+I'm wondering if I'm missing anything or if the cardinalities make sense. Should Plays_In be many-to-many or one-to-many? And how should I handle the score attribute — does it belong on the Match or on the Plays_In relationship? Would love any thoughts or suggestions. Thanks in advance!

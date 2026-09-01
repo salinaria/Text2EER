@@ -1,0 +1,13 @@
+Hey folks, I'm working on a voting platform database and could use some eyes on the design. Here's what I'm dealing with:
+
+We've got a base User entity with ID as the primary key, plus Name, Address, Email, Age, Password, and Voiceprint. Three roles specialize from User — Voter, Admin, and Candidate — so they all inherit those base attributes.
+
+Voters track their current vote and voting history. Candidates have an authorization code, voting history, and current votes. Admins just carry an authorization code on top of the User fields.
+
+Questions and Answers are paired up one-to-one: each Question has an ID (PK), an answer ID, and a sender email. Each Answer has an ID (PK), a receipt email, and a question_ID linking back. 
+
+Votes sit at the center of a few relationships. A Voter makes a Vote (many-to-one), and each Vote belongs to exactly one Category — Category has a composite key of ID and Name. An Admin creates a Vote (one-to-one). 
+
+There's also a three-way "makes" relationship connecting Candidate, Voter, and Question — Candidate side is optional (0..1), Voter side is many, Question side is one. And Answers are made by Admins in a one-to-many from Answer to Admin.
+
+Does this structure make sense for a voting system? Any glaring issues with the cardinalities or the ISA hierarchy? Appreciate any feedback.

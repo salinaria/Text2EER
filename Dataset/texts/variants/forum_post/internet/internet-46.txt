@@ -1,0 +1,19 @@
+You need a database that keeps track of people who are studying or working in a real‑estate licensing environment, the courses they take, and the sales they close.  
+
+The core of the model is a **Student** entity, identified by a social security number (ssn). Besides the key, each student stores an e‑mail address, a phone number, the date they started the program, and a flag indicating whether they want to be recruited. Their name is split into first and last name parts, and their mailing address is broken into street, city, state and zip code fields.  
+
+A **Trainee** is similar in structure but is identified by a license number rather than an ssn. Trainees also have e‑mail, phone, a composite first/last name and a composite address, plus the same start‑date and recruitment‑flag attributes that appear on students.  
+
+An **Agent** shares the license‑based key with Trainee, and likewise carries e‑mail, phone, a composite name and address. In addition, Agents have a Boolean attribute called allowedToMentor that shows whether they are permitted to act as a mentor.  
+
+Two course entities exist: **LicensingCourse** and **TrainingCourse**. Each is identified solely by a courseNumber, which serves as its primary key.  
+
+Finally, a weak entity called **sale** records individual transactions. Its identifier is the MLS number, and it also captures the date of the sale and its monetary value. Because it is weak, its existence depends on another owner entity (not shown here) but the MLS number uniquely distinguishes each sale record.  
+
+Relationships tie these pieces together. The **pass** relationship links a Trainee to a TrainingCourse, indicating that each trainee completes exactly one training course while a training course can be completed by many trainees. A second **pass** relationship connects Students to LicensingCourses with the same pattern: each student passes one licensing course, and a licensing course may be passed by many students.  
+
+The **mentor** relationship associates Agents with Trainees. An agent can mentor many trainees, but each trainee is linked to only one agent in this role.  
+
+A second relationship, **make**, also connects Agents to Trainees. It carries the same cardinalities as mentor, meaning an agent can be involved in many “make” associations with trainees, while each trainee participates in only one such association.  
+
+All primary keys are explicit, composite name and address fields are modeled as grouped attributes, and the multiplicities on every relationship are clearly defined, giving you a complete conceptual schema for the system.

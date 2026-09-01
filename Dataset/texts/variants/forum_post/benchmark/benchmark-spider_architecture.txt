@@ -1,0 +1,11 @@
+Hey folks,
+
+I’m putting together a small database to keep track of architects and the bridges and mills they design. The core idea is to have an **architect** table where each record is identified by a unique **id** and stores the architect’s **name**, **nationality**, and **gender**. 
+
+From there, I need two separate tables for the structures they work on. The **bridge** table will have its own **id** as the primary key, plus a foreign‑key **architect_id** that points back to the architect who designed it. Besides the link, each bridge should record its **name**, **location**, and both its **length in meters** and **length in feet** (so we can support whichever unit users prefer). 
+
+Similarly, the **mill** table will also have its own **id** as the primary key and an **architect_id** foreign key to associate it with its designer. For mills I want to capture the **name**, **location**, the **type** of mill (e.g., grain, saw, textile), the **year it was built**, and any free‑form **notes** that might be useful for historical context.
+
+The relationships are straightforward: each bridge or mill belongs to exactly one architect, while an architect can be linked to many bridges and many mills. That gives us a classic one‑to‑many setup from architect to bridge and from architect to mill. 
+
+With these tables and foreign‑key constraints in place, we can easily query things like “show all bridges designed by a given architect” or “list mills built after a certain year” without any redundancy. Let me know if you think anything’s missing or if you’d tweak the attributes!

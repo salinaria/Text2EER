@@ -1,0 +1,19 @@
+Hey folks, our team's been kicking around ideas for a basketball league database and I want to lay out the requirements before we start designing tables. Here's what we need to model, written up so everyone can chime in.
+
+At the core we've got six main entities. **Teams** are pretty straightforward — each one has a unique team_id, a team_name, and a city so we know where they're based. **Players** are the biggest entity by volume; every player gets a player_id, a jersey number, a position, and a name that we'll break down into first_name and last_name since people always want to search by either piece. **Coaches** have a coach_id, a name, and a years-of-experience field so we can track who's a veteran and who's new to the bench. **Games** need a game_id, a game_date, and a location because we'll be scheduling across multiple venues. **Referees** are similar to coaches — referee_id, name, and years_of_experience so we can see who's officiating our matchups.
+
+Now the two entities that need a little extra care are the weak entities. **Scores** can't really exist on their own; a score only makes sense attached to a specific game, in a specific quarter, at a specific time, for a specific point value. So the score_id alone isn't enough — it has to be tied to its parent game to be meaningful, and we'll model it with a partial key plus a foreign key to Game. **Statistics** are the same story. Rebounds, assists, steals, and blocks only matter in the context of a particular player in a particular game, so Statistic is also a weak entity hanging off of that combination.
+
+Let me walk through the relationships and how the data flows.
+
+A **Player** plays_for exactly one **Team**, while a Team obviously has many players on its roster (N to 1 from the player side). This is straightforward — when we query a roster we get all the players whose team_id matches. The **coaches** relationship between Coach and Team is a clean 1-to-1, meaning each team has one head coach and each coach runs one team. We might want to revisit this later if we add assistant coaches, but for now this matches what we agreed on.
+
+The **plays_in** relationship is where it gets interesting because it's a 2-to-1. Every Game involves exactly two teams, and each team plays in many games across a season. So when we store a game, we'll need to link it to two separate team records — probably something like home_team_id and away_team_id, or a junction table if we want to be more flexible.
+
+**Referees** are connected through **officiates**, and a single Game can have N referees working it (we typically run with three, but the schema shouldn't care about that magic number). Each referee can obviously officiate many games, so it's N to 1 from the referee side.
+
+For the two weak entity relationships: a **Game** has many **Scores** through the has relationship, and a **Player** makes individual Scores through the makes relationship, which is 1-to-1 because each score event is attributed to exactly one player. This means every row in Score joins to one Game and one Player.
+
+Finally, the **records** relationship is a ternary one — it connects Player, Statistic, and Game together, because a stat line only has meaning when you know which player put it up in which game. The cardinalities work out to one player recording many statistics in one game, which makes sense.
+
+One thing worth flagging: since Score and Statistic are both weak entities, we need to make sure their foreign keys back to Game (and Player, where applicable) are properly enforced, otherwise we can end up with orphaned score entries that don't belong to any game. Let's discuss this on our next call and start sketching the actual table definitions.

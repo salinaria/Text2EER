@@ -1,0 +1,22 @@
+Hey everyone,
+
+I'm working on a database for a prison visit management system and I'm a bit stuck on how to structure everything cleanly. I'd love some feedback on my design. Here's what I'm trying to model:
+
+We've got **visitors** — each one has a visitor ID, their first and last name, date of birth, address, and their relationship to the prisoner they're visiting. (I'm treating first and last name as a composite name attribute.) Then there are **prisoners**, identified by a prisoner ID, with their first and last name, date of birth, the crime they're serving time for, and their sentence length. Again, I'm using a composite name for first and last.
+
+The core of the system is **visits** — each visit has a visit ID, date, start time, end time, and duration. This one's a bit tricky for me: I think of a visit as a **weak entity** since it doesn't really exist independently — it's always tied to a specific prisoner and visitor arrangement.
+
+We also need to track **visiting rooms** (room number, capacity, location) and **guards** (guard ID, first and last name, badge number).
+
+On the process side, visitors need to **submit approvals** before a visit can happen — each approval has an approval ID, date approved, and notes. And prisoners can **receive items** (item ID, description, quantity), which means a prisoner can receive many items but each item instance is tied to one prisoner.
+
+Here's where I'm trying to nail down the relationships:
+
+- A **Visitor** arranges a **Visit** with a **Prisoner** — and I'm thinking one prisoner can be involved in many visits, but each visit arrangement is for exactly one prisoner and one visitor.
+- Each **Visit** is **held for** exactly one **Prisoner** (and one prisoner's visit at a time).
+- Every **Visit** **occurs in** exactly one **Visiting_Room** (and each room can host visits over time, but a single visit is in one room).
+- A **Guard** **supervises** visits — one guard can supervise many visits, but each visit has one supervising guard.
+- Each **Visit** **requires** exactly one **Approval** (and each approval is tied to one visit).
+- A **Visitor** **submits** an **Approval** — many visitors can submit approvals, but each approval comes from one visitor.
+
+That's everything I've got so far. Would really appreciate any thoughts on whether I'm handling the weak entity right, if my cardinalities make sense, or if I'm missing anything obvious. Thanks in advance!

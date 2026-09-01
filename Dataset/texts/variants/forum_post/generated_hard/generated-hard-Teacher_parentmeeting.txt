@@ -1,0 +1,17 @@
+We need to model a school-related system centered around people, meetings, and academic/behavioral records. At the core is a *Person* entity, with each person identified by a unique *person_id*, and storing their *first_name*, *last_name*, and *phone_number*. *Parent*, *Teacher*, and *Principal* are specialized types of *Person*—so every parent, teacher, or principal is also a person, but not every person is necessarily one of these roles.
+
+*Parent* adds an *address* and is uniquely identified by *parent_id*. *Teacher* adds *title* (e.g., “Mathematics”) and *subject* (e.g., “Algebra”), with *teacher_id* as the key. *Principal* includes *experience* (e.g., years) and is keyed by *principal_id*.
+
+Each *Meeting* has a unique *meeting_id*, along with *date*, *time*, *location*, and *topics* discussed. Meetings are scheduled by exactly one *Teacher* (a teacher can schedule many meetings), conducted by exactly one *Principal* (a principal can conduct many meetings), and involve one or more *Students*—but each meeting is attended by exactly one *Student*? Wait, no: the relationship *attends* says *Parent* is many-to-one with *Meeting*, *Meeting* is one-to-many with *Student*, and *Parent* is many-to-many with *Student* via meeting. Let me clarify: the *attends* relationship connects *Parent*, *Meeting*, and *Student* with cardinalities {Parent: N, Meeting: 1, Student: N}. That means a *Meeting* must have exactly one *Parent* and one *Student* attending? No—the notation {Parent: N, Meeting: 1, Student: N} means: for a given *Meeting*, there is exactly one *Parent* and one *Student* involved, but a *Parent* can attend many *Meetings*, and a *Student* can attend many *Meetings*. So each *Meeting* involves one parent and one student (e.g., a teacher meets with one parent and one student at a time), and each parent or student can attend many such meetings.
+
+A *Student* is identified by *student_id* and stores *grade* (e.g., “10th”), though that’s likely a static attribute—more dynamic grading is captured separately. *Grade* is a weak entity, dependent on *Student*, with *grade_id*, *grade_value* (e.g., “A”), and *date_issued*. Each *Student* receives many *Grades*, and each *Grade* is issued to exactly one *Student*. Additionally, a *Grade* is created by exactly one *Teacher* for exactly one *Student*—so the *assigns* relationship ties *Teacher*, *Grade*, and *Student* with cardinalities {Teacher: 1, Grade: N, Student: 1}, meaning one teacher assigns many grades (each to one student), and each grade belongs to one teacher and one student.
+
+Behavioral records are also modeled as weak entities: *BehavioralRecord* has *record_id*, *description*, and *date_recorded*, and depends on both *Student* and *Teacher*. A *Student* can have many *BehavioralRecord*s, each created by exactly one *Teacher*.
+
+In summary:  
+- People include parents, teachers, and principals, all inheriting from *Person*.  
+- Teachers schedule and assign grades, create behavioral records, and conduct meetings.  
+- Principals conduct meetings.  
+- Students receive grades and behavioral records.  
+- Parents attend meetings alongside students, with each meeting involving exactly one parent and one student.  
+- All grades and behavioral records are weak and tied to their respective strong entities via identifying relationships.

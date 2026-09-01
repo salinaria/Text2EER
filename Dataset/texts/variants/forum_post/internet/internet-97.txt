@@ -1,0 +1,17 @@
+Hey folks, I'm working on a database design for a sales/order management system and could use some fresh eyes on the structure. Here's what I'm dealing with:
+
+We've got **Categories** that group products — each category has an ID, name, description, and even a picture field. The combo of ID and name serves as the primary key. **Products** live inside categories (each product belongs to exactly one category), and they carry an ID, name, and a discontinued flag. Simple enough.
+
+**Suppliers** provide products — a supplier can supply many products, but each product comes from just one supplier. Suppliers just have an ID and name.
+
+**Customers** place **Orders**. A customer can have multiple orders, but each order belongs to a single customer. Customers are identified by ID and company name. Orders have an ID and date.
+
+**Employees** work on orders — an order can be handled by multiple employees (maybe a team?), and employees naturally work on many orders over time. Employees have ID, first and last name.
+
+Now it gets a bit geographic: **Employees** are assigned to **Territories** (many-to-many), and each **Territory** maps to exactly one **Office** (one-to-one). Territories have an ID and description; offices have an ID and address line.
+
+Oh, and there's a **U.S. State** entity with ID, name, and abbreviation — all three together form the key. Not sure yet how it ties in, but it's in the mix.
+
+Products and orders have a many-to-many relationship (order lines, basically), so I'll need a junction table there.
+
+Does this structure feel right? Any red flags on the keys or multiplicities? Appreciate any feedback.

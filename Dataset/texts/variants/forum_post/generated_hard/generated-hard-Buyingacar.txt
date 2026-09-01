@@ -1,0 +1,25 @@
+So, let’s lay out the full picture of what we need to store. We’ve got a **Customer** entity that’s basically the heart of the system. Each customer gets a unique **customer_id** as their primary key, and we capture their **name**, **phone_number**, and a full **address** made up of **street**, **city**, **state**, and **zip_code** (that address is a composite attribute, so we treat it as a single logical piece).  
+
+Next up is the **Car** entity. Every vehicle is identified by its **VIN**, which is the primary key, and we also store **model**, **make**, **year**, **color**, and the **list_price** so we can track what each car is worth.  
+
+Then there’s the **Dealership** side of things. Each dealership has its own **dealership_id** as the primary key, plus a **name** and **location** to keep track of where they’re based.  
+
+On the people side, we have **Salesperson** records. Each salesperson is keyed by **employee_id**, and we keep their **name**, **salary**, and **commission_rate** for payroll and incentive calculations.  
+
+Now we move into the financing and protection world. The **Loan** entity is a weak entity, meaning it can’t exist on its own – it’s tied to a Customer through the **Applies_for** relationship (a one‑to‑one link, so each Customer can have at most one loan and each loan belongs to exactly one Customer). We store the loan’s **loan_id** (its primary key), **amount**, **interest_rate**, **term_months**, and **approval_date**.  
+
+The **InsurancePolicy** is also weak, linked to a Car via **Covered_By** (another one‑to‑one relationship). Its attributes are **policy_id** (primary key), **provider**, **coverage_type**, and **premium**.  
+
+Similarly, the **Payment** entity is weak, belonging to a Loan through **Consists_of** (a one‑to‑many link: a Loan can have many Payments, but each Payment belongs to a single Loan). Its fields are **payment_id** (primary key), **payment_date**, and **payment_amount**.  
+
+Finally, the **Warranty** entity is weak as well, tied to a Car via **Has** (a one‑to‑one relationship). Its attributes are **warranty_id** (primary key), **coverage_duration**, and **deductible**.  
+
+Relationships tie everything together. **Purchases** connects a Customer to one or more Cars (Customer is ‘1’, Car is ‘N’), meaning a customer can buy many cars, but each car is bought by a single customer. **Stocks** links Cars to a Dealership (Car is ‘N’, Dealership is ‘1’), so a dealership can stock many cars, while each car is stocked by exactly one dealership.  
+
+The sales process is captured by the ternary **Sells** relationship among a Salesperson, a Customer, and a Car. Here the Salesperson is ‘1’ per sale, while both Customer and Car can appear in many such relationships, reflecting that a salesperson can close multiple deals with the same customer or sell the same car multiple times.  
+
+**Applies_for** is the one‑to‑one bridge between Customer and Loan, ensuring each loan is assigned to a unique customer. **Consists_of** models the fact that a Loan can have multiple Payments, but each Payment is tied to exactly one Loan.  
+
+The protection side is represented by **Has** (Car ↔ Warranty) and **Covered_By** (Car ↔ InsurancePolicy), both one‑to‑one, meaning each car comes with a single warranty and a single insurance policy (or at least that’s how the model is set up).  
+
+All of these pieces together give us a cohesive schema that captures customers, the cars they buy, the people who sell them, the dealerships that stock inventory, and the financing, payment, warranty, and insurance details that surround each transaction. The weak entities are properly anchored to their owners, and the cardinalities make sure we can track everything from a single customer’s purchase history to a dealership’s entire fleet without losing any relationships or constraints.

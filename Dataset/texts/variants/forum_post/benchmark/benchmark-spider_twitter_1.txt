@@ -1,0 +1,9 @@
+The database needs to track user interactions and content on a social platform. At its core are user profiles, each uniquely identified by a uid. These profiles store basic details like name, email, and a partitionid, along with a followers attribute to track how many users follow them.  
+
+Users generate tweets, which are stored with a unique id, the uid of the author, the tweet text, and a timestamp for when it was created. Every tweet is tied to exactly one user profile, ensuring accountability for posted content.  
+
+The follows relationship captures user connections, with each entry having two attributes: f1 and f2. Here, f1 serves as the primary key and represents the user initiating the follow, while f2 points to the user being followed. This allows a user to follow multiple others (many-to-one relationship), but each follow action is uniquely identified by f1.  
+
+All relationships ensure data integrity: tweets and follows reference user profiles via uid, linking actions and connections back to specific accounts. The followers attribute in user_profiles likely reflects the count of follow entries where the user is the target (f2), though the exact calculation isn’t specified here.  
+
+This structure supports features like viewing a user’s tweets, tracking who they follow, and managing follower counts, forming the foundation for social networking functionality.

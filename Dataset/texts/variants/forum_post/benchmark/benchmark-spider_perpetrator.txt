@@ -1,0 +1,7 @@
+Hey everyone, I'm trying to design a database to keep track of perpetrators and their connections to people involved in certain events. I need some help figuring out the best way to structure this.
+
+So, the main entities I'm dealing with are perpetrators and people. For perpetrators, I need to store a unique Perpetrator_ID, the People_ID of the person involved, the date and year of the event, the location and country where it happened, and the number of people killed and injured. The primary key for this entity will be Perpetrator_ID.
+
+For people, I need to keep track of People_ID, Name, Height, Weight, and Home Town. People_ID will be the primary key for this entity.
+
+Now, there's a relationship between perpetrators and people called References_perpetrator_to_people. This relationship connects perpetrators to people, and it's a many-to-one relationship. That means one person can be linked to multiple perpetrators, but each perpetrator is only linked to one person. Does that make sense? Any suggestions on how to best model this in the database?

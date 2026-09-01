@@ -1,0 +1,11 @@
+Hey folks, I'm trying to design a database for a legal case management system and could use some fresh eyes on it. I'm still kinda new to this, so bear with me!
+
+First off, we've got clients, each with their own unique client_id, name, address (broken down into street, city, state, zip_code), and phone_number. Every client can be tied to multiple cases, but each case is linked to just one client. Then there are cases themselves, identified by case_id, with a type, and opening/closing dates.
+
+On the legal team side, we've got attorneys with their attorney_id, name, bar_number, and specialization. Each attorney can manage multiple cases, but each case is handled by just one attorney. Attorneys can also specialize as paralegals or volunteers. Paralegals have paralegal_id, name, and years_of_experience, while volunteers have volunteer_id, name, and skills. Both paralegals and volunteers are specialized types of attorneys, which feels a bit odd but that's what we're working with.
+
+Cases generate a bunch of documents (document_id, title, date_created, content_type), with each case containing multiple documents but each document belonging to just one case. We also schedule appointments (appointment_id, date_time, location, notes) where each client can book multiple appointments but each appointment is with just one client. Attorneys attend these appointments too, with each attorney potentially attending multiple appointments but each appointment having just one attorney.
+
+Funding comes from various sources (source_id, name, contact_person, contact_email), and cases can be funded by multiple sources while each source can fund multiple cases - so that's a many-to-many relationship. Paralegals assist on cases (each paralegal can work on multiple cases, each case gets help from one paralegal) and there's also a special "represents" relationship that links attorneys, cases, and clients together where one attorney can represent multiple cases and clients, but each case and client is represented by just one attorney.
+
+Does this structure make sense? I feel like I might be mixing up some relationships or missing something obvious. The weak entities part is throwing me for a loop too - how do these weak relationships affect the overall design? Any thoughts would be super helpful!

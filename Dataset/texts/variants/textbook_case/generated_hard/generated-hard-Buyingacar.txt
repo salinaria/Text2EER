@@ -1,0 +1,7 @@
+Design a conceptual data model for a car dealership sales and financing system. The database must track customers, each identified by a customer_id and described by name, phone number, and a composite address comprising street, city, state, and zip code. Vehicles are recorded by VIN with their model, make, year, color, and list price. Each dealership has a dealership_id, name, and location. Salespeople are identified by employee_id and have a name, salary, and commission rate.  
+
+Financing involves loans, which are weak entities identified by loan_id relative to their owning customer; a loan records amount, interest rate, term in months, and approval date. A customer may apply for at most one loan, and each loan belongs to exactly one customer. Payments are weak entities tied to a loan, each with a payment_id, date, and amount; a loan consists of many payments.  
+
+Every car is stocked by exactly one dealership, while a dealership stocks many cars. A sale is a ternary relationship linking a salesperson, a customer, and a car; each sale involves one salesperson, but a salesperson can sell many cars to many customers. Each car carries exactly one warranty (a weak entity with warranty_id, coverage duration, and deductible) and is covered by exactly one insurance policy (a weak entity with policy_id, provider, coverage type, and premium).  
+
+Your E/R diagram should show all entities, attributes, primary keys, weak entity dependencies, and relationship cardinalities and participation constraints as described.

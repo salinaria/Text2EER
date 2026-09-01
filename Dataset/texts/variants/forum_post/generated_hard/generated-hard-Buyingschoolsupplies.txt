@@ -1,0 +1,15 @@
+Hey everyone, I’m putting together a conceptual model for a little retail‑school setup and could use a sanity check on the structure. Here’s what I have in mind:
+
+We’ll have a **Student** table that keeps track of each learner with a student_id (the primary key), their name, and the grade level they’re in. Next up is a **Product** catalog where each item gets a product_id as its key, plus a name, a description, and a price. Products are grouped into **Category** rows, each identified by a category_id and a category_name; a product belongs to exactly one category, while a category can contain many products.
+
+When a student decides to buy something, we record an **Order**. Each order has its own order_id, the date it was placed, and the total amount charged. The order is linked to the student who placed it (one student can place many orders, but each order belongs to a single student). Inside an order we list the products being purchased via a **contains** relationship: an order can contain many products, and each product can appear in many orders.
+
+Payments are handled through a **Payment** entity. It’s modeled as a weak entity that ties directly to an order – each order has exactly one payment, and each payment is tied to that order. The payment stores its own payment_id, the date it was processed, and the method used (credit card, PayPal, etc.).
+
+We also have a **Store** table to represent the physical or online outlets where products are sold. Each store gets a store_id, a store_name, and a location that’s broken down into street, city, and zip_code components. Products are sold in stores through a many‑to‑many **sells** relationship: a product can be stocked at multiple stores, and a store can carry many products.
+
+Discounts are captured in a **Discount** entity. Each discount is identified by a discount_code, has a percentage value, and a validity window defined by start_date and end_date. An order can optionally apply a single discount, and a discount can be applied to many orders (though the spec says each order uses at most one discount, so we’ll enforce that on the order side).
+
+Finally, there’s an ISA hierarchy where **Product** is a specialization of **Category** – in other words, every product is also categorized, and the category attributes can be inherited by the product if needed.
+
+That’s the full set of entities, attributes, keys, and relationships I’m trying to capture. Any thoughts on missing constraints, naming tweaks, or better ways to show the weak payment link or the store location breakdown? Thanks!

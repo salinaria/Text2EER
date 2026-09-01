@@ -1,0 +1,17 @@
+We need to design a database to manage research project and organizational information, covering documents, grants, staff roles, tasks, and outcomes. Let’s break down the requirements.  
+
+First, there’s a need to categorize different types of documents (e.g., grant proposals, progress reports) using *Document_Types*. Each document type has a unique code and description, referenced by *Documents*, which include details like a document ID, the type of document (via *Document_Types*), the grant it relates to (if applicable), dates, and extra info. A document can belong to one grant, but a grant might have multiple documents (like a proposal and a final report).  
+
+Next, *Grants* track funding details: a grant ID, the organization receiving it, the amount, start/end dates, and other specifics. Each grant is tied to one *Organisation* (e.g., a university or research center), and organizations are classified into *Organisation_Types* (like “public” or “non-profit”) via *Organisation_Types*.  
+
+*Projects* represent research initiatives, with a project ID, the organizing organization (from *Organisations*), and project-specific details. Each project has associated *Tasks* (e.g., “Finalize data analysis”) with a task ID and description, and each task belongs to one project.  
+
+Staff involved in projects are tracked through *Project_Staff*, which links project IDs to staff IDs, their role (from *Staff_Roles* like “Lead Investigator” or “Lab Technician”), start/end dates, and other notes. A staff member can have multiple roles across different projects, but each role instance is tied to one project.  
+
+Separately, *Research_Staff* are staff employed by organizations, with a staff ID, their employer organization (from *Organisations*), and personal details. They may also have roles defined in *Staff_Roles*.  
+
+*Project_Outcomes* capture the results of projects, linking each project to a specific *Research_Outcome* (e.g., “Improved cancer treatment efficacy”) via a code and description. A project can have multiple outcomes, but each outcome is tied to one project.  
+
+Finally, relationships tie everything together: Documents connect to Grants and Document Types; Grants link to Organizations; Organizations are categorized by Types; Project Outcomes connect to Research Outcomes and Projects; Project Staff link to Roles and Projects; Tasks link to Projects; and Research Staff link to their Employing Organizations.  
+
+This structure should support tracking research activities, funding, team roles, project tasks, and outcomes while maintaining clear links between all related entities.

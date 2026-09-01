@@ -1,0 +1,17 @@
+Alright, here’s the low‑down on what we need to model:
+
+We’re going to have a **Student** entity that stores each learner’s unique **Student_ID**, their **Age**, **student_name**, **DOB**, and **Address** – that **Student_ID** will be the primary key so we can uniquely identify every student.  
+
+Next up is a **Class** entity that holds a **Class_I** (the class identifier) and a **Class_name**, with **Class_I** acting as the primary key.  
+
+Then there’s a **Subject** entity that captures each subject’s **Subject_id** and **subject name**, again using **Subject_id** as its primary key.  
+
+We also need a **Section** entity that holds a **Section_ID** and a **Section_name**, and **Section_ID** is its primary key.  
+
+Now for the relationships: there’s an **Attends** link that ties **Student** to **Class** – a student can attend many classes and a class can have many students.  
+
+There’s a **Studies** link that connects **Student** to **Subject** – students can study multiple subjects and each subject can be studied by multiple students.  
+
+Finally, there’s a **Has** relationship that joins **Class** to **Section** – a class can have multiple sections and each section belongs to a single class.  
+
+Putting it all together gives us a schema that can track who’s learning what, where they’re taking the classes, and how the class sections break down, with clear primary keys and the right relationships to keep everything linked up.

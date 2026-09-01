@@ -1,0 +1,7 @@
+Hey folks, I'm putting together a database for a college fair type project and could really use some help sketching out the E/R design. Here's what I need to capture.
+
+We've got a college entity with the attributes College_ID, Name, Leader_Name, and College_Location, where College_ID is the primary key. Then there's a member entity that holds Member_ID, Name, Country, and College_ID, and its primary key is Member_ID. Members are linked to colleges through a relationship called References_member_to_college, and the cardinality there is many members (N) pointing to exactly one college (1).
+
+On top of that, I need a round entity. Its attributes are Round_ID, Member_ID, Decoration_Theme, and Rank_in_Round, and weirdly the primary key for this entity is Member_ID. Rounds connect back to members via a relationship named References_round_to_member, with many rounds (N) referencing a single member (1).
+
+I want to make sure the keys are explicit and the relationship multiplicities are clearly annotated in whatever diagram we end up with. Any casual pointers on

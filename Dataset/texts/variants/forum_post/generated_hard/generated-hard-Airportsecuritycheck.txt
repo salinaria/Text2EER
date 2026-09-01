@@ -1,0 +1,28 @@
+Hey folks, I’m putting together a quick spec for an airport‑security‑focused database and wanted to get your eyes on the structure before I start coding. Here’s the full picture of what needs to live in the model:
+
+We have a **Passenger** entity that tracks each traveler by a unique `passenger_id`, plus their name, address and phone number. Passengers can **book** any number of **Flight** records (identified by `flight_number`, departure/arrival airports, times, etc.) – think of it as a one‑to‑many link where a single passenger may have many bookings.
+
+Each **Flight** also ties into the security side of things. It can have several **SecurityCheck** instances (each with its own `check_id`, checkpoint location, time, and the officer who ran it). The link is one‑to‑many from flight to check, meaning a flight may go through multiple checkpoints.
+
+A **SecurityOfficer** is the human behind the scenes, keyed by `officer_id` and sporting a name and badge number (the name is split into first and last for convenience). An officer can **conduct** any number of security checks, so the relationship is one officer to many checks.
+
+Now for the items that move through the airport. The base **Item** entity holds `item_id`, description, weight, and declared value. Two specialized kinds inherit from Item: **CarryOn** (a weak entity identified only by `baggage_id`, size, fragility flag) and **CheckedBag** (identified by `tracking_number`, weight, and dimensions). Both are “sub‑types” of Item, meaning every carry‑on or checked bag is also an Item, but not every Item is a bag.
+
+Passengers can **carry** items onto a flight. The **carries** relationship is a ternary link between Passenger, Item and Flight – a passenger may carry many items on a single flight, and a flight can have many such items in total.
+
+Security checks involve people and things. The **inspects** relationship connects a SecurityCheck to a single Passenger and zero‑or‑more Items, modeling the scanner or pat‑down that looks at a traveler and possibly their belongings.
+
+Checked bags are physically loaded onto a flight via the **contains** relationship – a flight contains many CheckedBag records.
+
+When something goes wrong, an **Incident** (another weak entity) is logged. It has its own `incident_id`, a description, timestamp, and resolution status. Each SecurityCheck **reports** exactly one Incident (a one‑to‑one link), capturing what was logged at that checkpoint.
+
+Finally, a passenger **owns** zero‑or‑more CarryOn bags, modeled as a simple one‑to‑many relationship.
+
+Putting it all together, we have:
+
+* Core entities: Passenger, Flight, Item, SecurityCheck, SecurityOfficer, CarryOn, CheckedBag, Incident.  
+* Attributes as listed, with primary keys where noted.  
+* ISA hierarchy: CarryOn and CheckedBag specialize Item.  
+* Relationships (with cardinalities) linking the pieces: books (Passenger↔Flight), carries (Passenger↔Item↔Flight), inspects (SecurityCheck↔Passenger↔Item), conducts (SecurityOfficer↔SecurityCheck), requires (Flight↔SecurityCheck), reports (SecurityCheck↔Incident), owns (Passenger↔CarryOn), contains (Flight↔CheckedBag).
+
+That’s the whole shape of the model. Let me know if anything looks off or if you think we need extra constraints (like mandatory participation on any side). Happy to dive into the actual schema design next!

@@ -1,0 +1,9 @@
+The database design revolves around managing users, printers, materials, and print-related data. At its core are **User** accounts, each identified by a unique `user_id`, with associated credentials like `username` and `password`. Users own one or more **Printers**, each tracked by a `printer_id`, and characterized by their `model` and operational `status`.  
+
+Printers interact with **Materials**, which are defined by `material_id`, `name`, `type`, and `color`. A single printer can utilize multiple materials, while each material is tied to a specific printer. Print jobs, represented by the **PrintJob** entity (a weak entity), are linked to a single printer via the `executed_on` relationship. Each print job has a unique `job_id`, records start and end times, estimated duration, and slicer settings. Print jobs also reference a **GCodeFile**, which is uniquely identified by `file_id` and includes metadata like `filename` (split into name and extension), `file_size`, and `upload_date`.  
+
+A **GCodeFile** corresponds to a **3DModel**, connecting via the `represents` relationship. Models are defined by `model_id`, `name`, `file_format`, and `resolution`. Print jobs also incorporate materials through the `is_made_of` relationship, linking to a single material per job.  
+
+Maintenance history for printers is captured in the **MaintenanceLog** (another weak entity), tied to a printer via `has`. Each log entry includes a `log_id`, timestamp, `description`, and `cost`.  
+
+The design ensures referential integrity: users own printers, printers manage materials and maintenance, and print jobs trace back to files, models, and materials. Weak entities like PrintJob and MaintenanceLog depend on their parent entities for existence, reflecting real-world dependencies.

@@ -1,0 +1,16 @@
+To support an E/R diagram exercise for tracking sales processes and performance, we need a database design that captures key entities involved in sales interactions, the materials used in pitches, lead sources, competitor analysis, and feedback.  
+
+First, the core entity is **Salesperson**, with attributes to uniquely identify each salesperson via `salesperson_id` (primary key), their name, commission rate (critical for performance tracking), and composite address details (street, city, state, zip_code). Next, **Customer** represents clients or prospects, with `customer_id` (primary key) for unique identification, their name, and contact name for communication follow-ups. **Product** captures inventory or offerings, including `product_id` (primary key), name, description, and cost (vital for pricing and profit analysis).  
+
+A **SalesPitch** event, tracked by `pitch_id` (primary key), includes date, duration, and outcome (e.g., "closed," "pending") to evaluate pitch effectiveness. Two weak entities depend on other tables: **PresentationMaterial** (e.g., slides, handouts) has `material_id` (primary key), type (e.g., "slide deck"), format (e.g., "PDF"), and content; it is "weak" because it cannot exist independently—each material is tied to a specific `SalesPitch`. Similarly, **Feedback** (e.g., from a pitch) has `feedback_id` (primary key), comment, and rating; it is also weak, relying on a `SalesPitch` for context (via `pitch_id`).  
+
+Relationships link these entities:  
+- **Delivers** connects a `Salesperson` to a `Customer` (one salesperson can pitch to many customers) and a specific `SalesPitch` (one pitch per salesperson).  
+- **Features** links a `SalesPitch` to products it showcases (a pitch can reference multiple products, but a product may appear in multiple pitches).  
+- **Sourced_from** connects `Customers` to `LeadSource` (e.g., "website" or "trade show"; a customer may come from many sources, and a source can generate many customers).  
+- **Uses** ties a `SalesPitch` to its materials (a pitch may use multiple materials, and a material can be used in multiple pitches).  
+- **Considers** allows `Customers` to reference competitors they evaluate (many-to-many relationship, as customers may consider multiple competitors, and vice versa).  
+- **Generates** links a `SalesPitch` to its feedback (one pitch yields one feedback, and each feedback is tied to one pitch).  
+- **Sells** connects a `Salesperson` to products they sell (a salesperson can sell many products, and a product is sold by multiple salespeople).  
+
+These entities and relationships collectively support tracking sales workflows, performance metrics, lead management, and continuous improvement through pitch analysis.

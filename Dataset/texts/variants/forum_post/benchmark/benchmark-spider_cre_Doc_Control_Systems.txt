@@ -1,0 +1,13 @@
+Hey folks, I'm working on a document management system and could use some eyes on the data model. Here's what I'm dealing with:
+
+We've got documents as the central entity — each has a unique ID, a status code, a type code, a shipping agent code, receipt date, receipt number, and some other details. The status, type, and shipping agent all reference lookup tables: Ref_Document_Status, Ref_Document_Types, and Ref_Shipping_Agents respectively. Each of those has a code and description, with the code as the primary key.
+
+Employees are straightforward — ID, name, role code, and other details. The role code points to a Roles table with code and description.
+
+Now it gets interesting with drafts. Each document can have multiple drafts (identified by document_id + draft_number), and each draft can have multiple copies (document_id + draft_number + copy_number). The Circulation_History tracks which employee handled which copy of which draft — so it references Employees and Draft_Copies.
+
+Finally, there's a mailing piece: Documents_Mailed records when a document was sent out, to which address (from the Addresses table), and on what date. Each mailing record ties back to a single document.
+
+All the foreign key relationships are many-to-one from the transactional tables to the reference tables. The composite keys on drafts, copies, and circulation make sure we can trace the full lineage of a document through its lifecycle.
+
+Does this structure hold water, or am I overcomplicating the draft/copy/circulation hierarchy? Appreciate any feedback.

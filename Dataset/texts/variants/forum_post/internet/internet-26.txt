@@ -1,0 +1,21 @@
+We’re building a database for a bus‑ticketing system that keeps track of who’s riding, what they’ve paid for, who’s checking the tickets, and the buses themselves.  
+
+Each **ticket** is identified by a unique ticket ID (t.id) and also carries a ticket number (tnumber) that should be unique, the date it was issued (T_date) and the amount paid (t_amount).  
+
+A **passenger** is identified by a passenger ID (p_id) – this will be the primary key – and we also store the passenger’s name (pname), a passenger number (P_no) that can be used for quick look‑ups, their age (P_age) and a site number (p_sitenumber) that tells us where they usually board or alight.  
+
+The **conductor** who inspects tickets has a conductor ID (C_id) as the primary key, plus their name (C_name) and address (C_address).  
+
+A **bus** is identified by its bus number (B_number) – the primary key – and we record the scheduled departure time (B_time), the route it follows (B_route), the site or depot where it’s based (B.site), how many windows it has (B_windows) and any other relevant bus‑specific details.  
+
+Now for the relationships:  
+
+- **Buy** links passengers to tickets. A passenger can buy zero, one or many tickets (think of a frequent traveler purchasing several over time), while each ticket is bought by exactly one passenger. In the model this means the ticket table will hold a foreign key referencing the passenger’s p_id.  
+
+- **Check** connects conductors to tickets. A conductor can inspect many tickets over a shift, but any given ticket is checked by at most one conductor (usually the one on duty when the passenger boards). Hence the ticket table will also contain a foreign key to the conductor’s C_id, allowing nulls for tickets that haven’t been checked yet.  
+
+- **Travel** associates passengers with the buses they ride on. A passenger may travel on many different buses over time, and a bus will carry many passengers over its schedule. This is a many‑to‑many relationship, so we’ll need an associative table (maybe called TravelLog) that stores the passenger’s p_id and the bus’s B_number together with a timestamp of the journey.  
+
+- **Have** ties conductors to the buses they are assigned to. In our setup each bus is assigned to at most one conductor (the one responsible for that vehicle), and a conductor is typically assigned to at most one bus at a time, making this a one‑to‑one relationship. We’ll implement it by placing the bus’s B_number as a foreign key in the conductor table (or vice‑versa) with a uniqueness constraint to enforce the one‑to‑one rule.  
+
+Overall, the schema will have clear primary keys for each entity, foreign keys that enforce the relationships described above, and the appropriate cardinalities (one‑to‑many for Buy and Check, many‑to‑many for Travel, and one‑to‑one for Have) to reflect how passengers, tickets, conductors and buses interact in the real‑world operation.

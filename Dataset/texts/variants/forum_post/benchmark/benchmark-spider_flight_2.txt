@@ -1,0 +1,9 @@
+We need to design a database to manage information about airlines, airports, and flights, with a focus on tracking airline operations and their connections to airports.  
+
+Starting with the **airlines** entity: each airline is uniquely identified by a primary key `uid`. The system should capture the airline’s full legal name (`Airline`), a standard two-letter or three-letter abbreviation (`Abbreviation`), and the country where the airline is headquartered (`Country`).  
+
+Next, the **airports** entity: airports are identified by a primary key `AirportCode` (e.g., "JFK" for John F. Kennedy International Airport). For each airport, we need to store the city it serves (`City`), its official name (`AirportName`), the country it’s located in (`Country`), and the two-letter country abbreviation (`CountryAbbrev`) for consistency.  
+
+The **flights** entity connects to both airlines and airports. Each flight is associated with an airline via the airline’s `uid` (a foreign key referencing `airlines.uid`), has a unique flight number (`FlightNo`), a source airport code (`SourceAirport`, a foreign key referencing `airports.AirportCode`), and a destination airport code (`DestAirport`, another foreign key referencing `airports.AirportCode`). The primary key for flights is the `Airline` attribute, ensuring each airline has a unique set of flights recorded.  
+
+Finally, there’s a direct relationship between flights and airports. The `References_flights_to_airports` relationship links each flight to its source and destination airports. A single flight can only have one source and one destination airport (so each flight is associated with two airports), but an airport can serve as the source or destination for many flights. This ensures we can track all flights operating out of or into a specific airport without duplication.

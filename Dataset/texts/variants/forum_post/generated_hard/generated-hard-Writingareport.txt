@@ -1,0 +1,9 @@
+Hey folks, I'm trying to design a database for managing academic research reports and need some help structuring it properly. Think of it like building a system where researchers can write reports, break them into sections, cite sources, track funding, and categorize topics with keywords.
+
+So, at the core, we'll have reports that contain multiple sections—each report can have one or more sections, and each section belongs to exactly one report. Reports also need authors, with each report having one or more authors and each author potentially writing many reports. Got that part covered.
+
+Then, each report can cover one or more topics, and each topic can be part of many reports. Topics themselves can have multiple keywords to describe them, while keywords can be linked to multiple topics. Sections can cite references, and references can be used across many sections. Also, we need to handle funding—each report can be funded by multiple sources, and each funding source can support many reports. But here's the twist: funding can also involve multiple authors, meaning authors might be associated with specific funding sources for a report.
+
+Sections are a bit special because they’re weak entities—they can’t exist without their parent report. Same goes for keywords, which are tied to topics but don’t stand alone. Everything else is pretty straightforward.
+
+Does this setup cover what we need, or am I missing something? Any suggestions on how to model this better?

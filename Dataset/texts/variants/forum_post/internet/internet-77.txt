@@ -1,0 +1,15 @@
+We’re building a database that tracks everything from the hotels themselves down to the tiny details of each stay, payment, and billing. Let’s walk through what we need.
+
+First, we have a **Customer** table. Each customer is uniquely identified by their **SSN**, which serves as the primary key. Along with the SSN we store the person’s **name**, **email**, **country**, **GId#** (the guest ID the hotel uses), and a field for **payment methods**. A customer can have only one **Reservation** record linked to them, so the reservation relationship is a one‑to‑one from customer to reservation.
+
+Next up is the **Hotel** table. It’s keyed by **hotel_id**, and we keep the hotel’s **name**, **Gid** (the global identifier), and **location**. Hotels can host many **Rooms**, and each **Room** belongs to exactly one hotel via the **own** relationship—think of a room as a weak entity that only exists because it’s part of a hotel.
+
+Speaking of rooms, the **Rooms_categoy** table is also a weak entity. Its primary key is **hotel_id**, and it carries **Cus_id** (a reference back to a customer) plus a composite name made up of **lname** and **fname**. The “of” relationship ties a single **Room** to one or more **Rooms_categoy** entries, while another “of” relationship says each **Rooms_categoy** entry is linked to exactly one other entity (the exact target isn’t spelled out but we’ll treat it as a one‑to‑one link).
+
+Now let’s look at pricing. The **Today Price** table captures the current **price**, how many **available rooms**, the **date**, and which **hotel_id** it belongs to. The combination of **hotel_id** and **date** forms the composite primary key, so we can track daily rates per hotel.
+
+When a guest stays, an **Invoice** is generated. Its primary key is **invoice id**, and we store the **status** and a brief **invoice_discription**. Each invoice can spawn multiple **Bill** entries via the **has** relationship—think of a bill as a line item (amounts, **type**, **bill id**, **date**) attached to an invoice. Bills also have a composite name of **fname** and **lname** to tie them back to a person if needed.
+
+Finally, there’s the **Chekin_out** link that connects **Rooms** (many) to **Customer** (one). When a guest checks out, the system records that the room(s) are associated with that customer.
+
+Putting it all together, we get a fairly dense schema: customers, hotels, rooms, room categories, daily pricing, reservations, invoices, and bills—all interlinked through the relationships described. This structure lets us store and retrieve guest information, track room availability and pricing, manage reservations and check‑outs, and handle invoicing and billing in a unified way.

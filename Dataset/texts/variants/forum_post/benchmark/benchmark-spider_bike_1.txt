@@ -1,0 +1,11 @@
+Alright, here’s a quick rundown of the data we need to keep straight for the bike‑share system.
+
+We’ll have a **Station** table that captures every dock in the network. Each station gets its own `id` as the primary key, plus a friendly `name`, its geographic coordinates (`lat` and `long`), the total number of docks (`dock_count`), the city it lives in, and the date it was installed (`installation_date`). This is the backbone of the system – every other piece of info ties back to a station ID.
+
+Next up is the **Status** entity, which records the real‑time snapshot of how many bikes and docks are available at each station. It includes a `station_id` that points straight to the Station table, and fields for `bikes_available` and `docks_available` along with a `time` stamp so we know when that snapshot was taken. The relationship is many‑to‑one: a station can have multiple status records over time, but each status entry belongs to exactly one station.
+
+Then there’s the **Trip** table that logs every ride taken through the system. Each trip gets a unique `id` as its primary key, and we store the ride’s duration, start and end dates, the names and IDs of the start and end stations, the specific bike used (`bike_id`), the type of subscription the rider had (`subscription_type`), and the rider’s ZIP code for geographic analysis. This lets us track usage patterns, popular routes, and how long trips typically last.
+
+Finally, we need a **Weather** table that pulls in daily meteorological data for each ZIP code area. The date serves as the anchor, and we capture a full suite of readings: maximum, mean, and minimum temperatures, dew points, humidity, pressure, visibility, wind speeds and gusts, precipitation, cloud cover, any notable weather `events`, and the direction of the wind (`wind_dir_degrees`). All of this is keyed by `date` and `zip_code`, so we can correlate weather conditions with ridership or station performance.
+
+Putting it all together, the schema gives us a complete picture: where the stations are, their current availability, every trip that happens, and the environmental context (weather) that might influence usage. The only explicit link between tables is the `station_id` foreign key in Status, which ties each status snapshot back to its home station, letting us see how availability changes over time at each location.

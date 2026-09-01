@@ -1,0 +1,21 @@
+Alright, so I’m trying to design a database for tracking international border crossings, and I could really use some help figuring out the best way to structure this. The goal is to keep track of people, their travel documents (like passports and visas), and the various checks and crossings they go through at borders.
+
+First off, we’ve got **people**—each with a unique ID, a full name (broken into first, middle, and last), a date of birth, and nationality. That’s straightforward enough. Then there’s the **passport**—each person has exactly one passport, and it’s got details like the passport number, issue and expiry dates, and the country that issued it.
+
+Now, here’s where it gets a bit more complex. Some people might have **visas** tied to their passports—one passport can have multiple visas, but a visa is useless without a passport. So visas are kind of dependent on passports; they’re weak entities. A visa has its own number, issue and expiry dates, and a type (like tourist, work, etc.).
+
+Border crossings are a big part of this. Each crossing has a unique ID, a timestamp, the mode of transport (like car, plane, or foot), and the reason for the crossing (maybe vacation, business, etc.). A person can cross borders multiple times, but each crossing is tied to a specific person.
+
+Now, every border crossing involves **countries**—specifically, the countries you’re entering and leaving. So for each crossing, we need to know which two countries are involved (like going from the US to Canada).
+
+Immigration officers are also part of the process. Each officer has their own ID, badge number, and rank. They manage multiple border crossings, but each crossing is handled by exactly one officer.
+
+Finally, there’s the **document check** part. Every border crossing requires at least one document check (like verifying passports or visas), and these checks are performed by an immigration officer during a specific crossing. The check has a timestamp and an outcome (approved, denied, etc.).
+
+So, to summarize, we need to model:
+- People with their passports and visas.
+- Border crossings with their associated countries and reasons.
+- Immigration officers and their role in managing crossings and performing checks.
+- The mandatory document checks tied to each crossing.
+
+Any thoughts on how to structure this in a way that keeps things clean and efficient? I’m especially curious about how to handle the weak entity (visas) and the multi-country relationship for border crossings.

@@ -1,0 +1,13 @@
+Alright, so we’re designing a database for a ski racing organization, and it needs to track skiers, races, courses, sponsors, teams, officials, and all the relationships between them. Here’s how I’m thinking about it:
+
+First, we need to capture the core entities—skiers, races, and courses—since those are the backbone of the competition. Each skier has a unique ID, a name, and a skill level (maybe used for seeding or team assignments). Races have their own IDs, names, dates, and locations, while courses are defined by their ID, name, length, and vertical drop, which is important for determining difficulty.
+
+Now, since races happen on specific courses, we’ll need a relationship to tie those two together—one race happens on exactly one course, and one course can host multiple races (though that might depend on the season). Similarly, skiers can participate in multiple races, but each participation will yield a result (like their finish time and rank). That result is a weak entity—it doesn’t make sense without a skier and a race, so it’s dependent on those.
+
+Equipment is another key piece—skiers use gear, and we want to track what they’re using (type and condition). A skier might have multiple pieces of equipment, but each piece is tied to one skier. Teams are also part of the mix; skiers belong to one team, and teams can have multiple skiers. Teams might also have sponsors, so we’ll need to connect sponsors to teams (one team gets sponsorship from one sponsor, but sponsors can back multiple teams).
+
+Officials are another layer—each race has multiple officials (like judges or timers), and each official can work at multiple races. Sponsors aren’t just tied to teams; they can also directly sponsor individual races, so we’ll need a flexible relationship there.
+
+Finally, we’ll want to make sure all the cardinalities make sense. For example, a skier can be in many races, but each race has one result per skier. A team can have many skiers, but each skier is in one team. Sponsors can back multiple teams or races, but a team or race can have multiple sponsors.
+
+The goal is to keep everything clean and logical—no redundant data, clear relationships, and enough flexibility to handle real-world scenarios like skiers switching teams, races being postponed, or sponsors changing their support.

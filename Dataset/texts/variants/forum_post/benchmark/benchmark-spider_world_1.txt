@@ -1,0 +1,11 @@
+Hey everyone,
+
+I'm working on a database project and could use some eyes on my design. Here's what I'm trying to model:
+
+I need a **City** entity that tracks urban areas. Each city has an ID, a name, a district, and a population figure. The tricky part is linking it to a **Country** — cities live inside countries, and each country can have tons of cities, but a city only belongs to one country. So that's a many-to-one relationship from City to Country. The country side carries a ton of info: its code, name (both local and official), continent, region, surface area, year it gained independence, population, life expectancy, GNP and old GNP data, government form, head of state, its capital city, and a two-letter country code. The country's primary key is its code.
+
+Then there's the **CountryLanguage** side of things. I need to track which languages are spoken in each country, whether they're official, and what percentage of the population speaks them. This one also points back to Country in a many-to-one relationship — a country can have many languages, but each language entry belongs to one country.
+
+Oh, and there's also this **sqlite_sequence** thing that tracks names and sequence values. I'm not totally sure if that's something I need to model explicitly or if it's more of a system artifact, but it's showing up in my schema.
+
+I'm a bit stuck on whether my relationship cardinalities are right, especially around CountryLanguage — the primary key feels like it might need to be a composite of the country code and the language itself. Would love any feedback on whether this all makes sense or if I'm overcomplicating it. Thanks in advance!

@@ -1,0 +1,11 @@
+Alright, so we’re building a little database that captures the people who use the system and how they relate to the faculty information. We’ll have four main entity types: Common_User, Faculty_Information, Administrator, and Teacher_User.  
+
+A Common_User is basically a regular account with an ID, a User_Name, and a Password—those are the login bits. Faculty_Information holds the details about the faculty members: an ID, their Name, Department, School they belong to, and a Telephone_No they can be reached at. Administrators are a bit different; they also have an ID and a User_Name, but they come with a Price field (maybe for fees or something like that). Teacher_User is similar to Common_User in that it has an ID, a User_Name, and a Password, but it’s specifically for teachers who will be interacting with the faculty data.  
+
+Now for the connections. There’s an Inquiry relationship that ties Common_User to Faculty_Information. Think of it like a regular user can look up or ask about many faculty entries, so it’s a one‑to‑many link from Common_User (the “one” side) to Faculty_Information (the “many” side).  
+
+Next up is the Service relationship, which links Administrator to Faculty_Information. Here a single faculty entry can be serviced by multiple administrators, so it’s a many‑to‑one link from Administrator (many) to Faculty_Information (one).  
+
+Finally, there’s the Modify relationship that connects Teacher_User to Faculty_Information. Teachers can modify many faculty records, but each faculty record is only modified by one teacher at a time, so it’s another many‑to‑one link from Teacher_User (many) to Faculty_Information (one).  
+
+All of these pieces together give us a tidy structure for storing users, faculty details, and the ways different user types interact with that information. From here you can start sketching out tables, primary keys, foreign keys, and maybe some indexes to keep everything fast and consistent.

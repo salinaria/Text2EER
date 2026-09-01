@@ -1,0 +1,29 @@
+Hey, I'm trying to design a database for an organization that needs to track employees, their departments, projects, and various related records. Here's what I'm thinking for the schema:
+
+1. We need an Employee entity with employee_id as the primary key. Each employee will have a name, a hire_date, and a composite address made up of street, city, state, and zip_code.
+
+2. There should be a Department entity with department_id as the primary key. Each department will also have a department_name and location.
+
+3. A Project entity is needed with project_id as the primary key. Projects will have a project_name, start_date, and end_date.
+
+4. OvertimeRecord will be a weak entity dependent on Employee to submit overtime records. It'll have a record_id as its primary key along with date, hours_worked, and reason.
+
+5. Task will be an entity with task_id as the primary key. Each task will have a task_description and due_date.
+
+6. PayRate will be an entity with pay_rate_id as the primary key. It'll track an hourly_rate, overtime_multiplier, and effective_date for each pay rate.
+
+7. Approval will be a weak entity used to approve overtime records. It'll have an approval_id as the primary key along with an approval_date and status.
+
+8. Manager will be a weak entity dependent on Employee to represent managers. It'll have a manager_id as the primary key and a performance_rating.
+
+For the relationships:
+
+- An employee works_in one department, and a department can have many employees.
+- An employee can work_on many projects, and a project can have many employees working on it.
+- An employee submits many overtime records, but each overtime record is submitted by one employee.
+- A project consists_of many tasks, but each task is part of one project.
+- An overtime record requires one approval and one manager for that approval.
+- An employee earns many pay rates over time, but each pay rate applies to one employee.
+- An employee can be a manager for at most one other employee, and each manager is managed by one employee.
+
+Let me know if you see any issues or have suggestions!

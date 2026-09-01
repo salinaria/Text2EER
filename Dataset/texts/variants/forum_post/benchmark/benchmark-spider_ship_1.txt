@@ -1,0 +1,11 @@
+We need to design a database for managing information about captains and Ships in the context of cruise ship boarding. Let’s break down the structural requirements.  
+
+First, the **captain** entity. Each captain needs a unique identifier, so we’ll use *Captain_ID* as the primary key. Other attributes include: *Name* (to store the captain’s full name), *Ship_ID* (a reference to the ship they’re currently or historically associated with), *age* (to track the captain’s age), *Class* (e.g., 'Cruise Liner' to specify the ship class they command), and *Rank* (like 'Captain' or 'First Mate' to denote their position).  
+
+Next, the **ship** entity. Similarly, each ship requires a unique identifier, so *Ship_ID* will be the primary key. Attributes include: *Name* (e.g., 'Queen Mary 2'), *Type* (e.g., 'Cruise Liner' or 'Freighter'), *Built_Year* (to note when the ship was constructed), *Class* (matching the class attribute of the captains associated with it), and *Flag* (the country the ship is registered under, like 'USA' or 'Bahamas').  
+
+Now, how captains and Ships relate. There’s a relationship called *References_captain_to_Ship* that links these two entities. A captain can be associated with multiple ships over their career (so the cardinality for captains is 'N', or zero or more), while a single ship might have multiple captains assigned to it at different times (so the cardinality for Ships is '1', meaning one or more). This setup reflects real-world scenarios where a ship could have rotating captains or a captain might sail multiple ships.  
+
+To enforce integrity, the *Ship_ID* in the captain entity must reference the *Ship_ID* in the ship entity, ensuring that every captain is linked to a valid, existing ship. Primary keys (*Captain_ID* and *Ship_ID*) guarantee each record is unique, preventing duplicates.  
+
+Overall, this structure captures the key details of captains and Ships, their attributes, how they relate, and the rules that keep the data accurate and usable for cruise ship boarding operations.

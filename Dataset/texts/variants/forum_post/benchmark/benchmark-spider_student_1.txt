@@ -1,0 +1,13 @@
+Hey everyone,
+
+I'm trying to design a database for a school and could use some advice on how to structure things properly. I've got two main entities I'm working with and I'm not 100% sure I'm handling the relationships right.
+
+The first entity is **list** — this is basically a roster of students. Each student has a `LastName`, `FirstName`, `Grade`, and `Classroom`. The primary key for this one is `LastName`. Yeah, I know that's a bit unusual — relying on just a last name as the PK — but that's what the requirement is. I'm wondering if I should add a student ID or something to make it more robust, but I'll cross that bridge later.
+
+The second entity is **teachers**. Each teacher has a `LastName`, `FirstName`, and `Classroom`. The primary key here is also `LastName`. Again, not the most unique key in the world, but that's the spec.
+
+So here's where I'm stuck — both entities have a `Classroom` attribute, which makes me think there's a relationship between students and teachers (every classroom has a teacher, obviously). I'm thinking `Classroom` might act as a linking attribute between the two, but I'm not sure if I should model that as a relationship set or just keep them as separate entities with a shared attribute.
+
+Any thoughts on how to model this cleanly? Should I be adding more attributes or relationships that I'm missing? Happy to share more context if it helps.
+
+Thanks in advance!

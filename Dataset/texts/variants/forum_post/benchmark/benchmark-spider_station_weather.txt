@@ -1,0 +1,11 @@
+To model the data needs for tracking train operations, stations, routes, and weather patterns, we need a database that captures details about trains, stations, their connecting routes, and weekly weather at stations. Here's the breakdown:  
+
+First, the **train** entity. Each train needs a unique identifier (`id`), along with its number (`train_number`), a name (`name`), its starting point (`origin`), its endpoint (`destination`), its scheduled departure or arrival `time`, and the interval between its departures (`interval`). The `id` is the primary key, ensuring each train is uniquely tracked.  
+
+Next, **stations**. Every station has a unique `id` (primary key), a name tied to its network (`network_name`), a list of services it offers (`services`), and the local authority managing it (`local_authority`). This lets us group stations by their network and track their operational oversight.  
+
+Then, **routes**. A route connects a train to one or more stations. Each route is a distinct entity with its own `id` (primary key), referencing the `train_id` (linking to the train it’s part of) and `station_id` (linking to the station it serves). A route can be associated with many stations (`N` side of the relationship) but only one train at a time, and each train can be part of many routes (`N` side for train; `1` side for station). This setup lets us track which trains run on which routes and which stations are on those routes.  
+
+For **weekly weather patterns**, we need to store daily weather data per station. Each station has a `station_id` (primary key) and entries for each day of the week (`day_of_week`), along with high temperature (`high_temperature`), low temperature (`low_temperature`), precipitation (`precipitation`), and wind speed (`wind_speed_mph`). A station can have many weekly weather entries (one per day, `N` side), but each entry belongs to exactly one station (`1` side).  
+
+Putting it all together, the database needs to link these entities: routes connect trains to stations (with each route tied to one train and one station), and weekly weather is tied to stations with daily details. This structure should support tracking train schedules, station networks, route assignments, and seasonal weather impacts without data redundancy.

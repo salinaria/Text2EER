@@ -1,0 +1,13 @@
+Imagine you’re designing a database for a professional rugby league management system—one that tracks everything from player performance to match logistics and sponsorships. The system needs to capture the dynamic nature of rugby matches while ensuring all participants, officials, and events are accurately recorded.
+
+First, we need to model the core components of a rugby match. Each match must store key details like its unique identifier, date, location, and attendance figures so administrators can track participation and plan future events. Since rugby is a team sport, we’ll also need to represent the teams involved, including their identifiers, names, and affiliations with their home clubs.
+
+Players are at the heart of the game, so their details—such as player IDs, full names (composed of first and last), positions, and dates of birth—must be stored. But rugby isn’t just about players; it’s also about the officials who ensure fair play. Referees, with their unique identifiers, names, and years of experience, must be tracked to document who officiated each match.
+
+Now, let’s think about the actions that happen during a match. Players can score tries—those critical moments that earn points—and these need to be logged with their own identifiers, timestamps, and point values. But tries aren’t the only in-game events; penalties and cards (yellow or red) also play a crucial role in the game’s flow. Since these are tied to specific players and moments in the match, they should be modeled as weak entities, dependent on the broader match context.
+
+Sponsors are another key player in the rugby ecosystem. Many matches are supported by corporate partners, and their details—like sponsor IDs, names, and industries—should be recorded to track financial and branding relationships. Importantly, a single match can have multiple sponsors, and a sponsor can back several matches, so this relationship must be flexible.
+
+Finally, the connections between these entities matter just as much as the entities themselves. A match involves two teams, and each team has multiple players. Players can score multiple tries, commit penalties, or receive cards during a match, while referees officiate single matches. Sponsors, meanwhile, may support multiple matches, and matches can have multiple sponsors—so the relationship between them must reflect this many-to-many dynamic.
+
+Together, these elements form the foundation of a rugby league database that captures the complexity of the sport while ensuring all critical data is accurately stored and retrievable.

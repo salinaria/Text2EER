@@ -1,0 +1,17 @@
+Hey everyone, I'm working on a database for a fencing application and I'd love some feedback on my design before I start building it out. Here's what I've got so far.
+
+We're tracking **fencers** — each has a unique `fencer_id`, a name, and a rating. Fencers compete using **weapons**, and each weapon has a `weapon_id`, a type, and a field for which hand it's used with. The relationship between fencer and weapon is one-to-many: a fencer can use many weapons over time, but each weapon is tied to one fencer.
+
+A **bout** is the core competitive unit — it's got a `bout_id`, a `bout_number`, and a `touch_limit` that defines the winning score. Fencers participate in bouts, and this is a many-to-one relationship: two fencers compete in each bout, and each bout involves exactly one pair.
+
+Inside each bout, we track individual **touches**. A touch is a weak entity — it can't exist independently of a bout — and it has its own `touch_id`, a `timestamp`, and a `valid` flag indicating whether the touch was awarded. Each bout contains many touches, so that's a one-to-many relationship from Bout to Touch.
+
+On the organizational side, we have **tournaments**. Each tournament has a `tournament_id`, a name, a location, and start and end dates. A tournament features many fencers, but each fencer appears in one tournament at a time — so that's one-to-many from Tournament to Fencer. Tournaments also employ **referees**, again one-to-many: each tournament can have many referees, but each referee is assigned to one tournament. A referee has a `referee_id`, a composite name made up of `first_name` and `last_name`, and a `certification_level`.
+
+Every bout is officiated by exactly one referee, and that referee officiates exactly one bout — so that's a one-to-one relationship between Bout and Referee.
+
+Fencers also belong to **teams**. A team has a `team_id`, a name, and a `division`, and each team consists of many fencers, while each fencer belongs to one team — another one-to-many relationship.
+
+Finally, tournaments take place at **venues**. Each venue has a `venue_id`, an address, and a `num_strips` field indicating how many fencing strips are available. The relationship between Tournament and Venue is one-to-one — each tournament is held at exactly one venue, and each venue hosts exactly one tournament at a time.
+
+That's the full schema as I've got it. Would love to hear if I'm missing anything or if any of these cardinalities don't make sense. Thanks in advance!

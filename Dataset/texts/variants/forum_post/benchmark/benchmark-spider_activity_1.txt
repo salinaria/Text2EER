@@ -1,0 +1,13 @@
+You need a database that can store information about the various activities offered at the university and keep track of which students and faculty members participate in each one.  
+
+Start with an **Activity** table that holds a unique identifier for each activity (actid) and a descriptive name (activity_name). The actid serves as the primary key, so every activity can be distinguished from the others.  
+
+To record who takes part, create a **Participates_in** table that links students to activities. This table stores the student’s ID (stuid) and the activity’s ID (actid). It does not have its own separate key; instead, its meaning comes from the two foreign‑key relationships it participates in. One relationship connects each row in Participates_in to a single Activity, meaning many participation records can point to the same activity while each activity can be referenced by many records (an N‑to‑1 cardinality). The other relationship ties each row to a single Student, allowing many participation records for the same student but each record referring to only one student (again N‑to‑1).  
+
+Similarly, a **Faculty_Participates_in** table tracks faculty involvement. It contains the faculty ID (FacID) and the activity ID (actid). Like the student version, it links to Activity through an N‑to‑1 relationship (many faculty‑activity pairs can reference the same activity) and to Faculty through another N‑to‑1 relationship (many pairs can reference the same faculty member, but each pair points to just one faculty member).  
+
+For the people themselves, maintain a **Student** table with StuID as the primary key and columns for last name (LName), first name (Fname), Age, Sex, Major, Advisor, and city_code. This table holds all the demographic and academic details you need about each student.  
+
+Finally, a **Faculty** table stores information about instructors and staff. Its primary key is FacID, and it includes attributes for last name (Lname), first name (Fname), Rank, Sex, Phone, Room, and Building.  
+
+Together, these tables and their relationships let you answer questions such as which activities a particular student is involved in, how many faculty members are signed up for a given event, or what the overall participation looks like across the campus.

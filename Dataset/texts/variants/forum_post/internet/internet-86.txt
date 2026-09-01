@@ -1,0 +1,17 @@
+You are asked to design a conceptual data model for a library management system. The model must capture information about the people who use the library, the credentials they use to log in, the staff who administer the system, the books that are available, and the records that track the library’s holdings.  
+
+For each person who uses the library, the system should store their full name, the branch they are associated with, their postal address, mobile telephone number, a unique library identifier, and a count of how many books they currently have issued. Every user must be linked to a login record that contains a login identifier and a password; this login record is the mechanism by which the user authenticates to the system.  
+
+Administrative staff are also represented in the model. Each admin record includes an admin identifier, the admin’s name, and a phone number. Like regular users, every admin must possess a login record that stores a login identifier and a password, allowing administrators to sign in and perform privileged actions.  
+
+The book entity holds the descriptive details of each item in the collection: the author’s name, the current status (e.g., available, checked out, lost), the physical location or shelf where the book is kept, the title, and a unique barcode number that serves as the book’s primary key.  
+
+In addition to the individual book records, the system must maintain a summary record that tracks the overall inventory. This book‑record entity contains a field for the total number of copies available in the library, as well as attributes that represent the possible administrative actions on the record—adding a new copy, deleting an existing copy, or updating the information for a copy.  
+
+Relationships among these entities are essential to reflect the library’s workflow. A user is associated with exactly one login credential through a “have to” relationship, establishing the authentication link. Similarly, an admin is linked to a login credential via another “have to” relationship, indicating that administrators also authenticate through the login table.  
+
+When a book is borrowed, a “borrow” relationship connects the user who takes the book with the specific book copy being borrowed. The act of issuing a book to a user is modeled by a “get books issued from” relationship that connects the user receiving the book with the admin who authorizes the issuance. Conversely, the “issued by” relationship connects each book copy with the admin who performed the issuance, capturing responsibility for the transaction.  
+
+Finally, the maintenance of the inventory summary is expressed by a “maintains” relationship that links each admin to the book‑record entity, indicating that administrators are responsible for updating the total count of available books and for performing add, delete, or update operations on that record.  
+
+All of these entities, attributes, identifiers, and connections must be represented in the conceptual schema, with appropriate primary and foreign keys to enforce uniqueness and referential integrity, and with any necessary cardinality constraints (for example, a user may have at most one login, a login belongs to either a user or an admin but not both, each book copy is borrowed by at most one user at a time, and each book record is maintained by exactly one administrator). This description outlines the full set of requirements that the eventual E/R diagram should satisfy.

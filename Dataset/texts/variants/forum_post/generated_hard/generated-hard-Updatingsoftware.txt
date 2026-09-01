@@ -1,0 +1,9 @@
+We need a database to track software products, their updates, and how they interact with users, operating systems, and hardware. Each software item has a unique ID, a name, a version, and a description, and it can have multiple updates—each update identified by its own ID, with details like version, release date, file size, and type. These updates are weak entities tied directly to the software they belong to.  
+
+Users are registered with a unique ID, a username, and an account type, and they each have a full address composed of street, city, and zip code. A user can install multiple updates and use multiple software packages, while each update can be installed by many users and each software can be used by many users.  
+
+The system also tracks which operating systems and hardware configurations support each software. Operating systems have an ID, name, version, and architecture; hardware has an ID, CPU type, RAM size, and storage size. Each operating system runs on exactly one hardware setup, and each hardware setup supports exactly one operating system.  
+
+For each software, we need to record compatibility with specific combinations of operating systems and hardware—this compatibility is captured as a weak entity linked to an update and a specific OS-hardware pair, with optional notes.  
+
+Additionally, users can submit bug reports and feature requests. Each report includes a date, a description, and a severity level, while each request includes a date, a description, and a priority level. Every report and request is tied to exactly one user, but a single user can submit many of either.

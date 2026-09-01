@@ -1,0 +1,21 @@
+To design a database system that tracks developer activities, code resources, feedback loops, project details, and issue management, the following structural requirements are defined.  
+
+### Core Entities  
+- **Reviewer**: Represents a user who provides feedback. Attributes include a unique `reviewer_id` (primary key), `name`, and `experience_level` to gauge credibility.  
+- **CodeSnippet**: Represents a piece of code shared or evaluated. Attributes include a unique `snippet_id` (primary key), `code` (the actual code text), and `language` (programming language of the snippet).  
+- **Review**: A feedback entry tied to a specific code snippet. It is a weak entity (depends on another entity) with `review_id` (primary key), `date` of the review, `overall_comment` (qualitative assessment), and `rating` (quantitative rating, e.g., 1–5).  
+- **Developer**: Represents a user contributing to projects. Attributes include a unique `developer_id` (primary key), `name`, and `team` (the developer’s primary team).  
+- **File**: Represents a file associated with code or projects. It is a weak entity with `file_id` (primary key), `file_name` (e.g., "main.py"), `file_path` (storage location), and it depends on either a `CodeSnippet` or a `Project` to exist.  
+- **Comment**: A note attached to a review. Attributes include a unique `comment_id` (primary key), `text` (specific feedback), `line_number` (where the comment is located in the code), and `date_created` (when the comment was added). It depends on a `Review` to be meaningful.  
+- **Project**: Represents a development effort. Attributes include a unique `project_id` (primary key), `name`, `description`, `start_date`, and a composite `contact_info` (a pair of `email` and `phone_number` for reaching the project team).  
+- **Issue**: Tracks problems or tasks in code or projects. Attributes include a unique `issue_id` (primary key), `title` (e.g., "Bug in login"), `description` (details of the issue), and `severity` (e.g., "Critical," "Minor").  
+
+### Relationships  
+- **performs**: Links a `Reviewer` to the `CodeSnippet` they evaluated and the `Review` they provided. A single `Reviewer` can write many `CodeSnippet` evaluations (1:N for CodeSnippet) but only one `Review` per CodeSnippet (1:1 for Review).  
+- **owns**: Connects a `Developer` to the `File`s they created. One `Developer` can own many `File`s (1:N), but each `File` belongs to exactly one `Developer` (1:1).  
+- **contains**: Links a `File` to the `CodeSnippet` it belongs to (e.g., a repository file). A `File` can belong to one `CodeSnippet` (1:1), but a `CodeSnippet` can have many `File`s (1:N).  
+- **includes**: Connects a `Review` to its `Comment`s (e.g., multiple comments on one review). One `Review` can have many `Comment`s (1:N), but each `Comment` belongs to one `Review` (1:1).  
+- **works_on**: Links a `Developer` to the `Project`s they contribute to. A `Developer` can work on many `Project`s (N:M, as developers may switch teams), and a `Project` can have many `Developer`s (N:M).  
+- **relates_to**: Ties a `CodeSnippet` to the `Issue`s it addresses (e.g., a snippet fixes a reported bug). One `CodeSnippet` can address many `Issue`s (1:N), but each `Issue` may reference one or more `CodeSnippet`s (1:N).  
+
+These requirements ensure data integrity, clarity in tracking developer activities, and meaningful relationships between code resources, feedback, and project management.

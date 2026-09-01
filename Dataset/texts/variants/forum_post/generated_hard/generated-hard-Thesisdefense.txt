@@ -1,0 +1,15 @@
+Hey everyone, I’m working on designing a database for a university’s thesis management system and could use some input on structuring it properly. Here’s the gist of what I need to track:
+
+First off, we’ve got **students**—each with a unique `student_id`, their name, major, and enrollment date. Every student is tied to one thesis, so that relationship is one-to-one. Makes sense, since each student should only be working on one thesis at a time, right?
+
+Then there are **theses**, each with a `thesis_id`, title, abstract, and submission date. Theses are supervised by professors, and again, it’s a one-to-one relationship—one professor for one thesis. But here’s where it gets interesting: theses also need to be linked to their **defenses**, which include details like date, time, location, and outcome (pass/fail, etc.). That’s another one-to-one tie, since a thesis only has one defense.
+
+Now, defenses are where things get more complex. Each defense has a **committee**—a group of professors (or other members) who evaluate the work. Committee members have roles (e.g., chair, co-chair, external reviewer) and are weak entities, meaning they’re defined by their relationship to a defense. Each defense can have multiple committee members, but each member is only part of one defense at a time.
+
+Speaking of evaluations, each committee member is responsible for one **evaluation** per defense. Evaluations include a score and comments, and they’re also weak entities tied to both the committee member and the defense. So, for every defense, you’d have multiple evaluations (one per member), but each evaluation is unique to that member and defense combo.
+
+Oh, and professors—each professor belongs to a **department**, and departments can have multiple professors. That’s a many-to-one relationship, since a professor can only be in one department, but a department can have many professors.
+
+Lastly, there’s the hierarchy: committee members are a specialized subset of professors (using an ISA relationship), so some committee members might not be professors, but in this case, it seems like they are. That might simplify things, but I want to make sure I’m not missing anything.
+
+Any thoughts on how to model this cleanly? I’m leaning toward an E/R diagram to visualize the relationships, especially since some of these are weak entities or have tricky cardinalities. Would love to hear how others would approach this!

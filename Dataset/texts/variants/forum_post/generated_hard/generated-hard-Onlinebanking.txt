@@ -1,0 +1,9 @@
+We’re building a banking system where each customer is uniquely identified by a customer_id and has a full name (first and last), a full address broken into street, city, state, and zip_code, and a date of birth. Customers can own multiple accounts—each account has a unique account_number, a type (like checking or savings), a current balance, and the date it was opened. Every account is managed by exactly one branch, which itself has a branch_id, name, and a composite address (street, city, state, zip_code). Branches employ multiple employees, each with a unique employee_id, first and last name, position, and salary.
+
+Accounts are the hub for financial activity: each account can have many transactions—weak entities with their own transaction_id, date, type (e.g., deposit, withdrawal), amount, and description—but each transaction must belong to exactly one account. Transactions are also processed by one employee on behalf of a customer, meaning the relationship between customer, employee, and transaction is ternary: a customer initiates or is associated with many transactions, each transaction is handled by exactly one employee, and an employee may process many transactions across different customers.
+
+Loans live alongside accounts: customers can apply for multiple loans, each with a unique loan_id, total loan_amount, interest_rate, and term (in months or years). Every loan application ties back to a single customer, but a customer may have many loans.
+
+Cards are tightly linked to accounts—each account can have at most one card, and each card is issued for exactly one account. Cards carry a card_number (the key), type (credit or debit), expiry_date, and CVV.
+
+This structure ensures clear ownership, management, and activity tracking across customers, accounts, branches, employees, loans, cards, and transactions—keeping weak entity dependencies and cardinality constraints explicit throughout.

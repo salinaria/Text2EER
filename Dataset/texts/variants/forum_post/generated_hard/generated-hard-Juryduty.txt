@@ -1,0 +1,17 @@
+Alright, let’s outline the database needs for this system. We need to capture information about people involved in legal processes, their roles, the cases they’re part of, and the steps in the juror selection process. Here’s the breakdown:  
+
+First, there’s the core `Person` entity. We need to track basic info: each person has a unique ID, a name, an address, and a phone number. That’s straightforward.  
+
+Then, we have `Juror` and `Potential_Juror`—both are "weak entities," meaning they depend on another entity to fully exist. `Juror` needs a unique ID, a date of birth, and the employer they’re with. `Potential_Juror` is similar but tracks eligibility status (like qualified or disqualified) and the reason for disqualification, with its own unique ID. Both inherit from `Person`, so `Juror` and `Potential_Juror` automatically get the attributes of `Person` (name, address, etc.) plus their own specific fields.  
+
+Next, `CourtCase` represents a legal case. Each case has a unique ID, a name, a type (like criminal or civil), and a start date. We also need `Summons`, which are official notices. Each summons has a unique ID, an issue date (when it was issued), a reporting date (when it was reported), and a location where it was reported. A summons is issued to a specific `Person`, and each person can only have one summons in this setup (1:1 relationship).  
+
+For tracking juror participation, `Attendance` is key. It notes whether a juror attended a specific court date, with attributes for the juror’s ID, the date of the court session, and their attendance status (present, absent, etc.). Since a juror can attend multiple court dates, but each attendance record is tied to one juror and one date, this is a 1:N relationship from `Juror` to `Attendance`.  
+
+Then there’s `Questionnaire`, which tracks responses from potential jurors. It has a unique ID, a submission date, and a status (completed or not), and it’s also a weak entity inheriting from `Person`. A potential juror submits exactly one questionnaire, so `Questionnaire` links to `Potential_Juror` 1:1.  
+
+The `SelectionProcess` entity outlines how jurors are chosen for a case. Each process has a unique ID, a date it was run, and the method used (like random selection or screening). Each court case uses exactly one selection process (1:1 with `CourtCase`), so there’s a direct link there.  
+
+Finally, `Potential_Juror` can be selected for a `SelectionProcess` (1:N from `SelectionProcess` to `Potential_Juror`), meaning one process might consider multiple potential jurors. And we also need to link `Juror` to `CourtCase` via `SelectionProcess`: a juror might be selected for one case but not others, so it’s a 1:N relationship from `Juror` to `CourtCase` through `SelectionProcess`.  
+
+Putting it all together, we need to ensure all these entities are connected properly—with the right cardinalities (like 1:1, 1:N) and that weak entities inherit from `Person` to avoid redundancy. That should cover tracking everyone involved, their details, and how they interact in the legal process.

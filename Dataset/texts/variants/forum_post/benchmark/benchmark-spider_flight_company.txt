@@ -1,0 +1,13 @@
+Alright, so we're building out a database to represent some core aspects of airline operations. Let me walk through the main entities and how they connect.
+
+First off, we need to capture information about airports. Each airport will be uniquely identified by an id. In addition to that key, we'll store details like the City and Country where the airport is located, its IATA and ICAO codes, and a descriptive name. So, the airport entity is straightforward with those attributes.
+
+Next up is the operate_company entity. This represents the airlines or operating companies. Each company gets a unique id, and we'll track their name, Type (which could be things like commercial, cargo, etc.), their Principal_activities, where they're Incorporated_in, and their Group_Equity_Shareholding. The id here serves as the primary key.
+
+The flight entity is where things get interesting. Each flight gets a unique id. We'll capture the Vehicle_Flight_number (which I assume is the flight number used by the public), the Date of the flight, the Pilot in command, Velocity and Altitude during the flight, and crucially, which airport it's associated with and which company operates it. The id is the primary key here.
+
+Now for the relationships. A flight is operated by exactly one operating company. So, we have a one-to-many relationship where one company can operate many flights, but each flight is tied to a single company. This is captured by the References_flight_to_operate_company relationship.
+
+Similarly, a flight is associated with one airport (I'm guessing this is the departure or arrival airport). So again, it's a one-to-many relationship - one airport can have many flights associated with it, but each flight references a single airport. This is modeled by the References_flight_to_airport relationship.
+
+So in summary, we have three main entities: airport, operate_company, and flight, with flight linking to both airport and operate_company in one-to-many relationships. The attributes capture the key details we need to represent these airline operations. Let me know if you have any questions or need any clarification on the design!

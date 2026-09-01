@@ -1,0 +1,5 @@
+We’re building a system that tracks doctors, patients, their medical specializations, and the diagnoses each patient receives. Each doctor gets a unique ID along with a name and address, while each patient also has an ID, a name, an address, and an insurance number. Specializations are stored as separate records with their own IDs and a description field, and diagnoses are captured with a code and a brief detail note.  
+
+A doctor can see many patients and a patient can be seen by many doctors, so we model that link with a many‑to‑many “Has” relationship between the Doctor and Patient entities. Conversely, a doctor can have multiple specializations (one doctor to many specializations), which we capture with a one‑to‑many “Has” relationship from Doctor to Specialization. Finally, each patient can have several diagnoses, represented by a one‑to‑many “Has” relationship from Patient to Diagnose.  
+
+All of these pieces need to be linked together so we can query things like which doctors specialize in certain areas, what diagnoses a particular patient has, and how doctors and patients intersect in the care network.

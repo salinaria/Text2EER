@@ -1,0 +1,9 @@
+I’m putting together a database for a university and need to capture the core pieces of the academic structure. First, we have people: professors, who are also employees, and students. Each professor belongs to exactly one department, and they may also serve as the chair of that department (one chair per department). A professor can advise many students, and each student has a single advisor professor. Professors can also be appointed as the dean of a school, but a school has only one dean and a professor can be dean of at most one school.
+
+Schools contain departments; a school operates many departments while each department is tied to just one school. Departments are the hub for courses and majors: a department offers many courses, each course is offered by only one department, and a department has many students (think of them as the students’ major or home department). 
+
+Courses generate class sections: a course can have many different classes (lectures, labs, etc.), but each class section is generated from exactly one course. Teaching assignments link professors to classes: a professor can teach many classes, while each class is taught by a single professor. 
+
+Finally, students enroll in classes through an enrollment record. A student can enroll in many different classes, and a class can have many students enrolled, with each enrollment capturing the link between one student and one class. 
+
+All together, these entities and relationships let us track who works where, what’s being taught, who’s taking it, and how the administrative hierarchy is organized. Let me know if you see anything missing or if you’d like to tweak the cardinalities!

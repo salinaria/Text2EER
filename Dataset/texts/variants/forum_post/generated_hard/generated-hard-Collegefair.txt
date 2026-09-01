@@ -1,0 +1,9 @@
+Hey folks, I'm trying to model a database for a college fair system and could use some help. Here's what I've got so far:
+
+We need to track colleges, each with a unique ID, name, location, and size. Each college has one or more representatives, who have their own unique ID, name, and title. Representatives also have a composite phone number made up of an area code and number. A college can have multiple booths at a fair, each identified by a booth number and an area. Fairs themselves have a unique ID, a date, location, start time, and end time.
+
+On the student side, we've got students with unique IDs, names, and grade levels. Students can attend multiple fairs, and fairs can have many students attending. We also need to track majors, each with a unique ID, name, and description. Students can be interested in multiple majors, and majors can be of interest to multiple students.
+
+Each fair includes multiple presentations, each with a unique ID, topic, time, and location. Presentations are delivered by representatives, and each representative can deliver multiple presentations, but each presentation is delivered by only one representative. Colleges also offer multiple majors, and each major is offered by one college.
+
+Does this cover everything we need, or am I missing something? I'd love to hear your thoughts on how to structure this in an E/R diagram, especially with all the relationships and cardinalities.

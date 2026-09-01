@@ -1,0 +1,9 @@
+Hey everyone, I'm working on a database for a school system and could use some feedback on the design. Here's what I'm trying to capture:
+
+We've got students, each with a unique ID, name, and the class they're in. Classes have their own ID and description. Then there are subjects — each tied to a specific class, with a subject ID and name. Lecturers have an ID, name, and they're associated with both a class and a subject.
+
+Now for the relationships: students attend classes, and it's many-to-many since a student can be in multiple classes and a class has many students. Each class has multiple subjects, but a subject belongs to just one class — so that's one-to-many from class to subjects.
+
+Lecturers can take multiple subjects, and subjects can be taken by multiple lecturers — that's a many-to-many "Takes" relationship. But there's also a "Teaches" link between lecturers and subjects that's strictly one-to-one, meaning each lecturer teaches exactly one subject and each subject is taught by exactly one lecturer. Separately, there's another "Teaches" relationship where a lecturer teaches many students, but each student has only one lecturer — so many-to-one from lecturer to student.
+
+Does this structure make sense? Any concerns about the dual "Teaches" relationships or the cardinalities? Appreciate any thoughts.

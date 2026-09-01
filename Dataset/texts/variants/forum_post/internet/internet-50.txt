@@ -1,0 +1,19 @@
+Alright, so we’re building a little school‑style database that captures professors, students, courses, and all the ways they interact.  
+
+First up, we’ve got a **Professor** entity. Each professor is identified by a key (probably their ID), and we need to store a few bits of info about them: whether they have tenure, what their salary is, and which department they belong to (DepartmentA). That’ll let us track who’s tenured, how much they make, and where they work.  
+
+Next, there’s a **Student** entity. Students also have a unique ID, plus we’ll keep track of their GPA and the department they’re in (DepartmentB). That way we can see how each student is performing and which academic unit they’re attached to.  
+
+Then there’s the **Course** entity. Courses get a rating attribute (maybe a numeric score or a simple ★ rating) so we can gauge how well each class is doing.  
+
+Now for the connections.  
+
+- **Advises** links a Professor to a Student. Think of it as the mentorship relationship: a professor can advise many students, and a student typically has one primary advisor (though we could allow multiple if needed).  
+
+- **Teaches** ties a Professor to a Course. A professor can teach several courses, and a course is usually taught by one professor (again, we could relax that if a course has co‑teachers).  
+
+- **TAs** connects a Student to a Course. This captures the situation where a student is assisting with a particular course—usually a student can be a TA for multiple courses, and a course can have several TAs.  
+
+- **Takes** also links a Student to a Course. This is the enrollment relationship: a student can sign up for many courses, and a course can have many students enrolled.  
+
+All of these pieces need to be tied together so we can answer questions like “Which professors advise students in the Computer Science department?” or “What’s the average GPA of students who take a course with a high rating?” The schema is basically a straightforward many‑to‑many (or one‑to‑many) graph of professors, students, and courses, with each relationship carrying its own multiplicity and any necessary foreign keys to keep everything in sync.

@@ -1,0 +1,12 @@
+Hey everyone! I’m working on a database design for a platform that combines item reviews with a social trust system, kind of like a mix between a product review site and a recommendation network. Here’s how I’m thinking about the core requirements:
+
+We need to track items—think books, products, or even digital content—each with a unique identifier and a title. Users can leave reviews for these items, rating them and optionally ranking them against others (like a "top picks" feature). Each review should be tied to a specific user account and item, with a unique review ID to keep things organized.
+
+The user accounts themselves just need a unique ID and a name, but they’re the backbone of the social aspect. Users can also establish trust relationships with one another—like saying, "I trust this person’s opinions," which could be quantified (e.g., on a scale of 1-10). These trust relationships are bidirectional in a way, meaning if User A trusts User B, it’s recorded with a clear source (A) and target (B), along with the trust value.
+
+The key relationships here are:
+- A review belongs to exactly one item, but an item can have many reviews (N:1).
+- A review is written by exactly one user, but a user can write many reviews (N:1).
+- A trust relationship involves two users—one who trusts (source) and one who is trusted (target)—but a user can have multiple trust relationships with others (N:1).
+
+The goal is to model this in a way that supports querying reviews, ranking items based on user preferences, and leveraging trust networks to filter or weigh recommendations. Any thoughts on how to structure this or potential pitfalls I should consider?

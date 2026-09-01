@@ -1,0 +1,17 @@
+Hey everyone,
+
+I'm working on a database schema for a sports analytics project — specifically around tracking games, stadiums, and player injuries — and I could really use some eyes on my design before I go too far down the wrong path.
+
+Here's what I'm trying to model:
+
+**Stadiums.** Each stadium has an `id`, a `name`, and a bunch of aggregate stats like `Home_Games`, `Average_Attendance`, `Total_Attendance`, and `Capacity_Percentage`. The primary key is just `id`.
+
+**Games.** Each game record has an `id` (PK), a `stadium_id` that points to the stadium it's played at, plus `Season`, `Date`, `Home_team`, `Away_team`, `Score`, and `Competition`.
+
+**Injury/Accident reports.** These track player injuries with an `id` (PK), a `game_id` linking back to the game where it happened, the `Player`, the `Injury` description, `Number_of_matches` they're out, and a `Source` for where the info came from.
+
+**Relationships.** A game is played at exactly one stadium, but a stadium hosts many games — so that's a many-to-one from `game` to `stadium` (N:1). And a game can have many injury reports, but each injury report belongs to exactly one game — so that's N:1 from `injury_accident` to `game`.
+
+I'm fairly confident in the entity definitions and keys, but I'd love your thoughts on whether I'm handling the foreign keys right, whether I should add any additional attributes or constraints, and if there's anything I'm missing structurally. Has anyone built something similar before? Any gotchas I should watch out for?
+
+Thanks in advance!

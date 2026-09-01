@@ -1,0 +1,1 @@
+Construct an E/R schema for a mountain‑climbing tracking application. Clearly define the entity sets needed to represent mountains and climbers, listing their attributes and primary keys, and specify the relationship that links a climber to the mountain they have climbed, including the appropriate cardinalities and any participation constraints. Context: Mountain trekking.

@@ -1,0 +1,1 @@
+You are asked to design a conceptual data model for an alumni association database. The model should capture people, including alumni and faculty, as well as events, donations, awards, and guests. Identify entities, attributes, keys, and relationships, and depict all constraints using an E/R diagram. Context: Charity event

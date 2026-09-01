@@ -1,0 +1,15 @@
+We need a database system to manage information about museum operations, visitor interactions, and visit details. The core goal is to track museum details, visitor profiles, and individual visits—including tickets purchased and total spending—while ensuring relationships between visitors, museums, and their visits are accurately represented.  
+
+### Entities and Attributes  
+First, we model the **museum** as a key entity. Each museum will have a unique identifier (Museum_ID), a name for easy reference, the number of staff members (Num_of_Staff), and the year the museum first opened (Open_Year). Museum_ID serves as the primary key to ensure each museum is uniquely identifiable in the system.  
+
+Next, **visitors** are central to tracking engagement. Each visitor will have a unique ID, a name for personalization, a membership level (e.g., member, regular, or student) to tailor services, and their age for demographic insights. The ID primary key ensures each visitor is distinct.  
+
+The **visit** entity captures details of when and how a visitor interacts with a museum. Attributes include Museum_ID (linking to the specific museum visited), visitor_ID (connecting to the visitor who attended), the number of tickets purchased (Num_of_Ticket), and the total amount spent during the visit (Total_spent). Museum_ID is designated as the primary key here, though it will also be part of a composite with visitor_ID in practice to uniquely identify each visit instance.  
+
+### Relationships and Cardinalities  
+To connect these entities, we define two relationships. The first, *References_visit_to_visitor*, links visits to the visitors who made them. A single visitor can make multiple visits (so visits have a "many" end), but each visit is tied to exactly one visitor (so visitors have a "one" end), resulting in a 1:N cardinality (Visitor to Visit).  
+
+The second relationship, *References_visit_to_museum*, links visits to the museums they occurred at. A museum can host many visits over time (so visits have a "many" end), but each visit is associated with exactly one museum (so museums have a "one" end), also resulting in a 1:N cardinality (Museum to Visit).  
+
+Together, these entities and relationships will enable the museum to track visitor behavior, manage operational details, and analyze engagement patterns effectively.

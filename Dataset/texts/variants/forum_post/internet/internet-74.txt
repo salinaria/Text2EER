@@ -1,0 +1,11 @@
+We're building a database for an airport retail and travel ecosystem. The core entities include workers, airports, stores, flights, tickets, suppliers, booking agents, and flight companies.
+
+Each worker has a unique ID, name, age, payment details, the store names they're associated with, their job title, and the airport name where they work. Airports are identified by name (which serves as the primary key), plus an ID and city. Stores have a name as primary key, along with their location within the airport, store type, the airport they're in, and the product type they sell.
+
+Flights are keyed by flight number and include departure hour, departure airport, and arrival airport. Tickets use order number as primary key and capture flight company, seat class, price, flight number, and passenger name. Suppliers have an ID and type. Booking agents have an ID, agent name, and booking company name. Flight companies have a name and ID.
+
+Workers can be employed at multiple airports, and airports can have many workers — that's a many-to-many relationship called Employed. Similarly, airports can host many stores, and stores can be present in multiple airports (is at relationship). Flights connect airports too — a flight has a departure and arrival airport, and airports see many flights coming and going (In/Out relationship).
+
+Purchases involve a supplier, a flight, and a ticket. A supplier can be involved in many purchases across many flights, a flight can have many purchases from many suppliers, but each ticket ties to exactly one purchase. Booking agents can book many tickets, and tickets can be booked through many agents (Book relationship). Workers can work at multiple stores, and stores can employ multiple workers (isEmployee relationship).
+
+Finally, there's an ISA hierarchy: both booking agents and flight companies are specialized types of suppliers.

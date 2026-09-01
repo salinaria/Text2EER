@@ -1,0 +1,13 @@
+Hey, so I'm tryin' to set up a database for a mountain trekking platform where people can book trips, connect with guides, and log all the gear they need. First off, I need to track the trekkers themselves—each one's got a unique ID, their full name (split into first and last), a phone number, and any medical conditions they might have. That way, guides can be aware of any special needs before the trip starts.
+
+Then there are the guides, who are licensed and have years of experience under their belts. Each guide has a unique ID and a license number, so we can keep tabs on who's qualified to lead which trips. Speaking of trips, each one has a start and end date, the group size, and links to a specific guide and trail. Since trips are the main event, they’ll need to reference the right guide and the exact trail they’re taking.
+
+Trails themselves belong to mountains, and each mountain has a name, height, and location. Trails are a bit tricky because they’re weak entities—meaning they only make sense in the context of their parent mountain. For example, "Summit Trail" on "Mount Everest" wouldn’t exist without "Mount Everest." Each trail also has a difficulty rating, distance, and is tied to a specific mountain.
+
+Equipment is another big piece of this. We’ve got gear like tents, ropes, or oxygen tanks, each with a name, type, and cost per day. Trekkers will need to rent gear for their trips, so we’ll need a way to track which equipment is being used on which trip and by whom.
+
+Emergency contacts are super important too. Each trekker can have multiple emergency contacts, but those contacts only exist because of the trekker—they’re weak entities. So if a trekker cancels their trip, their emergency contacts stay tied to their profile. Each contact has a name, relationship to the trekker, and a phone number.
+
+Trips can also have reviews afterward, where trekkers rate their experience and leave comments. Since reviews are weak entities, they’re only relevant to the specific trip they’re tied to. And finally, trekkers can participate in multiple trips, and trips can have multiple trekkers, so we’ll need a relationship to handle that many-to-many connection. Guides, on the other hand, can lead multiple trips, but each trip only has one guide—so that’s a one-to-many relationship.
+
+Oh, and trekkers can use multiple pieces of equipment across different trips, and trips can involve multiple trekkers using multiple gear items. So the "uses" relationship needs to handle all of that. Does that cover everything, or am I missing something?

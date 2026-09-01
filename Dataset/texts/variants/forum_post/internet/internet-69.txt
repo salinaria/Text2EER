@@ -1,0 +1,7 @@
+The system needs to keep track of companies that create the products sold on the site. Each company is identified by its name, and it can produce many different items, while every item is tied to exactly one company. Items themselves have a name and a price, and they can be ordered by any number of customers. Customers are described by a name, contact information and an address, and they may place many orders for items, with each order potentially containing many different items. A customer can also own several credit cards, and a single card can be shared by multiple customers.  
+
+When a customer shops, they fill a shopping cart that belongs to exactly one customer and can hold many items. That cart is then turned into a single purchase order, and each purchase order originates from exactly one cart. Every purchase order carries an order number and references many items, while an item may appear in many purchase orders.  
+
+The e‑commerce platform itself processes purchase orders: many platform components can handle many orders, and each order may be processed by several components. Shipments are linked one‑to‑one to a customer, meaning a customer’s order results in a single shipment, and that shipment can be forwarded to many parts of the e‑commerce system, which in turn may forward many shipments.  
+
+Overall, the database must support the creation, ordering, payment (via credit cards), cart management, order fulfillment and shipping processes described above, preserving the stated cardinalities for every relationship.

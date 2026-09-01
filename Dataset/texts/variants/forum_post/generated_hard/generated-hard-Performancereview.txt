@@ -1,0 +1,19 @@
+Let’s map out the database structure needed to support an application that tracks employee performance, reviews, and competency assessments. We’ll need to capture core employee details, their roles, and how they’re evaluated through reviews, goals, and ratings.  
+
+First, the Employee entity is foundational—it holds basic info like first/last name, job title, and a unique employee ID as the primary key. Then there’s the Reviewer, who likely has a department affiliation (like HR or Engineering) and years of experience, also identified by a primary key.  
+
+Next, Reviews will track individual feedback: each review has a date, an overall star rating, and detailed comments, with a review ID as its unique identifier. PerformanceGoals are next—they outline specific objectives with a description, a target completion date, and a status (like "In Progress" or "Completed"), each tied to a goal ID.  
+
+Competencies represent skills or abilities (e.g., "Project Management" or "Code Review"), each with a name and description, and a competency ID. Ratings are a bit different—they’re a weak entity, meaning they depend on other entities. They include a numerical score (like 1–5) and a justification, with a rating ID as the primary key, but they *require* a Review and a Competency to exist (so they’re linked via those two entities).  
+
+Departments organize employees by area (e.g., Sales, IT), with a unique department ID, name, and location.  
+
+Now, how do these entities connect? An Employee can author multiple Reviews (one Employee to many Reviews, 1:N), so there’s a "receives" relationship from Employee to Review. Similarly, a single Reviewer can write multiple Reviews, tracked by a "conducts" relationship from Reviewer to Review.  
+
+Each Review might align with multiple PerformanceGoals (like "Improve Code Quality" and "Meet Project Deadlines"), so a "includes" relationship links Review to PerformanceGoal, allowing one Review to reference many Goals.  
+
+Ratings need to tie Reviews, Competencies, and a specific score—so a multi-way "assesses" relationship connects Review, Competency, and Rating, where many Reviews can assess many Competencies, and each assessment uses one Rating.  
+
+Employees belong to one Department (1:1 relationship via "works_in"), so each Employee has a single Department ID. Finally, Employees might report to a Reviewer (like a manager), tracked by a "reports_to" relationship from Employee to Reviewer, letting one Employee report to one Reviewer (but many Employees can report to the same Reviewer).  
+
+Overall, this structure should capture the full lifecycle of employee performance: who they are, what they’re evaluating, how they’re assessed, and the goals they’re working toward.

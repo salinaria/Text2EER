@@ -1,0 +1,7 @@
+We need a database that stores information about the people who work for the organization. Each worker is represented as an Employee and is identified by their social security number (SSN), which serves as the primary key. In addition to the SSN, we keep track of the employee’s name and the lot where they are assigned.
+
+Some employees are paid on an hourly basis. For these workers we record the number of hours they have worked and their hourly wage rate. The hourly‑wage information is tied to a specific employee through a one‑to‑one relationship, meaning each hourly‑wage record belongs to exactly one employee and each employee can have at most one such record.
+
+Other employees work under a contract arrangement. For contract employees we store a single attribute that captures the contract details (referred to as Contradicted in the source). Like the hourly‑wage data, contract information is linked to an employee via a one‑to‑one relationship, ensuring that each contract record corresponds to exactly one employee and each employee can have at most one contract record.
+
+The design reflects that both hourly‑wage workers and contract workers are specialized kinds of employees. In other words, the Employee entity is generalized into two subtypes: Hourly_wages and Contract_Emps. This lets us share the common employee attributes (name, lot, SSN) while keeping the pay‑type‑specific data separate and clearly linked to the appropriate employee.

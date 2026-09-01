@@ -1,0 +1,17 @@
+Hey folks, I'm working on a banking system design and could use some eyes on the data model. Here's what I'm dealing with:
+
+We've got banks identified by a code, each with a name. Each bank has multiple branches — a branch belongs to exactly one bank, and a bank can have many branches. Branches have their own code and location.
+
+Accounts sit at the branch level. Each branch maintains a bunch of accounts, and every account is tied to one branch. Accounts have an account number and a type (checking, savings, etc.). Customers can have multiple accounts, and accounts can be joint — so it's a many-to-many between customers and accounts.
+
+Loans work similarly: a branch provides many loans, each loan comes from one branch. Customers can take out multiple loans, and a loan can have multiple borrowers — another many-to-many.
+
+Employees are assigned to branches. An employee works at exactly one branch, but a branch has many employees. Employees have an ID and salary.
+
+Customers also belong to a branch — each customer is associated with one branch (their "home" branch, I guess), but a branch contains many customers. Customers have an ID, date of birth, and address.
+
+So the core entities are Bank, Branch, Account, Loan, Employee, Customer. Relationships: Bank-Has-Branch (1:M), Branch-Maintains-Account (1:M), Customer-Has-Account (M:N), Branch-Provides-Loan (1:M), Customer-Avails-Loan (M:N), Employee-WorksIn-Branch (M:1), Branch-Contains-Customer (1:M).
+
+Primary keys are all straightforward: Bank.Code, Branch.Bcode, Account.acc_no, Loan.loan_no, Employee.Eid, Customer.Cid.
+
+Does this structure make sense? Any obvious normalization issues or missing constraints I should worry about?

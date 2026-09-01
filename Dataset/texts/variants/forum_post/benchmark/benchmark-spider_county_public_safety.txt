@@ -1,0 +1,5 @@
+We’re putting together a straightforward relational database to keep track of county‑level public safety information and the cities that sit inside those counties. For each county we’ll store its unique identifier, name, total population, number of police officers, the residents‑per‑officer ratio, the case burden per officer, the overall crime rate, a brief description of the police force composition, and the county’s geographic location. The county identifier will act as the primary key for this table.
+
+Each city gets its own record with a city identifier (the primary key), the city’s name, and a foreign key that points to the county it belongs to. In addition we want to capture the city’s demographic makeup – counts of residents who identify as White, Black, Amerindian, Asian, Multiracial, and Hispanic.
+
+The link between cities and counties is a many‑to‑one relationship: many cities can be associated with a single county, while each city is tied to exactly one county. This setup lets us aggregate city‑level demographics up to the county level for reporting, while keeping the data clean and free of redundancy.

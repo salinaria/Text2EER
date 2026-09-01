@@ -1,0 +1,15 @@
+Hey everyone, I’m working on designing a database for a notary signing service and need some help structuring it properly. Here’s what I’ve got so far:
+
+We need to track individuals involved in notary signings, which includes notaries, signers, and witnesses. Notaries have unique IDs, first and last names (which together form a composite key), and a commission expiry date—this is critical for ensuring they’re still authorized to perform signings. Signers and witnesses both have their own IDs, first/last names, and addresses, but they’re treated separately since their roles differ.
+
+Documents are another key part of this—each has a unique ID, a type (like deed, loan agreement, etc.), a creation date, and a description. The tricky part here is that signings involve multiple documents, so we’ll need to model that relationship carefully.
+
+Signings themselves are the core events we’re tracking. They’re weak entities (since they can’t exist without a document), so they’ll rely on the document to define their existence. Each signing has its own ID, a date, a location, and a fee. Since signings can involve multiple signers, documents, and even multiple witnesses, the cardinalities here are important—we’ll need to ensure one signing can have many signers, but each signer is only involved in one signing at a time (or is that right?).
+
+Payments are tied directly to signings, with a one-to-one relationship—each signing gets exactly one payment, and each payment is linked to one signing. Payments have their own attributes like date, method (cash, card, etc.), and amount.
+
+Notaries are also tied to states, since their licensing varies by jurisdiction. Each notary is licensed in exactly one state, and each state can have multiple notaries. The state entity holds the state code, name, and any relevant regulations.
+
+Finally, there’s a many-to-many relationship between notaries, signers, and documents called *involved_in*. This feels a bit abstract—does it mean that a notary, signer, and document might all be connected in some way (like a notary overseeing a signer signing a specific document)? Or is this representing something else? If so, how should we model it?
+
+Any thoughts on how to structure this cleanly? I’m trying to avoid redundancy while keeping the relationships clear, especially since signings can get complex with multiple participants. Thanks in advance!

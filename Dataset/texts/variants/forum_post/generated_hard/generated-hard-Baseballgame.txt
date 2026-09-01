@@ -1,0 +1,7 @@
+Hey everyone, I'm working on a database for a baseball league management system and could use some input on the design. Here's what I'm trying to capture:
+
+We need to track teams — each has an ID, name, and city. Players have their own IDs, first and last names, birthdate, position, and jersey number. Games need a unique ID, date, location, and attendance count. Statistics are a weak entity tied to player-game combinations, recording at-bats, hits, runs, RBIs, strikeouts, and errors. Umpires have IDs, names (first/last), and years of experience. Stadiums get an ID, name, capacity, and address. Leagues are simple — just an ID and name. Seasons are identified by year with start and end dates.
+
+For relationships: a player plays for one team per season (many players per team, one team per player per season). Each game has exactly one home team and one visiting team, both referencing the team entity. Games are held at exactly one stadium. A player's statistics for a specific game are recorded once — one stat record per player per game. Umpires can officiate multiple games and games can have multiple umpires (many-to-many). Teams participate in leagues per season — a team is in one league per season, but a league has many teams across seasons.
+
+Any thoughts on cardinalities or missing constraints? Trying to make sure the ER diagram captures all this cleanly before I move to relational schema.

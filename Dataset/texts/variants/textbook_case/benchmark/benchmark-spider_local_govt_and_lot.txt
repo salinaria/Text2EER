@@ -1,0 +1,23 @@
+When designing a database for an entity-relationship (E/R) diagram exercise, we need to capture the key elements and their interactions within a system that involves residents, properties, services, organizations, and time-sensitive tracking of items. Let’s start by outlining the core entities and their attributes, ensuring each is uniquely identifiable through primary keys.  
+
+First, the *Customers* entity will store details about individuals or organizations interacting with the system, with a unique `customer_id` as the primary key to distinguish each customer. This forms the foundation for linking residents to their respective customers when tracking events or services.  
+
+Next, *Properties* represent physical locations, such as houses or commercial spaces. Each property has a unique `property_id` (primary key), along with attributes like `property_type_code` (e.g., residential, commercial) and `property_address` to provide contextual details.  
+
+*Residents* are individuals or entities occupying properties. They are identified by `resident_id` (primary key) and include attributes like `date_moved_in` and `date_moved_out` to track their tenure. A resident may occupy one property at a time, but this relationship is formalized through the *Residents_Services* entity, which links residents to the services they use (e.g., maintenance, utilities). This entity includes `resident_id` and `service_id` as co-primary keys, with `date_requested` and `date_provided` to document when a service was initiated and delivered, ensuring we can track the lifecycle of resident-service interactions.  
+
+Organizations manage properties, services, and things (e.g., equipment, assets). Each organization has a unique `organization_id` (primary key) and `organization_details` for context. They also have a `parent_organization_id` to model hierarchical structures, such as parent-subsidiary relationships.  
+
+*Services* are offerings provided by organizations, like cleaning, repairs, or security. With `service_id` (primary key) and `service_type_code` (e.g., maintenance, rental), each service is tied to an organization via *References_Services_to_Organizations*, ensuring we know which organization delivers the service.  
+
+*Things* represent physical items managed by organizations, such as tools, vehicles, or furniture. Each thing has a unique `thing_id` (primary key), `Type_of_Thing_Code` (e.g., tool, vehicle), and `service_type_code` (if linked to a service). They are owned by one organization but may be used across multiple residents or customers over time, tracked through *Things_to_Organizations*.  
+
+*Customer_Events* capture significant occurrences involving residents, customers, or things. For example, a move-in event, a service request, or a damaged item report. Each event has a unique `Customer_Event_ID` (primary key) and links to a `customer_id`, `resident_id`, or `thing_id` (depending on the event type), along with `date_moved_in`, `property_id`, or other context-specific details. This entity enables us to document when and where key interactions happen.  
+
+*Customer_Event_Notes* provide additional details about these events, such as notes taken during a move-in inspection or a service follow-up. Each note has a unique `Customer_Event_Note_ID` (primary key) and is linked to a specific event via `Customer_Event_ID`, with `service_type_code`, `resident_id`, and `property_id` to add context.  
+
+To track the status and location of things over time, we include *Timed_Status_of_Things* and *Timed_Locations_of_Things*. The former records the status of a thing (e.g., in-stock, in-use) on a specific date via `Date_and_Date` and `Status_of_Thing_Code`, with one entry per thing (though a thing can have multiple entries to show changes). The latter tracks the location of a thing at a specific date and time using `Date_and_Time` and `Location_Code`, again linked to a thing via `thing_id` (allowing a thing to have multiple location updates).  
+
+Finally, several relationships tie these entities together. For example, a resident may have multiple services (via *Residents_Services*), but each service is tied to one resident and one property. Similarly, customer events can reference residents, customers, or things, with notes attached to each event.  
+
+By integrating these entities, attributes, and relationships, the E/R schema will comprehensively model the system, supporting data storage and retrieval for tracking resident interactions, organizational services, property management, and time-sensitive tracking of items—all essential for a holistic view of the domain.

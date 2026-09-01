@@ -1,0 +1,1 @@
+Construct an E/R schema for a museum system. Clearly define all entity sets and relationship sets needed to represent museums, visitors, and visits, and justify your design choices. Context: Art gallery tour

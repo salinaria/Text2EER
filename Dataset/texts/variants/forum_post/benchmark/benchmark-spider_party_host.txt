@@ -1,0 +1,9 @@
+To support managing dinner parties and their associated hosts, the database should include structures for tracking party details, host information, and the relationship between parties and the hosts involved.  
+
+First, a **party** entity is needed to store core details about each dinner party. This should include a unique identifier (Party_ID) to distinguish between different parties, a theme (Party_Theme) to describe the event’s focus, a location (Location) where it’s hosted, and years (First_year, Last_year) to track when it’s scheduled or has occurred. Additionally, it should track the number of hosts (Number_of_hosts) involved, which helps in planning or reporting.  
+
+Next, a **host** entity is required to manage individual participants. Each host should have a unique identifier (Host_ID), a name (Name) for identification, a nationality (Nationality) to reflect their background, and an age (Age) for demographic tracking.  
+
+To connect parties with their hosts (since a single party can have multiple hosts, and a host can participate in multiple parties), a **party_host** relationship set is necessary. This set will link parties and hosts using their respective IDs (Party_ID and Host_ID) and include an attribute (Is_Main_in_Charge) to flag the primary host responsible for organizing or leading the party. The design ensures that each party can reference multiple hosts (N:1 cardinality from party_host to party) and each host can be linked to multiple parties (1:N cardinality from party_host to host), accommodating flexible participation across events.  
+
+Together, these structures allow the system to store and retrieve information about dinner parties, their details, the hosts involved, and clarify which host is the main point of contact for each event.

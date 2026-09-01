@@ -1,0 +1,13 @@
+Hey folks, I’m putting together a DB for a training‑program system and I need to make sure I’ve covered everything right. We’ll have three core entity sets: **Course**, **Teacher**, and **CourseArrange**.
+
+- The **Course** entity holds a unique **Course_ID** (its primary key), a **Staring_Date**, and the **Course** name (I’ll keep the field name as‑is).  
+- The **Teacher** entity has a primary key **Teacher_ID**, plus **Name**, **Age**, and **Hometown**.
+
+The **CourseArrange** entity is the link table that ties a course to a teacher and records the grade earned. Its primary key is **Course_ID**, so each arrangement is identified by the course it describes, and it also stores a **Grade**.
+
+There are two relationship sets to model the connections:
+
+1. **References_course_arrange_to_teacher** – a many‑to‑one link from **CourseArrange** to **Teacher**. In other words, a **CourseArrange** points to a single **Teacher**, while a **Teacher** can be referenced by many **CourseArrange** entries.  
+2. **References_course_arrange_to_course** – another many‑to‑one link, this time from **CourseArrange** to **Course**. Each **CourseArrange** references exactly one **Course**, and a **Course** can be referenced by multiple **CourseArrange** records.
+
+So the structural requirements are: the three entities with their attributes and primary keys as listed, and the two many‑to‑one relationships (CourseArrange → Teacher and CourseArrange → Course) to complete the schema. Let me know if anything looks off or if you think we need extra constraints!

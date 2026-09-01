@@ -1,0 +1,19 @@
+Hey folks, I'm trying to design a database for a clothing store's fitting room system and could use some help ironing out the details. Here's what I've got so far:
+
+At the heart of this, we have customers who can use fitting rooms. Each fitting room can be used by multiple customers, but each customer can only use one fitting room at a time. We need to track which customers are in which rooms, so we'll need a relationship that connects them.
+
+Then there are the clothing items themselves—each with a unique ID, description, size, color, and price. Customers can try on multiple clothing items in a fitting room, and we need to track which items each customer is trying on in which room. Each clothing item can be tried on by multiple customers in different rooms, but in any given session, a customer can only try on one instance of an item in a specific room.
+
+We also have attendants who manage the fitting rooms. Each attendant can manage multiple rooms, but each room is managed by only one attendant. We'll need to track who's responsible for which rooms.
+
+There are mirrors in each fitting room, and we need to know which mirror is in which room. Each room has one or more mirrors, but each mirror is assigned to only one room.
+
+Customers can give feedback on their fitting room experience. We need to track which customer gave which feedback, and each customer can give feedback only once (though we might want to allow updates later).
+
+Outfits are a special case—they're essentially collections of clothing items that customers try on together. Each outfit is made up of multiple clothing items, and each item can be part of multiple outfits. Outfits are weak entities because they don't exist independently of clothing items.
+
+Sales are another weak entity—they're tied to specific transactions. Each sale is conducted by one attendant, and we need to track which attendant handled which sale. Each customer can make one sale at a time (though we might want to allow multiple sales later), and each sale can include multiple clothing items.
+
+Finally, outfits are a specialized type of clothing item, so we need to represent that inheritance relationship.
+
+Does this cover everything we need? Am I missing anything obvious? I'd love to hear your thoughts on how to structure this properly.

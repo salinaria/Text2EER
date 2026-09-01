@@ -1,0 +1,37 @@
+Hey folks,  
+
+I’m putting together a data model for an airport operations system and I’d love some feedback on the structure. The goal is to cover passengers, flights, gates, airplanes, boarding passes, baggage, and security checks—all with the right cardinalities and constraints.
+
+**Passengers** – each traveler gets a unique **passenger_id** (the PK) and a composite name made up of **first_name** and **last_name**. I also store **birthdate** and **nationality** for each person.
+
+**Flights** – the core schedule entity has **flight_number** as its PK and carries the usual details: **departure_airport**, **arrival_airport**, **departure_time**, and **arrival_time**.
+
+**Gates** – a simple lookup with **gate_number** (PK) and **terminal** to tell where a flight will dock.
+
+**Airplanes** – each aircraft is identified by **airplane_id** (PK) and I keep **model** and **capacity** handy.
+
+**Baggage** – every piece of luggage gets a **baggage_id** (PK) plus **weight**, **dimensions**, and a flag **checked_in** to show whether it’s already been logged at the gate.
+
+**SecurityCheck** – each scan or frisk gets a **security_id** (PK), the name of the **security_officer** who performed it, and a **check_time**.
+
+**BoardingPass** – this is a weak entity, so it doesn’t have an independent identity. It’s tied directly to a passenger via **boarding_pass_id** (PK), **seat_number**, **boarding_group**, and **priority**. Because it’s weak, a boarding pass must always belong to a passenger (total participation in the *has* relationship).
+
+Now for the relationships:
+
+* **books** – a many‑to‑many link between **Passenger** and **Flight**. A passenger can book many flights, and a flight can have many passengers. (I’ll need a junction table for this.)
+
+* **departs_from** – a one‑to‑one pairing of **Flight** and **Gate**. Each flight departs from exactly one gate, and a gate is used by at most one flight at a time.
+
+* **uses** – also one‑to‑one between **Flight** and **Airplane**. A flight is operated by a single aircraft, and an aircraft is assigned to a single flight for that segment.
+
+* **has** – a strict one‑to‑one between **Passenger** and **BoardingPass**. Every passenger gets exactly one boarding pass, and each boarding pass belongs to a single passenger (total participation on the boarding‑pass side).
+
+* **carries** – a one‑to‑many from **Passenger** to **Baggage**. A traveler can check multiple bags, but each bag is linked to just one passenger.
+
+* **passes_through** – a ternary relationship that ties **Passenger**, **Flight**, and **SecurityCheck** together (N‑1‑1). A passenger may go through several security checks (think multiple checkpoints), but each specific check is always for one passenger on one flight. This enforces that a security event is scoped to a particular passenger‑flight pair.
+
+* **undergoes** – a many‑to‑one from **Passenger** to **SecurityCheck**. A passenger can be subject to multiple security checks (e.g., pre‑flight and gate checks), while each check is performed on a single passenger.
+
+**Participation notes** – the weak **BoardingPass** must participate in *has* (total), and every **SecurityCheck** must be linked to a **Passenger** and a **Flight** via *passes_through* (total). The *books* relationship will need its own associative entity to capture any booking details (like booking date, class, etc.) if we go beyond the simple many‑to‑many.
+
+That’s the gist of what I’m thinking. Let me know if the cardinalities make sense, if I’m missing any required attributes, or if the weak‑entity handling looks okay. Happy to iterate!

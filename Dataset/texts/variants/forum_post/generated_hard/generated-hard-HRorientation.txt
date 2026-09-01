@@ -1,0 +1,11 @@
+Let’s talk about how we want to model our internal HR and training ecosystem—think of it as the backbone for how people, roles, and learning fit together. At the core, we’ve got *Employees*, each with a unique ID, full name (built from first and last), job title, and the date they started. Every employee belongs to exactly one *Department*, which itself is identified by a department ID, has a name, and a physical location.  
+
+Then there’s *Orientation Sessions*—those scheduled onboarding events. Each session has its own ID, a date, time, and room, and it’s where things like topic coverage and trainer assignments happen. An orientation session is led by a single *Trainer* (who’s also an employee, but we track them separately with their own ID, name, and specialty), and each session covers multiple *Topics*, like company policies, safety protocols, or tools training. Each topic has an ID, name, description, and estimated duration.  
+
+Feedback’s important too, so we track *Feedback Forms*—weak entities tied directly to orientation sessions (they can’t exist without one), each containing a submission date, an overall rating, and optional comments.  
+
+On the benefits side, employees pick *Benefits Packages*—like health plans, retirement options, or wellness perks—each with a package ID, name, description, cost, and type. Every employee selects exactly one package, and no more.  
+
+Trainers also belong to a department, just like employees, and while they’re linked to departments one-to-one, they can lead many orientation sessions. Employees, meanwhile, attend multiple orientation sessions over time, and each session typically has many attendees.  
+
+All of this ties together in a way that keeps things clean: departments anchor both employees and trainers, orientation sessions connect people to content and feedback, and benefits are cleanly assigned per person.

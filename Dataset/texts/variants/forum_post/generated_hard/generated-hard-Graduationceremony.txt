@@ -1,0 +1,9 @@
+The database captures data related to graduation ceremonies, graduates, guests, speeches, speakers, awards, departments, and tickets. At its core is the **Graduation_Ceremony** entity, which tracks unique events via `ceremony_id`, along with their `date` and `location`. Each ceremony is associated with multiple **Graduates**, who are identified by `graduate_id`, and have personal details like `first_name`, `last_name`, `major`, and `gpa`. Graduates are linked to a single **Department** through `belongs_to`, ensuring each graduate is tied to one academic unit.  
+
+Ceremonies also feature multiple **Speeches**, each with a unique `speech_id`, `topic`, and `duration`. These speeches are delivered by **Speakers**, identified by `speaker_id`, who hold titles like "Dean" or "Professor". A single speaker may deliver multiple speeches, while each speech is connected to one ceremony.  
+
+Guests attending the ceremony are represented by the **Guest** entity, with `guest_id`, `name`, and `relationship` to the graduate. The **Ticket** entity, a weak entity dependent on the ceremony, records seating details like `seat_number` and `section` for each guest.  
+
+Awards, also a weak entity, are tied to graduates through the `receives` relationship, allowing multiple awards per graduate and vice versa. Additionally, ceremonies include multiple departments via the `includes` relationship, reflecting which academic units are recognized.  
+
+All entities are structured to ensure referential integrity, with primary keys and appropriate cardinality constraints to model real-world associations accurately.

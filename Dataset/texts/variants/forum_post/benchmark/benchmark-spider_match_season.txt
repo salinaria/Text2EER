@@ -1,0 +1,13 @@
+Hey everyone! I’m helping design a database for tracking professional tennis player data, and I’d love some input on the structure—especially around how to model players, teams, countries, and their draft/season associations. Here’s what I’m thinking so far:
+
+We need to capture core information about countries, since players and teams are tied to them. Each country should have a unique identifier, name, capital city, and its official native language—this helps with international context and could be useful for reporting or analytics later.
+
+Teams are central to the system, so we’re tracking their unique IDs and names. But here’s where it gets tricky: teams don’t just exist in isolation. They’re tied to draft seasons (like the ATP Tour’s annual drafts), and players are drafted into teams during those seasons. For example, a player might be drafted by Team X in the 2023 draft class as pick #5. So, we’re modeling draft seasons with attributes like the season year, player’s position (e.g., "Draft Pick"), their country, and the team they’re assigned to. But wait—this seems to imply a player could be drafted into a team during a season, but we also need to track players’ ongoing careers across teams. Hmm, how should we handle that?
+
+Players are another key entity. We’re tracking their IDs, names, years played, and win-loss records (total, singles, and doubles). But here’s the catch: players can belong to multiple teams over time, and their records should reflect that. For instance, a player might start with Team A, then switch to Team B mid-career. So, we need a way to link players to teams dynamically, not just at draft time.
+
+The draft relationship is clear: a single draft season can involve multiple teams (e.g., Team Y, Team Z, etc.), but each team is only involved in one draft season at a time. Similarly, a draft season is tied to one country (since drafts are country-specific), but multiple draft seasons can reference the same country. Players, on the other hand, can be drafted into one team per season, but they can also play for multiple teams over their career.
+
+Any thoughts on how to structure this? Should we model draft seasons as a separate entity with a many-to-one relationship to teams, and then handle player-team assignments separately? Or is there a cleaner way to tie all this together? Also, how should we handle cases where a player might not be drafted but still plays for a team? Maybe we need a "current team" field or something to track active affiliations.
+
+Appreciate any insights—this is still a work in progress!

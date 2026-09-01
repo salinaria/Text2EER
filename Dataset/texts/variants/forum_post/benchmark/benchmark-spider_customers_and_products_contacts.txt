@@ -1,0 +1,9 @@
+The database schema supports a customer-centric platform tracking interactions between users, products, and order history. At its core are **Customers**, each identified by a unique customer_id, with associated payment methods, contact details (phone, email), and a linked address. Customer addresses are managed through the **Addresses** table, which stores postal information including city, state, and country, with address_id serving as the primary key.  
+
+To track address changes over time, **Customer_Address_History** records historical address assignments, linking customers to addresses via customer_id and address_id. This table includes date ranges (date_from, date_to) to indicate when an address was active.  
+
+Each customer can place multiple **Customer_Orders**, identified by order_id, with details like order_date and status. Orders are tied to customers through a one-to-many relationship, and each order contains **Order_Items**, which link products to orders via product_id and order_id. Products themselves are cataloged in the **Products** table with unique product_id, pricing, and type codes.  
+
+Additionally, **Contacts** are maintained for customers, storing personal details like first and last names, gender, and contact phone numbers. Contacts are uniquely identified by contact_id and linked to a single customer via customer_id.  
+
+All relationships enforce referential integrity: for instance, every order item must belong to an existing order, and each address referenced in Customer_Address_History must exist in the Addresses table. Primary keys ensure uniqueness across entities, while cardinalities reflect business rules—such as a customer having multiple addresses or orders but only one primary contact.

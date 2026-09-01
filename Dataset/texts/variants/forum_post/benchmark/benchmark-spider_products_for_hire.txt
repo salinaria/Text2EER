@@ -1,0 +1,17 @@
+Hey there! I need to design a database for a rental platform, and here's how I'm thinking it should be structured. Let's break it down:
+
+First, there's a table for discount coupons. Each coupon has a unique coupon_id along with a date when it was issued and the coupon_amount. The coupon_id serves as the primary key here.
+
+Next up, we've got the customers table. Each customer is tracked by a customer_id (which is the primary key). For each customer, we also track which coupon they used (via coupon_id), whether they're a good or bad customer (good_or_bad_customer), their first and last name, gender (gender_mf), the date they became a customer, and the last hire date. Oh, and each customer can only reference one discount coupon - so it's a one-to-many relationship from coupons to customers.
+
+Then we have the bookings table, which uses booking_id as its primary key. Each booking is linked to a customer (customer_id), has a booking_status_code, whether the item was returned damaged (returned_damaged_yn), the start and end dates of the booking, how many items were hired (count_hired), and various financial details like amount_payable, discount applied, outstanding amount, and any refund amount.
+
+We also need a products_for_hire table. This table lists all the products available for hire, with product_id as the primary key. For each product, we track the product_type_code, daily_hire_cost, product_name, and a product_description.
+
+Payments get their own table too. The payment_id is the primary key, and each payment is linked to a specific booking (booking_id) and a customer (customer_id). We also track the payment_type_code, whether the amount was paid in full (amount_paid_in_full_yn), the payment date, the amount due, and the amount actually paid. Each booking and customer can have multiple payments associated with them.
+
+There's also a products_booked table that ties bookings to the actual products being hired. The primary key here is booking_id, and for each booking, we track which product was booked (product_id), whether it was returned (returned_yn), if it was returned late (returned_late_yn), the quantity booked (booked_count), and the booked_amount. Each booking can include multiple products, so it's a one-to-many relationship from bookings to this table.
+
+Finally, we have a view_product_availability table. The primary key is status_date, and this table helps track the availability of products. It links to both the bookings table and the products_for_hire table, showing for each product whether it's available (available_yn) on a given date.
+
+So in summary, customers can have multiple bookings, each booking can have multiple payments and can include multiple products, and we track coupon usage, payment details, and product availability over time. The relationships are all one-to-many where noted. Let me know if you have any questions or need any clarifications on this setup!

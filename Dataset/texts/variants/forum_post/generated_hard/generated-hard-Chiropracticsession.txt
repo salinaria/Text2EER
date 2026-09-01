@@ -1,0 +1,13 @@
+Hey folks, I’m putting together the data model for a small chiropractic clinic and need to capture everything from patients and their histories to appointments, treatments, payments, and insurance coverage. Here’s the full rundown of what the schema should handle:
+
+**Patient** – Each patient is identified by a unique patient_id. I’ll store their first_name and last_name (together they form a composite name), date_of_birth, phone_number, and a full address that breaks out into street, city, state, and zip_code. The primary key is patient_id.
+
+**Chiropractor** – Practitioners are tracked with a chiropractor_id that serves as the primary key. Their name is also a composite of first_name and last_name, and I need to keep their license_number on file.
+
+**Appointment** – Every visit is an appointment record keyed by appointment_id. It will contain the date and time of the visit, the room_number where it takes place, and foreign‑key references to the patient who scheduled it (patient_id) and the chiropractor who performed it (chiropractor_id). The primary key is appointment_id.
+
+**Treatment** – A treatment is identified by treatment_id and includes treatment_type, a textual description, the expected duration, and the cost. The primary key is treatment_id.
+
+**Diagnosis** – Diagnoses are stored with a diagnosis_id, a descriptive diagnosis_name, and the corresponding ICD code. The primary key is diagnosis_id.
+
+**MedicalHistory** – This is a weak entity tied to a patient. It has its own history_id, but it also carries a patient_id foreign key so each history belongs to exactly

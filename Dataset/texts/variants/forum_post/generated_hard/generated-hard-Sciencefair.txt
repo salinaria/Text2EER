@@ -1,0 +1,34 @@
+Hey everyone,
+
+I'm working on a database design for a science fair management system and could use some eyes on it. I've got the entities and relationships mapped out in my head but want to make sure I'm not missing anything before I start building. Here's what I'm working with:
+
+**Entities**
+
+We've got **Students** — each has a `student_id`, `grade_level`, and `email`. The `student_id` is the primary key.
+
+**Projects** are the core of the system. Each project has a `project_id`, `title`, and `abstract`, with `project_id` as the primary key.
+
+**Categories** are used to classify projects. They have a `category_id`, `name`, and `description`, with `category_id` as the PK.
+
+**Judges** will evaluate projects. Each judge has a `judge_id`, `expertise`, and `affiliation`. Their primary key is `judge_id`, but they also have a composite name made up of `first_name` and `last_name` that we'll need to handle.
+
+**Awards** are what projects can win — each has an `award_id`, `name`, and `description`, with `award_id` as the PK.
+
+**ScienceFairs** represent individual events. Each fair has a `fair_id`, `name`, `date`, and `location`. `fair_id` is the primary key.
+
+**Sponsors** fund the fairs. They have a `sponsor_id`, `name`, `contact_person`, and `contact_email`. `sponsor_id` is the PK.
+
+**Teachers** advise students. They have a `teacher_id` and `department`, with `teacher_id` as the PK.
+
+**Relationships**
+
+- A **Student** submits a **Project** — one student can submit many projects (1:N).
+- A **Project** falls under a **Category** — this is 1:1 on both sides.
+- A **Judge** judges a **Project** — many-to-many (N:N).
+- A **Project** receives an **Award** — 1:1 on both sides.
+- A **ScienceFair** includes **Projects** — one fair includes many projects (1:N).
+- A **ScienceFair** is sponsored by a **Sponsor** — one fair can have many sponsors (1:N).
+- A **Teacher** advises a **Student** — one teacher can advise many students (1:N).
+- A **ScienceFair** contains **Categories** — one fair contains many categories (1:N).
+
+That's the whole schema. Any feedback on whether I've got the cardinalities right, or if there's anything I should be modeling differently? Thanks in advance!

@@ -1,0 +1,19 @@
+The system’s data model is built around a handful of core entity types: **Computer**, **Software**, **Operating_system**, **Component**, **Memory**, **Sound_Card**, **Video_Card**, **Laptop**, **Desktop**, **Accessory**, **Monitor**, **Keyboard**, and **Mouse**. Each of these is given its own surrogate primary key (e.g., computer_id, software_id, os_id, component_id, memory_id, sound_card_id, video_card_id, laptop_id, desktop_id, accessory_id, monitor_id, keyboard_id, mouse_id) so that every instance can be uniquely identified and referenced elsewhere in the schema.
+
+The ISA (inheritance) structure ties several of these entities together. **Software** is modeled as a specialization of **Operating_system**, meaning every software record is, in effect, a kind of operating‑system entity. **Keyboard**, **Monitor**, and **Accessory** all specialize **Mouse**, so they inherit the properties of a mouse‑type device. **Laptop** and **Computer** specialize **Desktop**, making Desktop a parent type for both laptop and desktop machines. Finally, **Sound_Card**, **Video_Card**, and **Component** specialize **Memory**, treating those hardware pieces as specific forms of memory components.
+
+Relationships capture how the entities interact:
+
+* **Installed** links a **Computer** to one or more **Software** entries. A single computer can have many installed packages, and a given software package can be installed on many different computers – a classic many‑to‑many association.
+
+* **Installed_OS** ties a **Computer** to an **Operating_system**. In practice a computer will usually have a single OS (or possibly a small number), while an OS can be paired with many computers, giving a one‑to‑many (or optional many‑to‑many) cardinality.
+
+* **Supports** connects a **Software** to a **Component**. A piece of software may support many hardware components, and a component can be supported by many different software titles – another many‑to‑many link.
+
+* **Options** relates a **Desktop** to a **Component**. Desktops can come with a variety of optional components, and a component can be offered as an option for many different desktops, again a many‑to‑many relationship.
+
+* **Sold_With** pairs a **Computer** with an **Accessory**. Computers are often bundled with accessories such as keyboards or mice, and the same accessory can be sold with many different computers, so this is also many‑to‑many.
+
+* **Mem_Options** is a relationship that ties **Memory** to its optional configurations. The exact cardinalities for this link aren’t spelled out, so it’s left open‑ended.
+
+All of these pieces – the entity keys, the ISA specializations, and the relationship definitions with their multiplicities – together form a complete, self‑consistent schema for describing computers, the software they run, the hardware components they contain, and how everything is sold and configured.

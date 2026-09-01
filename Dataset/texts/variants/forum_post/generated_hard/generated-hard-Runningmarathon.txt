@@ -1,0 +1,9 @@
+Hey everyone, I'm working on designing a database for tracking marathon-related data, and could use some help. Let's start with the core entities. We've got Runners, who each have a unique ID, their name, date of birth, gender, city, and country. Then there are Marathons—each has a unique ID, a name, date, and location. Sponsors are another entity, with a unique ID, their company name, and a contact person.  
+
+Races are a bit different; they’re a weak entity, meaning they depend on Marathons to exist. Each Race has a unique ID, distance, start and end times, and a placement (like 1st, 2nd). Registration is also a weak entity, tracking each participant’s registration details with a unique ID, the date they registered, and the fee.  
+
+Now, the relationships. A Runner can register for many registrations (1-to-many), and each registration is for exactly one marathon (1-to-1). A Runner can participate in multiple races (1-to-many), and each marathon includes many races (1-to-many). Marathons can sponsor multiple sponsors (many-to-many), so we need a link table there.  
+
+There’s also the raises_funds_for relationship, where a Runner can support one Charity and one Marathon, but multiple Runners can back the same Charity or Marathon (many-to-one-to-one). Finally, a Runner might follow one TrainingPlan (1-to-1), which has its own details like a description and how long it lasts in weeks.  
+
+I need to make sure all these connections are clear, especially the weak entities that rely on others. Any thoughts on how to structure this? Thanks!

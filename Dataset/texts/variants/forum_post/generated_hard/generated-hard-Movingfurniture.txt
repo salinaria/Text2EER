@@ -1,0 +1,15 @@
+Hey everyone, I'm working on a database design for a moving company and could use some feedback on whether I'm on the right track.
+
+So the core of it is **Customers** who **request** **Moves**. One customer can request multiple moves over time, but each move is tied to exactly one customer. A move has a move ID, date, start and end addresses, and an estimated cost.
+
+Each move involves a single **Truck** — one truck per move, one move per truck. The truck entity tracks its ID, license plate, and capacity.
+
+Moves also **employ** multiple **Employees** (like a crew), but each employee works on exactly one move at a time. Employees have an ID, name, title, and hourly rate.
+
+Now, the **Items** being moved — a move can contain many items, but each item belongs to exactly one move. Items have an ID, description, weight, and value. There's also a specialization here: **FurniturePiece** is a subtype of Item (IsA relationship, 1-to-1). So every furniture piece is an item, and every item that's a furniture piece maps back to one item. Furniture pieces add their own attributes like type, material, and dimensions.
+
+When packing, each item gets **wrapped with** packing materials — one item to many packing materials. Packing material is a weak entity with material ID, type, quantity used, and cost per unit.
+
+Finally, each move **generates** exactly one **Payment** (weak entity), which has a payment ID, date, amount, and payment method.
+
+I'm wondering if my weak entity calls are right for FurniturePiece, PackingMaterial, and Payment — especially the FurniturePiece one since it's an IsA relationship. Also open to suggestions on how to model this cleanly. Thanks in advance!

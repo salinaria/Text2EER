@@ -1,0 +1,19 @@
+Alright, I’m trying to design a database for a video editing workflow and need some help figuring out the best structure. Here’s what I’m dealing with:
+
+First off, we’ve got **videos**—each one has a unique `video_id`, a title, duration, and an upload date. These are the main deliverables we’re tracking, and they’re tied to a few different entities.
+
+For the **editing team**, we’ve got `Editor` records with an `editor_id`, name, and years of experience. But here’s the thing—some of these editors might be freelancers, so we’ve got a separate `FreelancerEditor` entity with an `hourly_rate` tied to their `freelancer_id`. Freelancers are a subset of editors, so I’m thinking this is an inheritance scenario—maybe an ISA relationship where `FreelancerEditor` specializes `Editor`.
+
+Now, videos aren’t just standalone files; they’re made up of smaller pieces. We’ve got **clips** (weak entities, since they can’t exist without a video) with `clip_id`, `start_time`, `end_time`, and a `source_file`. Clips are part of the larger video, so there’s a `contains` relationship between `Video` and `Clip`—one video can have many clips, and each clip belongs to exactly one video.
+
+But clips aren’t just raw footage—they’re edited with effects. The `Effect` entity has `effect_id`, `effect_name`, and a `description`. A clip can have multiple effects applied, and effects can be used across multiple clips. That’s a many-to-many relationship here, so I’m thinking we’ll need a junction table for `uses` between `Clip` and `Effect`.
+
+Speaking of editing, we also have **audio tracks** (weak entities again, since they’re tied to videos) with `track_id`, `volume`, and an `audio_file`. Similarly, **text overlays** (another weak entity) have `overlay_id`, `text_content`, `font`, `font_size`, and `position`. Both audio tracks and text overlays are optional additions to a video, so the relationships `includes_audio` and `includes_text` between `Video` and these entities are one-to-many—one video can have multiple audio tracks or text overlays, but each track or overlay belongs to one video.
+
+Now, editing isn’t just about clips—it’s also about **projects**. A `Project` has `project_id`, `project_name`, `creation_date`, and `last_modified`, plus a composite timeline defined by `start_timecode` and `end_timecode`. Editors manage projects, and each editor can manage multiple projects, while a project is managed by exactly one editor. That’s the `manages` relationship between `Editor` and `Project`.
+
+But freelancers get assigned to specific projects too. Since freelancers are a specialized type of editor, the `assigned_to` relationship connects `FreelancerEditor` to `Project`—one freelancer can work on multiple projects, and each project can have multiple freelancers assigned to it.
+
+Oh, and we’re not just stopping at effects—there’s also **color correction**. The `ColorCorrection` entity has `correction_id`, `brightness`, `contrast`, and `saturation`. Each clip can have one color correction applied to it, and a correction can be applied to multiple clips. That’s a one-to-one relationship between `Clip` and `ColorCorrection`, enforced via the `applies` relationship.
+
+So, to summarize, we’ve got a mix of strong and weak entities, inheritance (freelancers vs. regular editors), and several many-to-many relationships that’ll need junction tables. The goal is to track how videos are constructed from clips, how clips are edited with effects and color corrections, and how editors (including freelancers) manage projects. Any thoughts on how to structure this cleanly?

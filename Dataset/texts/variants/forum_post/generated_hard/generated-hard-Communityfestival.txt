@@ -1,0 +1,21 @@
+Hey folks,
+
+I'm working on a database design for a charity event management system and could use some eyes on it. Here's what I'm trying to model:
+
+We're tracking **Events** — each has a unique event ID, a name, a date, a location, and a capacity limit. That's our core entity.
+
+Then there are **Volunteers**. Each volunteer has an ID, a name, and a phone number. They also have a full address broken down into street, city, state, and zip — I'm thinking those should be a composite address component rather than separate columns. Volunteers can show up for multiple events, and each event can have multiple volunteers, so that's a many-to-many relationship. I'm calling it *participates_in*.
+
+**Sponsors** are another key player. Each sponsor has a sponsor ID, a sponsor name, a contact person, and a phone number. Sponsors can fund multiple events, but each event only has one primary sponsor — so that's N:1 between Sponsor and Event, connected by a *sponsors* relationship.
+
+Now, sponsors can also make **Donations**, and this one's a bit tricky. A donation record has a donation ID, an amount, and a donation date. But here's the thing — a donation doesn't really exist on its own; it's always tied to a specific sponsor. So I'm treating Donation as a **weak entity** that depends on Sponsor. The relationship *makes* connects Sponsor to Donation with a 1:N cardinality (one sponsor makes many donations).
+
+On the activity side, we have **Activities** — each has an activity ID, an activity name, a description, and a duration. Events can include many activities, but each activity belongs to exactly one event. That's a 1:N *includes* relationship between Event and Activity.
+
+Volunteers don't just show up to events generally — they're assigned to specific activities within those events. So I've got a **ternary relationship** called *requires* that connects Activity, Volunteer, and Event. The cardinalities are N:N:1 — many activities can require many volunteers, but each activity-volunteer pairing is tied to one specific event.
+
+We also need to track **Vendors** and **Booths**. A vendor has a vendor ID, vendor name, product type, and contact email. A booth has a booth ID, booth number, size, and location. Each vendor is assigned to exactly one booth and each booth has exactly one vendor — that's a 1:1 *assigned_to* relationship. Booths are present at events, with many booths at a single event (N:1 *present_at*).
+
+So to recap, the entities are: Event, Volunteer, Sponsor, Activity, Vendor, Booth, and the weak entity Donation. The relationships are: includes (Event–Activity), participates_in (Volunteer–Event), sponsors (Sponsor–Event), assigned_to (Vendor–Booth), present_at (Booth–Event), makes (Sponsor–Donation), and the ternary requires (Activity–Volunteer–Event).
+
+Would love any feedback on whether I'm handling the weak entity correctly or if there's a cleaner way to model the ternary relationship. Thanks in advance!

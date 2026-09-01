@@ -1,0 +1,32 @@
+Hey everyone, I'm working on a database design for a cruise line management system and could use some guidance. Here's what I need to model:
+
+**Core Entities**
+
+We've got passengers — each one has a `passenger_id` (that's the primary key), plus `first_name` and `last_name` as a composite name attribute, and a `passport_number`. Then there are bookings, keyed by `booking_id`, tracking the `booking_date` and `total_price`.
+
+For the ships themselves, each `CruiseShip` has a `ship_id` as its primary key, along with `ship_name` and `capacity`.
+
+Now, cabins are a bit special — they're a **weak entity**. A cabin is identified by `cabin_number` combined with `ship_id` (so the composite key is `(cabin_number, ship_id)`). Each cabin also stores `cabin_type` and `price`.
+
+**Itineraries and Ports**
+
+An `Itinerary` represents a scheduled voyage — it's keyed by `itinerary_id` and stores `start_date` and `end_date`. Ports are where the ship stops; each has a `port_code` (primary key), `port_name`, and `country`.
+
+**Staff**
+
+We have `Employee` entities with `employee_id` (PK) and `job_title`. There's also an `Entertainer` entity that **specializes** (ISA) from Employee — so every entertainer is an employee, but not vice versa. Entertainers have an `entertainer_id` (PK) and a `speciality`.
+
+**Relationships**
+
+Here's how things connect:
+
+- **books** — a Passenger can make many Bookings (1:N), but each Booking is tied to exactly one Passenger.
+- **reserves** — each Booking reserves exactly one Cabin, and that Cabin is reserved by exactly one Booking (1:1).
+- **located_on** — a Cabin sits on one CruiseShip, but a CruiseShip has many Cabins (N:1).
+- **follows** — a CruiseShip follows exactly one Itinerary at a time, and an Itinerary is followed by exactly one CruiseShip (1:1).
+- **visits** — an Itinerary visits many Ports (1:N), but each Port visit belongs to one Itinerary.
+- **works_on** — an Employee works on one CruiseShip, but a CruiseShip employs many Employees (N:1).
+
+Also worth noting: since Cabin is a weak entity, its existence depends on CruiseShip — it can't exist without being located on a ship.
+
+Would love your thoughts on whether I'm handling the ISA correctly and if the weak entity setup for Cabin makes sense. Thanks in advance!

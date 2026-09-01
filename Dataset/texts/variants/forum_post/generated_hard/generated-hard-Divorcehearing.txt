@@ -1,0 +1,13 @@
+Hey everyone, I'm working on a database design for a family law case management system and could use some feedback on whether my structure makes sense. Here's what I'm going for:
+
+At the top level, we've got a **Person** entity that captures basic info — person_id as the primary key, along with name and address. Both **Lawyers** and **Clients** are subclasses of Person via an ISA relationship (so they inherit person_id, name, and address), and each has their own specialized attributes. Lawyers carry lawyer_id as their PK, plus bar_number and firm_name. Clients use client_id as their PK and add date_of_birth and employment_status — their address is a composite of street, city, state, and zip_code.
+
+Then there's a **Judge** entity with judge_id as the PK and court_name. Each judge **presides_over** multiple hearings — one judge to many hearings.
+
+**Hearings** are central to the system. They've got hearing_id as the PK, plus date, time, and location. Each hearing can **include** multiple documents (1:N), and it also **determines_distribution_of** any number of assets (1:N). Assets themselves have asset_id as the PK, with description and estimated_value.
+
+Clients **own** assets in a 1:N relationship — one client can own many assets. Clients also **have** children, which is a 1:N relationship. **Child** is a weak entity here — it's dependent on the Client relationship, with child_id, name, and date_of_birth as attributes.
+
+The trickiest relationship for me is **represents_at**, which is a ternary connect between Lawyer, Client, and Hearing — many lawyers can represent many clients at a single hearing (M:N:1). And then there's **divorces_at**, which is a recursive relationship on Client — two clients get divorced at one specific hearing, so it's 1:1 on both client sides and 1 on the hearing side.
+
+Does this all hold together? Am I missing any constraints or should any of these relationships be modeled differently? Thanks in advance!

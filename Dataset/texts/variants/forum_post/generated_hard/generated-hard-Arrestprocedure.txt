@@ -1,0 +1,19 @@
+The application must store information about individuals who come into contact with the law enforcement process. Each person is identified by a unique person_id and has a name and an address. Police officers are a special kind of person; besides the inherited person_id, name and address they also have their own officer_id, a badge_number and a rank, with officer_id serving as their primary key.
+
+An arrest is recorded with its own arrest_id, the date and time it occurred, the location where it took place, and the charge filed against the suspect. The arrest_id is the primary key for this entity. Evidence collected during an arrest is treated as a weak entity because it cannot exist without the arrest to which it belongs; each evidence record has an evidence_id, a description, the date it was seized, and a foreign key pointing to the arrest_id of the related arrest. The primary key of evidence is evidence_id, but its existence depends on the parent arrest.
+
+Witnesses who provide statements about arrests are stored with a witness_id, a name, and the text of their statement; witness_id is the primary key. Vehicles that may be involved in an arrest are described by a vehicle_id, make, model, and license_plate, with vehicle_id as the primary key.
+
+When an arrest leads to a court proceeding, a court case is created. This is also a weak entity, identified by a case_id, the scheduled court_date, the name of the judge presiding, and a reference to the arrest_id that gave rise to the case. The case_id is the primary key, but a court case cannot exist without its associated arrest.
+
+The relationships among these entities are as follows:
+
+- Each arrest is made by exactly one police officer, while an officer can make many arrests (the “makes” relationship).
+- Every arrest concerns exactly one person, but a person may be arrested multiple times (the “isArrestedIn” relationship).
+- An arrest can have zero or more pieces of evidence linked to it, and each piece of evidence belongs to a single arrest (the “contains” relationship).
+- Witnesses may testify in any number of arrests, and an arrest may have any number of witnesses giving testimony (the “testifiesIn” relationship, a many‑to‑many link).
+- A vehicle can be involved in at most one arrest, and each arrest involves at most one vehicle (the “involvedIn” relationship, a one‑to‑one link).
+- Every arrest results in exactly one court case, and each court case stems from exactly one arrest (the “resultsIn” relationship, also one‑to‑one).
+- Investigations are captured by a ternary relationship that connects arrests, persons, and police officers, allowing any number of officers to investigate any number of arrests involving any number of persons (the “investigates” relationship).
+
+Finally, the specialization constraint states that a police officer is a subtype of a person, inheriting all person attributes while adding the officer‑specific fields. This structure ensures the system can reliably record who was arrested, what evidence was gathered, who witnessed the event, what vehicles were present, how the case proceeded to court, and which officers were involved in each step.

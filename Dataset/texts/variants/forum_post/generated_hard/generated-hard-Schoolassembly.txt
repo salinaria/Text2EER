@@ -1,0 +1,13 @@
+To design a database for a school's assembly and performance system, we need to capture several key entities and their relationships. First, we'll need a Student entity with attributes student_id (primary key), name, and grade_level. Similarly, we'll have a Teacher entity with teacher_id (primary key), name, subject_taught, and a composite address consisting of street, city, and zip_code.
+
+Next, we'll model the assemblies themselves using an Assembly entity that includes assembly_id (primary key), date, and theme. Each assembly will be connected to multiple Performance entities (weak entity) through a "includes" relationship, where one assembly has many performances. Each Performance will have performance_id (primary key), type, and description.
+
+Assemblies will also be associated with Announcement entities (weak entity) via a "features" relationship, with one assembly having many announcements. Each Announcement will have announcement_id (primary key), content, and time_delivered.
+
+SchoolOfficials will be represented by an entity with official_id (primary key), name, and title. These officials will be linked to assemblies through an "organized_by" relationship, where one assembly is organized by many school officials.
+
+Students' involvement will be captured through a "participates_in" relationship between Student and Performance, with many students participating in one performance. Teachers' oversight will be modeled with a "supervises" relationship between Teacher and Performance, where many teachers can supervise one performance.
+
+Lastly, the distribution of awards during assemblies will be represented by a ternary "receives" relationship connecting Student, Award (weak entity), and Assembly. In this relationship, many students can receive one award during one assembly. Each Award will have award_id (primary key), award_name, and award_description.
+
+Additionally, we'll need an "attends" relationship between Assembly and Student, where one assembly is attended by many students.

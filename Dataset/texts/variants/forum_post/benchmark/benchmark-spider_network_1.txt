@@ -1,0 +1,13 @@
+Hey folks, I’m working on a database for a high school social platform where students can connect and interact with each other, and I’d love some input on the structure. Here’s what I’m aiming for:
+
+We need to track each high school student with their unique ID, name, and grade level since that’s essential for organizing the data and filtering interactions. The core of the platform should revolve around friendships—students should be able to add and see their friends, and this relationship should be mutual (if Student A adds Student B as a friend, Student B should also appear in Student A’s friend list). To represent this, we’ll need a way to link students to their friends, but we also want to avoid redundancy—so instead of storing a full list of friends for each student, we’ll model it as a bidirectional relationship where each entry in the `Friend` table references a student and their friend, ensuring consistency.
+
+Beyond friendships, students should be able to express preferences or connections to other students—like liking a classmate’s profile or posts. This is where the `Likes` table comes in handy. It’s similar to the friendships in structure but serves a different purpose: it tracks which students have shown interest in others, whether that’s for social validation, engagement, or just casual interaction. Just like with friendships, we’ll need to ensure this relationship is properly normalized to avoid duplication and keep the data clean.
+
+The key relationships here are:
+- A student can have many friends, but each friend relationship is tied to one specific student (the "student_id" in the `Friend` table).
+- Similarly, a student can like many other students, but each like is tied to the student doing the liking (the "student_id" in the `Likes` table).
+
+The cardinalities make sense here because a single student can have multiple friends and multiple likes, but each friendship or like is uniquely tied to that student’s perspective. This keeps the design flexible while staying efficient.
+
+Any thoughts on how to handle edge cases, like a student accidentally liking themselves or managing friend requests before confirmation? Also, is there a better way to structure this if we want to add more interactions later, like blocking or following? Looking forward to your insights!

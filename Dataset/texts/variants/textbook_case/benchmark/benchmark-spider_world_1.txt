@@ -1,0 +1,7 @@
+Consider a global information system that tracks data about cities, countries, and the languages spoken within them. The system maintains a **city** entity set, where each city is uniquely identified by an **ID** and also carries a **Name**, **CountryCode**, **District**, and **Population**. Each city is associated with exactly one country, and a country may contain many cities, establishing a many-to-one relationship between cities and countries.
+
+The **country** entity set captures detailed information about each nation. Each country is identified by a **Code** and stores attributes including **Name**, **Continent**, **Region**, **SurfaceArea**, **IndepYear**, **Population**, **LifeExpectancy**, **GNP**, **GNPOld**, **LocalName**, **GovernmentForm**, **HeadOfState**, **Capital**, and **Code2**. The primary key for this entity is **Code**.
+
+A **countrylanguage** entity set records which languages are spoken in each country. Each entry is identified by a composite key consisting of **CountryCode** and **Language**, and also records whether the language is **IsOfficial** and its spoken **Percentage** within that country. Each country-language record is associated with exactly one country, while a country may be associated with many languages, forming another many-to-one relationship.
+
+Together, these entity sets and relationships provide a foundation for querying and analyzing demographic and linguistic data across the world's nations and cities.

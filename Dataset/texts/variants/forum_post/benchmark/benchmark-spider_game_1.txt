@@ -1,0 +1,9 @@
+Hey folks, I'm trying to design a simple database for tracking student activities and their gaming habits, and I need some help making sure the structure covers everything properly.
+
+The main entities I'm working with are students, video games, and sports info. For students, I need to store basic info like their ID, last name, first name, age, sex, major, advisor, and city code. The student ID should be the primary key to uniquely identify each one.
+
+For video games, I've got the game ID, name, and type. The game ID will be the primary key here. I also need a way to track which students play which games and how many hours they've spent on them. That's where the Plays_Games entity comes in, linking students to games with a many-to-one relationship — meaning a student can play multiple games, but each game entry in Plays_Games is tied to just one student. Similarly, each game in Plays_Games is associated with only one video game, but a video game can be played by many students.
+
+On top of that, I want to track sports activities. The SportsInfo entity will hold details like sport name, hours per week, games played, and whether the student is on a scholarship. This also links to students with a many-to-one relationship, so a student can be involved in multiple sports, but each sport entry is tied to a single student.
+
+Does this setup make sense, or am I missing something crucial? Any suggestions on how to refine the relationships or add more details?

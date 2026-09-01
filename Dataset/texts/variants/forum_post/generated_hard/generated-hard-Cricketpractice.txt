@@ -1,0 +1,18 @@
+Hey folks, I'm trying to design a database for a cricket training system and could use some help mapping out the relationships and entities. Here's what I've got so far:
+
+I need to track players, with their basic info like name, date of birth, and their playing styles (both batting and bowling). Each player will have a unique ID and their full name is stored as first and last names. Coaches also need to be in the system, each with their own ID, name, and specialization area.
+
+For training management, I'll have practice sessions that include multiple drills, with each session having a unique ID, date, start time, and duration. Each drill should have its own ID, name, description, and note what equipment is needed. The equipment itself needs to be tracked with its ID, name, available quantity, and condition.
+
+Training plans will be structured with their own IDs, names, descriptions, and date ranges. Each plan will consist of multiple drills that players will follow. Players can follow one training plan at a time, but each plan can have many players.
+
+Performance records are a bit tricky - they're dependent on both players and practice sessions, so they'll be a weak entity. Each performance record links to a player and a practice session, and includes date plus various metrics. Players will have multiple performance records, but each record belongs to just one player.
+
+The tricky relationships I'm trying to figure out are:
+- How players connect to coaches (one coach can handle many players)
+- Which drills are included in each practice session
+- What equipment is used during each practice session
+- How training plans are structured with their drills
+- How players participate in practice sessions and record their performance
+
+Does this structure make sense for tracking all the training activities and player development? Any suggestions on how to better model these relationships would be greatly appreciated!

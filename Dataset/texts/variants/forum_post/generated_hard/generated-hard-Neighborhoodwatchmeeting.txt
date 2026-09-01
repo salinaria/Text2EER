@@ -1,0 +1,7 @@
+The database design revolves around residents, volunteers, block captains, incidents, meetings, topics, and police officers. At its core are **Resident** records, uniquely identified by *resident_id*, which track names and addresses. Volunteers and BlockCaptains are specialized roles within the Resident hierarchy—Volunteers have *start_date* and *end_date* fields, while BlockCaptains link to *block_number* to manage their assigned residents.  
+
+Each **Incident** is tied to a single resident via the *reports* relationship, allowing multiple incidents per resident. Incidents may involve multiple police officers through the *investigated_by* connection, where one officer can handle many incidents. **Meetings** are organized with unique *meeting_id*, hosting topics (via *covers*) and residents (via *attends*). Topics themselves are defined by *topic_id*, *topic_name*, and *description*, with a flexible *covers* relationship enabling multiple topics per meeting.  
+
+BlockCaptains oversee residents through the *manages* relationship, ensuring each captain supervises a group of residents. Police officers can attend meetings independently via *participates_in*, creating a many-to-many link between officers and meetings. Volunteers and BlockCaptains are explicitly linked through the *connects* relationship, establishing a one-to-one association between these roles.  
+
+This structure ensures clear ownership of responsibilities, traceability of incidents, and efficient coordination between residents, officers, and community leaders.

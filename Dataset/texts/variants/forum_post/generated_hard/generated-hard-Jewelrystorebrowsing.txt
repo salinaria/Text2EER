@@ -1,0 +1,21 @@
+Alright, so I'm trying to design a database for an online jewelry store, and I could really use some help figuring out the best way to structure it. Here's what I'm thinking so far, but I want to make sure I'm covering all the bases.
+
+First off, we need to track customers since they're the ones placing orders. Each customer should have a unique ID, their first and last name (which together make up their full name), and their address because we'll need that for deliveries. So, something like `customer_id`, `first_name`, `last_name`, and `address` for that entity.
+
+Now, the store itself will have all sorts of jewelry pieces, right? Each piece should have its own unique identifier (`piece_id`), a description so customers know what they're buying, the material it's made of (like gold, silver, etc.), and the price. That seems straightforward.
+
+But jewelry can be categorized, so we’ll need a `Category` table with `category_id` and `name` to group things like rings, necklaces, earrings, etc. Each jewelry piece should belong to exactly one category, but a category can have multiple pieces.
+
+Orders are the core of the business, so we’ll need an `Order` table with `order_id`, `order_date`, and `delivery_address`. Since customers place multiple orders, but each order is unique to a customer, the relationship between `Customer` and `Order` is one-to-many (one customer to many orders).
+
+Now, here’s where it gets a bit tricky. Each order can contain multiple items, and each item is a specific jewelry piece with a quantity and a price (which might be slightly different from the piece’s listed price, depending on discounts or promotions). That means `OrderItem` is a weak entity that depends on `Order`. It’ll have a composite primary key of `order_id` and `piece_id`, plus `quantity` and `price` to track how many of each piece are in the order and at what price.
+
+Since each `OrderItem` refers to a specific `Jewelry_Piece`, there’s a one-to-many relationship there—one piece can appear in many order items, but each order item is tied to exactly one piece.
+
+Payments are another thing we need to track. Each order should have exactly one payment, but payments themselves are weak entities tied to orders. So, we’ll have a `Payment` table with `payment_id`, `payment_date`, `amount`, and `payment_method` (like credit card, PayPal, etc.). The relationship between `Order` and `Payment` is one-to-one because each order has exactly one payment, but payments are only valid in the context of an order.
+
+Discounts are a big part of marketing, so we’ll need a `Discount` table with `discount_code` and `percentage` to represent things like "SUMMER20" for 20% off. Customers might get discounts, and those discounts can apply to specific jewelry pieces or orders. The `applies_to` relationship is a bit more complex—it’s a many-to-one-to-many relationship: one discount can apply to many customers and many jewelry pieces, but a customer can have multiple discounts, and a piece can be part of multiple discounts.
+
+Finally, discounts can also be applied directly to orders. So, for every order, there’s at most one discount applied to it (though it might not have one at all). That’s a one-to-one relationship between `Order` and `Discount`, where the `Discount` is optional.
+
+I think that covers everything, but I’m not entirely sure if I’ve accounted for all the constraints correctly—especially with the weak entities and the multi-sided relationships. Any thoughts on how to simplify or improve this structure? Maybe there’s a better way to handle the discounts or the order items?

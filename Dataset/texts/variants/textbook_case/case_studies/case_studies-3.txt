@@ -1,0 +1,13 @@
+To design the database schema for managing student enrollment and course structure, we need to capture key entities and their relationships within an educational context. The primary entities include **Student**, **Course**, **Instructor**, and **Course_Offering**, each with specific attributes and constraints.  
+
+Starting with **Student**, we require a unique identifier (student_id) to distinguish individuals, along with their name and program enrollment. The primary key, student_id, ensures each student record is distinct. Next, **Course** represents academic offerings defined by a unique course number, title, credit value, and syllabus details. The course number serves as its primary key, anchoring it as a central entity in the schema.  
+
+A critical entity is **Course_Offering**, which captures the scheduling and location details of a course in a specific instance. Attributes include year, semester, section number, timings, and classroom. Unlike other entities, Course_Offering is a **weak entity** because it cannot exist independently—it depends on a Course for its identity. Its primary key is a composite of section_number, year, and semester, and it maintains an identifying relationship with Course (e.g., section 101 in Fall 2024 is part of Course 201).  
+
+**Instructor** records faculty members, with attributes id (primary key), name, department, and academic title. This entity links to course offerings through the **Teaches** relationship, which connects Instructor to Course_Offering. Here, an instructor can teach multiple course instances (e.g., Fall 2024 and Spring 2025 sections of Course 201), and a single course instance may have several instructors, making this a many-to-many relationship.  
+
+For enrollment, the **Enrolls** relationship connects Student to Course_Offering, enabling students to register for multiple instances of the same course (e.g., enrolling in both Fall 2024 and Spring 2025 of Course 201) while allowing a course instance to host many students. This also is a many-to-many relationship.  
+
+Finally, the **Prerequisite** relationship is recursive, linking Course to itself to denote that one course may require another for enrollment. For example, a advanced course (Course 301) might require completion of a foundational course (Course 201). This self-referential relationship captures dependency between courses.  
+
+Together, these entities and relationships form a comprehensive structure to support enrollment tracking, course scheduling, instructor assignment, and prerequisite enforcement, ensuring the database accurately models the educational ecosystem.

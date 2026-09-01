@@ -1,0 +1,9 @@
+Hey folks! I'm trying to design a database for a TV broadcasting system and could use some input. Here's what I've got so far:
+
+We need to track TV programs, channels, broadcasts, and share data. Each program has a unique ID, a name, where it originated from, when it launched, and who owns it. Channels have their own ID, name, owner, current share percentage, and rating percentage.
+
+Broadcasts link programs to channels and include the time of day. But here's where it gets a bit tricky - we also need to track historical share data for each program-channel combination on specific dates. This share data needs to include the channel and program it refers to, the date, and the share percentage.
+
+The tricky part is maintaining all these relationships while keeping everything properly connected. Broadcasts should reference both channels and programs, and our share data needs to know exactly which program was broadcast on which channel on which date. I'm thinking we'll need some careful relationship design to make sure all these connections stay valid.
+
+Any thoughts on how to structure this or what I might be missing?

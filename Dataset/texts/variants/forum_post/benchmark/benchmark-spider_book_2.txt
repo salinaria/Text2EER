@@ -1,0 +1,17 @@
+Hey folks, I'm working on designing a database for a small publishing setup and could use some eyes on the requirements before I move to the E/R diagram. Here's what I'm trying to capture:
+
+There are two main things I need to track — **publications** and **books** — and they need to be linked together.
+
+For each **publication**, I want to store a Publication_ID (which is the primary key, so it has to be unique), the Book_ID it relates to, the Publisher, the Publication_Date, and the Price. The Price field should probably support decimal values since book prices aren't usually whole numbers.
+
+For each **book**, I need to keep the Book_ID (again, the primary key here), the Title, how many Issues it has (I'm assuming this means print runs or editions — let me know if you think it should be modeled differently), and the Writer.
+
+The relationship between them is what I want to double-check. A single book can be associated with multiple publications over time (think different editions, reprints, different publishers picking it up, etc.), but each publication points to exactly one book. So it's an **N-to-1** relationship from publication to book. I'm calling this relationship `References_publication_to_book`.
+
+A few things I'm unsure about and would love feedback on:
+
+1. Should I store the Book_ID as a foreign key inside the publication entity, or model it purely through the relationship? I'm leaning toward keeping it as a foreign key for simpler queries, but I know some folks prefer a purer relational model.
+2. The "Issues" attribute on book — does it make more sense to model each issue as its own entity with its own attributes, or is a simple count field fine for what I need?
+3. For the Writer field, I'm just storing the name as a string for now, but I suspect down the road I might want a separate Authors entity (especially if a book can have multiple writers). Should I future-proof this now or keep it simple?
+
+Drop your thoughts below — I'm especially curious how others would handle the publication-to-book cardinality and whether the issues question warrants its own table from the get-go.

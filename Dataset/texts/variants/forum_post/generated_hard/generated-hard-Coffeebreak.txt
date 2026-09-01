@@ -1,0 +1,11 @@
+We’re building a coffee shop database to track people, orders, payments, and the coffee itself. At the core is the *Person* entity—every individual in the system has a unique ID, a name (stored as full text), and an address. Some people are *Employees* and some are *Customers*, both of which specialize from *Person*—so every employee and customer is first and foremost a person.
+
+*Employees* aren’t standalone—they’re weak entities tied to *Person* via their employee ID (which is their primary key), and they bring along salary and hire date. *Customers*, also weak, depend on *Person* and include a customer ID (their primary key) plus loyalty points. Their name is composite—split into first and last names—for better personalization.
+
+The business revolves around *Orders*. Each order has a unique ID, a date, and a total amount. Orders get linked to customers via the *places* relationship: one customer can place many orders, but each order belongs to exactly one customer. When an order is ready, it’s *processed_by* a single employee (one employee handles one order at a time), and it’s *paid_with* exactly one payment. Payments have their own identity—payment ID, date, amount, and method (cash, card, etc.)—and each payment is used for just one order.
+
+An order is made up of one or more *OrderItems*, which are weak and can’t exist without an order. Each order item has its own ID and a quantity. The *contains* relationship connects orders to their items in a one-to-many fashion. Each order item lists exactly one type of *Coffee*, and a coffee can appear in many order items—so *includes* is many-to-one from order item to coffee.
+
+Separately, employees *brew* coffee: one employee can brew many types of coffee, but each coffee type is brewed by just one employee. There’s also a *handles* relationship that ties employees, orders, and customers together—meaning an employee can process multiple orders and interact with multiple customers, and vice versa.
+
+Everything loops back to the people: employees and customers share the *Person* root, and all business activity—orders, payments, brews—centers around them and the coffee.

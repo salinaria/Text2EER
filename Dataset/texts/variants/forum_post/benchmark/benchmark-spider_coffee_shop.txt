@@ -1,0 +1,11 @@
+We need a database that can keep track of the places we work with, the people who come in, the special “happy‑hour” promos they run, and how much each member spends during those promos.  
+
+First up are the **shops**. Each shop gets its own identifier (Shop_ID) and we’ll store its street address, how many staff members are on duty, a rating score, and the year it opened. The Shop_ID is the single key that lets us pull any shop’s details without ambiguity.  
+
+Next are the **members**. Every customer is identified by a Member_ID, which is also the primary key for this table. Along with the ID we keep a name, the number on their membership card, their age, the exact time they first bought a membership, what level they’re at (think basic, premium, etc.), and the address they gave us. This table lets us look up any member’s profile instantly.  
+
+Then there are the **happy‑hour events**. Each event has its own HH_ID, which serves as its primary key. We also note which shop is running the promo (Shop_ID), the month it happens, and how many staff members are in charge of that hour. The HH_ID ties everything back to the shop so we know where the discount is being offered.  
+
+Finally we have the **happy‑hour_member** bridge table. It uses HH_ID as its primary key, meaning each record captures a single instance of a member participating in a particular happy‑hour. Inside we store the Member_ID of the person who showed up, and the total amount they spent during that hour. The HH_ID also points back to the happy‑hour record, while the Member_ID points to the member’s profile, making it easy to see who spent what at which event.  
+
+The relationships are a couple of one‑to‑many links: a **shop** can host many different happy‑hour events (so the happy_hour side is “N” and the shop side is “1”), and a **member** can take part in many happy‑hour entries (again “N” for happy_hour_member, “1” for member). This structure lets us query everything from “which shops ran promos in March?” to “how much did each premium member spend during happy hour?” while keeping the data tidy and uniquely identifiable.

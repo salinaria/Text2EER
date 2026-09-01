@@ -1,0 +1,17 @@
+In this exercise, you will design a conceptual database schema to manage the operational and logistical aspects of a retail order fulfillment system. The system must capture information about products, customers, orders (both regular and actual), their components, addresses, delivery routes, employees, and the relationships between these entities.  
+
+First, consider the **Products** entity, which represents items available for sale. It includes attributes such as product ID (the primary key), product name, price, and description. Next, **Customers** are central to the system, with attributes including customer ID (primary key), payment method, name, phone number, email, and the date they became a customer.  
+
+Orders are split into two types: **Regular_Orders** (potential future or unfulfilled orders) and **Actual_Orders** (completed orders). Regular_Orders have a regular_order_id (primary key) and a distributer_id linking to the entity responsible for distribution. **Regular_Order_Products** connects Regular_Orders to Products, indicating which products are included in each regular order (with cardinality N:1, meaning one order can have many products, but each product is in one order).  
+
+**Actual_Orders** track fulfilled orders, with attributes like actual_order_id (primary key), order status code, a reference to the associated Regular_Order (N:1), and the actual order date. **Actual_Order_Products** similarly links Actual_Orders to Products (N:1).  
+
+Customers may have multiple addresses over time, which are captured in the **Customer_Addresses** entity. This entity includes customer_id (foreign key to Customers), address_id (foreign key to Addresses, primary key), date the address was added, type (e.g., billing, shipping), and date it was no longer used.  
+
+Logistics are managed through **Delivery_Routes** (e.g., "Downtown Route"), each with a route_id (primary key) and details. **Delivery_Route_Locations** specifies where each route stops, linking to Delivery_Routes (N:1) and storing location code, route_id (foreign key), location address_id (foreign key to Addresses), and location name.  
+
+Trucks used for delivery are tracked in the **Trucks** entity, with truck_id (primary key), license number, and details. Employees who handle deliveries have an **Employees** entity, including employee_id (primary key), an address_id (foreign key to Addresses, N:1), name, and phone number.  
+
+Finally, **Order_Deliveries** manages the execution of deliveries. It links to Actual_Orders (N:1, since one delivery corresponds to one actual order), Employees (N:1, the driver), Delivery_Route_Locations (N:1, the stop), Trucks (N:1, the vehicle used), and includes delivery status code and delivery date.  
+
+Your task is to define all entities, their attributes (including primary keys), and the relationships between them using an E/R diagram, ensuring all constraints (such as cardinalities and foreign keys) are explicitly represented.

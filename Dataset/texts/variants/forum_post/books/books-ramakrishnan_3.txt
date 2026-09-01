@@ -1,0 +1,11 @@
+We’re building a system that tracks employees, the projects they work on, and the departments they belong to, plus the way projects are funded and overseen. First up is the **Employees** entity. Each staff member is identified by their social security number (ssn), and we also store their name and a location tag (lot). The ssn is the lone key that uniquely pins down every employee record.
+
+Next, we have the **Projects** entity. Every project gets its own project ID (pid), a start date (started_on), and a planned budget (pbudget). The pid is the primary key that makes each project distinct.
+
+Then there’s the **Departments** entity, which holds department details: a department ID (did), the department name (dname), and the department’s overall budget. The did serves as the department’s unique identifier.
+
+To capture the work relationships, we model two connections. The **Monitors** link is a three‑way relationship that ties an employee, a project, and a department together, showing that a particular employee is overseeing a specific project within a specific department. In practice, an employee can keep an eye on many projects (possibly across different departments), a project can have multiple employees monitoring it, and a department can be the context for many employee‑project monitoring pairs.
+
+The **Sponsors** link is a straightforward two‑way relationship between a project and a department, indicating which department is backing or funding the project. A department can sponsor many projects, while a project will have exactly one sponsoring department.
+
+All of these pieces together give us a clear picture of who works on what, which department is in charge of each project, and how projects are financially supported.

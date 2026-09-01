@@ -1,0 +1,11 @@
+Hey everyone, I'm working on a database for a train station system and could use some feedback on my initial design. The context is a waiting area app where passengers can see upcoming trains and station info. I need to model stations, trains, and the relationships between them.
+
+First, there's the station entity. Each station has a Station_ID as the primary key, along with Name, Annual_entry_exit, Annual_interchanges, Total_Passengers, Location, Main_Services, and Number_of_Platforms. That should cover the basic station details.
+
+Then there's the train entity, with Train_ID as the primary key, plus attributes for Name, Time, and Service. Nothing too complex there.
+
+The tricky part is linking trains to stations. I created an associative entity called train_station, which has Train_ID and Station_ID as its composite primary key. This entity connects to both the station and train entities.
+
+For the relationships: a train can be associated with multiple stations over its route, but each specific association in the train_station entity points to exactly one station. So the cardinality from train_station to station is N to 1. Similarly, a station can have multiple trains arriving or departing, but each train_station record links to exactly one train. That's N to 1 from train_station to train.
+
+I think that captures everything, but I want to make sure the cardinalities and participation constraints are correct. Am I missing any attributes or relationships? Also, any tips on how to represent this in an E/R diagram would be great. Thanks in advance!

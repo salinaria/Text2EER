@@ -1,0 +1,24 @@
+We’re building a system that tracks users, the articles they interact with, the publishers (Name issuer) that own those articles, the sources that reference those publishers, and the ways users categorize, label, and recommend content.  
+
+A **user** is described by a unique username (the primary key), a password, an Authority level, gender, a mailbox address, a phone number, an optional Introduction, and an Avatar image.  
+
+An **article** is identified by its Order number (the primary key) and also carries Client number, Salesman number, Order date, Shipping date, Invoice number, and Order amount.  
+
+A **Name issuer** (think of a magazine or blog brand) has a Name (its primary key), an Introduction, and a Cover image.  
+
+A **category** is defined by a Name (its primary key) and a frequency field that indicates how often items in that category appear.  
+
+A **label** mirrors the category structure: it has a Name (its primary key) and a frequency field.  
+
+Finally, a **Source** entity simply holds a Name (its primary key) and is used to point back to the Name issuer it references.  
+
+The relationships weave everything together:  
+
+- The **reference** link ties many Sources to a single Name issuer (a Source always points to exactly one publisher, while a Name issuer can be referenced by many Sources).  
+- **Attention** creates a many‑to‑many bridge between users and Name issuers, letting a user follow or focus on multiple publishers and a publisher be followed by many users.  
+- **Browse** and **like** are also many‑to‑many associations linking users to articles, capturing the actions of a user viewing any number of articles and an article being browsed or liked by many users.  
+- **Recommend** connects users to categories in a many‑to‑many fashion, so a user can recommend several categories and a category can receive recommendations from many users.  
+- **Classification** ties articles to categories many‑to‑many, allowing each article to belong to several categories and each category to contain many articles.  
+- **Statistics** links articles to labels many‑to‑many, providing a way to tag articles with multiple labels and have each label applied to many articles.  
+
+These entities and relationships, with their attributes and cardinalities, form the complete data model needed to support user profiles, article management, publisher tracking, source referencing, and the various ways users interact with and categorize content.

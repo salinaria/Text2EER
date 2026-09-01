@@ -1,0 +1,11 @@
+We’re modeling a department store chain system where multiple stores operate under a single chain, each store housing various departments. Each store has its own name, physical address, phone, and email, and belongs to exactly one department store chain, while a chain can oversee many stores. Within each store, departments—like “Electronics” or “Clothing”—are defined by name, and each department can exist in only one store, though a store can host many departments.
+
+Staff members work in departments, with each assignment tying a specific staff member to a department, a job title, and a time window (from and to dates). A staff member may hold multiple assignments over time, but at any given point, they’re assigned to at most one department.
+
+Customers place orders, each order having a status, date, and being linked to exactly one customer. A customer can place many orders, and each order contains multiple items—each item corresponds to one product. Products are cataloged with an ID, type, name, and price, and each product can be supplied by multiple suppliers over time, tracked via the *Product_Suppliers* junction entity. For every such supply relationship, we record when it started and ended, plus the total amount and value purchased during that period.
+
+Suppliers themselves have names and phone numbers, and may be associated with multiple addresses over time—again tracked via the *Supplier_Addresses* entity, which links a supplier to an address and records the time interval during which that address was valid. Similarly, customers may have multiple addresses on file, with *Customer_Addresses* tracking which address was in use by which customer and when.
+
+All addresses—whether for suppliers or customers—are stored once in the *Addresses* table, referenced by ID. Likewise, staff, customers, and suppliers each have their own core entity with distinct identifying attributes and primary keys.
+
+This structure supports tracking the full lifecycle of orders, from customer placement through product sourcing and staff involvement, while maintaining historical accuracy for staffing assignments, address usage, and supplier relationships.

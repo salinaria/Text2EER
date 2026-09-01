@@ -1,0 +1,13 @@
+The system keeps track of ATM machines, each identified by an ATM_id and described by an ATM_name, address, the bank that owns it and the branch where it is located. ATM technicians service those machines; a technician is identified by T_id and includes a name, address and phone number, and each technician can maintain many machines while a machine is maintained by at most one technician. Operators, identified by Operator_id and name, operate the machines – an operator may work with many machines and a machine can be operated by many operators.
+
+Customers are represented by a C_id together with their address and phone number; their full name is split into FirstName, MiddleName and LastName as a composite attribute. Each customer can use many cards, and a card is identified by its Card_No and stores the card type, CVV, current balance, the issuing bank’s name and expiry date. Cards are inserted into ATMs; a machine may see many cards over time and a card may be used in many machines.
+
+When a customer performs a transaction, the system records a Transaction identified by Transaction_id, with a timestamp, status and type. A transaction is linked to the customer who initiated it (exactly one customer per transaction) and to the card used, while a customer may be involved in many transactions and a card may participate in many transactions.
+
+The banking infrastructure also includes banks, each identified by a Bank_code (the primary key) and described by a Bank_name, address and IPSC code. A bank has one or more branches; a branch is identified by Branch_id and includes a name and location, and each branch belongs to exactly one bank while a bank can have many branches.
+
+Accounts are identified by Acc_number and classified by Acc_type (e.g., savings, current, DEEMAT). The Account entity is generalized into three sub‑types: Savings, DEEMAT and Current, meaning each account is exactly one of these kinds. Customers hold accounts; a customer can have many accounts and each account is held by exactly one customer.
+
+Transactions are further specialized into Deposit, Inquiry, Transfer and Withdrawal. Each of these inherits the Transaction attributes (identifier, time, status and type) and represents a specific kind of transaction; every transaction must be one of these five subtypes.
+
+Overall, the model captures the machines that dispense cash, the people who service and operate them, the cards customers use, the transactions they perform, and the underlying bank‑branch‑account hierarchy that backs those transactions.

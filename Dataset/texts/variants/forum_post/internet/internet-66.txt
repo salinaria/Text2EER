@@ -1,0 +1,15 @@
+Alright, let’s map out what we need for the library‑style database.  
+
+We start with the **Books** entity. Each book gets a unique **Book_id** as its primary key, and we store the **Title**, **Author**, **Price**, and a flag called **Available** that tells us whether the copy is currently on the shelf or out on loan.  
+
+Next up is the **Publisher** entity. It’s identified by its own **Pub_ID** primary key, and we keep the publisher’s **Name** and **Address** on hand so we can reach them when something needs to be updated or a new title is released.  
+
+Then there’s the **Member** side of things. Every library user gets a **Memb_id** as the primary key, along with their **Name**, **Address**, the type of membership they hold (**Memb_type**), and the date they joined (**Memb date**). This lets us track who’s who and what kind of privileges they have.  
+
+We also have an **Issue** entity that captures the details of each borrowing event. It holds a **Due date** (when the book should be back), a **Return date** (if and when it actually comes back), and an **Issue** field—likely an identifier or code for the transaction itself.  
+
+Now for the connections. There’s a **Published by** relationship that ties a **Book** to a **Publisher**. The rule here is that each book is published by exactly one publisher, while a single publisher can be the source for many different books (a one‑to‑many link).  
+
+Finally, there’s the **Borrowed by** (I’ll call it “Borrowed by” to smooth the typo) relationship that links a **Book** to a **Member**. Again, each book can be borrowed by only one member at a time, but a member can have multiple books checked out simultaneously, so it’s also a one‑to‑many association.  
+
+All of these pieces together give us a solid foundation: each core entity is clearly defined with its own primary key, the necessary attributes are captured, and the relationships enforce the logical constraints we need to keep the library running smoothly.

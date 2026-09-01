@@ -1,0 +1,22 @@
+Hey folks,
+
+I’m working on a database for a software development shop and I need to model the customers, the projects they order, the payments they make, the developers the company hires, and how those pieces all fit together. Here’s the current picture I’m visualizing:
+
+**Entities**  
+- **Customer** – stores a Contact and a Name. I’ll give each customer a unique ID so we can reference them everywhere.  
+- **Project** – has its own ID and a Name. Each project is tied to a customer via the Orders relationship.  
+- **Software Development Company** – holds a Name and a Location. I’ll also give it a Company ID for its own primary key.  
+- **Developer** – includes Name, Hourly rate, and Technology. Each developer gets a Developer ID.
+
+**Relationships** (with the cardinalities you listed)  
+- **Orders** – connects Customer to Project. A customer can place many orders (many projects), while each project is ordered by exactly one customer.  
+- **Pays** – links Customer to Software Development Company. A customer can make many payments to a single company, and each payment points back to one company.  
+- **Employs** – ties Software Development Company to Developer. A company employs many developers, but each developer works for exactly one company.  
+- **Works** – connects Developer to Project. A developer can work on many projects, and a project can involve many developers (many‑to‑one from the developer side).  
+- **Specializes** – connects Project to Software Development Company. Many projects can be “specialized by” one company, meaning each project has a single specializing company, while a company can specialize in many projects.
+
+I’m trying to nail down the primary keys and foreign‑key placements. For example, should the foreign key for Orders live on the Project table (referencing Customer) or on the Customer table (referencing Project)? Also, because Works is essentially a many‑to‑many link, I’m wondering whether to introduce a junction table or keep it as a direct relationship with a composite key.
+
+Any thoughts on how to structure those foreign keys and enforce the cardinalities? Should I add any extra constraints—like making Hourly rate non‑negative or requiring Technology to be filled in? And how best to model the Works relationship to keep things clean?
+
+Thanks in advance for the help!

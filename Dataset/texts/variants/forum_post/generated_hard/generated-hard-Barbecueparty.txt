@@ -1,0 +1,27 @@
+We need a database that can keep track of everything that goes into planning and running a party‑style event. The core of the system revolves around the people who attend, the food and drink that are provided, the supplies that are required, and the way guests confirm their attendance.
+
+First, we store information about each guest. Every guest has a unique identifier (guest_id), a name, and a phone number; the guest_id serves as the primary key for the Guest entity. 
+
+Next, we keep a catalog of the food items that might be served. Each food entry is identified by a food_id and includes a name and a short description, with food_id as its primary key. Foods are made up of ingredients, so we also need to track the individual ingredients that go into each dish. An ingredient is identified by an ingredient_id, has a name, and records the quantity needed for a particular food. Because an ingredient only makes sense in the context of a specific food, it is modeled as a weak entity whose existence depends on the Food it belongs to; its primary key is ingredient_id, but it is uniquely identified only when paired with the food_id of the parent food.
+
+Drinks are handled similarly to food but without the ingredient breakdown. Each drink has a drink_id, a name, and a type (such as cocktail, wine, or soft drink), with drink_id as the primary key.
+
+The central event itself is represented by a Party entity. Every party is assigned a party_id, and we record the date, location, and time of the event. The party_id is the primary key for this entity.
+
+Parties require various supplies—things like plates, napkins, decorations, or equipment. For each supply we store a supply_id, a name, the quantity needed, and an optional description; the supply_id is the primary key.
+
+To capture what guests contribute to a party, we model a relationship called BRINGS that links a Guest, a Party, and a Food item. A guest can bring many different foods to many different parties, a party can have many foods brought by many guests, but each specific food brought to a particular party is associated with exactly one party. This gives the BRINGS relationship a Guest‑N, Party‑1, Food‑N cardinality.
+
+The food that is actually served at a party is recorded through the SERVES relationship between Party and Food. A party serves many foods, but each food item served at a party is tied to that single party, yielding a Party‑1, Food‑N cardinality.
+
+Drinks offered at a party are captured by the OFFERS relationship, which connects Party to Drink. Again, a party can offer many drinks, while each drink offered is linked to exactly one party, giving a Party‑1, Drink‑N cardinality.
+
+Supplies needed for a party are expressed via the NEEDS relationship between Party and Supply. A party may need many different supply items, and each supply requirement is associated with one specific party, resulting in a Party‑1, Supply‑N cardinality.
+
+Guest attendance is tracked through an RSVP entity, which records whether a guest has confirmed, declined, or is still undecided about a particular party. An RSVP is identified by the combination of the guest_id and the party_id, making this pair the primary key. Because an RSVP only exists when both a guest and a party are present, it is modeled as a weak entity. The RSVP includes an attribute called confirmation_status to store the guest’s response.
+
+The connection between a guest and their RSVPs is captured by the RESPONDS relationship. Each guest can have many RSVPs (one per party they are invited to), but each RSVP belongs to exactly one guest, giving a Guest‑1, RSVP‑N cardinality.
+
+Finally, the HAS relationship links a Party to its RSVPs. A party can have many RSVPs (one per invited guest), while each RSVP is associated with exactly one party, yielding a Party‑1, RSVP‑N cardinality.
+
+Together, these entities, attributes, primary keys, weak‑entity designations, and relationships provide a complete structure for storing and retrieving all the relevant details about guests, food, drinks, ingredients, parties, supplies, and attendance responses for any event‑management scenario.

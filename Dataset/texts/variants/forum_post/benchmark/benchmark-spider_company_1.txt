@@ -1,0 +1,13 @@
+Hey everyone, I’m putting together a database for a company and could use some feedback on the structure. I need to store information about employees, including their first name, middle initial, last name, social security number, birth date, address, sex, salary, the social security number of their supervisor, and the department they work in. Each employee is uniquely identified by their social security number.
+
+Employees can work on multiple projects, so I need a table that records which employee (by their SSN) is assigned to which project (by its project number) and how many hours they spend on it. The combination of employee SSN and project number will serve as the primary key for this works‑on table.
+
+Every employee may have dependents, and I need to keep track of each dependent’s name, sex, birth date, and relationship to the employee. The dependent table is keyed by the employee’s SSN, meaning each employee can have several dependent records linked to them.
+
+Departments are identified by a department number and have a name, the social security number of the manager who heads the department, and the date that manager started in that role. Each department can be located in one or more places, so I’ll have a separate table for department locations that pairs the department number with a location string; the department number is the primary key there.
+
+Projects are identified by a project number and have a name, a location, and the number of the department that controls the project. The project number is the primary key for the project table.
+
+Finally, I want to make sure the relationships are clear: an employee’s department number points to a department, a project’s department number points to a department, a department’s manager SSN points to an employee, and an employee’s supervisor SSN points to another employee (allowing for a hierarchy). The works‑on table links employees to projects via their SSNs and project numbers, and the dependent table links dependents to employees via the employee’s SSN.
+
+Let me know if this covers everything or if I’m missing any constraints or attributes!

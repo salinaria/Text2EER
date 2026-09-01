@@ -1,0 +1,13 @@
+Hey everyone, I'm working on a medical billing system and could use some input on the data model. Here's what I'm dealing with:
+
+We've got patients, obviously — each one has a medical history and drug history tracked. Every patient gets exactly one patient account, and that account belongs to just them, so it's a straight one-to-one there.
+
+Patients can undergo multiple procedures, but each procedure is tied to one patient. Procedures have a fee and a procedure code. Physicians order procedures — a physician can order many procedures, but each procedure comes from one physician. Physicians have a name, specialty, and claim number.
+
+Insurance is where it gets interesting. A patient can have multiple insurance companies (or at least be associated with many), and an insurance company covers many patients. Then there's the patient account side — a patient account can be reimbursed by multiple insurance companies, and an insurance company can reimburse multiple patient accounts. So that's a many-to-many between accounts and insurers.
+
+Insurance claims get sent to insurance companies — many claims to many companies, standard stuff. Each claim has a claim number.
+
+Patient bills list procedures — a bill can include many procedures, and a procedure can show up on many bills. Bills have a name, specialty, and claim number (which feels a bit redundant but that's what we're working with). Finally, each patient bill generates exactly one insurance claim, and each claim comes from exactly one bill — tight one-to-one there.
+
+Does this structure make sense? Any glaring issues or missing pieces? Appreciate any feedback.

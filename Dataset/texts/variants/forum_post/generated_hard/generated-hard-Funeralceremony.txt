@@ -1,0 +1,11 @@
+Hey everyone, I'm trying to design a database for a funeral service management system and could use some help ironing out the structure. The core entities I'm thinking about are funerals, the deceased, attendees, services, obituaries, memorial contributions, organizations, and eulogies.
+
+I need to track each funeral with its date and location, and link it to exactly one deceased person—so we know who’s being honored. Each deceased should have details like their name, birth and death dates, and cause of death. Attendees also need to be recorded with their name and how they were related to the deceased, since we’ll want to know who was present.
+
+Services are a big part of funerals—things like viewings, ceremonies, or burials—so I’m thinking each funeral can include multiple services, but each service is tied to just one funeral. Obituaries might be published for the deceased, and each obituary should be linked to one deceased person. Some obituaries may be weak entities since they’re tied directly to the deceased and might not exist independently.
+
+Memorial contributions are another important aspect. Contributions come in with amounts and dates, and they’re associated with one funeral and one organization (like a charity) that receives them—so each funeral can have multiple contributions, but each contribution is tied to one funeral and one organization.
+
+Eulogies are speeches given at the funeral, so they’re delivered by attendees and featured during the funeral. Each eulogy is tied to one attendee (the speaker) and one funeral, but a single funeral can have multiple eulogies. Also, since eulogies are part of the funeral service, they’re another weak entity dependent on the funeral.
+
+Does this structure make sense? I’m trying to make sure all the relationships are clear and that we’re capturing everything needed for a funeral service database without overcomplicating it. Any feedback or suggestions would be super helpful!

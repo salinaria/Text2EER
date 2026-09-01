@@ -1,0 +1,13 @@
+Database Requirements for People, Companies, and Employment
+
+We need to capture information about people, the companies they work for, and the employment relationships between them. Let's break this down.
+
+First, we must represent individual people. Each person should be identified by a unique People_ID, and we also want to track their Age, Name, Nationality, and the college from which they graduated. The People_ID serves as the primary key for this entity set.
+
+Second, we need to represent companies in the database. Each company should have a Company_ID as its primary key, along with descriptive attributes including the company's Name, its Headquarters location, the Industry it operates in, and several financial metrics: Sales_in_Billion, Profits_in_Billion, Assets_in_Billion, and Market_Value_in_Billion.
+
+Third, we need to capture employment information—essentially the connection between people and companies. The employment entity set holds the attributes Company_ID, People_ID, and Year_working, with the composite primary key being both Company_ID and People_ID. This allows us to record which person worked at which company during which year, enabling us to track career histories over time.
+
+Two important relationships tie these entities together. The References_employment_to_people relationship connects employment records to individual people. From the perspective of a person, this is a one-to-many relationship: each person may have multiple employment records (perhaps working at different companies over the years or even simultaneously), but each employment record refers to exactly one person. Similarly, the References_employment_to_company relationship connects employment records to companies. From the company's perspective, this is also a one-to-many relationship: each company may have many employment records (representing its various employees across different years), but each employment record refers to exactly one company.
+
+Taken together, this schema allows us to model the workforce landscape—tracking not only who works where, but also the movement of people between companies over time and the financial profiles of the companies they join.

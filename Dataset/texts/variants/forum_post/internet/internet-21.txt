@@ -1,0 +1,9 @@
+Hey everyone, I'm working on a hospital management system and could use some feedback on the data model before I start building it out.
+
+So we've got patients — each with a unique P_ID, plus their name, DOB, mobile number, age, and gender. Then there's the staff side: every employee gets an E_ID, name, salary, mobile, sex, and a composite address (pin code, city, state). On top of that, we've got three specialized roles that all inherit from Employee: doctors (with department and qualification), nurses, and receptionists. Each of those just uses the E_ID as their primary key since they're essentially subsets of the employee pool.
+
+For billing, we track bills with a composite key of B_ID and P_ID, storing the amount. Test reports also use a composite key (B_ID, P_ID) and include the result and test type. Rooms have an R_ID, type, capacity, and availability flag. And there's a simple records entity with a record number and appointment number.
+
+Now the relationships: patients consult with doctors (many-to-many), patients pay bills (one patient to many bills), patients have test reports (one-to-many), patients get assigned to rooms (many patients to one room), nurses govern rooms (each nurse handles many rooms, but each room has exactly one nurse), and receptionists maintain records (many-to-many).
+
+Does this structure make sense? Any glaring issues or missing constraints I should think about? Appreciate any input!

@@ -1,0 +1,24 @@
+Hey everyone,
+
+Long-time lurker, first-time poster. I'm building out a database for a gaming community platform — think something like a hybrid between a game library tracker, a chat system, and guild management. I've got the rough idea in my head but I'm second-guessing my entity design, especially around weak entities and ternary relationships. Would love some eyes on this.
+
+So here's the deal. The core entities I'm working with are **Users**, **Games**, **ChatRooms**, **Messages**, **Moderators**, **Bans**, and **Guilds**.
+
+A **User** is straightforward — they've got a `user_id` (that's the primary key), a `username`, and a `registration_date`. Each user can play one or more **Games**, and each game can be played by many users. So that's a 1:N relationship between User and Game.
+
+For chat, a **ChatRoom** has a `room_id` (PK), `room_name`, `creation_date`, and a `max_users` field to cap how many people can be in it at once. Users participate in chat rooms, and it's a many-to-many relationship — one user can be in multiple rooms, one room can have multiple users.
+
+Now here's where I'm a bit unsure. **Messages** are a weak entity — they can't exist without a chat room and a user. A message has a `message_id` (PK), `content`, and `timestamp`. The relationship `sends` connects Message, User, and ChatRoom together. I modeled it so that each message is tied to exactly one user and one chat room, but a user can send many messages and a chat room can have many messages. So it's 1:N:1 across those three.
+
+**Moderators** are also a weak entity — they belong to a specific chat room. A moderator has a `moderator_id` (PK), a `start_date`, and a composite name made up of `first_name` and `last_name`. The `moderates` relationship is 1:N — one moderator can moderate many chat rooms, and each chat room has one moderator.
+
+Then there's **Bans** — another weak entity. A ban has a `ban_id` (PK), `reason`, `start_date`, and `end_date`. The `issues` relationship is ternary: it connects Ban, User, and Moderator. Each ban is issued by exactly one moderator against exactly one user, and a user can receive multiple bans while a moderator can issue multiple bans. So it's 1:1:1.
+
+Finally, **Guilds** have a `guild_id` (PK), `guild_name`, and `creation_date`. Users are members of guilds in an N:1 relationship — many users can belong to one guild, but each user belongs to exactly one guild. And guilds play games — that's an N:N relationship between Guild and Game.
+
+My main concerns:
+1. Am I handling the weak entities correctly, especially the partial key vs. total participation?
+2. The ternary `sends` relationship — should I be decomposing that into binary relationships instead?
+3. Any red flags with the `issues` ternary relationship for bans?
+
+Thanks in advance, any feedback is super appreciated!

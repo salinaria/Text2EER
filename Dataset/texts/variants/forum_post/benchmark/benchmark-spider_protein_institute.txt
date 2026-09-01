@@ -1,0 +1,9 @@
+Hey everyone, I'm working on a database design and could really use some guidance. Here's what I'm trying to model:
+
+So the core of this system revolves around buildings — specifically, notable buildings. Each building has a `building_id` as its primary key, and I'm tracking attributes like the building's `Name`, `Street_address`, `Height_feet`, `Floors`, and how many `Years_as_tallest` it held. Straightforward enough.
+
+Now, institutions are tied to these buildings. Each institution has an `Institution_id` as its primary key, with attributes like `Institution` (name), `Location`, `Founded` date, `Type`, `Enrollment`, `Team`, and `Primary_Conference`. There's also a `building_id` foreign key on the institution side. The relationship is **N:1** — many institutions can reference a single building, but a building is referenced by at most one institution. Makes sense since a building is a physical structure.
+
+Then there's the biology side. We're tracking proteins, keyed by `common_name` as the primary key. Each protein has a `protein_name`, `accession_number`, `sequence_length`, `divergence_from_human_lineage`, and `sequence_identity_to_human_protein`. There's also an `Institution_id` foreign key linking it back. This is also an **N:1** relationship — many proteins can be associated with one institution, but each protein belongs to exactly one institution.
+
+So in summary, I've got three entities: **building**, **Institution**, and **protein**, with two relationships: **References_Institution_to_building** (N:1) and **References_protein_to_Institution** (N:1). I'm trying to make sure I'm not missing anything in how these connect or whether there are any design choices I should be justifying. Has anyone dealt with a similar schema before? Any red flags or suggestions? Thanks in advance!

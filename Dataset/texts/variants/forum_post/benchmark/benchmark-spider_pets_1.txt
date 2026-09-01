@@ -1,0 +1,13 @@
+Hey everyone,
+
+I'm working on a database design for a student pet tracking system and could use some eyes on it. Here's what I'm trying to model:
+
+**Students** — each student has a StuID (that's the primary key), last name, first name, age, sex, major, advisor, and a city code.
+
+**Pets** — each pet has a PetID (primary key), pet type, pet age, and weight.
+
+Now the interesting part: the link between students and pets. A student can have multiple pets, but each pet record is associated with exactly one student. So I've got a relationship table (or weak entity, not sure which way to go) called **Has_Pet** that connects the two. It stores the StuID and PetID as foreign keys. The cardinality works out to one student to many Has_Pet records, and one pet to many Has_Pet records.
+
+My main question is — should I model Has_Pet as its own entity with a composite key (StuID + PetID), or is there a cleaner way to handle this many-to-many relationship? Also, any thoughts on whether I need any additional attributes on the relationship itself, or if it's purely associative?
+
+Would really appreciate any feedback on the E/R diagram or schema structure. Thanks in advance!

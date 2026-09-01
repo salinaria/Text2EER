@@ -1,0 +1,7 @@
+Hey folks, I'm working on a database for tracking competitive weightlifters and could use some eyes on the design. Here's what I'm dealing with:
+
+We've got two main entities — people and body_builder. The people table is straightforward: each person gets a People_ID as primary key, plus their name, height, weight, birth date, and birth place. Basic demographic stuff.
+
+Then there's the body_builder entity. Each lifter gets a Body_Builder_ID as primary key, and they also carry a People_ID to link back to the person record. On top of that, we're storing their competition numbers: snatch, clean & jerk, and total. The relationship is set up so one person can have multiple body_builder entries (that's the N:1 cardinality from body_builder to people), which makes sense if someone competes in different weight classes or we're tracking historical records separately.
+
+I'm thinking the People_ID in body_builder should be a foreign key referencing people(People_ID), and Body_Builder_ID is the primary key on that side. Does this structure hold up, or am I missing something obvious? Any suggestions on indexes or constraints I should consider?

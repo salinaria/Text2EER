@@ -1,0 +1,23 @@
+Hey everyone, I’m looking to design a database for a sightseeing tour system, and I need some help wrapping my head around the structure. Let’s start with the main entities we need to track. First, there’s the Tourist—each tourist has a unique ID, a name, their nationality, and a composite address (street, city, country, zip code). That makes sense because we need to track where people are from and how to reach them.  
+
+Then there’s the SightseeingTour itself, which also has a unique ID, a name, how long it takes (duration), and the price. Each tour is distinct, so the tour ID is key here.  
+
+Locations are another entity—we need to name each spot (like a museum or a park), give it a unique ID, and maybe a brief description. Guides are similar: each guide has a unique ID, a name, their certification (to verify their expertise), and composite contact info (phone number and email) so we can reach them.  
+
+Bookings are crucial for tracking who’s signed up for what. Each booking needs a unique ID, a date it was made, and the number of people in the group. A tourist can make multiple bookings, but each booking belongs to just one tourist.  
+
+Reviews are a bit different—they’re a weak entity, meaning they can’t exist on their own. Each review has a unique ID, a rating (like 1-5 stars), and a comment. But a review needs to be tied to a specific tourist and a specific tour, so it depends on both entities to be valid.  
+
+Attractions are the places tourists visit. Each attraction has a unique ID, a name, a type (like “historical landmark” or “art gallery”), and opening hours. Now, locations can contain multiple attractions—think of a city’s central park being a location that hosts several museums or monuments.  
+
+Now, how do these pieces fit together? A Tourist can book multiple SightseeingTours (like joining a city tour and a food tour), and each Tourist can book many Tours, so that’s a many-to-many relationship between Tourists and Tours. Each Tour is led by exactly one Guide, and each Guide typically leads one Tour at a time (maybe occasionally more, but the schema says 1:1), so that’s a one-to-one link.  
+
+A Tour might visit multiple Locations (e.g., a walking tour that goes from a park to a museum to a café), and each Location can host many Tours, making that a one-to-many relationship from Tour to Location.  
+
+Bookings tie Tourists to Tours: each Booking is for one Tour, and a Tour can have many Bookings, so that’s one-to-many from Tour to Booking.  
+
+For Reviews, since they depend on both a Tourist and a Tour, each Review is linked to one Tourist and one Tour, but a Tourist can write many Reviews (across different Tours), and a Tour can get many Reviews.  
+
+Finally, Locations can contain multiple Attractions—like a neighborhood being a Location that has several cafes, shops, or museums—so that’s one-to-many from Location to Attraction.  
+
+I think that covers all the main parts. I’m trying to make sure we can track tourists, tours, guides, where tours go, when they go, who’s booked, what they think, and the specific spots involved. Any gaps or things that need clarification, let me know!

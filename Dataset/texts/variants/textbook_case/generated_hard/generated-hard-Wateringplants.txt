@@ -1,0 +1,15 @@
+To design a database for tracking gardening activities and plant care, we need to model key elements of a gardening environment, including the people involved, the tools and resources they use, and the conditions where plants grow. First, consider the **Gardener** entity, which represents individuals responsible for plant care. This entity includes attributes to capture their unique identity (gardener_id, primary key), name, and experience level (experience_years), as these details help distinguish gardeners and inform their plant care capabilities.  
+
+Next, the **Plant** entity tracks individual plants under care. Its attributes—species, light requirements, water frequency, and last watered date—capture essential care needs to monitor plant health over time. A plant’s identity is uniquely identified by plant_id.  
+
+Tools and resources used in gardening require their own entities to organize their properties. The **WateringCan** entity describes watering tools, with attributes for capacity (how much water it holds) and material (e.g., plastic, metal), and uses watering_can_id as its primary key. The **WaterSource** entity identifies where water is obtained, including type (e.g., hose, well) and location (specific place), with source_id as its primary key.  
+
+To model nutrient management, the **Fertilizer** entity captures details of fertilizers used, such as name and NPK ratio (a key nutrient measurement), and is identified by fertilizer_id. The **Soil** entity describes the growing medium, with attributes for type (e.g., potting mix, sand) and pH level (critical for plant health), using soil_id as its primary key.  
+
+A **Location** entity represents physical spaces where plants are grown, including a name (e.g., greenhouse, patio) and environment (indoor, outdoor), with location_id as its primary key.  
+
+Relationships between these entities are critical to capture how they interact. For example, a **Gardener** "tends" multiple **Plant**s (one-to-many, as one gardener can care for many plants), and a **Gardener** "uses" many **WateringCan**s (also one-to-many, as a gardener might switch between tools). A **WateringCan** "fills from" exactly one **WaterSource** (one-to-one, as a specific can is filled from a single source), while a **Plant** "grows in" exactly one **Soil** (one-to-one, as a plant thrives in a specific type of soil).  
+
+A **Plant** may be "applied with" multiple **Fertilizer**s (many-to-many, as fertilizers vary by plant needs), and a **Plant** "is located at" one **Location** (one-to-many, as a plant is placed in a single space but spaces can host many plants). Finally, the **Gardener** "waters" a **Plant** on a specific **Date** (one-to-many-to-one, as one gardener waters many plants on a given day).  
+
+These entities and relationships collectively model the core aspects of a gardening system, enabling tracking of gardener responsibilities, resource use, plant care needs, and environmental conditions—all essential for maintaining plant health and optimizing gardening practices.

@@ -1,0 +1,11 @@
+We need to model a football match database that captures the core entities and their interrelationships. At the center is the *Match*—each match has a unique ID, a date, and a location, and serves as the primary context for everything else. Matches involve exactly two *Team*s, identified by team ID, name, and coach. Teams are linked to matches through the *played_by* relationship, enforcing that every match includes precisely two teams.
+
+Each *Player* has a unique ID, a composite name (first and last), position, and date of birth. Players belong to one or more teams via the *plays_for* relationship, meaning a player can be associated with multiple teams over time, but at any given match, they’re tied to one of the two competing teams.
+
+When goals happen, they’re recorded in the *Goal* entity—each goal has a unique ID, the minute it occurred, its type (e.g., header, penalty), and an optional assist. Goals are weak entities, meaning they depend on a match for existence, and each goal is scored in exactly one match by exactly one player (via *scored_in*), while a player may score multiple goals across matches.
+
+Matches take place in a single *Stadium*, identified by stadium ID, name, capacity, and location, through the *hosted_at* relationship. Similarly, each match is officiated by one or more *Referee*s—each with a unique ID, name, and experience level—via the *officiated_by* relationship.
+
+Fouls are also weak entities, tied to specific matches and recorded with a unique ID, minute, type, and description. A foul is *committed_in* by exactly one player in the context of one match, though a player may commit multiple fouls across different matches.
+
+Finally, there’s a direct link between goals and fouls: each goal may *lead_to* exactly one foul—this models situations like a penalty kick awarded after a foul—while each foul can lead to at most one goal. This ensures the *leads_to* relationship is one-to-one between *Goal* and *Foul*.

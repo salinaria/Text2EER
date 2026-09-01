@@ -1,0 +1,17 @@
+The conceptual model for the licensing platform must represent three distinct groups of people—students, trainees, and agents—alongside the two kinds of courses they interact with, a weak sales record, and the various ways these participants relate to one another.  
+
+A **Student** is identified by a unique social security number (ssn) and carries attributes such as email, telephone, and the date on which the student began their studies (startDate). In addition, a student’s personal details are stored as a composite name (first‑ and last‑name) and a composite address (street, city, state, zip). The ssn serves as the primary key for the Student entity.  
+
+A **Trainee** differs from a Student in that its identifier is a license number. Each trainee also possesses email, phone, and a license attribute, together with composite name and address fields. The license number is the primary key for Trainee.  
+
+An **Agent** shares the same identifying structure as a Trainee: a primary key license, email, phone, and a flag indicating whether the agent is permitted to mentor (allowedToMentor). The composite name and address attributes complete the personal information for an Agent.  
+
+Courses are captured as two separate entity types. A **LicensingCourse** is identified solely by a courseNumber, which also serves as its primary key. Similarly, a **TrainingCourse** is defined by a courseNumber primary key.  
+
+The system must also track sales transactions, modeled as a **sale** weak entity. Each sale carries a MLS identifier, a date, and a monetary value, with MLS constituting both the primary key and the foreign key that ties the sale to its parent entity (the specific context in which a sale occurs is omitted for brevity).  
+
+Relationships among the entities are defined with explicit cardinalities. A Trainee **passes** a TrainingCourse in a one‑to‑many fashion: a single Trainee can be enrolled in many TrainingCourses, while each TrainingCourse may be taken by numerous Trainees. Likewise, a Student **passes** a LicensingCourse, again in a one‑to‑many pattern, allowing many Students to enroll in the same LicensingCourse.  
+
+Agents interact with Trainees through two distinct relationships. An Agent **mentors** one or more Trainees, establishing a one‑to‑many link where each Agent may guide several Trainees, and each Trainee receives mentorship from at most one Agent. In parallel, an Agent **makes** (or approves) a set of Trainees, also following a one‑to‑many cardinality, reflecting that a single Agent can be responsible for multiple Trainees while each Trainee is associated with a single making Agent.  
+
+Collectively, these entities, attributes, keys, composite structures, and relationship constraints constitute the full set of requirements for the E/R diagram that will support the licensing and training operations of the system.

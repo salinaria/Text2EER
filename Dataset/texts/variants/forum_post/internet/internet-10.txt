@@ -1,0 +1,7 @@
+Hey folks, I'm working on an e-commerce system and could use some eyes on the data model. Here's what I'm dealing with:
+
+We've got users — each with an email (that's the key), a view ID, first name, and password. Products have a PID, name, price, and image reference. Orders link back to a user via email and capture the product name, quantity, and price at time of purchase. Payments store card details — PID, CCV, card type, bank, and the user's email.
+
+Relationship-wise: a user can place many orders (1:M), each order ties to exactly one payment (1:1), and there's this self-referential thing on Order mst that I'm still wrapping my head around — looks like an order can reference another order? Maybe for returns or exchanges?
+
+Anyway, if anyone's bored and wants to sketch an E/R or spot normalization issues, I'd appreciate it. Thanks!

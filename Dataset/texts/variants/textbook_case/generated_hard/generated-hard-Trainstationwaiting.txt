@@ -1,0 +1,1 @@
+Model the data requirements of a train station waiting area application. Your E/R diagram should accurately represent passengers, employees, trains, platforms, stations, tickets, announcements, waiting areas, and special assistance requests, including cardinalities and participation constraints. Context: Train station waiting

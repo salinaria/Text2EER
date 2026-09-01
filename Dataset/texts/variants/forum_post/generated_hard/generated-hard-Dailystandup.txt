@@ -1,0 +1,19 @@
+Hey everyone! We’re putting together a database to track our team’s daily workflow, especially around standup meetings and development updates. Here’s what we need to capture:
+
+First off, we’ve got the core team structure. Each team has a unique ID and a name—think of it like a department or squad. A team can have multiple developers, but each developer belongs to exactly one team. Developers are people, but they’re specialized roles with their own IDs and specialties (like frontend, backend, etc.).
+
+Now, speaking of people—every developer and manager is a *Person*, but they’re specialized types. Managers have their own IDs and responsibilities (like leading a team or overseeing processes). Both developers and managers are tied to the broader `Person` entity, meaning they share common attributes like names (split into first and last) but also have their own unique fields.
+
+Standup meetings are the heartbeat of our workflow. Each meeting has a unique ID, a date, and a time, and every team holds exactly one standup per day (or as needed). These meetings include a bunch of update items—like what each developer worked on, what’s blocked, or what’s coming up next. Each update item is tied to one meeting but can have multiple items per meeting. Developers report on their own update items, and each item can have one or more developers associated with it.
+
+Here’s where things get a little more complex: sometimes, an update item hits a snag—a *blocker*. Blockers have their own IDs, descriptions, and resolution notes. The twist? A single blocker can be linked to multiple update items (if the same issue is affecting different tasks), but each update item can only be linked to one or more blockers.
+
+Managers play a key role here too. They’re the ones who resolve blockers, and each manager can handle multiple blockers (since blockers can pile up). But the key thing is that blockers are tied back to the update items that need fixing.
+
+So, in summary, we need to track:
+- Teams and their members (developers and managers).
+- Standup meetings, their timing, and the updates discussed in them.
+- Developers’ contributions and the blockers they encounter.
+- How managers resolve those blockers.
+
+The goal is to keep everything linked logically—like how a blocker might slow down multiple update items, or how a manager’s resolution affects those items. Thoughts? Any gaps or questions?

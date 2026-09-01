@@ -1,0 +1,11 @@
+Hey folks, I'm building out a database schema for an academic paper repository and could use some eyes on my design. Here's what I'm working with:
+
+We've got **papers** at the center of everything — each one has a paperId, a title, a year, and some citation metrics (numCiting and numCitedBy). Every paper is published at a specific **venue** and also associated with a **journal**, so each paper references exactly one venue and one journal, but venues and journals can each have many papers. The venueId and journalId are stored as foreign keys on the paper entity.
+
+Papers are written by **authors** — and this is a many-to-many relationship since a paper can have multiple authors and an author can write multiple papers. We're modeling this as a **writes** associative entity with paperId and authorId as the composite key.
+
+For organizing papers, we have **datasets** and **keyphrases**. A paper can be associated with multiple datasets, and a dataset can be linked to many papers — so that's a many-to-many handled by a **paperDataset** junction table (paperId + datasetId). Same story with **keyphrases** — a paper can have many keyphrases and vice versa, managed through a **paperKeyphrase** junction table (paperId + keyphraseId).
+
+Then there's the citation graph. We have a **cite** entity with citingPaperId and citedPaperId that forms a self-referencing relationship on paper — a paper can cite many other papers and be cited by many others. The cite entity itself references the paper it's tied to.
+
+I think I've got the cardinalities right but would love a sanity check — especially on whether I'm overcomplicating the cite relationship or if the junction tables for datasets and keyphrases are the cleanest approach. Any feedback is appreciated, thanks!

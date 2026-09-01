@@ -1,0 +1,9 @@
+Hey there! So I'm looking to put together a database to keep track of election results and the representatives who win seats. Here's what I'm thinking for the structure:
+
+We'll need a table for elections. Each election gets a unique Election_ID as its primary key. We'll also track who the winning representative was (using their Representative_ID), the date of the election, the number of votes and vote percentage the winner received, and the number of seats up for grabs in that election. And of course, the place or district where the election took place.
+
+Then we need a table for representatives. Their Representative_ID will be the primary key here too. We'll store the rep's name, their state, political party, and their lifespan. 
+
+Lastly, we need a way to link elections to the representatives who won. So I'm planning a relationship table that connects each election record to one winning representative. An election will be associated with one representative (the winner), but a representative could potentially be linked to multiple elections over time if they get re-elected.
+
+Does this make sense? Let me know if you spot any issues or have suggestions! I'm open to feedback as I finalize the schema.

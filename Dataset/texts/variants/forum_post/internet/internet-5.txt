@@ -1,0 +1,13 @@
+Looking at the schema facts, here's what the database needs to look like.
+
+At the heart of this model is a Person entity that holds Name and Address as its attributes, with Name combined with Address serving as the composite primary key. This gives us our foundational record type—any human being entering the system gets identified by their name and where they live, which makes sense for tracking family members and location data.
+
+From that Person base, we derive two specialized subclasses through ISA inheritance: Mother inherits from Person, creating a hierarchical taxonomy where mothers are a subset of people who fit the mother role specifically. This keeps the model clean and allows queries about maternal lineage to use the more precise Mother entity instead of falling back to the broader Person category.
+
+The relational layer is built around four distinct associations that map out how people connect to one another. ChildOf ties each Child entity to multiple Persons—the child has many persons related to them, whether those are parents, spouses, or other relatives. This bidirectional flexibility means we can store a child linked to both parents without duplicating the child record itself.
+
+FatherOf and MotherOf are unidirectional links from Father to Child and from Mother to Child respectively. The cardinality constraint here is important: each Father connects to exactly one Child (a father is typically tied to a single child in this model), while each FatherOf relationship can stretch to many Children. Similarly, each Mother has exactly one ChildOf connection point. This ensures we avoid ambiguous or orphaned records while still allowing a father to appear in multiple child-parent relationships throughout a lifetime.
+
+Finally, there's the Married relationship that couples Fathers and Mothers in pairs. It enforces a strict one-to-one binding between one Father and one Mother, guaranteeing that when a couple becomes married, the system knows precisely who is paired together. This is critical for any family tree or genealogy query that might need to verify parent-child consistency against marital status.
+
+Together, these elements give us a coherent family-centric schema where identity, hierarchies, and actual relationships are all explicitly modeled without gaps. The design prioritizes clarity over normalization—each fact from the schema facts lives somewhere in the description—so there's nothing missing from the picture.

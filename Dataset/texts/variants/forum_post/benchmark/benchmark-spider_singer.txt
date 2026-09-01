@@ -1,0 +1,5 @@
+Hey everyone, I'm trying to design a database for a music-related application and could use some help. The core entities I need to capture are singers and songs. Each singer has a unique identifier, their name, birth year, net worth in millions, and their citizenship. For the songs, I need to track their unique ID, title, the singer who performed them, total sales, and their highest chart position.
+
+The tricky part is linking songs to singers. Each song is associated with exactly one singer, but each singer can have multiple songs. So, I need a way to represent that a song is always linked to a single singer, but a singer can have many songs under their belt.
+
+Any suggestions on how to structure this or if I'm missing anything crucial? Cheers!

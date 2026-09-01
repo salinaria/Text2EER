@@ -1,0 +1,13 @@
+Hey everyone, I'm putting together a database for an insurance claims workflow and could use some eyes on my design. Here's what I'm working with:
+
+We've got **Customers** (each with a `Customer_ID` and `Customer_name`) and a catalog of **Services** (each with a `Service_ID` and `Service_name`). Then there's **Available_Policies**, which stores the policy types using `Policy_ID`, a `policy_type_code`, and a `Customer_Phone`.
+
+The core link is **Customers_Policies**, which tracks the actual policies a customer holds. Its primary key is `Customer_ID`, and it also stores `Policy_ID`, `Date_Opened`, and `Date_Closed`. This table connects back to **Available_Policies** (one policy type can be referenced by many customer policy records) and to **Customers** (one customer can have many policy records).
+
+When something happens, we log a **First_Notification_of_Loss** (FNOL). Each FNOL gets a unique `FNOL_ID` and ties back to a specific customer policy record, a customer, and a service. So one customer policy can have many FNOLs, and one service can be referenced by many FNOLs.
+
+From there, **Claims** are created for each FNOL. Each claim has a `Claim_ID` and an `Effective_Date`, and one FNOL can generate multiple claims.
+
+Finally, **Settlements** record the payout. Each settlement has a `Settlement_ID`, an `Effective_Date`, and a `Settlement_Amount`, and one claim can have multiple settlements over time.
+
+Does this flow make sense? I want to make sure the relationships and cardinalities are solid before I start building. Thanks!

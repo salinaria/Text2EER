@@ -1,0 +1,17 @@
+Hey everyone,
+
+I'm working on a database design for an ice skating rink management system and I could really use some feedback before I go too far down this path. Here's what I've got so far.
+
+The core of the system revolves around **Skaters**. Each skater has a `skater_id` as the primary key, along with a composite `name` attribute broken into `first_name` and `last_name`, plus `date_of_birth` and `phone_number`. We also have **Instructors**, who are a specialization of Skater (ISA relationship), so they inherit all the skater attributes but add `years_of_experience` and `hourly_rate`, keyed by `instructor_id`.
+
+Lessons are a big part of the model. Each **Lesson** has a `lesson_id`, `date`, `time`, and `duration`. The relationships around lessons are: a Skater can take many Lessons and a Lesson can have many Skaters (N:N). Instructors teach Lessons in a 1:N relationship — one instructor can teach many lessons, but each lesson has one instructor. Lessons are `held_at` an **IceRink** (1:N) — each rink can host many lessons, but each lesson happens at exactly one rink. IceRink entities have `rink_id` as the PK, plus `name`, `address`, and `capacity`.
+
+For equipment, we have **Skates** with `skate_id`, `size`, `brand`, and `type`. When a skater rents skates, that's tracked through a **Rental** entity — which I'm treating as a weak entity — with `rental_id`, `rental_date`, `return_date`, and `rental_fee`. The `rents` relationship connects Skater, Skate, and Rental in a 1:1:1 fashion.
+
+Skaters also **hold** a **Membership** (1:1), which tracks `membership_id`, `start_date`, `end_date`, and `membership_type`.
+
+On the competition side, **Competitions** have `competition_id`, `name`, and `date`. Skaters **participate in** Competitions in an N:N relationship. **Choreographers** (with `choreographer_id`, `name`, and `specialty`) **create** **Routines** (1:N) — routines have `routine_id`, `name`, and `duration`. Each Routine is **performed** by exactly one Skater, and each Routine is **performed at** exactly one Competition (both 1:1).
+
+That's the whole picture. I'm especially unsure about whether the Rental weak entity makes sense here — does it depend on something else to exist, or should it be a strong entity with a foreign key? Also open to thoughts on whether the ISA between Instructor and Skater will cause pain down the road.
+
+Thanks in advance!

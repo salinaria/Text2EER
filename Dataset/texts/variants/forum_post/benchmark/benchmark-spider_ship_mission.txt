@@ -1,0 +1,5 @@
+Hey folks, I'm trying to design a database for a space exploration agency and I'm stuck on how to structure the data for their missions and ships. I need to keep track of all the missions they've launched, including which ship was used, mission codes, launch years, locations, speeds, and outcomes. Each mission should have a unique identifier too.
+
+I also need to store details about the ships themselves—names, types, nationalities, and tonnage. The tricky part is making sure each mission is linked to exactly one ship, since they probably don’t want a mission using multiple ships at once. A mission can’t exist without a ship, right?
+
+Any thoughts on how to model this? I’m thinking an entity-relationship diagram would help visualize it, and I need to make sure the relationships are clear.

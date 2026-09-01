@@ -1,0 +1,23 @@
+We need a relational database that can hold a complete set of academic records for a university‑style organization.  
+
+First, the **Student** entity must store each learner’s identifier (StuID) together with their last name (LName), first name (Fname), age, sex, major, advisor, and the city code where they live. The StuID is the primary key, so every student can be uniquely identified.  
+
+Second, the **Faculty** entity holds information about each instructor: FacID (the primary key), last name, first name, rank, sex, phone number, room number, and the building where the room is located.  
+
+Third, the **Department** entity represents organizational units, with a department number (DNO) as its primary key, plus a division name, department name, room, building, and phone number.  
+
+The **Member_of** relationship ties faculty members to departments. Each faculty member can belong to many departments (N), while each department can have only one faculty member assigned as a member of that relationship (1). The attributes of this relationship capture the type of appointment (Appt_Type).  
+
+The **Course** entity records each course’s identifier (CID), title (CName), credit value, instructor (FacID), scheduled days, hours, and the department offering the course (DNO). The CID is the primary key, and the instructor reference must point to a faculty member, while the department reference must point to a department.  
+
+The **Minor_in** relationship links students to the department that offers their minor. A student can minor in many departments (N), but each minor relationship is tied to a single student (1).  
+
+The **Enrolled_in** relationship captures the fact that students enroll in courses. Each enrollment record links a student (StuID) to a course (CID) and stores the grade earned. Because a student can enroll in many courses and a course can have many students, the cardinality is N to 1 on each side: many enrollments per student and many students per course.  
+
+The **Gradeconversion** entity maps letter grades to numeric grade points. Each distinct letter grade (e.g., “A”, “B+”, “C‑”) is the primary key, with its corresponding grade point as an attribute.  
+
+The **Enrolled_in** relationship must reference the **Gradeconversion** entity: each enrollment’s grade (lettergrade) must correspond to a record in Gradeconversion, and each letter grade can be used in many enrollments (N) while each enrollment references exactly one grade record (1).  
+
+Finally, all relationships are fully defined by the cardinalities given: Member_of (N‑1), Member_of‑to‑Faculty (N‑1), Member_of‑to‑Department (N‑1), Minor_in (N‑1), Enrolled_in (N‑1) to Student, Course, and Gradeconversion, and the analogous N‑1 directions for Course‑to‑Department, Course‑to‑Faculty, and Minor_in‑to‑Student.  
+
+Together, these entities, attributes, primary keys, and relationship constraints form a complete conceptual schema that satisfies the stated requirements.

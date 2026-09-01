@@ -1,0 +1,11 @@
+The database design centers around license holders, their licenses, and related processes. At the core is the **LicenseHolder** entity, uniquely identified by a license number, with attributes including first and last names (composite name), and date of birth. Each license holder can hold multiple licenses, linking them via the **Holds** relationship (1:N). Licenses themselves are tracked with a unique license ID, issue and expiration dates, and type.  
+
+Licenses require renewal, managed through the **RenewalApplication** weak entity, which depends on a license and has attributes like submission date, status, and fee amount. A renewal application is tied to exactly one payment via the **Associated** relationship (1:1).  
+
+License holders may commit violations, recorded in the **Violation** entity with details like date, description, and severity. Each violation is linked to a single license holder via the **Commits** relationship (1:N).  
+
+To renew a license, applicants must meet requirements, such as completing continuing education courses. The **ContinuingEducationCourse** entity (with course ID, name, provider, and credits) connects to licenses via the **MeetsRequirementsFor** relationship (N:N). A renewal application can request renewal and specify multiple courses via the **RequestsRenewalAndTakes** relationship (1:N for courses).  
+
+Addresses are managed as a weak entity **Address**, with street, city, state, and zip code, linked to license holders via **LivesAt** (1:N). Payments, another weak entity, are tied to renewal applications and track payment details.  
+
+The design ensures all dependencies are explicitly modeled, with weak entities appropriately linked to their owners and relationships capturing necessary cardinalities to reflect real-world constraints.

@@ -1,0 +1,7 @@
+The database is designed to track individuals and their friendships. At its core is the **Person** entity, which holds essential details like name (serving as the primary key), age, city of residence, gender, and job title. This entity forms the foundation for linking people to their social connections.  
+
+To represent relationships, a separate **PersonFriend** entity is introduced. It includes attributes for the person’s name, the name of their friend, and the year the friendship began. This allows tracking of both the individual and their associated friends over time.  
+
+A critical relationship, **References_PersonFriend_to_Person**, connects the PersonFriend entity to the Person entity. This relationship enforces that each friendship entry (in PersonFriend) corresponds to exactly one person (via their name), while a single person can have multiple friendship records (reflecting a many-to-one cardinality). This structure ensures consistency and avoids redundancy by leveraging the Person entity’s primary key as a reference point.  
+
+The design prioritizes clarity and normalization, ensuring that personal data is centralized while maintaining flexibility to capture evolving social ties.

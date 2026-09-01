@@ -1,0 +1,21 @@
+We need to design a database for a healthcare system that tracks patient care, medications, prescriptions, pharmacy fillings, and insurance coverage. Let’s break down the key components.  
+
+First, there’s the **Patient** entity, which stores core details like their unique ID, full name, date of birth, and residential address (split into street, city, state, zip). Each patient can be identified by their `patient_id` (primary key), and their composite name (first + last name) or composite address can also be used to reference them in some contexts, though `patient_id` is the main one.  
+
+Then there’s the **Doctor** entity, capturing healthcare providers’ info: unique `doctor_id` (primary key), first name, last name, and their medical specialty (e.g., "Cardiology"). Just like patients, doctors can be uniquely identified by their `doctor_id`, with their composite name (first + last) as a secondary identifier.  
+
+Next, **Medication** represents drugs available for prescriptions. Each medication has a unique `medication_id` (primary key), a name (e.g., "Ibuprofen"), dosage details (like "200mg"), and formulation (tablet, liquid, etc.).  
+
+The **Prescription** entity ties doctors to patients and medications. It includes a unique `prescription_id` (primary key), the date it was written, the number of doses prescribed, how many times it can be refilled (e.g., "3"), a foreign key linking to the prescribing `doctor_id`, and a foreign key linking to the patient it’s for (`patient_id`). So each prescription is written by one doctor for one patient.  
+
+A **Refill** is a weak entity because it depends on a prescription to exist. It tracks when a pharmacy dispenses additional medication from an existing prescription. Attributes include a unique `refill_number` (primary key alongside `prescription_id`), the date it was filled, how many doses were filled, a foreign key to the prescription it’s refilling (`prescription_id`), and a foreign key to the pharmacy that filled it (`pharmacy_id`). Each prescription can have multiple refills over time, but each refill is tied to exactly one prescription and one pharmacy.  
+
+Pharmacies themselves are tracked in the **Pharmacy** entity, with a unique `pharmacy_id` (primary key), name, address (street, city, state, zip), and phone number. This lets us locate where medications are dispensed.  
+
+Insurance plans are managed via the **InsurancePlan** entity, which has a unique `plan_id` (primary key), a name (e.g., "Blue Cross"), a copay amount (patient’s out-of-pocket cost per visit), and a deductible (total amount paid before insurance kicks in).  
+
+To link patients to their insurance plans, we use the **Coverage** entity. It connects a patient to a plan with start and end dates (e.g., "January 1, 2024 – December 31, 2024") for that plan. The composite primary key is `patient_id` + `plan_id`—a patient can have multiple plans, and a plan can cover many patients, but each patient-plan pair has specific coverage dates.  
+
+Finally, there’s the **coverage_details** relationship, which ties Coverage, Patient, and InsurancePlan together with 1:1:1 cardinality. This ensures that for any given patient-plan pair covered by a plan, there’s exactly one entry detailing their coverage terms (start/end dates).  
+
+Putting it all together, these entities and relationships should let us track patient care from diagnosis (via doctor) to medication (prescription, medication), refill tracking, pharmacy dispensing, and insurance coverage—all while ensuring data integrity with unique keys and proper foreign key links.

@@ -1,0 +1,11 @@
+I'm working on designing a database for a call center management system and could use some guidance on structuring the E/R diagram properly. Let me walk through what I'm thinking so far and where I need help.
+
+We've got a Call Center entity that needs to store basic info like Logo, Name, and Address. Each call center has Departments associated with it through a "Has" relationship, and each department tracks things like Dept ID, Dept Name, and No. of Emp. Employees belong to departments via another "Has" relationship, carrying their own details like Emp ID, Name, Address, City, State, Zip Code, and Dept ID.
+
+On the customer side, we have Customer records with Cust ID, Name, Address, City, State, and Zip Code. Customers make Calls (tracked through a "Make" relationship), and they also have Problems associated with them through a "Has" relationship. Each Problem has Problem ID, Problem Type, Problem Desc, and Specialist ID.
+
+Calls are central here - each Call has Call ID, Cust ID, Phone No, Problem ID, and Operator ID. Employees "Receive" these calls through a relationship, and each call generates Call Log entries (Call Log ID, Call ID, Date, Time, Duration) via a "Has" relationship.
+
+For problem resolution, we've got a Solution Desk entity (Specialist ID, Solution ID) that receives problems through a "Send" relationship from Problem. The Call Center also "Has" Solution Desks, and Users (User ID, User Name, Password) can "Log In" to Call Centers.
+
+I'm a bit unsure about the cardinality constraints between some of these relationships - particularly around how calls relate to logs and how specialists connect to both problems and solution desks. Could someone help me think through the multiplicities and keys here? I'm jumping on a video call shortly to discuss this with my team, so any quick pointers would be appreciated.

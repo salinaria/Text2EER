@@ -1,0 +1,21 @@
+Hey everyone, I'm working on designing a database schema for a university system and could use some help getting the structure right. I want to make sure I'm capturing all the essential entities and relationships properly, so I'm laying out the requirements here to get feedback before I start modeling.
+
+We've got a **Student** entity with attributes like Name, Address, Password, and a unique ID that serves as the primary key. Each student can enroll in multiple classes, and their academic history is tracked through transcripts.
+
+Then there's **Faculty**, which also has Name, Address, Password, and ID (primary key), along with a DeptID to associate them with a department. Faculty members teach classes, and each class is taught by exactly one faculty member, though a faculty member can teach multiple classes.
+
+The **Course** entity represents the catalog of courses offered, with attributes such as CrsName, CreditHours, CrsCode (the primary key), and DeptID. Courses can have prerequisites, which means we need a self-referencing relationship — a course can require one or more other courses.
+
+Now, here's where it gets interesting: **Class** represents a specific offering of a course in a given semester and year. Its primary key is a composite of SectionNo, Semester, and Year. Each class has details like ClassTime, Enrollment, MaxEnrollment, and TextBook. A class is an instance of a course, so there's a one-to-one relationship between Course and Class.
+
+We also have a **Classroom** entity, identified by ClassroomID (primary key), with a Seats attribute. Classes are held in classrooms, and while each class takes place in exactly one classroom, a classroom can host multiple classes across different semesters and sections.
+
+Let me walk through the key relationships:
+
+- **Transcript** links Students and Classes in a many-to-many fashion, since students can take multiple classes and each class can have multiple students.
+- **Teaches** connects Faculty to Class, but it's a many-to-one relationship — multiple faculty can be associated, but each class is taught by one faculty member.
+- **TaughtIn** associates Class with Classroom, where each class is held in one classroom, but a classroom can be used for many classes.
+- **Requires** is a self-referential relationship on Course, indicating prerequisite structures.
+- **ISA** (is-a) connects Course to Class, establishing that each class is an instance of exactly one course.
+
+I'm aiming for an E/R diagram that captures all of this with proper cardinalities and participation constraints. Does this structure make sense, or am I missing anything critical? Any thoughts on how to best represent the composite keys or the self-referencing relationships in the diagram?

@@ -1,0 +1,15 @@
+We need a small database that can record historic naval engagements, the ships that fought in them, and any casualties that resulted.  
+
+**Battles** – each battle is given a unique identifier (BattleID) that serves as the primary key.  Along with the ID we store the battle’s name, the exact date it took place, the name of the Bulgarian commander, the name of the Latin commander, and a short description of the outcome (win, loss, draw, etc.).  All of those fields are attributes of the Battle entity.
+
+**Ships** – every ship gets its own ShipID as the primary key.  The ship’s attributes include its name, tonnage, type (e.g., galley, carrack, frigate), its current location, and a disposition field that tells us what happened to the ship after the battle (captured, sunk, returned to port, etc.).  When a ship is lost in a particular battle we record that battle’s ID in the `lost_in_battle` attribute; this creates a link to the Battle entity.  A ship may be linked to zero or one battle (it might never have been lost), and a battle can have many ships associated with it.
+
+**Deaths** – casualties are captured in a Death entity with a DeathID primary key.  Each death record stores a textual note about the incident, the number of people killed, and the number injured.  To tie a death to the ship that caused it we keep a `caused_by_ship_id` attribute that references the ShipID of the responsible vessel.  A single ship can be responsible for many death records, but each death record is linked to exactly one ship.
+
+**Relationships** –  
+
+*References_ship_to_battle* connects the Ship entity to the Battle entity.  The cardinality is “many ships per battle, one battle per ship,” meaning any given battle can appear in many ship records, but a ship can be associated with at most one battle.  
+
+*References_death_to_ship* connects the Death entity to the Ship entity.  The cardinality is “many deaths per ship, one ship per death,” so a ship can be referenced in many death rows, while each death row points to a single ship.
+
+These relationships together let us answer questions like “Which ships were lost in the Battle of X?” and “How many casualties were caused by ship Y?” while keeping the identifiers unique and enforcing referential integrity between the tables.

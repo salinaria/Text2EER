@@ -1,0 +1,23 @@
+Hey folks, I’m trying to model a breakup‑conversation system and I need to make sure I’ve captured everything right. I’m looking at a **Person** entity that has a natural key `person_id`, plus `name`, `phone_number`, and a composite address made up of `street`, `city`, `state`, and `zip_code`. The `person_id` is the primary key.  
+
+Then there’s a **Relationship** entity that holds `relationship_id`, `start_date`, and `relationship_type`; `relationship_id` is its PK and it ties together two people (so each relationship involves a pair of Persons).  
+
+A **BreakupEvent** is a weak entity with its own `breakup_id`, plus `date`, `location`, and `reason`. It’s linked one‑to‑one to a Relationship via the `ends_with` relationship.  
+
+**Conversation** is another weak entity that captures the actual chat threads: it has `conversation_id`, `time`, `medium`, and `topic`. One BreakupEvent can include many Conversations (`includes`). Each Conversation can evoke multiple **Emotion** records (a strong entity with `emotion_id`, `type`, and `intensity`).  
+
+**Argument** is a weak entity that stores the raw content of each argument (`argument_id`, `content`, `aggressiveness_level`) and belongs to a Conversation (`contains`).  
+
+Finally, **Possession** is a weak entity that holds items being disputed: `possession_id`, `description`, and `monetary_value`. A Person can argue over a Possession within a Relationship (`argues_over`).  
+
+The linking relationships are:  
+
+* `involves` connects two Persons to a single Relationship.  
+* `ends_with` links a Relationship to a BreakupEvent.  
+* `includes` lets a BreakupEvent have many Conversations.  
+* `evokes` lets a Conversation trigger many Emotions.  
+* `contains` lets a Conversation hold many Arguments.  
+* `argues_over` ties a Person, a Possession, and a Relationship together.  
+* `triggers` shows that a BreakupEvent initiates a Relationship and can involve multiple Persons.  
+
+I just want to make sure the cardinalities and weak‑entity flags are spot‑on before I start coding the schema. Thanks for any help!

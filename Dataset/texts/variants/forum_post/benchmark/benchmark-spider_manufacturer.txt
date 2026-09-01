@@ -1,0 +1,26 @@
+Hey everyone,
+
+I'm working on a database schema for a furniture manufacturing tracking system and could really use some eyes on it. I'm a bit stuck on whether I've structured the relationships correctly, so here's what I've got so far — would love any feedback!
+
+**The entities I've defined:**
+
+First, there's a **manufacturer** entity. Each one has a `Manufacturer_ID` (that's the primary key), plus `Name`, `Open_Year`, `Num_of_Factories`, and `Num_of_Shops`. Pretty straightforward.
+
+Then there's **furniture**. Each piece of furniture has a `Furniture_ID` as the primary key, along with `Name`, `Num_of_Component`, and `Market_Rate`.
+
+The tricky part is the third entity: **furniture_manufacte**. This one captures the relationship between a manufacturer and a piece of furniture, and it also stores the `Price_in_Dollar` at which that manufacturer sells that particular furniture. Its primary key is `Manufacturer_ID` — I'm using that as the PK here.
+
+**The relationships:**
+
+The `furniture_manufacte` entity connects to both of the other entities:
+
+- **References_furniture_manufacte_to_furniture** links `furniture_manufacte` to `furniture`. The cardinality is N:1, meaning many `furniture_manufacte` records can reference a single `furniture`.
+- **References_furniture_manufacte_to_manufacturer** links `furniture_manufacte` to `manufacturer`. Also N:1 — many `furniture_manufacte` records reference a single `manufacturer`.
+
+So basically, `furniture_manufacte` is acting as this intermediary / junction entity that ties manufacturers to the furniture they produce, and it also carries the pricing info.
+
+**My main question:**
+
+Does this structure make sense? I'm second-guessing whether using `Manufacturer_ID` as the sole primary key on `furniture_manufacte` is the right call, or if I should be including `Furniture_ID` in the PK as well. Also, I want to make sure I'm representing the N:1 cardinalities correctly in the foreign key setup.
+
+Any thoughts or suggestions would be super helpful. Thanks in advance!

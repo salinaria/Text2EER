@@ -1,0 +1,5 @@
+Hey folks, I'm putting together a database for tracking flight routes, airports, and airlines and could really use some help making sure my E/R design covers everything properly. Here's what I need to represent:
+
+First up, there's an entity for routes. It should have attributes rid, dst_apid, dst_ap, src_apid, src_ap, alid, airline, and codeshare, with rid as the primary key. Then I need an airports entity with apid as the primary key, plus attributes name, city, country, x, y, elevation, iata, and icao. And there's an airlines entity where alid is the primary key, and it carries name, iata, icao, callsign, country, and active.
+
+On the relationship side, I've got a relationship called References_routes_to_airlines that connects the routes and airlines entities, with a cardinality of many routes (N) to one airline (1). I also need a relationship named References_routes_to_airports that links routes and airports, and its cardinality is many routes (N) to one airport (1). I want to keep the keys explicit and annotate those multiplicities clearly, so if anyone has tips on laying this out cleanly I'm all ears!

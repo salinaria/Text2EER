@@ -1,0 +1,9 @@
+Hey folks, I’m trying to nail down a database for tracking devices across a bunch of shops, and I need some help making sure I’ve got everything straight. We’ve got three main things to keep track of: devices, shops, and how many of each device are in stock at each shop.
+
+First off, every device needs a unique identifier—let’s call it Device_ID—since we’ll be dealing with a ton of different models from various carriers. For each device, we also want to know its name, who the carrier is, what package version it’s running, what apps are installed, and the software platform it’s built on. That way, if something goes wrong, we can trace it back to the exact device specs.
+
+Then there are the shops. Each shop has its own ID (Shop_ID), a name, where it’s located, and when it opened (both the full date and just the year for quick reference). The Shop_ID will be our go-to for tracking which shop we’re talking about when checking stock or placing orders.
+
+Now, the tricky part is linking devices to shops via stock levels. We need to know how many of each device are sitting in each shop’s inventory. That’s where the stock entity comes in—it ties a Shop_ID to a Device_ID and tells us the Quantity available. The relationship is pretty straightforward: one device can be in stock at many shops (like if it’s a popular model), but each stock entry is tied to exactly one shop. Same goes for devices—each stock entry points to one specific device, but that device can be listed in multiple shops’ inventories.
+
+Does this cover everything, or am I missing something obvious? I’d love to hear if there’s a better way to structure this before I dive into the actual schema. Cheers!

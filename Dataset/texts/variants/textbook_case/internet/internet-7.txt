@@ -1,0 +1,7 @@
+You are asked to design a conceptual data model for a university system that manages faculty, students, courses, subjects, examinations, and departments. The system must track faculty members by their ID, name, position, contact details, email, password, and gender. Each faculty member belongs to exactly one department, though a department may have many faculty members. Faculty also teach subjects — each subject is handled by one faculty member, but a faculty member may take on multiple subjects. Additionally, faculty teach students; each student is taught by one faculty member, while a faculty member may teach many students.
+
+Students are identified by roll number, student ID, username, name, date of birth, email, age, contact, gender, and current semester. They enroll in courses, with each student able to register for multiple courses and each course accommodating many students. Courses carry a code, name, and ID, and each course is managed by a single department, though a department oversees many courses.
+
+Subjects are defined by name and subject ID. Examinations are scheduled with a room number, date, time, and exam code, and each exam is conducted by one department, while a department may conduct many exams. Departments themselves are identified by name and department ID.
+
+Your E/R diagram should capture all entities, their attributes, primary keys, and the relationships described, including cardinalities and participation constraints.

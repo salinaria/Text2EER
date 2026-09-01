@@ -1,0 +1,7 @@
+Hey folks, I'm working on a database design for tracking employees and departments at my company, and I could use some feedback on the structure.
+
+So we've got employees — each one has an SSN (that's the primary key), their name, and a lot number. Then there are departments, identified by a department ID (did), with a name (dname) and a budget. The main relationship is that employees work in departments — it's a Works_In4 relationship connecting the two. An employee belongs to a department, and a department has employees working in it.
+
+I'm trying to figure out the right cardinalities and participation constraints here. Like, does every employee have to be assigned to a department? Can a department exist with zero employees? Also wondering if there are any additional attributes on the relationship itself that I'm missing.
+
+Any thoughts on how to model this cleanly would be appreciated!

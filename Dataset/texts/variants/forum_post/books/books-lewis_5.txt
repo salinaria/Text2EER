@@ -1,0 +1,7 @@
+We need a database that keeps track of trading activity for brokerage accounts. The core of the model is an Account entity, identified by its Account # and also storing the account’s status and the date it was opened. Each account can hold positions in various securities, so we also have a Stock entity identified by its Stock Symbol, which includes the company name and the current price per share.  
+
+Every time a trade occurs we record a Transaction. A transaction is uniquely identified by an ID and captures the date and time of the trade, the number of shares exchanged, and the price per share at which the trade was executed.  
+
+The Trade relationship ties together an Account, a Stock, and a Transaction: a single trade can involve many different accounts and many different stocks, but each transaction is linked to at least one trade (and can be part of multiple trades if needed).  
+
+Finally, the Position relationship captures the many‑to‑many link between accounts and stocks, showing which accounts hold which securities without reference to a particular transaction. This structure lets us query an account’s holdings, reconstruct its trading history, and analyze market activity across stocks and users.

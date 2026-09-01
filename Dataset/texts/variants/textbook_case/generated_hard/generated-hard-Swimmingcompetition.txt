@@ -1,0 +1,15 @@
+To support the development of an E/R diagram for a swimming competition management system, we need to define database requirements that capture key entities and their relationships within the domain. The system should store information about swimmers, coaches, teams, competitions, events, performances, and sponsors, while also modeling how these entities interact.  
+
+First, consider the **Swimmer** entity, which requires storing details like name, date of birth, nationality, and a unique swimmer identifier (swimmer_id) as the primary key. **Coaches** will be tracked with attributes including name, years of experience, and a composite address (street, city, zip_code), using coach_id as their primary key. **Teams** need to capture team names and headquarters, with team_id as the primary key.  
+
+**Competitions** are central to the system, with attributes for name, location, start and end dates, and competition_id as the primary key. **Events**—such as practice swims or qualifying rounds—will be recorded using event_id as the primary key, along with type (e.g., "freestyle"), distance (e.g., 50m), and stroke (e.g., "butterfly").  
+
+A **Performance** entity, which tracks swim times and rankings, is a weak entity dependent on a specific event. It includes performance_id (primary key), swim_time, and ranking, with a "one-to-many" relationship to Event (each performance belongs to one event).  
+
+**Sponsors** contribute funding to competitions, so this entity stores sponsor names and contribution amounts, with sponsor_id as the primary key.  
+
+Relationships between entities are critical. A swimmer can belong to multiple teams (*N* to 1), modeled via the Member_of relationship. Each swimmer also has one primary coach (1 to *N*), connected by Coached_by. Swimmers participate in multiple events (e.g., heats) and one competition (e.g., a national championship), tracked by Participates_in.  
+
+Competitions are hosted by one or more events (1 to *N*), linked by Hosts, and each competition is sponsored by one sponsor (1 to *N*), modeled through Sponsored_by. Finally, each performance is tied to exactly one event (1 to 1), enforced by pertains_to, and each swimmer has multiple performances (1 to *N*), connected by achieves.  
+
+These requirements ensure the database can store structured, interconnected data to support operations like tracking athlete progress, managing team and competition details, and reporting sponsor contributions.

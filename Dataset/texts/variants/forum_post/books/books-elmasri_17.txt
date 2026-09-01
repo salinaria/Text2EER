@@ -1,0 +1,23 @@
+We need a database that keeps track of colleges, their deans, departments, chairs, instructors, students, courses, sections, and the ways these entities interact.  
+
+Each college is identified by its name and also stores an office location and a phone number. An instructor is identified by a unique ID and includes a rank, full name, office, and phone. Departments are identified by a combination of a code and a name, and they record an office and a phone number.  
+
+Students are identified by a student ID and have a date of birth, address, phone number, and a major field of study. Their name is broken into first, middle, and last components for flexibility.  
+
+Courses are identified by a pair consisting of a course code and a course name, and they store the number of credits, a brief description, and a level (e.g., undergraduate or graduate).  
+
+Sections are identified by a section ID and also carry a section number, the semester and year they are offered, and the days and times they meet. Each section is associated with a specific building and room number.  
+
+Relationships among these entities are as follows:  
+
+- A college has exactly one dean, who must be an instructor; an instructor can serve as dean of at most one college.  
+- Each department has exactly one chair, who is an instructor, while an instructor can chair at most one department.  
+- Every instructor is employed by exactly one department, and a department may employ any number of instructors (including none).  
+- Each department is administered by exactly one college, and a college may administer zero or more departments.  
+- Every course is offered by exactly one department, and a department may offer many courses (or none).  
+- Each section belongs to exactly one course, and a course can have many sections (or none).  
+- A student may enroll in any number of sections, and every section must have at least five students enrolled (with no upper bound).  
+- Each section is taught by exactly one instructor, and an instructor may teach any number of sections (or none).  
+- A student may be associated with at most one department (for example, as their major department), while a department may have many students associated with it (or none).  
+
+This set of entities, attributes, keys, and relationships captures the core information needed to manage academic affairs across colleges, departments, instructors, students, courses, and class sections.

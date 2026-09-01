@@ -1,0 +1,33 @@
+Hey everyone, I'm working on a database design for a law firm management system and could use some eyes on it. Here's what I'm trying to model:
+
+**Core Entities**
+
+We've got **Clients** — each has a `client_id`, `name`, `address`, and `phone_number`, with `client_id` as the PK. **Lawyers** are similar but with `lawyer_id`, `name`, `specialization`, and `bar_number` as the PK. Note that the lawyer's `name` is actually a composite of `first_name` and `last_name`.
+
+Then there's **Consultations** (`consultation_id`, `date`, `time`, `notes`) and **LegalAreas** (`area_id`, `name`, `description`). **Cases** are central — `case_id`, `case_number`, `title`, `description`, `start_date`, `status`. **Judges** have `judge_id`, `name`, `court`, `position`.
+
+**Documents & Payments**
+
+**Documents** (`document_id`, `title`, `upload_date`, `file_path`) get attached to cases. **Payments** are a weak entity — `payment_id`, `payment_date`, `amount`, `payment_method` — they depend on a client.
+
+**Court Hearings** are also weak — `hearing_id`, `hearing_date`, `hearing_time`, `location` — and they belong to a case with a specific judge.
+
+**Relationships**
+
+- A **Client** *Schedules* many **Consultations** (1:N)
+- A **Lawyer** *Conducts* many **Consultations** (1:N)
+- Each **Consultation** *Concerns* exactly one **LegalArea** (1:1)
+- A **Case** *Involves* many **Clients** (1:N)
+- A **Case** *Manages* many **Lawyers** (1:N)
+- Many **Documents** *BelongTo* one **Case** (N:1)
+- A **Client** *Makes* many **Payments** (1:N)
+- A **Case** *Has* one **Judge** and many **CourtHearings** (1:1:N — ternary)
+- Each **CourtHearing** is *PresidedBy* exactly one **Judge** (1:1)
+
+**ISA / Specialization**
+
+Both **Lawyers** and **Clients** are specializations of a **Person** entity (so Person is the superclass, and Lawyer and Client inherit from it).
+
+---
+
+Would love feedback on whether the weak entity handling for Payments and CourtHearings is correct, and whether my ternary relationship for Case–Judge–CourtHearing makes sense. Thanks!

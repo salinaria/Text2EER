@@ -1,0 +1,13 @@
+Alright, here’s what I’m thinking for this database. We need to keep track of all the key numbers and details for each of our CSU campuses, and how they change over the years. Let’s start with the basics: every campus has its own identity—so we’ll need to record the campus name, its exact location (like city and state), the county it’s in, and the academic year it’s currently active for. That gives us a solid base to build from.  
+
+Then, we need to track the CSU fees charged at each campus each year. For example, we want to know how much a campus charges one year versus another, so we’ll store the campus name, the year, and the specific fee amount tied to that campus for that year.  
+
+Next up, degrees awarded. We need to see how many students graduate from each campus annually, broken down by year. So, we’ll track the year, the campus, and the total number of degrees given out that year at that campus.  
+
+For a deeper dive into student tracks, we need to know how many undergraduate and graduate students are enrolled in each academic discipline at each campus each year. That data will include the campus, the discipline (like biology or engineering), the year, and the number of students in both undergrad and grad programs.  
+
+Then there’s the big picture of student numbers: total enrollment per campus per year, plus full-time equivalents (FTEs). This helps us understand the overall size of each campus and the workload, so we’ll store the campus, year, total students, and FTE count.  
+
+Finally, we need to track faculty. We want to know how many staff members are working at each campus each year, so that includes the campus, the year, and the number of faculty.  
+
+To connect all this, every entry for fees, degrees, discipline enrollments, enrollment numbers, and faculty will link back to a specific campus. Each of these entities can only belong to one campus at a time, but a single campus can have multiple entries over the years. This setup lets us slice and dice the data by campus and year, which is super helpful for spotting trends and making sure we’re allocating resources the right way.

@@ -1,0 +1,13 @@
+Hey everyone, I'm working on a database design for a system that manages users, students, courses, and college registrations. Could use some feedback on the structure.
+
+So we have users in the system — each with a user_id as the primary key, plus username, mobile, email, and address. Users can have roles, and there's a Roles entity with role_id, role_name, and role_desc. The Has relationship connects users to their roles.
+
+There's also a Permission entity that seems tied to roles — it has role_id as primary key, plus per_role_id, per_module, and per_name. Not entirely sure if that's the right key structure there, but that's what I'm working with.
+
+On the academic side, we have Students with stu_id as primary key, plus name, password, mobile, address, and email. Courses exist as an entity (attributes not fully specified yet), and Colleges with col_id, col_type, and col_desc.
+
+The Registration entity tracks student registrations — reg_id is the primary key, with reg_stu_id linking to the student, plus reg_desc, reg_type, and reg_date. Users manage registrations through a Manage relationship.
+
+Finally, there's a three-way Has relationship connecting Students, Courses, and Colleges — presumably showing which student is enrolled in which course at which college.
+
+Does this structure make sense? Any obvious normalization issues or missing constraints I should consider?

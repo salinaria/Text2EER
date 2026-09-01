@@ -1,0 +1,7 @@
+Hey folks, I'm working on a database for tracking car specs and their origins — basically a global automotive catalog. Need some eyes on the structure before I start building.
+
+So the core idea: every car in the system traces back through a chain. You've got **continents** (just an ID and name), then **countries** sitting on continents (each country belongs to one continent, obviously). **Car makers** are based in countries — many makers per country, one country per maker. Each maker has a bunch of **models** in a model list (model ID, maker reference, model name). Then **car names** — these are specific make/model combos tied to a model list entry (so many car names per model). Finally, **cars_data** holds the actual specs for each individual car: MPG, cylinders, engine displacement, horsepower, weight, 0-60 time, year. Each spec row links to one car name.
+
+Keys are straightforward: ContId for continents, CountryId for countries, Id for makers, ModelId for model list, MakeId for car names, Id for cars_data. All the relationships are many-to-one going down the chain — countries to continents, makers to countries, models to makers, car names to models, specs to car names.
+
+Does this hierarchy make sense? Any redundancy I'm missing? Appreciate any feedback before I commit.

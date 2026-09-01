@@ -1,0 +1,13 @@
+You are tasked with developing a conceptual data model for a safari tour service. The model must capture key elements of the service, including customers, safari events, vehicles used, guides, bookings, emergency contacts, activities offered, and reviews.  
+
+First, consider the core entities. Customers are represented by a Customer entity with attributes: customer_id (primary key), name, phone_number, and address. Safari events are captured by a Safari entity, which includes safari_id (primary key), date, start_time, end_time, location, and price. Vehicles used in safaris are defined by a Vehicle entity with vehicle_id (primary key), model, make, and capacity. Guides, who lead safaris, are part of the Customer entity hierarchy—since both Customers and Guides share common attributes like name and can be considered types of Persons, an ISA (is-a) relationship is established where Customer and Guide specialize Person. Each Guide also has experience_years and salary as attributes.  
+
+Next, relationships between these entities are critical. A Customer can book multiple Safaris, but each Safari is associated with one Customer (1:N cardinality from Customer to Safari). Safaris are conducted using one Vehicle each, and each Vehicle is used for one Safari at a time (1:1 cardinality between Safari and Vehicle). Each Safari is led by exactly one Guide, and each Guide leads one Safari at a time (1:1 cardinality between Safari and Guide).  
+
+Bookings represent a specific booking by a Customer for a Safari, with each Booking linked to one Customer (1:1) and capturing booking_date and number_of_people. Emergency contacts are weak entities associated with a Customer, having contact_id (primary key), name, relationship, and phone_number; each EmergencyContact is linked to one Customer (1:1).  
+
+Safaris may include multiple Activities, such as walking tours or wildlife viewing, with each Activity having activity_id (primary key), name, description, and duration; this is a 1:N relationship from Safari to Activity. Customers can leave Reviews for Safaris, where each Review (a weak entity with review_id as primary key, rating, and comment) is linked to one Safari (1:N from Safari to Review) and written by one Customer (1:1 from Customer to Review).  
+
+Finally, Safaris also receive Reviews, establishing a 1:N relationship from Safari to Review.  
+
+These requirements must be translated into an E/R diagram, clearly defining all entity sets, their attributes, primary keys, relationships, cardinalities, and constraints, including the weak entities and the ISA hierarchy.

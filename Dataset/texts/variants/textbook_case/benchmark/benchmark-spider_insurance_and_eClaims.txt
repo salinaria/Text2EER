@@ -1,0 +1,7 @@
+---
+
+Design an E/R diagram for an insurance claims management system. The system tracks policyholders and the insurance policies they hold. Each customer is uniquely identified by a Customer_ID and has associated customer details on file. Customers may hold one or more policies; each policy is uniquely identified by a Policy_ID and records the customer it belongs to, a policy type code, and the start and end dates of coverage.
+
+The system also records claims. Each claim is identified by a Claim_Header_ID and captures the claim status and type codes, the policy it is associated with, the date the claim was filed, the date of settlement (if applicable), and the amounts claimed and actually paid. Each claim may be supported by one or more documents; each document record identifies its type, the date it was created, and the staff member who created it.
+
+Claims move through a processing workflow. The system defines a set of processing stages, each identified by a Claim_Stage_ID, with a name, description, and a reference to the next stage in the sequence. Each claim undergoes one or more processing events, each of which records the outcome, the stage at which it occurred, and the staff member responsible for it. Clearly define all entity sets and relationship sets needed to represent customers, policies, claims, documents, processing stages, and processing events, annotate multiplicities on relationships, and justify your formulation choices.

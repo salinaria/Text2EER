@@ -1,0 +1,13 @@
+Design an entity-relationship model for a toy retail system that tracks inventory, customer orders, and supplier relationships. Each toy in the system should have a unique identifier (toy_id), along with its name, description, price, and the manufacturer that produced it. Since toys often fall into different categories—such as action figures, board games, or stuffed animals—you’ll need a way to group them logically using a *Category* entity, which includes a unique category_id and a descriptive name.
+
+Customers who place orders must be recorded with their contact details, including a unique customer_id, name, address, phone number, and the date they registered with the store. Orders themselves are weak entities, meaning they depend on a customer for their existence, and each order should include an order_id, order date, shipping address, and total amount. When a customer places an order, we also need to track which items they’ve purchased and in what quantities, so a *Contains* relationship between *Toy* and *Order* with a quantity attribute will be essential.
+
+Not all toys are suitable for every age group, so we’ll include an *AgeGroup* entity that defines acceptable minimum and maximum ages for play, along with a description. A *SuitableFor* relationship will then link toys to the appropriate age ranges.
+
+Suppliers provide the toys we sell, so we’ll model them with a *Supplier* entity that includes supplier_id, company name, contact information, and address. The *Supplies* relationship ensures that each toy is linked to at least one supplier, while a supplier may provide many different toys.
+
+Payments for orders must also be tracked, so we’ll include a *Payment* weak entity with payment_id, payment date, method, and amount. Each payment is associated with exactly one order, and each order has exactly one payment, so the *AssociatedWith* relationship will enforce this one-to-one correspondence.
+
+Finally, employees manage the processing of orders, so we’ll model them with an *Employee* entity that includes employee_id, name, address, salary, hire date, and position. The *Manages* relationship will link each employee to multiple orders, while each order is managed by exactly one employee. Be sure to note that employee names are composite, consisting of first and last names.
+
+When designing your E/R diagram, make sure to clearly label all keys, relationships, and cardinalities to reflect these business rules accurately.

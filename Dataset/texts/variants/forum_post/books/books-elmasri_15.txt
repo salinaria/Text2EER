@@ -1,0 +1,11 @@
+Hey folks, I'm working on a maritime tracking system and could use some eyes on the data model. Here's what I'm dealing with:
+
+We've got **Ships** identified by their name (Sname) with an owner field. Each ship has a **type** — think cargo, tanker, passenger — where the type itself carries tonnage and hull details. A ship belongs to exactly one type, but a type covers many ships.
+
+Every ship has a **home port** (many ships per port, one home port per ship). Ports are weak entities keyed by name (Pname) and sit within a **State/Country** (which has a continent) and on a **Sea/Ocean/Lake**. Both of those are straight lookup tables keyed by name.
+
+Now, **ship movements** are weak entities tied to a specific ship — each movement logs longitude, latitude, and a composite timestamp (date + time). A ship has many movements over its life; each movement belongs to one ship. That's the **History** relationship.
+
+Then there's **port visits**. A visit is a weak entity keyed by start date (with an end date too). The **Ship_at_port** relationship is ternary: a ship visits a port during a specific visit. Many ships can visit many ports, but each visit record ties one ship to one port for that stay.
+
+So in summary: ships, their types, home ports, movements, and port visits — all linked to geographic hierarchies. Need to nail the weak entity dependencies and those ternary cardinalities. Any glaring issues or cleaner ways to model the visit window?

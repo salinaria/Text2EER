@@ -1,0 +1,35 @@
+Hey everyone, I could really use some help designing a database for a church/community organization. I've got a decent idea of what I need but I'm struggling with how to structure some of the relationships and weak entities. Here's the rundown:
+
+**Core Entities**
+
+We've got a **Person** table at the center — that's the base for everyone in the system. It stores `person_id` (primary key), `first_name`, `last_name`, and `birthdate`.
+
+From Person, we specialize into three subtypes using an ISA hierarchy:
+
+- **Member** — has `member_id` (PK) and `join_date`.
+- **Clergy** — has `clergy_id` (PK), `title`, and `ordination_date`. This is a weak entity, so it depends on Person for its identity.
+- **Volunteer** — has `volunteer_id` (PK) and `task`. Also a weak entity depending on Person.
+
+**Events & Donations**
+
+We need to track **Events** with `event_id` (PK), `event_name`, `event_date`, and `location`.
+
+Then there's **Donation** — this is a weak entity (it depends on Person for its identity via the "makes" relationship). It stores `donation_id` (PK), `amount`, `date`, and `description`. It also has a composite address made up of `street`, `city`, `state`, and `zip`.
+
+**Offerings**
+
+**Offering** is another weak entity. It tracks `offering_id` (PK), `date`, and `amount`. It's tied to both the Event and the Donation through a ternary relationship.
+
+**Relationships**
+
+Here's where I'm a bit unsure — these are the relationships I think we need:
+
+- **attends** — connects Member to Event. One Member can attend many Events (1:N).
+- **officiates** — connects Clergy to Event. One Clergy can officiate at many Events (1:N).
+- **makes** — connects Person to Donation. One Person can make many Donations (1:N).
+- **participates_in** — connects Volunteer to Event. This is many-to-many (N:N) since a volunteer can participate in many events and an event can have many volunteers.
+- **contributes** — connects Member to Offering. One Member can contribute to many Offerings (1:N).
+- **manages** — connects Volunteer to Donation. One Volunteer can manage many Donations (1:N).
+- **receives** — this is a ternary relationship connecting Event, Donation, and Offering. One Event can receive many Donations and many Offerings (1:N:N).
+
+I'm mostly stuck on how to properly model the weak entities and that ternary "receives" relationship. Any guidance on the E/R diagram or normalization would be super appreciated!

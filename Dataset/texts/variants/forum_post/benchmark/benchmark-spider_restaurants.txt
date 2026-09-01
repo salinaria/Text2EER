@@ -1,0 +1,11 @@
+Okay, let's get this database designed. We need to capture key info for a restaurant chain, so let's start with the basic building blocks. 
+
+First, there's the GEOGRAPHIC entity. It needs to represent where things are—cities, counties, regions. So attributes: CITY_NAME (primary key, since each city is uniquely identified), COUNTY, and REGION. That makes sense because a restaurant's city, county, and region are important for location-based info, and each city can only be in one of these regions, right?
+
+Then the RESTAURANT entity. Every restaurant in the chain needs its own details. Attributes: ID (primary key, unique identifier), NAME (the restaurant's name, must be distinct), FOOD_TYPE (like Italian, Mexican, etc.), CITY_NAME (foreign key linking to GEOGRAPHIC, since a restaurant is in one city), and RATING (how customers rate it, maybe a numerical value). The CITY_NAME here connects to GEOGRAPHIC, which makes sense because the same city can have multiple restaurants.
+
+Next, the LOCATION entity. This is about the specific address of a restaurant. Attributes: RESTAURANT_ID (primary key, since each restaurant has one main location), HOUSE_NUMBER (street number), STREET_NAME (name of the street), and CITY_NAME (foreign key to GEOGRAPHIC, since the address is in one city). This links directly to GEOGRAPHIC too, so a single city can have lots of restaurant locations.
+
+Now, relationships. A RESTAURANT can only be in one geographic area (like a specific city-county-region combination), but a geographic area can have many restaurants. So RESTAURANT_to_GEOGRAPHIC is N:1 (many restaurants to one geographic area). Similarly, a LOCATION (a specific restaurant's address) is tied to one geographic area, but a geographic area has many location entries. So LOCATION_to_GEOGRAPHIC is also N:1. 
+
+Putting it all together, these entities and relationships should cover the core needs: tracking restaurant basics, their addresses, and where they’re located, with all the necessary details to make sense of the spatial and operational data. No need to overcomplicate—keep it straightforward but complete.

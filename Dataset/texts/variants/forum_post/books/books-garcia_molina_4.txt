@@ -1,0 +1,13 @@
+I’m trying to sketch out a university‑level data model that captures courses, labs, and the departments that offer them. The core entity is **Courses**, which we’ll store using a **Course Number** as its primary key (so every course is uniquely identified by its number). Because it’s a weak entity, a course’s existence is tied to some parent context—think of it as being defined within the broader program or term structure, though that parent isn’t modeled here. Each course also has a **Room** attribute so we can track where the class meets.
+
+On top of that we have **Lab Courses**, which are a specialized form of courses. They inherit everything a regular course has (number, room, etc.) but add an extra piece of information: **Computer allocation**. This is an ISA relationship where every Lab Course is also a Course, but not every Course is a Lab Course.
+
+Departments are represented by the **Depts** entity. Each department has a **Name** (its primary key) and a **Chair**—the person who leads the department. A department can be responsible for many courses, while each individual course is offered by exactly one department. This is captured by the **GivenBy** relationship, which links Courses to Depts with a many‑to‑one cardinality (many courses per department, one department per course). Participation isn’t specified, so a course could theoretically exist without a department, but in practice you’d expect every course to be given by a department.
+
+Putting it all together, the model lets us:
+
+* Identify each course by its number, note its classroom, and, for labs, specify how many computers are needed.  
+* Track which department is responsible for delivering each course.  
+* Distinguish regular courses from lab‑based ones while preserving the shared course attributes.  
+
+I’d love to get some feedback on whether this captures the necessary constraints and if there are any additional relationships or attributes I should consider.

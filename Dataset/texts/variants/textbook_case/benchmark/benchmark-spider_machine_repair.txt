@@ -1,0 +1,9 @@
+Your task is to design an Entity-Relationship (E/R) diagram for a maintenance tracking system. Think of it as modeling the workflow of a repair shop where machines periodically need fixes. You'll need to represent repairs, machines, and technicians as the core entities.
+
+Start by defining the repair entity, which captures each maintenance job with a unique ID, a descriptive name, and the date it was initiated—along with any additional notes. Next, model the machine entity to track the equipment undergoing repairs. Each machine should have attributes like a unique ID, the year it was manufactured, its operational class, the team responsible for it, its series designation, a value-based scoring system, and a quality ranking metric.
+
+Now consider the people involved: technicians are the skilled workers who perform these repairs. Each technician should be represented by an ID, name, team assignment, their start year with the company, and their current age.
+
+The glue holding this all together is the repair assignment relationship. This acts as a junction that links a technician to a specific repair and the machine involved. A technician can handle multiple repairs over time, but each repair is assigned to exactly one technician. Similarly, a repair might require work on multiple machines, but each machine involved in a repair is tied to exactly one repair instance.
+
+When you design your E/R diagram, make sure to clearly label these entities and relationships, along with their attributes and cardinalities. This will give you a solid foundation to track which technician is fixing which machine as part of which repair job.

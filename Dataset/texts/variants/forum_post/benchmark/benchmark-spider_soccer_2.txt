@@ -1,0 +1,5 @@
+The database captures data related to college recruitment processes. A **College** entity tracks institution details with attributes for name (cName), state, and enrollment (enr). Each college is uniquely identified by its name. A **Player** entity records athlete information, including a unique identifier (pID), full name (pName), number of yellow cards (yCard), and high school (HS). 
+
+A **Tryout** entity documents individual athlete evaluations, with attributes linking to the player (pID), college (cName), position sought (pPos), and the outcome (decision). The primary key for Tryouts is the player’s ID (pID), ensuring each tryout is tied to a single player. 
+
+Relationships connect **Tryout** to **College** in a one-to-many fashion (one college may host multiple tryouts), and to **Player** in a one-to-many manner (a player may participate in multiple tryouts). These links enforce that each tryout is associated with exactly one college and one player.

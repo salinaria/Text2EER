@@ -1,0 +1,13 @@
+Hey everyone, I'm working on a military logistics database and could use some eyes on the design. Here's what I'm trying to model:
+
+We've got armories that each have an identification number and a required security clearance level. Each armory is managed by exactly one officer, and each officer manages exactly one armory — so that's a straight one-to-one. Officers have ranks, obviously.
+
+Barracks are another piece: they have a name, size, and capacity. Officers can manage multiple barracks, and a barracks can have multiple officers overseeing it, so that's many-to-many. Separately, civilians handle barracks maintenance — also many-to-many since a civilian crew might service several barracks and a barracks might need multiple maintenance teams. Civilians have SSN, name, and employee type.
+
+Soldiers live in barracks — each soldier is assigned to one barracks, but a barracks houses many soldiers. Soldiers carry SSN, name, height, weight, and their own security clearance. They also belong to divisions, and this is many-to-many: a soldier can be attached to multiple divisions (maybe joint task forces?), and a division has many soldiers.
+
+Divisions have a name and responsibilities. Each division gets assigned equipment — one division, many pieces of equipment. Equipment has serial number, weight, type, and required license. That same equipment also gets stored in armories (many-to-many, since an armory holds lots of gear and a piece of gear might be split across locations? Or maybe just tracked across armories). Engineers maintain equipment — many-to-many again, engineers have a specialty field.
+
+Finally, rations: each division gets assigned multiple ration types, each with a type and inventory ID. One division, many rations.
+
+Does this structure make sense? Any glaring normalization issues or missing constraints? Appreciate any feedback.

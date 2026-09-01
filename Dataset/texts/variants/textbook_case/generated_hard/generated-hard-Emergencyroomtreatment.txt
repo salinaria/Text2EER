@@ -1,0 +1,16 @@
+For this exercise, we’ll design an Entity-Relationship (E/R) diagram for a healthcare management system that tracks patient records, medical diagnoses, treatments, and staff interactions. The system must accurately capture core clinical information while supporting relationships between patients, medical professionals, and treatment processes.
+
+First, we need to model the **Patient** entity, which stores fundamental demographic details like `patient_id` (primary key), `name`, `date_of_birth`, `gender`, and `address`. Since patients often have multiple medical records, we’ll include a **MedicalRecord** entity—this is a weak entity dependent on **Patient**, meaning each record must be linked to a single patient but can have multiple entries per patient. Each record will include `record_id` (primary key), `date_created`, and a `description`, with a one-to-many relationship to **Patient** (one patient can have many records).
+
+Next, we’ll model the **Staff** entity, which serves as a base for specialized roles like doctors and nurses. Staff members have a `staff_id` (primary key), `name`, `role`, and `department`, but we’ll also need to distinguish between doctors and nurses through inheritance. **Doctor** and **Nurse** are weak entities that extend **Staff**, requiring a foreign key (`staff_id`) to link back to their parent record. Doctors will include a `specialization`, while nurses will have a `rank`.
+
+The system must also track **Diagnosis**, **Symptom**, and **Treatment** entities, each with their own attributes. A **Diagnosis** has a `diagnosis_id`, `diagnosis_name`, `description`, and `severity`, while a **Symptom** includes `symptom_id`, `symptom_name`, and `description`. **Treatment** will store `treatment_id`, `treatment_name`, and `description`. Additionally, **Medication** will be modeled with `medication_id`, `medication_name`, and `dosage` to document what medications are prescribed alongside treatments.
+
+Key relationships include:
+- A **Patient** can have multiple **Diagnoses** (e.g., a patient may receive several diagnoses during a visit), but each diagnosis is tied to one patient.
+- A **Patient** may exhibit multiple **Symptoms**, and each **Diagnosis** can present with one or more symptoms (e.g., diabetes may present with symptoms like fatigue and thirst).
+- **Staff** (doctors, nurses, etc.) can treat multiple **Patients**, and a **Patient** can receive care from multiple staff members (e.g., a doctor and a nurse may both attend to a patient).
+- **Staff** administer **Treatments** to **Patients**, with a single patient receiving multiple treatments (e.g., medication and therapy).
+- **Treatments** may require multiple **Medications**, while a medication can be part of several treatments.
+
+Finally, the diagram should clearly reflect the hierarchical nature of staff roles (e.g., Doctor *is-a* Staff) and ensure weak entities like **MedicalRecord** and **Doctor** are properly linked to their owning entities. The goal is to create a flexible yet structured model that supports clinical workflows while maintaining data integrity.

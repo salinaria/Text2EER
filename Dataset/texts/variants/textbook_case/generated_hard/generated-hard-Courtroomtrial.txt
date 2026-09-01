@@ -1,0 +1,1 @@
+Construct an E/R schema for a courtroom system. Clearly define all entity sets and relationship sets needed to represent persons, judges, lawyers, defendants, plaintiffs, witnesses, cases, evidence, and verdicts, and justify your design choices. Context: Courtroom trial

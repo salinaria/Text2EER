@@ -1,0 +1,27 @@
+We need a relational model that captures the whole operation of the business, so the schema will include seven core entities: Offices, Employees, Customers, ProductLines, Products, Orders, and Payments.  
+
+For the Offices entity the key is officeCode, and it also stores the city, phone, address lines, state, country, postalCode, territory and a field that indicates where the office is physically located (officeLocation).  
+
+The Employees entity is keyed by employeeNumber. Each employee has a last name, first name, extension, email, a job title, and a reports‑to employeeNumber that points to another employee. The employee also belongs to a single office, identified by officeCode.  
+
+Customers are identified by customerNumber. Their data includes the customer’s name, contact first and last names, phone, address lines, city, state, postal code, country, a sales rep employee number (which points to an employee), a credit limit, and a customer location.  
+
+ProductLines are keyed by productLine and contain a text description, an HTML description and an image.  
+
+Products use productCode as their primary key. They have a name, scale, vendor, description, quantity in stock, buy price, MSRP, and a foreign key productLine that ties each product to one product line.  
+
+Orders are identified by orderNumber. Each order records the order date, required date, shipped date, status, comments and the customer number of the customer who placed it.  
+
+Payments are keyed by checkNumber and store the payment date, amount and the customer number that made the payment.  
+
+The relationships among these entities must respect the following cardinalities:  
+
+- Employees report to exactly one other employee (a one‑to‑many self‑reference).  
+- Each employee works at one office, but an office can have many employees (many‑to‑one).  
+- Each customer is assigned one sales rep employee, while a single employee can serve many customers (many‑to‑one).  
+- Every product belongs to one product line, and a product line can contain many products (many‑to‑one).  
+- The association between Products and Orders is many‑to‑many, meaning any product can appear in many orders and any order can contain many products.  
+- Each order is linked to exactly one customer, but a customer can have many orders (many‑to‑one).  
+- Each payment belongs to one customer, and a customer can have many payments (many‑to‑one).  
+
+All primary keys are unique and not null, and each foreign key must reference the appropriate primary key to enforce referential integrity. The final diagram should show all entities with their attributes, the primary keys highlighted, and the relationship lines annotated with the cardinalities described above.

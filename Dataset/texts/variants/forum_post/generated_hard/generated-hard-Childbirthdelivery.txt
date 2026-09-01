@@ -1,0 +1,28 @@
+Hey everyone, I'm working on a database design for a maternity/delivery tracking system and could use some eyes on the ER model before I start building tables. Here's what I'm trying to capture:
+
+**Core entities:**
+- **Patient** — patient_id (PK), name, address, phone_number
+- **Obstetrician** — doctor_id (PK), specialty, clinic_address
+- **Midwife** — midwife_id (PK), years_of_experience, certification_level
+- **Delivery** — delivery_id (PK), delivery_date, delivery_time, delivery_method, location, gestational_age_at_birth — this is a weak entity
+- **Baby** — baby_id (PK), birth_weight, apgar_score, sex, birth_order
+- **Medication** — medication_id (PK), medication_name, dosage
+- **Complication** — complication_id (PK), complication_name, severity — also weak
+- **Hospital** — hospital_id (PK), hospital_name, address
+
+**Relationships:**
+- A delivery **involves** exactly one patient (1:1)
+- A delivery is **supervised_by** one obstetrician, but an obstetrician can supervise many deliveries (1:N)
+- A delivery is **assisted_by** one midwife, midwife can assist many deliveries (1:N)
+- A delivery **results_in** one or more babies (1:N — for multiples)
+- A delivery **uses** zero or more medications (1:N)
+- A delivery **suffers_from** zero or more complications (1:N)
+- A delivery **occurs_at** exactly one hospital (1:1)
+
+**ISA hierarchy:** Both Obstetrician and Midwife specialize HealthcareProvider (so they share common provider attributes if we go that route).
+
+The weak entity thing on Delivery and Complication — I'm assuming they're existence-dependent on something (probably Delivery for Complication, but Delivery itself... maybe on Patient? Or Hospital?).
+
+Anyone see gaps or have suggestions on the weak entity identifying relationships? Also wondering if Baby should be weak on Delivery since birth_order only makes sense within a delivery.
+
+Thanks in advance!

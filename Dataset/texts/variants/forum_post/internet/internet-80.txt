@@ -1,0 +1,5 @@
+Develop a high-level database design for a student examination management system. The design must support storage and retrieval of information about students, exams, and record cards, with explicit primary keys and annotated relationship multiplicities. Draw the E/R diagram and explain your assumptions.
+
+The Student entity carries StudentID as its primary key, along with Phone, DOB, a composite Name made up of Fname and Lname, and a composite Address composed of No, City, and Street. The Exam entity uses StudentID as its primary key and includes Subject and Exam No. as additional attributes. The Record Card entity has Record No. as its identifier, plus Subject, Name, and Score attributes.
+
+A relationship labeled sit for connects Student to Exam, with the cardinality that one Student relates to many Exams. Another relationship called record connects Exam to Record Card, with the cardinality that one Exam relates to many Record Cards. Make sure these multiplicities are clearly marked on your diagram, and state any assumptions you make about how these entities interact in practice.

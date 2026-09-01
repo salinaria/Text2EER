@@ -1,0 +1,7 @@
+Your task is to design an entity-relationship (E/R) schema for a simple hotel booking system. At the core, you’ll need two main entity sets: **Rooms** and **Reservations**, each with clearly defined attributes and constraints.
+
+For Rooms, each occurrence must have a unique identifier (RoomId) and should track details like the room’s name, number of beds, bed type, maximum occupancy, base price, and decorative style. This ensures we can categorize and price rooms appropriately.
+
+For Reservations, each record must carry a unique reservation code and reference exactly one room (since a reservation is tied to a specific room). It should also store check-in and check-out dates, the negotiated rate, and basic guest information such as last name, first name, and the number of adults and children in the party.
+
+The relationship between Reservations and Rooms—named **References_Reservations_to_Rooms**—is straightforward: one room can be referenced by many reservations over time (for example, Room 204 might have 15 separate bookings in a month), but each reservation applies to only one room. Your E/R diagram should reflect this one-to-many cardinality clearly.

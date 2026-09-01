@@ -1,0 +1,1 @@
+Construct an E/R schema for a movie review system. Clearly define all entity sets and relationship sets needed to represent movies, reviewers, and ratings, and justify your design choices. Context: Friday night movie club

@@ -1,0 +1,13 @@
+The database should track individuals, religious institutions, and their connections through marital events.  
+
+**People** are central to the system, each identified uniquely by a People_ID. Their details include a name, country of origin, gender (male or female), and age. This entity serves as a reference for individuals involved in weddings.  
+
+**Churches** are recorded with a unique Church_ID, along with their name, the organization responsible for founding them, the date they were established, and any historical lineage (e.g., if they originated from another church). This captures the institutional context of marriages.  
+
+**Weddings** are tied to a specific Church_ID, marking the location where the event occurs. Each wedding also identifies a male and female participant via their People_IDs, representing the couple uniting. The year of the wedding is noted to contextualize the event’s timeline.  
+
+Relationships connect these entities:  
+- A **wedding** links to **multiple people** (via References_wedding_to_people), indicating attendees or participants. Each person is associated with **only one wedding**, ensuring exclusivity in this connection.  
+- A **wedding** is tied to **one church** (References_wedding_to_church), reflecting the venue’s role. A single church may host **multiple weddings** across different years.  
+
+This structure ensures clarity in tracking marital events, their participants, and institutional ties while adhering to the constraints of one-to-many and many-to-one relationships.

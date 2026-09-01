@@ -1,0 +1,36 @@
+Hey everyone, I'm building a database for a safari booking platform and want to make sure my schema is solid before I start implementing. Here's what I've got so far — would love your thoughts on whether I've modeled the relationships and constraints correctly.
+
+**Entities:**
+
+- **Customer** — identified by `customer_id`. Attributes: `name`, `phone_number`, `address`.
+- **Safari** — identified by `safari_id`. Attributes: `date`, `start_time`, `end_time`, `location`, `price`.
+- **Vehicle** — identified by `vehicle_id`. Attributes: `model`, `make`, `capacity`.
+- **Guide** — identified by `guide_id`. Attributes: `first_name`, `last_name` (composite name), `language`, `experience_years`, `salary`.
+- **Booking** — identified by `booking_id`. Attributes: `booking_date`, `number_of_people`.
+- **EmergencyContact** — a weak entity identified by `contact_id`. Attributes: `name`, `relationship`, `phone_number`. It depends on a Customer.
+- **Activity** — identified by `activity_id`. Attributes: `name`, `description`, `duration`.
+- **Review** — a weak entity identified by `review_id`. Attributes: `rating`, `comment`. It depends on a Customer (for the "Gives" relationship) and also on a Safari (for the "Receives" relationship).
+
+**Relationships:**
+
+- **Books** — a Customer can book many Safaris (1:N).
+- **Gives** — a Customer gives exactly one Review (1:1). Wait, that seems odd — does a customer only give one review total, or one per safari? I modeled it as 1:1 with Review, but that might be wrong.
+- **Uses** — each Safari uses exactly one Vehicle (1:1).
+- **Assigned** — each Safari is assigned exactly one Guide (1:1).
+- **Belongs_To** — each Booking belongs to exactly one Customer (1:1).
+- **Includes** — a Safari includes many Activities (1:N).
+- **Has** — a Customer has exactly one EmergencyContact (1:1).
+- **Receives** — a Safari receives many Reviews (1:N).
+
+**ISA Hierarchy:**
+
+Both Customer and Guide specialize from a Person entity. So Person is the superclass, and Customer and Guide are subclasses.
+
+A few things I'm unsure about:
+
+1. The **Gives** relationship is 1:1 between Customer and Review. Should a customer really only ever write one review in the whole system? Or should it be 1:N so a customer can review multiple safaris?
+2. **Review** is a weak entity, but it seems to depend on both Customer and Safari. Is that valid, or should I make it a strong entity with foreign keys?
+3. The **Has** relationship says a Customer has exactly one EmergencyContact. That feels restrictive — in real life, customers might have multiple emergency contacts. Should I change it to 1:N?
+4. For the **ISA** hierarchy, do I need a Person entity with its own attributes, or can I just treat Customer and Guide as separate entities with overlapping attributes?
+
+Would really appreciate any feedback on these decisions. Thanks!

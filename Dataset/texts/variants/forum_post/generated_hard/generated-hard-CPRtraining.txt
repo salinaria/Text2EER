@@ -1,0 +1,13 @@
+Hey everyone, I'm working on a database design for a CPR training program and could use some input on the structure. Here's what I need to capture:
+
+We have people in the system — each person has an ID, name, and address. Some of these people are CPR instructors, which is a specialization of Person, and they have an instructor ID plus a certification level. Instructors teach courses, and each course has an ID, name, and duration. An instructor can teach multiple courses, but each course is taught by exactly one instructor.
+
+Courses are delivered through training sessions. Each session has its own ID, date, and location. A session covers exactly one course, and a course can be covered by multiple sessions. People can attend multiple sessions, and sessions can have multiple attendees — so that's a many-to-many relationship.
+
+Each session also uses AED devices. A session must have at least one device, and a device can be used in multiple sessions. Devices have an ID, model, manufacturer, and maintenance date.
+
+When someone completes a course through a session, they earn a certification. Certifications are weak entities identified relative to the person, with their own certification ID, issue date, and expiration date. A person can earn multiple certifications (one per course), and each certification ties back to a specific course.
+
+People can also have emergency contacts. These are weak entities tied to a person — each person can have multiple contacts, but a contact belongs to exactly one person. Contacts have a composite name (first and last) plus a relationship field.
+
+Does this structure make sense? Any suggestions on cardinalities or missing constraints would be great. Thanks!

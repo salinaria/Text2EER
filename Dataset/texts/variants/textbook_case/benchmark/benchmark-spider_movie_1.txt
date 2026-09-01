@@ -1,0 +1,21 @@
+To design an E/R diagram for a movie rating system, we begin by identifying the core entities and their relationships that underpin the system’s functionality. The primary entities are *Movie*, *Reviewer*, and *Rating*, each with specific attributes to capture essential information.  
+
+First, the *Movie* entity represents a film or motion picture. It requires attributes to uniquely identify each movie and capture descriptive details:  
+- `mID` (primary key) to uniquely distinguish between different movies.  
+- `title` for the movie’s name.  
+- `year` to indicate the release year.  
+- `director` to specify the filmmaker responsible.  
+
+Next, the *Reviewer* entity captures individuals who rate movies. It includes:  
+- `rID` (primary key) to uniquely identify each reviewer.  
+- `name` for basic personal identification.  
+
+The *Rating* entity links reviewers to the movies they rate, containing attributes to record the rating itself and its context:  
+- `rID` (foreign key referencing *Reviewer*) to associate the rating with a specific reviewer.  
+- `mID` (foreign key referencing *Movie*) to link the rating to the specific movie.  
+- `stars` to represent the rating value (e.g., 1–5 stars).  
+- `ratingDate` to track when the rating was submitted.  
+
+Two key relationships connect these entities. The first, *GIVES_RATING*, links *Reviewer* to *Rating*. A reviewer can provide multiple ratings (many-to-many from the reviewer’s perspective), but each rating is given by exactly one reviewer (one-to-many from the rating’s perspective). The second relationship, *RECEIVES_RATING*, links *Rating* to *Movie*. A movie can receive many ratings (many-to-many from the movie’s perspective), but each rating applies to exactly one movie (one-to-many from the rating’s perspective).  
+
+These entities and relationships collectively capture the necessary information for tracking who rated which movies, when, and how, forming the foundation for an E/R diagram that models the system’s core behavior.

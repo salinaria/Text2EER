@@ -1,0 +1,9 @@
+Hey everyone, I'm working on a database design for an insurance tracking system and could use some feedback on the structure. Here's what I'm dealing with:
+
+We need to track employees — each has an SSN (that's our primary key), their name, and a lot number. Then there are dependents, which are weak entities tied to employees. Each dependent has a name (primary key within their owning employee) and age. 
+
+On the policy side, we have insurance policies identified by PolicyID with a cost attribute. Employees purchase policies — that's a many-to-many relationship I'm calling Purchaser. Then policies can have dependents listed as beneficiaries, which is another many-to-many relationship (Beneficiary) between policies and dependents.
+
+The tricky part is modeling dependents as weak entities — they only exist in the context of an employee, but they also participate in the Beneficiary relationship with policies. I'm thinking the identifying relationship for dependents is with employees, but then they also need to link to policies independently.
+
+Does this structure make sense? Any concerns about the weak entity participating in two relationships like this? Appreciate any thoughts!

@@ -1,0 +1,11 @@
+We’re building a database to track mental health care services, centered around patients, their therapists, appointments, and related clinical and administrative data. Each patient has a unique ID, full name, date of birth, phone number, and a full address made up of street, city, state, and zip code. A patient must be linked to exactly one insurance policy, which includes a policy number, the insurance company’s name, and coverage details—this relationship is mandatory on both sides.
+
+Each therapist is uniquely identified by their therapist ID and also carries a license number and a specialization field. Therapists write session notes, and each note is tied to exactly one therapist, while a therapist can write many notes over time.
+
+Appointments are weak entities—they depend on a patient and a therapist and carry an appointment ID, date and time, duration, and optional clinical notes. Every appointment must be scheduled for by exactly one patient and exactly one therapist, though a patient or therapist may have many appointments. Each appointment can generate exactly one billing record (also a weak entity), and each billing record is associated with exactly one appointment but may be linked to multiple patients over time—billing records include a bill ID, amount due, and dates for when the bill was issued and paid.
+
+Diagnoses are stored with a unique diagnosis code, name, and description, and each patient may receive one or more diagnoses, while each diagnosis can apply to many patients. Similarly, medications (with medication ID, name, dosage, and route) are prescribed to patients: one patient can be prescribed many medications, and any medication might be prescribed to multiple patients.
+
+Session notes are also weak entities, dependent on an appointment and written by a therapist. Each session note is tied to exactly one appointment and one therapist, and while one appointment may have only one session note, each therapist can produce many notes. Billing records are also weak and tied to appointments, but they may be associated with multiple patients due to shared coverage or billing arrangements.
+
+This design ensures that all clinical, administrative, and logistical aspects of therapy care are captured with clear ownership, dependencies, and cardinality constraints.

@@ -1,0 +1,13 @@
+Hey folks, I'm working on a family tree database and could use some eyes on the design. Here's what I'm trying to model:
+
+We've got a core **Person** entity — everyone in the system is a person, identified by their **Name** and **Address** together as the primary key. Those are the only attributes at the person level.
+
+Then there are three specialized roles that inherit from Person: **Child**, **Father**, and **Mother**. So Child, Father, and Mother are all ISA subclasses of Person. That means every child, father, and mother has a name and address via the Person supertype.
+
+Relationships:
+- **ChildOf** links a Child to a Person (their parent). A child can have multiple parents (many), and a person can be parent to multiple children (many). So it's many-to-many between Child and Person.
+- **FatherOf** connects a Father to their Child. Each father can have many children, but each child has exactly one father in this model — so Father is "one" on its side, Child is "many".
+- **MotherOf** works the same way: one mother per child, but a mother can have many children. Mother side is "one", Child side is "many".
+- **Married** links a Father to a Mother. It's a one-to-one relationship — each father married to at most one mother, each mother to at most one father.
+
+That's the gist. Does this structure make sense for tracking family units, or am I overcomplicating the ISA hierarchy? Appreciate any feedback.

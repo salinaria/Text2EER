@@ -1,0 +1,19 @@
+We need a database that keeps track of point‑of‑sale activity, the people who use the system, the suppliers that provide goods, the items being sold, and the bills that are generated.  
+
+The POS table should hold an invoice number, a reference to the product involved, the supplier that supplied it, the bill amount, the unit price, the quantity sold and the calculated subtotal.  
+
+The Users table will store a user ID, a username, a password, the person’s name and their designation or role within the organization.  
+
+Suppliers are represented by a supplier ID, the supplier’s name, their address, the type of material they provide and a contact number.  
+
+Products need a product name, a product ID, the date they were last updated, the current stock level, a unit price and a selling price.  
+
+Bills are kept as a separate entity; they will be linked to the other tables through relationships.  
+
+A login relationship ties each user to a POS terminal: many users can log in to the same terminal, but each login session is associated with exactly one POS.  
+
+A generates relationship connects users to the bills they create: a single user can generate many bills, while each bill is produced by one user.  
+
+Finally, a has relationship links suppliers, POS terminals, products and bills. A supplier can be associated with many POS entries (one‑to‑many), each POS entry is tied to one supplier, a product can appear in many POS records (many‑to‑one from POS to product), and a bill can be linked to many POS entries while each POS entry belongs to exactly one bill.  
+
+Together these tables and relationships will allow the system to record sales, track inventory, manage supplier information and keep a clear audit trail of who created each bill.

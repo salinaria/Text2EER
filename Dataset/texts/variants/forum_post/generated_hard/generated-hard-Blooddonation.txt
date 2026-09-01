@@ -1,0 +1,17 @@
+I'm working on designing a database for a blood bank management system and could use some help thinking through the structure. The system needs to track donors, blood banks, donation events, and recipients, along with the supporting processes like donations, blood bags, test results, and employees. Let me walk through what I'm thinking so far.
+
+We need to store information about **donors**, each uniquely identified by a donor_id, with attributes like blood_type, rh_factor, and phone_number. Donors attend **donation events**, and each event has its own event_id, event_date, event_location, and capacity. A single donation event can be attended by multiple donors, but each donor attends only one event.
+
+Donors also **donate to blood banks**. Each blood bank is identified by bank_id and has a bank_name and address. A donor can donate to multiple blood banks over time, but each donation is tied to one blood bank.
+
+Blood banks **serve recipients**. Recipients are uniquely identified by recipient_id and have a composite name (first_name and last_name), illness, and priority. A blood bank can serve many recipients, but each recipient is served by one blood bank.
+
+Each **donation** is a weak entity identified by donation_id, with donation_date, volume, and hemoglobin_level. It's associated with exactly one donor and creates exactly one **blood bag**. Blood bags are also weak entities with bag_id, collection_date, and expiration_date. Each blood bag is given to one recipient, and each recipient receives one blood bag.
+
+Blood bags also **undergo test results**. Test results are weak entities with test_id, test_date, test_type, and result. Each blood bag has one test result, and each test result belongs to one blood bag.
+
+Finally, blood banks **employ employees**. Each employee is identified by employee_id and has position and salary. A blood bank can employ many employees, but each employee works for one blood bank.
+
+I'm thinking through the relationships and cardinalities now, particularly around the weak entities and how they tie back to their owners. Does this approach make sense, or am I missing any key connections? Any thoughts on how to represent these associations cleanly in an E/R diagram?
+
+Context: Skiing event

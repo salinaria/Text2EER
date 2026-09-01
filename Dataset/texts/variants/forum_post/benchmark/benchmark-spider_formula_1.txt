@@ -1,0 +1,23 @@
+We need a database to model Formula 1 racing data, centered around circuits, races, drivers, constructors, and their performance outcomes. Circuits are the venues where races happen—each has a unique ID, a reference code, a name, location details (including latitude, longitude, and altitude), country, and a URL for more info. Every race belongs to exactly one circuit, and a circuit can host many races over time.
+
+Each race is uniquely identified by its race ID and includes metadata like year, round number, name, date, time, and a URL. A race can have many results, driver standings, constructor standings, constructor results, qualifying entries, pit stops, and lap times—each tied to that specific race.
+
+Drivers are people with unique IDs, including personal info like forename, surname, date of birth, nationality, and optional number and code. A driver can appear in many races, through results, driver standings, qualifying, pit stops, and lap times—but each entry ties them to exactly one driver record.
+
+Constructors are teams (e.g., Ferrari, Mercedes), each with its own ID, reference, name, nationality, and URL. They appear in results, constructor standings, constructor results, and qualifying entries, always linked to one constructor per record.
+
+Status is a simple lookup table explaining why a driver or constructor finished (or didn’t finish) a race—used by the results table via a status ID.
+
+Seasons track which years are covered in the dataset, with just the year and a URL—used more as metadata than in direct relationships.
+
+Results capture every driver’s finishing performance in a race: grid position, final position, points, laps completed, race time, fastest lap info, and status. Each result links to exactly one race, one driver, one constructor, and optionally one status.
+
+Driver standings record how drivers ranked in the championship *after* each race, with points, position, position text (e.g., “1”), and wins counted up to that race. Each driver standing entry ties to one race and one driver.
+
+Constructor standings do the same for teams, aggregating points and wins across their drivers per race. Constructor results, meanwhile, record points and status *for the constructor as a whole* in a race—distinct from the sum of their drivers’ individual results.
+
+Qualifying records each driver’s performance in the qualifying sessions (Q1, Q2, Q3), including position and session times, linked to the race, driver, and constructor they represented.
+
+Pit stops log each stop a driver made during a race—lap number, stop number, time of day, duration, and milliseconds—tied to both race and driver. Similarly, lap times capture per-lap performance, including lap number, position during the lap, lap time, and milliseconds—also tied to race and driver.
+
+All relationships are many-to-one: for example, many results point to one race, many driver standings point to one race, many pit stops point to one race, etc. This ensures referential integrity while allowing flexible querying across races, drivers, and teams.

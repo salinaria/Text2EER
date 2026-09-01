@@ -1,0 +1,11 @@
+Design a database to support a community gardening cooperative. Each gardener must be uniquely identified by an ID and tracked by name, experience level, and full address. Gardeners maintain one or more garden beds, which are identified by a bed ID and described by their location, soil type, and size. A gardener may use multiple tools, each recorded with a tool ID, name, type, and condition.
+
+Each bed hosts a variety of plants, each identified by a plant ID and described by common and scientific names, sunlight needs, and watering frequency. Plants are assigned to beds with a one-to-many relationship—each bed can contain many plant types, but each plant resides in exactly one bed. Certain plants are vegetables, inheriting all plant attributes but with an added harvest time field.
+
+Gardeners also apply fertilizers to their plants, where each fertilizer is tracked by ID, name, nutrient ratio, and recommended application frequency. Since plants have varying nutritional needs, multiple fertilizers can be used across different plants, and a single plant may require multiple fertilizer types over time.
+
+Pests pose a recurring challenge, so each pest entry includes a pest ID, name, description, and expected damage level. When an infestation occurs, it is recorded as a weak entity with its own infestation ID, date detected, and severity level. Each infestation affects multiple plants and may be caused by multiple pests, while each plant can suffer from multiple infestations over time.
+
+Treatments are applied to control infestations and are modeled as weak entities linked to specific infestations. Each treatment has a treatment ID, type, and application date, and a single infestation may receive multiple treatments during its lifecycle.
+
+Finally, the cooperative tracks harvests: each vegetable instance is linked to the gardener who harvested it. Since multiple vegetables can be harvested by one gardener, and a gardener harvests many vegetables over time, this relationship reflects the cooperative’s yield.

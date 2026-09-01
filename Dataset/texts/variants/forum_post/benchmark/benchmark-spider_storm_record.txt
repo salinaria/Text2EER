@@ -1,0 +1,9 @@
+Hey folks, I'm trying to design a database to track storm data, particularly which regions are affected by which storms and how severely. The core idea is to have a way to record details about individual storms—like their name, active dates, maximum wind speed, the damage they caused in millions, and the number of deaths. Each storm would need a unique identifier to keep things straight.
+
+Then, there’s the regions. Each region should have its own unique ID, a region code (probably something short like a state abbreviation), and a full name. This helps keep track of where storms are hitting.
+
+Now, the tricky part is linking storms to the regions they affect. Some storms might tear through multiple regions, and a single region could take a beating from several storms over time. So, I’m thinking of a kind of junction table or relationship that connects storms to regions, but also includes extra details specific to that storm-region combo—like the number of cities affected in that region by a particular storm.
+
+For example, Hurricane X might wreak havoc in Region Y, damaging 15 cities, while the same storm only grazes Region Z, affecting just 2 cities. The relationship needs to capture that nuance. I guess the cardinalities here would be that a single storm can affect many regions (since big storms don’t discriminate), but each region-storm pair is unique—so a storm can’t hit the same region twice in this setup. Similarly, a single region can be affected by many storms, but each storm-region link is its own record.
+
+Does that make sense? Any thoughts on how to structure this or if I’m missing anything?

@@ -1,0 +1,11 @@
+Construct an E/R schema for a tourism and hospitality system. Clearly define all entity sets and relationship sets needed to represent hotels, tourist attractions, visitors, staff, photos, features, and related entities, and justify your design choices. Context: Cultural sightseeing tour.  
+
+Hotels are categorized by star ratings, where each hotel references exactly one star rating code that describes its quality level, and each rating can be assigned to multiple hotels. Each hotel also indicates whether pets are allowed and includes details about its price range and other characteristics.  
+
+Tourist attractions are diverse and include street markets, shops, museums, royal family sites, and theme parks—each of which is a specialized type of attraction. Every attraction is tied to a single location, which holds its name, address, and additional details, and each location can host multiple attractions. Attractions are further classified by type, such as historical, recreational, or commercial, with each type defined by a unique code and description.  
+
+Each attraction may have multiple features—like guided tours, wheelchair access, or free entry—linked through a many-to-many relationship that allows any feature to be shared across attractions. Staff members are assigned to specific attractions, with each staff member associated to just one attraction.  
+
+Visitors, identified by unique tourist IDs, can make multiple visits to various attractions, and each visit is recorded with a date and additional details. Photos taken at attractions are stored with names, descriptions, filenames, and other metadata, each linked to the attraction where it was captured.  
+
+All these components are interconnected: visits link tourists to the attractions they’ve seen, photos tie to the attractions they depict, staff are tied to the attractions they serve, and specialized attraction types like markets or museums are each subtypes of the broader attraction entity. The schema ensures that every entity is uniquely identifiable and relationships reflect real-world dependencies with clear cardinalities.

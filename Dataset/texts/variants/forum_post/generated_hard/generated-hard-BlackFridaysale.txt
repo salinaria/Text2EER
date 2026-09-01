@@ -1,0 +1,23 @@
+So picture this — we're building out a database for an online retail operation, right? You've got customers who sign up with their full name (first and last, kept separate), a composite address broken down into street, city, state, and zip, plus a phone number. Each customer gets a unique ID, obviously.
+
+Products have their own IDs, names, descriptions, original pricing, discount percentages, and current stock levels. They also belong to categories — each product maps to exactly one category, but a category can have tons of products. Categories are simple: just an ID and a name.
+
+Stores are physical locations with IDs, names, and locations. Here's where it gets interesting: products can be sold at multiple stores, and stores carry multiple products — classic many-to-many.
+
+Now orders. A customer places an order, which gets an ID, date, and total amount. One customer can place many orders, but each order belongs to exactly one customer. Each order also ties to exactly one store — the fulfillment location, I guess. So that's a three-way link: customer, order, store.
+
+Every order includes multiple products (many-to-many from the order side, but each line item belongs to one order). Payment is a weak entity tied 1:1 to an order — payment ID, date, method, amount. Same with shipping — weak entity, 1:1 with order, tracking shipping date, address, method, and estimated delivery.
+
+Reviews are weak entities too. A product can have many reviews, each from exactly one customer, and each customer writes at most one review per product (since it's 1:1 on the customer-review side). Reviews carry an ID, rating, and optional comment.
+
+That's the gist — customers, products, categories, stores, orders, payments, shipments, reviews, all wired up with the right cardinalitiesSo we're building a database for an online retail setup — customers, products, stores, orders, the works. Each customer gets a unique ID, first and last name stored separately, a phone number, and a full address broken into street, city, state, and zip. Products have their own IDs, names, descriptions, original prices, discount percentages, and current stock levels. They also slot into exactly one category each — categories are just an ID and a name — but a category can hold tons of products.
+
+Stores are physical locations with IDs, names, and locations. Products can show up in multiple stores, and stores carry multiple products, so that's a many-to-many link right there.
+
+When a customer places an order, it gets an ID, a date, and a total amount. One customer can place plenty of orders, but every order belongs to just one customer. Each order also ties to exactly one store for fulfillment — so the order sits at the center of a three-way connection between customer, order, and store.
+
+Every order includes multiple products, naturally. Payment and shipping are both weak entities hanging off the order one-to-one — payment tracks the ID, date, method, and amount; shipping tracks its own ID, date, address, method, and estimated delivery.
+
+Reviews are weak entities too. A product can rack up many reviews, each written by exactly one customer, and a customer only writes one review per product. Reviews carry an ID, a rating, and an optional comment.
+
+That's the whole picture — customers, products, categories, stores, orders, payments, shipments, reviews, all connected with the right cardinalities.

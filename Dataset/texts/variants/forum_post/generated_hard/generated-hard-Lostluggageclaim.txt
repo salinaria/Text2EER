@@ -1,0 +1,28 @@
+Alright, so I’m trying to design a database for handling lost luggage claims at an airport, and I need to make sure it captures all the key details while keeping things clean and logical. Here’s how I’m thinking about it:
+
+First off, we’ve got passengers—everyone who’s flying and might have their luggage lost or damaged. Each passenger has a unique ID, their first and last name (which together form a composite key, since names alone aren’t enough to uniquely identify someone), and a contact phone number so we can reach them if needed. Makes sense, right?
+
+Now, luggage is another core part of this. Each piece of luggage has its own ID, a description (like size or type), the brand, weight, and color. Since luggage can be lost, we’ll need to track all these details to match it up with a claim later.
+
+Flights are obviously important too—we need to know the flight number, where it’s departing from and arriving, and the exact times for both. This helps us tie claims to the right trip.
+
+Claims are where things get interesting. When someone’s luggage goes missing, they file a claim with a unique ID, the date it was filed, its current status (pending, resolved, etc.), and the amount they’re claiming. Each claim is tied to exactly one passenger (since it’s their luggage), and each passenger can only have one claim at a time for a given lost item—but they could have multiple claims if they lose different bags on different flights.
+
+Airline employees are involved too, especially when handling claims. Each employee has their own ID, name, and department, and they’re assigned to handle one claim at a time. That way, we can track who’s working on what and keep things organized.
+
+Here’s where it gets a little more nuanced: lost reports. Some luggage isn’t just lost—it’s *reported* as lost. These reports are weak entities, meaning they can’t exist without being tied to a specific piece of luggage. Each report has its own ID, the date it was filed, where it was reported (like at the gate or baggage claim), and a description of what happened. Since they’re weak, they rely on the luggage they’re reporting.
+
+Locations come into play when a lost report is filed. For example, if someone reports their bag missing at the baggage claim area, we need to note that location. Each location has its own ID, name, and type (like baggage claim, gate, etc.), and it’s tied to one report at a time.
+
+Flights connect to airports—each flight has a departure and arrival airport, and we need to make sure those are properly linked. That way, if a claim is related to a flight, we can easily look up where it started and ended.
+
+Finally, the relationships between all these things need to be clear:
+- A passenger owns multiple pieces of luggage (though each piece belongs to just one passenger).
+- A passenger takes multiple flights (but each flight is taken by one passenger).
+- A claim is filed by exactly one passenger, and each passenger can only have one claim at a time for a given lost item.
+- A claim is handled by exactly one employee, and each employee can handle multiple claims.
+- A claim concerns exactly one piece of luggage, and that luggage can only be part of one claim at a time.
+- A lost report is tied to exactly one piece of luggage, and that luggage can only have one report (though it could be lost on multiple flights).
+- A lost report is filed at exactly one location, and each location can have multiple reports.
+
+This setup should cover everything we need to track lost luggage, from the initial report to the final resolution, while keeping the data structured and easy to query.

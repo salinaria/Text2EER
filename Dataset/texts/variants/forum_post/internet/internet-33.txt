@@ -1,0 +1,19 @@
+Hey everyone, I'm sketching out a database for a sports analytics platform and could use some eyes on the design. The core revolves around tracking shot dispersion data, a glossary of terms, referees, players, teams, games, and associated pictures.
+
+First off, **Shot_Dispersion** records each dispersion pattern with a unique `Pid`. **Glossary** holds definitions keyed by `Gid`. **Referee** is identified by a `#` (yeah, just a hash symbol, legacy thing). **Player** is a weak entity — still uses `Pid` as its primary key but depends on a team for existence. **Team** has a composite key? Actually primary key is `Tid`, but it also carries a `Pid` (maybe a captain or coach reference). **Game** uses `Game_id`. **Picture** stores images with `Pic_id` as PK, plus foreign keys `Pid` and `Tid` linking to the player and team in the shot, and a `Pic` blob/url column.
+
+Now the relationships:
+
+- **Use** between Shot_Dispersion and Glossary: every dispersion entry must link to exactly one glossary term (1,1 on Shot_Dispersion side), while a glossary term can be used by many dispersions (many on Glossary side).
+- **Used** between Glossary and Team: a glossary term can be used by many teams (many), but each team must have exactly one associated glossary entry (1,1 on Team side).
+- **Guide** between Referee and Game: a referee can officiate 0 to 3 games (0,3), while each game must have at least one referee and can have many (1,N on Game side).
+- **Of** between Shot_Dispersion and Player: tight 1:1 — each dispersion belongs to exactly one player, each player has exactly one dispersion record (1,1 both ways).
+- **In** between Player and Team: a player belongs to exactly one team (1,1 on Player side? Wait, cardinality says Player 1,N and Team 1,1. That means each player is in exactly one team, but a team has 1 to many players. Participation: Player mandatory (1), Team mandatory (1). So every player must be on a team, every team must have at least one player.
+- **Participate** between Team and Game: a team participates in 1 to 2 games (1,2), a game involves 1 to many teams (1,N). So each team plays at least one game, max two; each game has at least one team (probably two in practice).
+- **Use** (another one) between Player and Picture: each player must have exactly one picture (1,1), each picture is linked to one player (one on Picture side — meaning a picture belongs to a single player).
+- **Use** (third) between Team and Picture: each team has exactly one picture (one on Team side), each picture is linked to exactly one team (1,1 on Picture side). So Picture serves both player and team portraits? Might need separate tables but schema says same entity.
+- **Oppose** between Player and Player: recursive many-to-many — players can oppose many other players (many cardinality on both ends implicitly).
+
+Also note Player is weak — probably identified relative to Team via the In relationship, but the PK is still Pid. Might need to enforce that a player's Pid is unique only within a team? But schema says primary key Pid alone. Could be a modeling oversight; I'll flag it.
+
+Any thoughts on normalizing Picture or splitting the two Use relationships? Also the Referee # as PK feels odd — maybe surrogate key better. Let me know what you think.

@@ -1,0 +1,39 @@
+The database is built around a core set of parties and locations that can be reused throughout the system. Every row in the model is identified by a surrogate integer key (such as BusinessEntityID, PersonID, AddressID, etc.) and also carries a globally unique rowguid column together with a ModifiedDate timestamp for auditing changes.  
+
+At the highest level, a BusinessEntity represents any organization, person or store that participates in the model. A Person is linked to a BusinessEntity and stores personal details like name parts, e‑mail promotion settings and optional demographic XML. Contact information for a person is kept in separate tables: EmailAddress holds one or more e‑mail rows per person, PersonPhone stores phone numbers together with a PhoneNumberType lookup, and Password keeps a hashed credential and salt for authentication.  
+
+Addresses are managed through an Address table that contains street lines, city, postal code and a spatial location column. Each address points to a StateProvince, which in turn references a CountryRegion. The many‑to‑many relationship between business entities and addresses is resolved by the BusinessEntityAddress junction, which also records the purpose of the link via an AddressType lookup (e.g., main office, shipping, billing).  
+
+People can also be connected to other business entities through the BusinessEntityContact table, which notes the type of relationship using a ContactType lookup.  
+
+Employment data centers on the Employee entity, which extends a Person with workplace specifics such as national ID, login ID, job title, birth and hire dates, marital status, gender, vacation and sick leave balances. An employee’s assignment to a department over time is tracked by EmployeeDepartmentHistory, which also records the shift worked. Pay changes are captured in EmployeePayHistory, while job applicants are stored in JobCandidate with a reference to the eventual employee record and a resume blob. Work shifts themselves are defined by the Shift table, holding start and end times.  
+
+The product catalog is organized hierarchically: ProductCategory contains ProductSubcategory, which in turn groups individual Product rows. Each product may be associated with a ProductModel that holds marketing description and assembly instructions, and it references unit‑of‑measure lookups for size and weight. Product specifics such as color, style, class, safety stock, reorder point, standard and list prices, days to manufacture and sell‑through dates are stored directly on the Product entity.  
+
+Historical cost and price changes are kept in ProductCostHistory and ProductListPriceHistory, both of which reference the product and a date range. Product inventory is modeled by linking a product to a Location (which defines a cost rate and availability) through ProductInventory, indicating the shelf, bin and quantity on hand.  
+
+Illustrations that appear in product documentation are stored in the Illustration table, and the many‑to‑many link between product models and illustrations is managed by ProductModelIllustration. Product descriptions can be translated; the ProductModelProductDescriptionCulture table ties a product model, a description and a culture together. Product photos are kept in ProductPhoto, with thumbnail and large image columns, and the association to a product is handled by ProductProductPhoto.  
+
+Customer‑facing interactions are captured in the Sales schema. A Customer ties a person (or a store) to a sales territory and carries an account number. SalesOrderHeader records the overall order, referencing the customer, the salesperson, the territory, billing and shipping addresses, the ship method, credit card, currency rate and totals (sub‑tax, freight, due). Each line item lives in SalesOrderDetail, linking to the product, any special offer, quantities, unit prices and discounts. Sales reasons can be attached to an order via the SalesOrderHeaderSalesReason junction.  
+
+Salespeople are employees with additional quotas and bonuses; their historical quotas are stored in SalesPersonQuotaHistory. Sales territories are defined by SalesTerritory, which belongs to a country region and tracks year‑to‑date and last‑year sales and costs, while territory changes over time are logged in SalesTerritoryHistory. Tax rates that vary by state and type are kept in SalesTaxRate.  
+
+Special offers that modify pricing are defined in the SpecialOffer table (description, discount percentage, type, category, effective dates and quantity limits). The link between an offer and the products it applies to is maintained by SpecialOfferProduct.  
+
+Shopping cart activity during a browsing session is recorded in ShoppingCartItem, which ties a cart identifier to a product and a quantity.  
+
+Purchasing and vendor management are modeled with Vendor (linked to a BusinessEntity) and ProductVendor, which stores the terms under which a product is bought from a particular vendor (lead times, prices, order quantities, unit measure). Purchase orders consist of a header (PurchaseOrderHeader) that references the employee creating the order, the vendor, the ship method and dates, and a set of detail rows (PurchaseOrderDetail) that specify the product, ordered quantity, unit price and line totals.  
+
+The product bill of materials is represented by BillOfMaterials, which ties a parent product (ProductAssemblyID) to a component product (ComponentID), indicates the quantity needed per assembly, and references a unit of measure. Each BOM line can be dated‑effective via StartDate and EndDate.  
+
+Work orders drive manufacturing: a WorkOrder references the product to be built, the quantities to produce, scrap, and dates, and optionally a scrap reason. The routing of operations for a work order is captured in WorkOrderRouting, which steps through sequence numbers, locations, scheduled and actual times, resource hours and cost estimates.  
+
+Transaction history for products is kept in two parallel tables: TransactionHistory for current activity and TransactionHistoryArchive for older records. Both store the transaction type, quantity, actual cost and references to the originating order or work order line.  
+
+Currency handling uses the Currency, CountryRegionCurrency and CurrencyRate tables. CurrencyRate provides daily conversion rates between two currencies, while CountryRegionCurrency simply records which currencies are legal in which countries or regions.  
+
+Credit card information for customers is stored in CreditCard (card type, number, expiration) and linked to persons through PersonCreditCard.  
+
+Finally, miscellaneous lookup tables such as UnitMeasure, ScrapReason, Document (for generic file storage) and its relationship to employees via Document, as well as the various audit columns (rowguid, ModifiedDate) are present throughout to keep the model self‑describing and traceable.  
+
+All of these entities are knit together by foreign key relationships that enforce the cardinalities shown in the specification – most links are many‑to‑one from the detail or junction table to the referenced lookup or parent entity, ensuring that each address belongs to exactly one state or province, each business entity address points to one address, one address type and one business entity, each sales order header points to exactly one customer, one salesperson, one territory, etc., while the many sides allow a business entity to have many addresses, many contacts, many orders, many

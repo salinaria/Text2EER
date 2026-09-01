@@ -1,0 +1,9 @@
+A household management system needs to track the people who live in a residence, the rooms they occupy, and the recurring cleaning work that keeps the space functional. Each person is identified by a unique ID and has a name and a full mailing address broken down into street, city, and ZIP code. Rooms are cataloged by their own identifier along with a type designation — such as bedroom, kitchen, or bathroom — and their square footage. 
+
+Cleaning tasks form the core of the workload: every task carries an ID, a textual description of what needs to be done, and an estimated duration. These tasks are assigned to specific people, with each person responsible for any number of tasks but every task belonging to exactly one person. At the same time, each task is tied to the room it services; a room may have many tasks associated with it, while a task applies to only one room. 
+
+To complete a task, cleaners draw on supplies — detergents, cloths, mops — each tracked by an ID, name, and current quantity on hand. A task may require multiple supplies, and a given supply can be used across many tasks. Tasks also rely on appliances such as vacuums, steam cleaners, or dishwashers; every appliance has an ID, a type, and a model number. A task uses at least one appliance and may use several, while an appliance can serve many different tasks. 
+
+Scheduling brings time into the picture. A schedule entry specifies a day and a time slot and links one or more rooms to one or more tasks that should occur in those rooms during that slot. Each schedule entry governs multiple room–task pairings, but any particular pairing appears in only one schedule entry. 
+
+Finally, tasks can be decomposed into finer-grained chores — a weak entity that exists only in the context of its parent task. Each chore inherits the task’s identity and adds a priority level and a completion status, allowing progress to be tracked step by step.

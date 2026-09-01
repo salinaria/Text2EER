@@ -1,0 +1,29 @@
+Hey everyone, I’m putting together a high‑level data model for a home‑maintenance tracking system and I’d love your thoughts on the structure. We’re dealing with people who perform work on various physical items—like lightbulbs, sockets, ladders, tools—and we need to keep track of where everything lives and how it’s used or replaced.
+
+First off, we need an **entity set Person** with attributes `person_id` (its primary key) and `name`. This represents each individual who does the maintenance work.
+
+Next, we have **Lightbulb** – attributes `bulb_id` (primary key), `wattage`, `type`, and `purchase_date`. **Socket** follows with `socket_id` (primary key), `voltage`, and `location`. Both of these are physical fixtures that can host a bulb. 
+
+**Ladder** is another physical item: attributes `ladder_id` (primary key), `height`, and `material`. **Tool** captures equipment like drills or saws with `tool_id` (primary key), `tool_name`, and `tool_type`. 
+
+**Room** is where the fixtures live: attributes `room_id` (primary key), `room_name`, and `room_type`. Finally, **Old_Lightbulb** is a weak entity that only exists when a lightbulb has been swapped out; it carries `old_bulb_id` (its own identifier), `wattage`, `type`, and `burn_time`. Its existence is tied to the replacement event, so it’s considered weak.
+
+Now for the relationships that tie everything together:
+
+- **Replaces** connects a **Person**, a **Lightbulb**, and a **Socket**. Each side participates in a one‑to‑one fashion, meaning a single person replaces exactly one bulb in exactly one socket, and vice‑versa.
+
+- **Uses** links a **Person** to a **Ladder**. Here a person can use many ladders, but each ladder is used by just one person at a time (1 : N).
+
+- **IsIn** relates a **Socket** to a **Room**. A socket is located in exactly one room, and a room can contain many sockets (again 1 : 1 from socket’s perspective).
+
+- **Utilizes** ties a **Person** to a **Tool**. A person can work with multiple tools, while each tool is employed by a single person during a given operation (1 : N).
+
+- **FitsInto** connects a **Lightbulb** to a **Socket**. A bulb fits into one socket, and a socket can host many different bulbs over time (1 : 1 for the bulb’s perspective).
+
+- **ReplacedBy** links a **Lightbulb** to an **Old_Lightbulb**. When a bulb is replaced, a new old bulb record is created, maintaining a one‑to‑one mapping.
+
+- **RemovedFrom** associates an **Old_Lightbulb** with a **Socket**. The discarded bulb is removed from a specific socket, again in a one‑to‑one relationship.
+
+All of these entity sets and relationships should be captured in the schema so we can query things like “which rooms have sockets that currently hold a bulb of type X,” “who uses which ladder for a recent job,” or “what old bulbs have been removed from sockets in the kitchen.” 
+
+If you could point out any missing pieces or suggest a better way to model the weak entity and its dependencies, I’d really appreciate it. Thanks in advance for the help!

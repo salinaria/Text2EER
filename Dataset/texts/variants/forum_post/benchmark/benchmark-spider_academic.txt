@@ -1,0 +1,15 @@
+Hey everyone, I'm working on a database design for an academic publication system and could use some eyes on the structure. Here's what I'm thinking:
+
+We need to track authors with their ID, name, homepage, and organization affiliation. Organizations have their own ID, name, homepage, and continent. Conferences and journals are separate entities — each with an ID, name, and homepage. Publications link to either a conference or journal (not both), and carry the usual metadata: title, abstract, year, citation and reference counts, plus their own PID.
+
+Domains are research areas — just an ID and name. They connect to authors, conferences, journals, keywords, and publications through a bunch of mapping tables. Each mapping table uses the domain ID as its primary key, so a domain can only map to one of each? That feels off but it's what the spec says right now.
+
+Keywords have their own ID and the keyword text. Publications link to keywords through another mapping table keyed on keyword ID. Authors write publications via a writes table keyed on author ID — again, one publication per author? Might need to revisit that.
+
+Citations are a separate entity with cited and citing fields, both pointing back to publications. The relationship from cite to publication is many-to-one.
+
+All the domain mappings (domain_author, domain_conference, etc.) are many-to-one back to domain, and many-to-one to their respective target entity. Publication to conference/journal is many-to-one. Publication_keyword and writes are many-to-one to their targets. Cite to publication is many-to-one.
+
+Primary keys are as noted: aid for author, cid for conference, did for domain (and all domain_* tables), jid for journal, kid for keyword, pid for publication, oid for organization, kid for publication_keyword, aid for writes. Cite has no explicit PK listed.
+
+Does this track with what you'd expect? Happy to hear thoughts on the cardinalities — some of those single-key mappings on the domain tables feel restrictive.

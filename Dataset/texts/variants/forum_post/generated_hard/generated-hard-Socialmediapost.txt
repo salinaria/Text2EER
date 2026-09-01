@@ -1,0 +1,5 @@
+Hey everyone, I'm putting together a database design for a social-style app and could really use some help sanity-checking the E/R structure. Here's what I need to capture:
+
+We have a User entity with user_id as the primary key, plus username and creation_date. Users create posts through a creates relationship where one User connects to many Post records (each Post has post_id as its primary key, and carries content and timestamp). A Post is tied to exactly one Location via a locates relationship that's one-to-one; Location uses location_id as primary key and stores latitude, longitude, and a composite address broken into street, city, state, and zip_code.
+
+Comments are a weak entity with comment_id as primary key, along with text, comment_time, and post_id. A Post has many Comments (has relationship, 1 to N), and those Comments are written by Users (writes relationship, 1 User to N Comments). Reactions are another weak entity, with reaction_id as primary key and attributes type, reaction_time, post_id, and user_id; a User gives many Reactions (gives relationship, 1 to N). Posts and Hashtags connect in a many-to

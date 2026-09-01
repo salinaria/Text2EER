@@ -1,0 +1,11 @@
+We need a database to manage information about employees, departments, parties, food, drinks, vendors, guests, and attendance at parties. Let’s break down the requirements.  
+
+First, employees need to be tracked with their unique ID, name, job title, salary, and address details (street, city, state, zip code). Departments should have a unique ID, a name, and a location. Parties require a unique ID, a date, and a theme. For food and drinks, we’ll track each with a unique ID, their name, and a brief description (for food) or type (for drinks). Vendors need a unique ID, a name, and a contact person.  
+
+Guests are a special case—we don’t assign them a unique ID ourselves; instead, their identity depends on the party they’re attending. Each guest has a name and an affiliation (like "employee" or "vendor"). We’ll need a way to link guests to parties they attend, and we’ll track their RSVP status. Similarly, attendance is a weak entity: each attendance record is tied to a specific guest and a specific party, with an RSVP status, but we don’t have a standalone guest ID—we use the guest’s name and the party to identify them.  
+
+Now, how these things relate. An employee can work in multiple departments (think "1 employee to N departments"). Each party is hosted by exactly one department (so "1 party to 1 department"). A party will have one or more food offerings ("1 party to N foods") and one or more drink options ("1 party to N drinks"). A party might be organized by one or more vendors, but a vendor could organize many parties ("1 party to N vendors").  
+
+For invitations: an employee can invite multiple guests to a single party, but each guest can receive invites from multiple employees. So it’s a many-to-many relationship between employees and guests across parties. When it comes to attendance, a guest can attend only one party at a time (but a guest might have attendance records for multiple parties over time), and each party needs attendance records for the guests who showed up. Finally, an employee creates one attendance record per party they’re responsible for tracking.  
+
+Everything should be flexible enough to handle multiple instances—like multiple departments, foods, or vendors—and connect the right people, guests, and events together.

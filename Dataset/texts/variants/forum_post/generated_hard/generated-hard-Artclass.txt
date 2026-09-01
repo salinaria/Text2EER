@@ -1,0 +1,13 @@
+Hey everyone, I'm working on a database for an art school and could use some feedback on the design. Here's what I'm trying to capture:
+
+We've got people in the system — some are students, some are teachers. Everyone has a person_id, name, and address. Students also have a student_id, major, and enrollment date. Teachers have a teacher_id, department, rank, and their name is split into first and last name.
+
+Classes are straightforward: each has a class_id, title, description, and room number. Students attend classes (many-to-many), and each class is taught by exactly one teacher (though a teacher can handle multiple classes).
+
+Students create artworks — each student can make many pieces, but each artwork belongs to just one student. Artworks have an artwork_id, title, and creation date. There's also this "features" thing where a class can feature multiple artworks from multiple students, but each artwork-student-class combo is unique to that class.
+
+Supplies are tracked with supply_id, name, and cost. Classes require certain supplies (one class, many supplies). Teachers place orders for supplies for specific classes — so a teacher orders a supply for a class, and that's a three-way relationship.
+
+Finally, critiques. These are weak entities tied to an artwork. Each critique has a critique_id, date, feedback, and links to the artwork, the class it was given in, and the student who received it. An artwork gets exactly one critique (1:1), and the critique depends on the artwork for its identity.
+
+Does this structure make sense? Am I missing any constraints or overcomplicating the ternary relationships? Appreciate any thoughts.

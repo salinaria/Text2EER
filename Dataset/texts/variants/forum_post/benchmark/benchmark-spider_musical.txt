@@ -1,0 +1,13 @@
+Hey everyone,
+
+I'm working on a database design for a musical/theatre tracking system and I could really use some eyes on it. Here's what I've got so far:
+
+There are two main entities I'm dealing with. First is **musical**, which captures the core show info — each musical has a `Musical_ID` (that's the primary key), plus `Name`, `Year`, `Award`, `Category`, `Nominee`, and `Result`. So basically it's tracking awards and nominations for each musical.
+
+Then there's the **actor** entity. Each actor has an `Actor_ID` as the primary key, along with `Name`, `Musical_ID`, `Character`, `Duration`, and `age`. The `Musical_ID` attribute on actor ties the actor to a specific musical, so we know which show they were in.
+
+The tricky part for me is this relationship I need to model. There's a self-referencing relationship on the **actor** entity called **References_actor_to_actor** — so an actor can reference another actor. The cardinality constraint is that on the "actor" side it's a **1**, meaning each actor references exactly one other actor. I'm still wrapping my head around what this represents semantically (maybe understudies? or character relationships within a show?), but I want to make sure the structural side is right before I move forward.
+
+Has anyone dealt with a self-referencing actor relationship like this before? Would love to hear how you'd model it and whether the cardinality of 1 makes sense or if I'm misreading the requirement.
+
+Thanks in advance!

@@ -1,0 +1,15 @@
+Hey folks, I'm working on a database design for a brainstorming session management system and could use some eyes on it. Here's what I've got so far and I want to make sure I'm capturing everything right before I start building.
+
+So the core idea is tracking brainstorming sessions run by teams. We've got **Teams** — each one has a team_id, team_name, and a creation_date. Teams **organize** BrainstormingSessions, and that's a one-to-many relationship since a team can run many sessions over time, but each session belongs to exactly one team.
+
+Each **BrainstormingSession** has its own session_id, plus a date, time, and duration. Sessions can **focus on** multiple Topics — that's a one-to-many relationship where a session can cover many topics, but each topic is tied back to one session.
+
+For people, we've got **Participants** with a participant_id, name, and role. They also have a composite address made up of street, city, and zip_code. Participants **attend** sessions — one session can have many participants, but each participant is only in one session at a time.
+
+Now here's where it gets a little interesting. Participants **suggest** Ideas, and that's a one-to-many relationship. Ideas are actually a **weak entity** — they don't exist independently, they're born out of a session. Each Idea has an idea_id, a description, and a creation_timestamp. And each Idea **relates to** exactly one Topic (one-to-one).
+
+Then we've got **Voting**. This is a many-to-many relationship between Participants and Ideas, and the relationship itself becomes an entity because it carries its own attributes: a voting_id, the vote_value, and a timestamp. So it's not just a participant voting on an idea — we're tracking *when* they voted and *what* their vote was.
+
+Finally, each BrainstormingSession **generates** ActionItems — one session can produce many action items, each with an item_id, description, due_date, and status.
+
+That's the full picture. Let me know if anything looks off or if I'm missing something!

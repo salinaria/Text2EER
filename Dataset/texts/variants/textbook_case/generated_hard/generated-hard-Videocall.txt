@@ -1,0 +1,9 @@
+Design an E/R schema for a video conferencing platform that captures the data needs of virtual meetings. The system tracks Users, each identified by a user_id and storing a username, password, and current status. Meetings are identified by a meeting_id and record a start_time, end_time, and title. A User schedules a Meeting in a one-to-many relationship — one User may schedule many Meetings, but each Meeting is scheduled by exactly one User.
+
+A Meeting can have many Participants, and each Participant is associated with exactly one User and one Meeting, making Participant a weak entity whose identifying owner is the Meeting it belongs to. A Participant's composite name consists of a first_name and a last_name, and the entity also records a participant_id, join_time, leave_time, and role.
+
+Each Participant uses exactly one Device, and each Device connects through exactly one Network. Devices are identified by a device_id and store a type and model; Networks are identified by a network_id and store a network_type and bandwidth.
+
+A Meeting may have one Recording, identified by a record_id and storing a start_time, end_time, and file_size. Each Participant may share their screen through many ScreenShare instances, each identified by a share_id and recording a start_time, end_time, and application_name; ScreenShare is a weak entity dependent on the Participant who initiated it. Similarly, each Participant may send many ChatMessages, each identified by a message_id and storing a timestamp and content; ChatMessage is a weak entity dependent on the Participant who sent it.
+
+Make your keys explicit, annotate cardinalities and participation constraints on all relationships, and justify any construct choices you make.

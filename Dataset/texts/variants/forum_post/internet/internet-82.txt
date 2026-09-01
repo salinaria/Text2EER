@@ -1,0 +1,11 @@
+Hey there, I’m putting together a database for a university setup and could use a second pair of eyes on the structure. Here’s the rundown:
+
+We’ve got **students**, each identified by a unique MIS number, plus their first name, last name, address, and date of birth. **Admissions** capture each enrollment — they carry a student number (which ties back to the student’s MIS), the enrollment date, and the course name. A student can have multiple admissions (at least one), but every admission belongs to exactly one student.
+
+There’s a **timetable** entity that simply stores time slots with a time and a date. **Lecturers** are tracked with first name, last name, and address. **Subjects** have a subject unit code and the subject name.
+
+Admissions link to subjects through a **record** relationship: each admission is associated with exactly one subject, while a subject can appear in any number of admissions.
+
+Finally, a **Lectures** relationship brings together lecturers, subjects, and timetable entries. The cardinalities are a bit specific: each lecturer participates in exactly one lecture instance, a lecture can cover many subjects (N), and it spans one or more timetable slots (1..N). 
+
+All keys need to be explicit and multiplicities annotated on the relationships. Any thoughts on tightening this up or spotting gaps would be awesome.

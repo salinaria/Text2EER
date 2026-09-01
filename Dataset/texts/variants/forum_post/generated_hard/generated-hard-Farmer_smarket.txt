@@ -1,0 +1,13 @@
+Hey folks, I'm trying to design a database for a local farmer's market and could use some input on how to structure it properly. Here's what I've got so far:
+
+So, we've got farmers who grow produce. Each farmer has a unique ID, name, and address. They can grow multiple types of produce, and each produce item has its own ID, name, type, and price. The relationship here is one-to-many, meaning each farmer can grow many different produce items, but each produce item comes from just one farmer.
+
+Then there are vendors who sell the produce at their stalls. Each vendor has a unique ID and a stall number, and they can accept multiple payment methods. Vendors are kind of a special case because they're a weak entity - they don't exist without the market, right? We've also got craft vendors who specialize in selling handmade crafts. They inherit all the vendor attributes but also have their own craft type.
+
+Customers are the shoppers, each with their own unique ID, name, and email. Their address is broken down into street, city, state, and zip code. When customers make purchases, each purchase gets a unique ID, a date, and a total amount. Each purchase is associated with one customer but can include multiple produce items from multiple vendors.
+
+Each purchase includes transactions, and each transaction has its own ID, payment method, and amount. These transactions are weak entities too - they don't exist without the purchase they're part of. There's a one-to-one relationship between purchases and transactions, so each purchase has exactly one transaction.
+
+The vendors can hire farmers to help them out, with a many-to-one relationship - one farmer can work for many vendors, but each vendor works with just one farmer. And finally, craft vendors process transactions, with a one-to-many relationship where one craft vendor can handle multiple transactions.
+
+Does this structure make sense? I'm especially unsure about how to handle the weak entities and the ISA relationship between vendors and craft vendors. Any thoughts on how to implement this in SQL?

@@ -1,0 +1,23 @@
+I’m working on a maintenance‑operations system that tracks third‑party service providers, the contracts they hold, the equipment they look after, the engineers who work on it, the parts that get swapped out, and every fault that pops up along the way.  
+
+At the core is a **Third_Party_Companies** table that stores each supplier’s ID, type, name, address and any extra details you might need, using the company_id as the primary key. Every contract a supplier provides is recorded in **Maintenance_Contracts**, which has its own contract identifier, the company it belongs to (via maintenance_contract_company_id), start and end dates, and any other contract‑specific fields, with maintenance_contract_id as its primary key. The relationship between contracts and companies is many‑to‑one: a supplier can have many contracts, but each contract belongs to exactly one supplier.  
+
+The equipment you’re maintaining lives in the **Assets** table. Each asset has an asset_id (the primary key), a reference to the contract that covers it (maintenance_contract_id), a link to the supplier who owns or supplied it (supplier_company_id), details about the make and model, acquisition and disposal dates, and any extra notes. An asset is tied to a single contract and a single supplier, while a contract or supplier can oversee many assets.  
+
+Parts that can be installed in assets are kept in **Parts**, identified by part_id (the primary key) and described by name, a flag indicating whether they’re chargeable, the charge amount, and any other information you want to capture. The **Asset_Parts** junction entity links assets to the parts they use, so an asset can have many parts and a part can appear in many assets.  
+
+Engineers who perform work are stored in **Maintenance_Engineers**. Each engineer has an engineer_id (primary key), a reference to the third‑party company they work for (company_id), their first and last names, and any additional details. An engineer works for exactly one company, while a company can have many engineers.  
+
+Skills that engineers can possess are recorded in **Skills**, with a skill_id (primary key), a skill code, a description, and any extra fields. The **Engineer_Skills** link table connects engineers to the skills they hold, so an engineer may have many skills and a skill can be held by many engineers.  
+
+When something goes wrong, it gets logged in **Fault_Log**. Each log entry has a fault_log_entry_id (primary key), a reference to the asset that’s broken (asset_id), the staff member who reported it (recorded_by_staff_id), a timestamp, a description of the fault, and any other details. A fault log entry belongs to one asset and one staff member, while an asset or staff member can be involved in many entries.  
+
+The **Engineer_Visits** table captures each time an engineer shows up to address a fault. It includes an engineer_visit_id (primary key), a link to the staff member who requested the visit (contact_staff_id), the engineer who performed the work (engineer_id), the related fault log entry (fault_log_entry_id), the status of the fault, start and end times, and any extra visit notes. A visit ties together one staff member, one engineer and one fault log entry, but staff, engineers and fault logs can each be associated with many visits.  
+
+When a fault is specific to a part, you record that in **Part_Faults**. Each part‑fault has a part_fault_id (primary key), a reference to the part it concerns (part_id), a short name for the fault, a detailed description, and any other information. A part can have many associated faults.  
+
+The **Fault_Log_Parts** table bridges fault log entries and part faults, indicating which part faults were observed in a given log entry and their status at the time. It links a fault log entry to one or more part faults, and each part fault can appear in multiple log entries.  
+
+Finally, **Skills_Required_To_Fix** tells you which skills are needed to address each part fault. It pairs a part fault identifier with a skill identifier, so you can see, for example, that fixing a hydraulic leak requires a “hydraulics” skill.  
+
+All of these pieces fit together so you can track who’s responsible for what equipment, which contracts cover the maintenance, what parts are used, what skills the engineers have, and exactly when and how faults are reported and resolved. If you need to generate reports on contract performance, asset uptime, engineer skill coverage, or fault trends, the structure above gives you the relationships you need to join everything together without losing any detail.

@@ -1,0 +1,7 @@
+Hey everyone, posting from the coffee shop while I wait for my order — trying to hash out a database design for tracking which companies occupy which buildings. 
+
+So the core entities are buildings and companies. For buildings I need to store an ID (primary key), name, city, height, number of stories, and a status field (like occupied, vacant, under renovation). Companies get an ID (primary key), name, headquarters location, industry, and then a bunch of financial metrics all in billions: sales, profits, assets, and market value. 
+
+The linking piece is an office_locations table. Its primary key is building_id, which means one row per building — makes sense if we're tracking the current occupant. Each row also carries a company_id and the move_in_year. A company can show up in multiple buildings, so that's a many-to-one from office_locations to companies. And each office_location row points to exactly one building, which the schema expresses as many-to-one from office_locations to buildings (even though the PK on building_id effectively makes it one-to-one in practice). 
+
+Foreign keys need to enforce that building_id exists in buildings and company_id exists in companies. Move-in year should probably have a check constraint for sanity. Three tables, two relationships — pretty straightforward but I'd love thoughts on whether the financials should be normalized out or if keeping them wide on companies is fine for reporting.

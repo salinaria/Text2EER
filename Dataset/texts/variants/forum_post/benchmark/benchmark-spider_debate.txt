@@ -1,0 +1,16 @@
+Hey everyone, working on designing a database and need some input—could use a second opinion on the structure. The core goal is to model debates, the people involved, and their roles within those debates. Let me break down the requirements as I see them.  
+
+First, we need a way to represent "people" in the system. Each person should have a unique identifier, so "People_ID" makes sense as the primary key. We’ll also track their district ("District"), full name ("Name"), political party ("Party"), and age ("Age"). That covers basic demographic info and helps distinguish participants.  
+
+Next, "debates" themselves need their own set of attributes. Every debate should have a unique ID ("Debate_ID") to avoid confusion. We’ll also need the date it took place ("Date"), where it was held ("Venue"), and how many people attended ("Num_of_Audience"). These fields will let us track when debates happen, their locations, and their reach.  
+
+Now, the key part is linking people to the debates they participate in. Since one person can join multiple debates (either as an affirmative or negative participant), we need a relationship set to connect "people" and "debate." Let’s call this "debate_people." This set will include:  
+- "Affirmative" (to note if the person supported the motion),  
+- "Negative" (to note if they opposed it),  
+- "If_Affirmative_Win" (a boolean to mark if the affirmative's position won).  
+
+For cardinalities: A single debate can have many people (both affirmative and negative), so "debate_people" will have "N" (many) for the debate side. But each person can be in many debates, so "debate_people" will also have "N" (many) for the people side—though each entry in "debate_people" ties back to exactly one person.  
+
+We also need to formalize how "debate_people" connects to the "debate" entity. Since each debate is defined by its participants, we’ll add a relationship set called "References_debate_people_to_debate" to link "debate_people" to "debate." This ensures each debate in "debate_people" is tied to exactly one debate entry (cardinality "1" for debate here), while still allowing a debate to have multiple participants (cardinality "N" for debate in this relationship).  
+
+Putting it all together: We need to capture who is involved in each debate, their roles, and the basics about each debate. The primary keys ensure uniqueness, the relationship sets handle the many-to-many nature of participants per debate, and the attributes in "debate_people" add context to each participant’s role. This should cover all the structural needs—let me know if you see any gaps!

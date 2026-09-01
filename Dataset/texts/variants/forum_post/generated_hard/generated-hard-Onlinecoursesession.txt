@@ -1,0 +1,9 @@
+Hey folks, I'm trying to design a database for a university's course management system and could use some expert eyes on this. I need to model courses, instructors, sessions, students, enrollments, assignments, and submissions. Each course has a unique ID, title, description, and credit value, while instructors are tracked by their ID, name, email, and department. Sessions need to capture start and end times, dates, capacity, and location, and they're tied to specific courses.
+
+Students should be tracked by ID, name, major, and enrollment date. Enrollments are a bit special - they're weak entities that need an enrollment ID, date, and grade, and they're connected to both students and sessions. Since enrollments are weak, they can't exist without a student, right?
+
+Courses have assignments with titles, due dates, point values, and descriptions, and each assignment belongs to one course. Then there are submissions, which are also weak entities that track submission dates, scores, and feedback. These submissions are tied to assignments and also need to know which student submitted them.
+
+The tricky part is the relationships. An instructor can teach multiple courses, but each course is taught by just one instructor. Sessions are where things get more complex - one course can have many sessions, but each session belongs to just one course. Students can enroll in multiple sessions through enrollments, and each enrollment links one student to one session. Assignments are course-specific too, with each course having many assignments. Finally, submissions are tied to both assignments and students - each assignment can have many submissions, and each student's submission is linked to just one student.
+
+Does this cover everything I need to properly track courses, instructors, sessions, students, and their academic work? I'd love to hear if I'm missing anything critical here.

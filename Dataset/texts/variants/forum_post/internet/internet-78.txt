@@ -1,0 +1,13 @@
+Hey folks, building a habit-tracking app with a coaching twist and could use some eyes on the data model before I start throwing tables at it.
+
+So we've got **Users** — each has a UserID (primary), name, a habit count field (Habitnum), and a reference to their coach (CaachID, yeah typo but it's stuck now). **Habits** are simple: HabitID and Habit Name. Users can have many habits, habits can belong to many users — classic many-to-many.
+
+**Checkins** are the daily logs: each gets a Habit CheckINID (PK), ties to one User and one Habit, plus the Checkin Date. A user *must* have at least one checkin (1..1 on that side), but can obviously rack up many over time. Each checkin belongs to exactly one user and one habit.
+
+**Coaches** — Name, Address, Claim Policy. No explicit PK in the spec but Name seems to be the handle. A coach can have zero or one... wait, let me re-read. The relationship says Coach 0..1, User many. So each user gets *at most* one coach, but a coach can take on many users. Some users might be flying solo.
+
+**Comments** are where it gets spicy. CommentID (PK), text, date, plus FKs to User, Coach, *and* Checkin (Habit CheckinID). The Writes relationship is ternary: User many, Comment many, Coach 1..1. So every comment is authored by a user, addressed to a specific coach (exactly one), and a user can write many comments, a coach can receive many. Separately, each comment hangs off exactly one checkin (Checkin many, Comment 1..1 on the "has" link) — so checkins can accumulate a thread, but a comment only ever points to one checkin.
+
+Biggest head-scratcher: Coach lacks a clear PK, and User.CaachID vs Coach.Name mapping feels implicit. Also Habitnum on User seems denormalized if we're tracking habits via the Has relationship anyway. But that's the brief.
+
+Thoughts on normalizing Coach, handling the ternary Writes cleanly, or whether Habitnum should go? Appreciate any sanity checks.

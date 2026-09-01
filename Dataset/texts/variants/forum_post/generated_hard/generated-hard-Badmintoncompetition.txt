@@ -1,0 +1,11 @@
+Hey everyone, I'm working on a database for a tennis league management system and could use some eyes on the design before I start building. Here's what I'm thinking so far:
+
+We need to track players with their ID, name, date of birth, and gender — player_id is the primary key. Teams have a team_id, name, and formation date, with team_id as PK. Players belong to exactly one team (many-to-one from Player to Team), which feels right for a league structure.
+
+Matches are central — each has a match_id, date, start time, and location. A match involves exactly two teams (so Team participates in Match with a 1:N cardinality, but really two teams per match). Each match happens on exactly one court, and courts have court_id, number, and surface type. Matches also belong to tournaments — a tournament (tournament_id, name, start/end dates) contains many matches, 1:N.
+
+Referees officiate matches one-to-one — each match gets one ref, each ref handles one match at a time. Referees have an ID, name, certification level, and a composite address (street, city, zip).
+
+Scoring is where it gets interesting. Scores are a weak entity identified by match_id, team_id, and set_number, plus points. A match produces multiple scores (one per team per set), so Match to Score is 1:N. And there's this ternary relationship "achieves" linking Team, Match, and Score — all with cardinality 2, which captures that two teams each achieve a score in a given match.
+
+Does this structure make sense? Any glaring issues with the weak entity or the ternary relationship? Appreciate any feedback!

@@ -1,0 +1,11 @@
+The application should keep track of the businesses that make the goods offered for sale. Each company is identified by its name and can be linked to many different items, while every item is produced by exactly one company. Items themselves have a name and a price.
+
+Customers are another core piece of the system. For each shopper we store their name, e‑mail address and physical address. A customer may place any number of orders, and they can also own several credit cards. Likewise, a credit card can belong to more than one customer, reflecting situations where a card is shared or used by multiple people. The model also needs to capture the verification step for credit cards: each card is involved in a one‑to‑one verification relationship with another card (for example, a primary card verifying a secondary one).
+
+When a customer decides to buy something, they create an order. An order is identified by an order number and contains one or more items. The relationship between an order and its items is such that every order must have at least one item, and an item can appear in many different orders. Before an order is finalized, the shopper typically builds a shopping cart. The cart is a single container that holds one or more items, and each cart is tied to exactly one order once the purchase is confirmed—there is a strict one‑to‑one link between an order and the cart that produced it.
+
+The platform itself (the e‑commerce service) processes orders. Many orders can be handled by the platform, and a single order may be processed by several platform components or services, giving a many‑to‑many relationship between the e‑commerce entity and orders.
+
+Shipping logistics are also represented. Each shipping record is associated with one shipping entity, but that shipping record can involve many customers (for instance, a bulk shipment going to multiple recipients). Conversely, the shipping activity forwards information to the e‑commerce side: many shipping records can be linked to many e‑commerce processes, reflecting the back‑and‑forth communication between logistics and the online store.
+
+All together, the schema must support storing companies, items, customers, their payment methods, shopping carts, orders, the e‑commerce processing layer, and shipping details, while faithfully capturing the described multiplicities and attributes.

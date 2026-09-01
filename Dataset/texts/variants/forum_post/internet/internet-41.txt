@@ -1,0 +1,19 @@
+The application needs to keep track of every train journey a passenger books. Each reservation is identified by a PNR number and records the travel dates, the distance covered in kilometres, the train it is for, and the origin and destination stations. A reservation is linked to a passenger’s personal details, which include a passenger ID, a serial number, the traveller’s name, age, gender, the fare paid, and the seat assigned.  
+
+Passengers also have login credentials so they can access their bookings, and each passenger can have exactly one set of login information. When a passenger cancels a ticket, the system looks up a refund rule that tells how much of the fare is returnable based on the time of cancellation relative to the scheduled departure.  
+
+Payment information is stored for every booking, noting the instrument type and amount, the payment identifier, the mode used, the date of payment, the total amount paid, and the serial and PNR numbers that tie the payment back to the reservation and the passenger.  
+
+The railway network is organised into zones, each with a unique identifier, name and code. Stations belong to a single zone and are identified by their own ID, code and name, plus the zone they are in.  
+
+Trains are described by a code, total distance, name, start and end times, the codes of the start and end stations, and how often they run. A train can stop at many stations, and a station can be served by many trains, giving a many‑to‑many relationship between trains and stations.  
+
+Each train is composed of one or more classes of travel (e.g., sleeper, AC chair). A class has an ID, code, name and the number of seats per coach. A class can be used on many trains and a train can offer many classes, again a many‑to‑many link.  
+
+Seat availability is recorded per class on a train, showing how many seats are left for that class‑train combination.  
+
+The detailed route of a train is captured in the via‑details table, which lists each intermediate station the train passes through, the station’s code and name, the kilometre‑post from the origin, and the expected arrival time. Each train has one set of via‑details, and each via‑details entry belongs to exactly one train.  
+
+Finally, fares are determined by class and distance bands. For each class, the system stores fare rates that apply between a “from‑kilometre” and a “to‑kilometre” mark, together with the date range during which those rates are valid. A fare entry is associated with a single class, but a class may have many fare entries covering different distance intervals or time periods.  
+
+All together, these entities and their connections let the system book tickets, manage passenger profiles, handle payments and refunds, maintain timetables and route information, and enforce pricing rules.

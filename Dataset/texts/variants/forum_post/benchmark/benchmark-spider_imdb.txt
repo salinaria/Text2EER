@@ -1,0 +1,34 @@
+We need to design a database for managing movie and TV series information that captures a wide range of details about the productions, the people involved, and the metadata associated with them. Here are the key requirements:
+
+Entities:
+• A "movie" entity with primary key mid and attributes: title, release_year, title_aka, budget.
+• A "tv_series" entity with primary key sid and attributes: title, release_year, num_of_seasons, num_of_episodes, title_aka, budget.
+• An "actor" entity with primary key aid and attributes: gender, name, nationality, birth_city, birth_year.
+• A "director" entity with primary key did and attributes: gender, name, nationality, birth_city, birth_year.
+• A "producer" entity with primary key pid and attributes: gender, name, nationality, birth_city, birth_year.
+• A "writer" entity with primary key wid and attributes: gender, name, nationality, num_of_episodes, birth_city, birth_year.
+• A "genre" entity with primary key gid and attribute: genre.
+• A "company" entity with primary key id and attributes: name, country_code.
+• A "keyword" entity with primary key id and attribute: keyword.
+• A "copyright" entity with primary key id and attributes: msid, cid.
+• A "cast" entity with primary key id and attributes: msid, aid, role.
+• A "classification" entity with primary key id and attributes: msid, gid.
+• A "directed_by" entity with primary key id and attributes: msid, did.
+• A "made_by" entity with primary key id and attributes: msid, pid.
+• A "tags" entity with primary key id and attributes: msid, kid.
+• A "written_by" entity with primary key id and attributes: msid, wid.
+
+Relationships:
+• "References_cast_to_actor": links cast to actor in a many-to-one relationship.
+• "References_cast_to_copyright": links cast to copyright in a many-to-one relationship.
+• "References_classification_to_genre": links classification to genre in a many-to-one relationship.
+• "References_classification_to_copyright": links classification to copyright in a many-to-one relationship.
+• "References_directed_by_to_director": links directed_by to director in a many-to-one relationship.
+• "References_directed_by_to_copyright": links directed_by to copyright in a many-to-one relationship.
+• "References_made_by_to_producer": links made_by to producer in a many-to-one relationship.
+• "References_made_by_to_copyright": links made_by to copyright in a many-to-one relationship.
+• "References_tags_to_copyright": links tags to copyright in a many-to-one relationship.
+• "References_written_by_to_writer": links written_by to writer in a many-to-one relationship.
+• "References_written_by_to_copyright": links written_by to copyright in a many-to-one relationship.
+
+This schema must capture the relationships among movies (or TV series), their cast, directors, producers, writers, genres, copyright information, and associated metadata. Every entity must include all the specified attributes, with the indicated primary keys, and the relationships must enforce the cardinalities as described.

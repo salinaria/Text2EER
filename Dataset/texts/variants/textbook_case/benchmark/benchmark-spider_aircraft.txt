@@ -1,0 +1,15 @@
+In this exercise we are asked to develop a conceptual data model that captures the essential entities and their inter‑relationships for a system that tracks pilots, aircraft, competition matches, airports, and the way airports are linked to aircraft.  
+
+The **Pilot** entity is defined with three attributes: **Pilot_Id**, **Name**, and **Age**.  The Pilot_Id attribute serves as the entity’s primary key, guaranteeing a unique identifier for each pilot in the system.  
+
+The **Aircraft** entity is described by six attributes: **Aircraft_ID**, **Aircraft**, **Description**, **Max_Gross_Weight**, **Total_disk_area**, and **Max_disk_Loading**.  Aircraft_ID functions as the primary key, providing a distinct identifier for every aircraft.  
+
+The **Match** entity comprises seven attributes: **Round**, **Location**, **Country**, **Date**, **Fastest_Qualifying**, **Winning_Pilot**, and **Winning_Aircraft**.  Because a match is uniquely identified by its round number, the Round attribute is the primary key of this entity.  
+
+The **Airport** entity contains nine attributes: **Airport_ID**, **Airport_Name**, **Total_Passengers**, **%_Change_2007**, **International_Passengers**, **Domestic_Passengers**, **Transit_Passengers**, **Aircraft_Movements**, and **Freight_Metric_Tonnes**.  Airport_ID is the primary key, ensuring each airport can be referenced unambiguously.  
+
+The **Airport_Aircraft** entity acts as an associative link between airports and aircraft.  It includes an **ID** field, together with foreign keys **Airport_ID** and **Aircraft_ID**.  As specified, Airport_ID is the primary key of this entity, establishing a many‑to‑many association that can be queried both from the airport side and the aircraft side.  
+
+Relationships are modeled to reflect real‑world constraints.  A many‑to‑one relationship **References_match_to_pilot** connects the **Match** entity to **Pilot**, indicating that each match is conducted by a single pilot while a pilot may be involved in many matches.  Similarly, the **References_match_to_aircraft** relationship links **Match** to **Aircraft**, capturing the fact that a match uses one aircraft but an aircraft can appear in multiple matches.  The **References_airport_aircraft_to_aircraft** relationship ties **Airport_Aircraft** to **Aircraft**, expressing that each airport‑aircraft record references one aircraft, and an aircraft can be associated with many such records.  The **References_airport_aircraft_to_airport** relationship does the analogous linking from **Airport_Aircraft** to **Airport**, reflecting that each record belongs to one airport while an airport can host many aircraft.  
+
+Collectively, these entity definitions, attribute lists, primary keys, and relationship cardinalities provide the complete set of database requirements for constructing the E/R diagram.

@@ -1,0 +1,13 @@
+Design a database that keeps track of movies, the people who appear in them, the studios that produce them, and the employment agreements that tie everything together.  
+
+The core information about each movie includes its title, release year, running time, and the type of film it is (for example, drama, comedy, or documentary). A movie is uniquely identified by the combination of its title and year, so no two movies can share both values.  
+
+For every performer, store the person’s name and address. The name alone serves as the unique identifier for a star, meaning each star appears only once in the system.  
+
+Similarly, record each studio’s name and address, using the studio name as its primary key.  
+
+Contracts represent the weak entity that captures the salary paid for a particular involvement. A contract does not have its own standalone identifier; instead, it is identified by the combination of the star, studio, and movie it links to. Each contract records the salary amount associated with that specific engagement.  
+
+Relationships enforce the connections: a contract is always tied to exactly one star, but a star may have many contracts over time. Likewise, each contract belongs to one studio, while a studio can be linked to many contracts. Finally, every contract is associated with one movie, and a movie can have many contracts reflecting the various stars and studios involved in its production.  
+
+This structure lets you query, for instance, all contracts for a given star, the total salary paid by a studio on a particular film, or the list of movies a studio has produced, while ensuring that every contract is properly anchored to a star, a studio, and a movie.

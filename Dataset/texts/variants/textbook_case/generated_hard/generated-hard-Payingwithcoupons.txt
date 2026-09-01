@@ -1,0 +1,13 @@
+Let’s walk through the data requirements for a retail transaction system that tracks customers, products, stores, and how they interact through purchases, payments, and promotional offers.
+
+At the core of the system are **customers**, each identified by a unique *customer_id* and storing their name and address. Customers engage in transactions, which are recorded with a *transaction_id*, a timestamp (*transaction_date*), and a total amount spent. Each transaction is tied to exactly one customer, but a customer can make many transactions over time—this reflects how a shopper might visit multiple times.
+
+Products are another fundamental entity, each defined by a *product_id*, name, and current price. Stores also play a key role, identified by *store_id*, name, and physical location. The relationship between products and stores is flexible: a product can be sold in multiple stores, and a store can carry many products, which mirrors how retailers stock items across different locations.
+
+When a customer makes a purchase, the system records detailed line items—each with a *quantity* and *unit_price*—that break down what was bought. These line items are weak entities, meaning they cannot exist independently; they must be linked to a specific transaction. Each line item also references exactly one product, ensuring the system accurately tracks what was purchased.
+
+Payments are another critical component, with each transaction requiring at least one payment (though additional payments could theoretically be recorded for refunds or adjustments). Payments include details like *payment_date*, *payment_method* (comprising a *payment_type* and *account_number*), and the *amount* processed. This structure ensures clarity in how purchases are settled.
+
+Promotions add another layer of complexity. Coupons, defined by a unique *coupon_code*, *discount_amount*, *expiration_date*, and a brief *description*, can be applied to transactions. Each coupon belongs to one or more promotional categories (like "Holiday Sale" or "Student Discount"), while a transaction may use multiple coupons—reflecting how shoppers might combine discounts.
+
+Finally, the system must capture how transactions are processed: each transaction must include at least one payment, and every payment is tied to a single transaction. Coupons, meanwhile, are optional but can enhance the value of a purchase when applied. The design ensures that all financial interactions are traceable while allowing flexibility in how discounts and payments are structured.

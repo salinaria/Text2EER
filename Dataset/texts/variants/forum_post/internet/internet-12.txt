@@ -1,0 +1,5 @@
+Hey everyone, I'm working on a database design for tracking computer inventory and could use some feedback on the structure. Here's what I'm trying to model:
+
+We need to track computers — both laptops and desktops as subtypes — along with their operating systems and installed software. Each computer can have one OS installed, but multiple software packages. Software has component requirements, so I'm linking software to components it supports. For desktops specifically, there are component options (like upgradeable parts), and computers can be sold with accessories — monitors, keyboards, mice as subtypes of accessories. Components break down into memory, sound cards, and video cards. There's also this Mem_Options relationship floating around that I'm still figuring out cardinalities for.
+
+Does this ISA hierarchy setup make sense? Any suggestions on normalization or missing constraints?

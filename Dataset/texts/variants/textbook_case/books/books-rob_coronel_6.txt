@@ -1,0 +1,13 @@
+The database must capture a corporate structure composed of four principal entities: **Division**, **Department**, **Employee**, and **Project**. Each of these entities is assumed to have a distinct primary key—typically a surrogate or natural identifier—so that every record can be uniquely referenced.  
+
+A **Division** can encompass multiple **Departments**, while a **Department** belongs to exactly one **Division**; this is expressed by the *operates* relationship, which therefore carries a one‑to‑many multiplicity (one division to many departments).  
+
+Conversely, a **Department** employs a set of **Employees**, and each **Employee** works for a single **Department**; the *employs* relationship thus reflects a many‑to‑one multiplicity (many employees to one department).  
+
+An **Employee** may also **manage** a **Department**, and a **Department** is managed by at most one **Employee**; the *manages* relationship therefore exhibits a many‑to‑one pattern (multiple employees could theoretically manage different departments, but each department has a single manager).  
+
+A **Division** is **run** by an **Employee**, and an **Employee** runs at most one **Division**, giving the *runs* relationship a one‑to‑one multiplicity (each division has a single responsible employee, and that employee is tied to only one division).  
+
+Finally, **Employees** can be **assigned to** **Projects**, and a **Project** may involve several **Employees**; the *is assigned to* relationship therefore follows a many‑to‑many pattern, typically implemented via an associative entity that records which employees participate in which projects.  
+
+Together, these entities and their relationships provide a comprehensive model for representing organizational hierarchy, employment links, managerial responsibilities, operational oversight, and project participation within the system.

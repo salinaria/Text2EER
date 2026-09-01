@@ -1,0 +1,11 @@
+I’m trying to put together a little schema for an employee benefits system, and I need to make sure I capture everything up front.  
+
+First off, there’s the **Employees** entity. Each employee is identified by their **ssn** (that’s the primary key), and we also store their **name** and **lot** (probably something like a location or cost center). The SSN is unique, so it’ll be the go‑to reference whenever we need to hook anything back to a person.  
+
+Then we have **Dependents**. This one’s a bit special because it’s a weak entity – it can’t exist on its own, it always hangs off an employee (and a policy). Its own primary key is **pname** (the dependent’s name), and we keep an **age** attribute for them. Since it’s weak, the dependent’s existence is tied to the employee that “covers” them, and also to the specific **Policies** that apply to that coverage.  
+
+The **Policies** entity is straightforward: each policy has a **policyid** (the primary key) and a **cost** field that tells us how much the policy costs. Policies are independent – they can be applied to multiple dependents (or none at all) as needed.  
+
+Now for the glue: the **Covers** relationship. This is a three‑way link that ties an employee, a dependent, and a policy together. In practice, an employee can cover many dependents, and each dependent is covered under exactly one employee (total participation on the dependent side). A dependent also belongs to exactly one policy (again, total participation on the dependent side), while a policy can cover any number of dependents (zero or more). The employee side is optional – an employee might not have any dependents at all, but if they do, each one is linked via Covers.  
+
+Putting it all together, the schema ensures that every dependent is uniquely identified by name, always belongs to a single employee and a single policy, and that the employee‑policy‑dependent link is captured cleanly through the Covers relationship. This should give us a solid foundation for tracking who’s covered by what policy and keeping the data consistent as we build out the rest of the system.

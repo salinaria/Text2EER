@@ -1,0 +1,11 @@
+Design an E/R diagram for a retail and marketing database that captures customer information, product inventory, order processing, postal addresses, and promotional mailshot campaigns. Clearly define all entity sets and relationship sets needed to represent premises, products, customers, mailshot campaigns, customer addresses, customer orders, mailshot recipients, and order line items, and justify your design choices.
+
+The system tracks premises, each identified by a premise_id and described by a premises_type and premises_details. Products are cataloged by product_id, product_category, and product_name. Customers are stored with customer_id, customer_name, customer_phone, customer_email, customer_address, customer_login, customer_password, and payment_method. Mailshot campaigns are defined by mailshot_id, mailshot_name, mailshot_start_date, mailshot_end_date, and product_category.
+
+Because customers may maintain multiple addresses over time, a linking entity Customer_Addresses records each address association with customer_id, premise_id, address_type_code, and the effective date range date_address_from through date_address_to. Each customer address reference is linked to exactly one customer and one premise, while a customer or premise can be associated with many address records.
+
+Customers place orders, each represented by Customer_Orders with order_id, customer_id, order_status_code, shipping_method_code, order_placed_datetime, order_delivered_datetime, and order_shipping_charges. Every order is placed by exactly one customer, and a customer may place many orders.
+
+Orders contain multiple line items, modeled by Order_Items with item_id, order_id, product_id, order_item_status_code, item_status_code, item_delivered_datetime, and item_order_quantity. Each order item belongs to exactly one order and references exactly one product, while an order or product can appear in many order items.
+
+Mailshot campaigns target customers through a linking entity Mailshot_Customers, which records mailshot_id, customer_id, outcome_code, and mailshot_customer_date. Each mailshot customer record is associated with exactly one mailshot campaign and exactly one customer, allowing a campaign to target many customers and a customer to receive many campaigns.

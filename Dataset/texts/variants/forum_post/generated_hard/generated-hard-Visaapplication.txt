@@ -1,0 +1,9 @@
+We’re setting up a visa processing system where each applicant—identified by a unique application ID, with their full name (first and last) and details like date of birth and nationality—submits exactly one visa application form. That form, in turn, has its own ID, submission date, purpose of visit, and intended duration of stay, and it’s always tied to one applicant.  
+
+Every applicant must also have one passport (a weak entity, dependent on the applicant), bearing a unique passport number, along with issue and expiry dates and the country that issued it. Supporting documents—like letters, proof of employment, or travel itineraries—can be attached to a visa application form, and there can be many of them, each tracked with its own ID, type, description, and upload date.  
+
+Financial proof is also required, captured as financial documents (also weak), linked to the visa application form. Each includes the bank name and the amount held, and again, one application can include multiple such documents.  
+
+Applications are processed by a single visa officer, who works at one consulate (e.g., in a specific city and country). Each consulate employs multiple officers, identified by name and rank. Once approved, a visa application results in exactly one visa—recorded with its own ID, type, issue date, validity end date, and number of entries—and that visa is granted to the original applicant.  
+
+So in short: applicants submit one form, which pulls in one passport, many supporting and financial documents, and gets handled by one officer at one consulate, ultimately yielding one visa that belongs to the applicant.

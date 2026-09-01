@@ -1,0 +1,11 @@
+In this exercise we are asked to model a simple transportation‑oriented system that records tickets, the passengers who purchase them, the conductors who verify those tickets, and the buses that carry passengers along their routes.  
+
+The **Ticket** entity is identified by its surrogate key **t.id** and carries ancillary information such as the purchase date (**T_date**), the monetary amount (**t_amount**) and a ticket number (**tnumber**).  Each ticket must be linked to the passenger who bought it through the **Buy** relationship; a passenger may purchase any number of tickets (including possibly none), while a ticket is always bought by exactly one passenger.  
+
+The **Passenger** entity is keyed by **p_id** and holds personal details (**pname**, **P_no**, **P_age**) together with a seat‑allocation field (**p_sitenumber**) that records the specific seat the passenger occupies on a bus.  A passenger can travel on many buses, reflected in the **Travel** relationship, which is many‑to‑many in the sense that each bus can carry numerous passengers and each passenger may ride several buses over time.  
+
+The **Conductor** entity is identified by **C_id** and includes contact information (**C_name**, **C_address**).  Conductors are responsible for checking tickets; the **Check** relationship ties a conductor to the tickets they validate.  Typically a conductor checks many tickets, while a given ticket is checked by a single conductor at the moment of validation.  
+
+Finally, the **Bus** entity is distinguished by **B_number** and carries operational attributes such as departure time (**B_time**), the route it follows (**B_route**), the site it serves (**B.site**), the number of windows it has (**B_windows**) and any additional site‑specific details.  Conductors are assigned to buses through the **Have** relationship, meaning each bus is operated by one conductor (who may be responsible for multiple buses in practice) and a conductor may have stewardship over several buses.  
+
+All of these elements—entities, their primary keys, attributes, and the four connecting relationships with their participation constraints and cardinalities—form the complete set of database requirements that you will translate into an E/R diagram for this transportation scenario.

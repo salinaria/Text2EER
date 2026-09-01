@@ -1,0 +1,9 @@
+Hey folks, I’m trying to design a database for tracking car ownership and accidents, and I could use some input on how to structure it properly. Here’s what I’m dealing with:
+
+First off, we’ve got **people**—drivers—who own cars. Each person has a unique `driver_id`, along with their `name` and `address`. On the car side, we need to track details like `license` (which acts as the primary key), `year`, and `model`. The relationship here is straightforward: one person can own multiple cars, but each car has only one owner. That’s a classic one-to-many setup between `Person` and `Car`, where the "Owns" relationship connects them.
+
+Now, things get a bit more complex with accidents. When an accident happens, it involves a person driving a car, and we need to record that. That’s where the `Accident` entity comes in—each accident has a unique `report_number`, along with a `date` and `location`. The tricky part is that the same car or driver could be involved in multiple accidents, and multiple drivers could be involved in a single accident (though the schema facts don’t explicitly mention that, I’m assuming the `Participated` relationship is how we tie people, cars, and accidents together).
+
+So, the `Participated` relationship connects all three: a person, a car, and an accident. That means an accident report could involve multiple drivers and/or cars, and a single driver or car could be part of multiple accidents. The goal is to keep this clean and flexible—no redundant data, and easy to query who was involved in what when.
+
+Any thoughts on how to model this? Should I adjust the cardinalities or add any constraints to keep things tidy? Thanks in advance for the help!

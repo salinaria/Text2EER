@@ -1,0 +1,22 @@
+Alright, let's sketch out the database design for our educational platform. We need to track all sorts of entities and their relationships to ensure everything runs smoothly. Here's what we've got:
+
+First, we have the Person entity that serves as the base for both Students and Instructors. The Person table will have a person_id as its primary key along with the person's name. Students and Instructors are specialized types of Person, so their tables will inherit attributes from Person. 
+
+The Student entity will track each student's enrollment_date and previous_education. Each student will have a unique student_id. Similarly, the Instructor entity will store instructor-specific details like expertise and years_of_experience, with instructor_id as the primary key. Instructors also have a composite address attribute made up of street, city, and zip_code.
+
+Next, we have Courses offered by the platform. Each course is defined by its course_code (primary key), course_name, and credits. Courses can contain multiple Modules, and each Module is uniquely identified by its module_id and has a module_name and duration. Modules can include multiple Assignments, where each Assignment has a unique assignment_id, title, due_date, and max_score.
+
+Bootcamps are also part of our system. Each Bootcamp has a bootcamp_id, name, start_date, and end_date. Bootcamps can offer multiple Courses. 
+
+We also need to track Materials, which could be readings, videos, etc. Each Material is identified by material_id and has attributes for type and content. Modules can use multiple Materials.
+
+Now, for the relationships:
+- Students can enroll in multiple Courses, and a Course can have many enrolled Students.
+- An Instructor teaches one or more Courses, and each Course is taught by exactly one Instructor.
+- A Course contains multiple Modules, and each Module belongs to exactly one Course.
+- A Module can include multiple Assignments, and each Assignment is part of exactly one Module.
+- When it comes to submissions, each Student can submit assignments, and each Submission is associated with one Student and one Assignment.
+- A Bootcamp can offer multiple Courses, and each Course is offered by exactly one Bootcamp.
+- Finally, a Module can use multiple Materials, and each Material is used by exactly one Module.
+
+This should cover all the entities and relationships we need to build a solid database for our educational platform.

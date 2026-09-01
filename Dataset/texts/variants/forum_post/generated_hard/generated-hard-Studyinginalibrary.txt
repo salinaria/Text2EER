@@ -1,0 +1,26 @@
+Hey everyone, I'm working on a database design for a library management system and could use some eyes on it. Here's what I'm trying to capture:
+
+**The entities I've got so far:**
+
+- **Library** — identified by `library_id`, plus `name` and `address`
+- **Book** — identified by `book_id`, with `title`, `ISBN`, and `publication_year`. Authors are a composite attribute with `first_name` and `last_name`.
+- **Patron** — identified by `patron_id`, with `name`, `address`, and `phone_number`
+- **StudyRoom** — identified by `room_number`, with `capacity` and an `available` flag
+- **Librarian** — identified by `librarian_id`, with `name` and `salary`
+- **Borrowing** — this is a weak entity, identified by `borrowing_id`, with `borrow_date`, `return_date`, and `due_date`
+- **Reservation** — also a weak entity, identified by `reservation_id`, with `date` and `time`
+
+**Relationships I'm trying to model:**
+
+- A **Library** *contains* Books — one library can have many books (1:N)
+- A **Library** *has* StudyRooms — one library can have many rooms (1:N)
+- A **Librarian** *manages* Books — one librarian manages many books (1:N)
+- A **StudyRoom** is *usedFor* Reservations — one room can be used for many reservations (1:N)
+- A **Librarian** *assists* Patrons — one librarian assists many patrons (1:N)
+
+Then there are the ternary relationships, which I'm still wrapping my head around:
+
+- The **borrows** relationship connects Patron, Borrowing, and Book — each borrowing record links exactly one patron to exactly one book, so it's 1:1:1 across the three entities.
+- The **reserves** relationship connects Patron, Reservation, and StudyRoom — similarly, each reservation links exactly one patron to exactly one study room (1:1:1).
+
+Any feedback on whether I'm on the right track with the weak entities and ternary relationships? Not sure if I'm overcomplicating things. Thanks in advance!

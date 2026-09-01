@@ -1,0 +1,17 @@
+Alright, so I'm trying to design a database for a retail business that tracks customers, loyalty programs, employees, products, stores, and purchases—basically all the moving parts of a typical retail operation. Here’s how I’m thinking about it:
+
+First, we need to capture the core players: **customers**, who can be regular shoppers or part of the loyalty program. Customers have a unique ID, a name, and a full address (street, city, state, and zip code). Some customers will also be **loyalty members**, which is a bit of a special case—loyalty members are tied to a customer but have their own ID, join date, and points balance. So, loyalty members are a weak entity that depends on the customer.
+
+On the employee side, we’ve got staff with their own IDs, positions, and hire dates. Like loyalty members, employees are also weak entities—they’re tied to a customer (maybe as managers or admins of the loyalty program?), but more importantly, they’re tied to stores. Each employee works at one or more stores, but each store has its own team.
+
+Now, the products are the heart of the business. Each product has its own ID, name, description, and price. But products don’t exist in a vacuum—they belong to categories (like electronics, clothing, etc.), and each category can have multiple products. Also, products are stocked in stores, and each store can carry multiple products, but a product can be in multiple stores.
+
+Purchases are where everything comes together. Every purchase has a unique ID, a date, and a total amount. A purchase is made by a customer at a specific store, and it includes one or more products. That’s where the `purchases_from` relationship comes in—it connects customers, purchases, and stores to show where and by whom a purchase was made.
+
+Payments are another key part of the flow. Every purchase has exactly one payment, and payments have details like the date, method (credit card, cash, etc.), and amount. Payments are weak entities tied to purchases.
+
+Finally, loyalty members earn points through purchases. So, if a customer is also a loyalty member, their purchases should link back to their loyalty account to update their points balance.
+
+The goal here is to keep everything flexible—customers can be regular or loyal, employees can work at multiple stores, products can be in multiple stores, and purchases tie all of it together. The relationships are designed to reflect real-world constraints, like a product belonging to only one category but being stocked in many stores, or a purchase needing exactly one payment but including multiple products.
+
+Any thoughts on how to structure this? I’m trying to balance simplicity with the need to track all these interactions smoothly.

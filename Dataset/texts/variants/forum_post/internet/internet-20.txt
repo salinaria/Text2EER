@@ -1,0 +1,9 @@
+We need a system that captures the people who staff our manufacturing sites and the sites themselves. Each person is represented by an Employee record that holds a unique identifier (ID), the person’s full name, the job title they hold (Position), how they are paid (Pay rate) and whether that pay is hourly, salaried, etc. (Pay type). The primary key for this entity is the ID, guaranteeing each employee can be uniquely referenced elsewhere.
+
+Our production locations are modeled as Factory records. The only piece of information we track for a factory is its city, which serves as the primary key. Using the city as the identifier keeps the schema simple while still allowing us to distinguish each site.
+
+Employees can be assigned to a factory through the Works at relationship. From the factory’s perspective, a single location can employ many workers, while each employee works at exactly one factory. This many‑to‑one link ensures we can easily list all staff at any given site and know where each person is based.
+
+In addition, we need to capture managerial assignments. The Manages relationship ties an employee to a factory on a one‑to‑one basis: an employee can manage at most one factory, and a factory is managed by at most one employee. This tight coupling lets us enforce that each site has a single point of responsibility while still allowing us to query who is in charge of which location.
+
+Together, these entities and relationships give us a clear picture of our workforce, the sites they operate in, and the managerial hierarchy that oversees those sites.

@@ -1,0 +1,9 @@
+We're building out the data model for an e-commerce platform that spans both web and mobile. At the core, we have customers — each identified by a unique C.id, with their username, password, mobile number, email, and full location details down to country, district, and address. Admins sit on the other side, keyed by A.id, carrying an attribute field and password for access control.
+
+Products are cataloged by Product.id, tracking availability, price, category, and name. The shopping cart is a bit unusual — it's keyed directly by Product.id (so one cart entry per product), storing the product name, total price, and a billing products field. The platform itself — whether website or mobile app — is identified by its domain name or app name.
+
+Registration and login get their own entity, keyed by User.id, capturing username, password, forgot-password flow, and signup status.
+
+Now the connections: a purchase ties a registered user to their shopping cart. Admins manage the platform (website/app) and also manage products directly. Customers have products delivered to them, and they reserve products in their shopping cart. Finally, the "to buy" action originates from the registration/login side — essentially the intent to purchase flowing from an authenticated session.
+
+All keys are explicit, and every relationship needs clear multiplicity — like whether a customer can have multiple carts, or if a product appears in many carts, or how many admins can manage a single product. That's the shape of it.

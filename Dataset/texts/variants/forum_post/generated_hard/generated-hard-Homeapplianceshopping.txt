@@ -1,0 +1,17 @@
+Hey everyone, I’m trying to design a database for an appliance e-commerce platform and could use some input on structuring it properly. Here’s what I’ve got so far in terms of core requirements:
+
+We need to track customers, who should have unique identifiers alongside their first and last names (composite key) and addresses. Since customers can place multiple orders, we’ll need to model their relationships dynamically.
+
+Appliances are the star of the show, so each one needs its own unique ID, a model number, a description, and a price. But appliances belong to categories (like refrigerators, washing machines, etc.), and each appliance can only belong to one category, while categories can have many appliances. We also need to track which manufacturer makes each appliance—again, one manufacturer can produce many appliances, but each appliance has just one manufacturer.
+
+Orders are the lifeblood of the business, so we’ll need to capture purchase orders with unique IDs, order dates, shipping addresses, and total amounts. Each order is placed by exactly one customer, but a customer can place many orders over time. Orders can include multiple appliances, so we’ll need to link them accordingly.
+
+Payments are a bit tricky because they’re dependent on orders—you can’t have a payment without an order. So, payments are weak entities tied to purchase orders. Each order can have multiple payments (maybe partial payments or different methods), but each payment belongs to exactly one order.
+
+Deliveries are another weak entity tied to orders, with a unique ID, delivery date, and status. Each order gets exactly one delivery, but deliveries don’t exist without an order.
+
+Reviews are where customers can leave feedback on appliances. A customer can write multiple reviews, but each review is tied to exactly one appliance and one customer. Reviews need a rating, comment, and date.
+
+Finally, we’ll need to model categories and manufacturers separately since they’re independent entities that relate to appliances. Manufacturers have unique IDs, names, and headquarters, while categories are straightforward with IDs and names.
+
+Any thoughts on how to structure this cleanly while keeping it scalable? I’m leaning toward a normalized design but want to make sure I’m not missing any constraints or relationships. Thanks in advance for the insights!

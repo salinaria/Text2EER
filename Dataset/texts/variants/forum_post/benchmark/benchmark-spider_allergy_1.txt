@@ -1,0 +1,9 @@
+Alright, so we’re building a small student‑health tracking system. First up is the **Allergy_Type** table – it stores the actual allergy names and a short type label (like “food”, “environmental”, etc.). The **Allergy** column is the primary key, so every allergy is uniquely identified by its name.
+
+Next we have the **Student** table, which holds all the personal info for each learner. It includes a unique **StuID**, last name (**LName**), first name (**Fname**), age, sex, major, advisor, and a city code for location tracking. StuID is the primary key here, so each student gets a single, distinct identifier.
+
+Now we need a way to connect students to the allergies they have, and that’s where the **Has_Allergy** table comes in. It’s a simple bridge table with two fields: **StuID** (to point back to the student) and **Allergy** (to point to the allergy type). Neither of those fields is a primary key on its own – you’ll have a composite key of both to keep each student‑allergy pair unique.
+
+The relationships are a bit like a many‑to‑one chain. The **Has_Allergy** table links to **Allergy_Type** in a “many‑to‑one” fashion: a single allergy type can be referenced by many different Has_Allergy records (so multiple students can have the same allergy). On the other side, **Has_Allergy** also links to **Student** in a many‑to‑one way, meaning a student can have multiple allergy entries, but each allergy entry belongs to just one student.
+
+Putting it all together, you can think of it as: a student (Student) can have zero or more allergy records (Has_Allergy), and each of those allergy records points to exactly one allergy type (Allergy_Type). This structure lets you track which students suffer from which allergies while keeping the data normalized and easy to query.

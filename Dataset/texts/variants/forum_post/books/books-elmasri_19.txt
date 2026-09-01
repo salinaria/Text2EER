@@ -1,0 +1,24 @@
+Imagine we’re building a system that keeps track of where ships go, what kind of ships they are, and the ports they call at.  
+
+First, each **ship** is identified by its name (Sname) and we also record who owns it (Owner). The ship name serves as the primary key, so no two ships share the same Sname.  
+
+A ship’s **movement** is captured as a series of fixes that give longitude and latitude. Each fix is timestamped, and the timestamp—made up of a date and a time—acts as the primary key for the movement record. Because a movement only makes sense in the context of a particular ship, this entity is weak; it relies on the ship to which it belongs.  
+
+We also categorize ships by **type**. A ship type is described by a type code, its tonnage, and the hull design. The type code is the primary key, and many ships can share the same type while each ship belongs to exactly one type.  
+
+**Ports** are identified by their name (Pname). Like the movement entity, a port is treated as weak because its identity is tied to the larger geographic area it lies in—its name alone isn’t enough without knowing which state or country it sits in.  
+
+When a ship stops at a port we log a **port visit**. A visit records the start and end dates of the stay, and the start date serves as the primary key for the visit. A visit cannot exist without both a ship and a port, so it is also a weak entity, keyed to the ship‑port pair that generated it.  
+
+Geography is modeled with two more entities. A **state or country** has a name and the continent it belongs to, with the name as the primary key. A **sea, ocean, or lake** is simply named, and that name is its primary key.  
+
+Now for the connections:  
+
+- The **History** relationship links each ship to its many movement records; a ship can have zero or more movements, while each movement belongs to exactly one ship.  
+- The **Type** relationship associates ships with their ship type; many ships can be of the same type, but each ship is assigned to one type only.  
+- The **Home_Port** relationship records a ship’s home port; a ship may list many home ports over time (perhaps due to re‑registration), while a port can be the home port of many ships.  
+- The **Ship_at_Port** relationship is a ternary tie among ships, ports, and visits. A ship can make zero or more visits, a port can host zero or more visits, and each visit is exactly paired with one ship and one port (the (1,1) cardinality on the visit side).  
+- The **In** relationship places each port inside a state or country; a port belongs to one state/country, and a state/country can contain many ports.  
+- Finally, the **On** relationship connects ports to the body of water they sit on; a port lies on exactly one sea/ocean/lake, while that body of water can have many ports along its shore.  
+
+Putting it all together, the model captures who owns each ship, where it has been, what kind of ship it is, where it calls home, and the geographic context of every port it visits, complete with the necessary keys and the weak‑entity dependencies that keep the data consistent.

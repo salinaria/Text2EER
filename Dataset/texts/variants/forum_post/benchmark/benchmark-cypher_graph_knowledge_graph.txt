@@ -1,0 +1,19 @@
+Hey folks, I'm working on a small DB design and could use some pointers. The general idea is pretty simple — I just need to model a couple of core things, but I want to make sure I get the structure right before I start coding anything up.
+
+Basically, I need two entity sets. The first one is a generic `Entity` table that acts as a kind of base/flexible record. It should track an `entityId` (which is the primary key, naturally), a `label` (some human-readable name or description), and a `type` field so I can categorize what kind of entity it is. This is the kind of thing where different types of things might share a lot of structural overlap, so I figured a single flexible entity table would be cleaner than a million narrow tables.
+
+The second one is a `Document` table, which has its own `docId` as the primary key, plus a `title` and a `source` attribute. Documents are pretty self-explanatory — they come from somewhere and they have a name.
+
+What I'm mainly trying to figure out is how to best wire these two together. I think there should be some kind of relationship between Entities and Documents, since a lot of the entities in my system will be tied to or sourced from documents. I'm leaning toward a many-to-many relationship with a junction table (something like `EntityDocument` with `entityId` and `docId` as a composite key), but I could also see an argument for just putting a single `docId` reference on the Entity side if the relationship is really just "this document describes/created this entity."
+
+A few things I'd love feedback on:
+- Should `type` on the Entity table be a free-form string, or should I normalize it into its own lookup table with a foreign key? Right now I'm thinking string is fine since the types are pretty stable, but I'm open to suggestions.
+- For the Document side, is `source` better as a plain string (like a URL or "Internal Memo Q3 2024") or should I model sources as their own entity? If sources end up needing their own attributes later, I don't want to have to migrate everything.
+- Any gotchas with using a synthetic `entityId` as the PK? I've been using auto-incrementing ints but I could go UUID if there's a compelling reason.
+
+Schema dump below for reference, but really the gist is just those two tables and figuring out the relationship. Thanks in advance!
+
+```
+Entity(entityId PK, label, type)
+Document(docId PK, title, source)
+```

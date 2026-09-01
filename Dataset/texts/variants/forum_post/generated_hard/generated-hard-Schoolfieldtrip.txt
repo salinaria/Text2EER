@@ -1,0 +1,9 @@
+We need a system to manage school trips, involving students, teachers, chaperones, locations, transportation, and supporting documents. Each student is uniquely identified by a student_id and has a grade level and known allergies. Teachers, identified by teacher_id, teach specific subjects and have certification expiry dates; their full address is stored as street number, street name, city, state, and zip code. Trips are planned events, each with a unique trip_id, a destination, and start and end dates. Every trip must be linked to exactly one teacher who organizes it, and a teacher can organize multiple trips over time.
+
+A trip visits multiple locations, and each location—identified by location_id—has a name and address. Chaperones, each with a unique chaperone_id, name, and phone number, supervise trips, and a single trip may have several chaperones assigned to it. A chaperone can supervise multiple trips.
+
+Students attend trips, and a student may go on many trips, while a trip typically includes many students. Each student must submit one permission slip—identified by slip_id, with a date signed and guardian’s signature—before participating in any trip. Permission slips are weak entities, fully dependent on a specific student. Similarly, students have associated medical information—info_id, conditions, and medications—stored as a weak entity tied directly to the student.
+
+All trips require transportation, and each trip uses one or more vehicles, identified by vehicle_id, type, and capacity. A vehicle might be used on multiple trips over time.
+
+Finally, both students and teachers are types of persons, sharing common attributes like person_id, first name, and last name, but each has additional role-specific fields.

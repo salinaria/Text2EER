@@ -1,0 +1,24 @@
+We need a database that can keep track of accounts, characters, regions, items, creeps and the various things they own or encounter. An account record should store the account name (which will be the primary key), a password, the date it was last signed on, plus the subscriber’s name, address, email and phone, and the date the account was created.  
+
+A character record must hold the character’s name (the primary key), level, experience points, type, current and maximum mana and hit points.  
+
+Each region will be identified by its name (the primary key) and should also record the climate type and average precipitation.  
+
+Items are described by their name (primary key), type and damage value.  
+
+Creeps are identified by their name (primary key) and need fields for hit points, mana and attack power.  
+
+Because ItemInstantiation and CreepInstantiation are weak entities, they each need an ID number that serves as their primary key. ItemInstantiation also stores a modifier and is tied to an Item through an IsType relationship where many ItemInstantiation rows point to one Item. CreepInstantiation only needs the ID number and is tied to a Creep via another IsType relationship, also many‑to‑one.  
+
+The relationships impose the following cardinalities:  
+
+- An Account can have many Characters (Has), but each Character belongs to only one Account.  
+- A Region can contain many Characters (Contains_Char), yet each Character belongs to a single Region.  
+- A Character carries many ItemInstantiation rows (Carrying), while each ItemInstantiation is carried by exactly one Character.  
+- Characters and Creeps can run into each other in many‑to‑many encounters (RanInto).  
+- ItemInstantiation is of a certain type defined by the Item it references (IsType), so many ItemInstantiation rows map to one Item.  
+- CreepInstantiation is of a certain type defined by the Creep it references (IsType), giving many CreepInstantiation rows to one Creep.  
+- A CreepInstantiation carries many ItemInstantiation rows (CreepCarrying), but each such row is carried by exactly one CreepInstantiation.  
+- Finally, a Region contains many CreepInstantiation rows (Contains), while each CreepInstantiation belongs to a single Region.  
+
+All of these entities and relationships must be enforceable with primary keys, foreign keys and the appropriate cardinality constraints so that the database correctly models the real‑world rules described above.

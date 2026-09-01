@@ -1,0 +1,11 @@
+Hey there, I'm trying to design a database for a customer management system and I'm a bit stuck. Could you help me out?
+
+So, basically, I need to keep track of customers and their details. Each customer should have a unique ID, a name, a payment method, and the date they became a customer. Plus, there should be a space for any other customer details we might need. Easy enough, right?
+
+Now, customers need to have addresses. Each address should have its own unique ID, the actual address content, city, zip/postcode, state/province/county, country, and any other address details. But here's the thing: a customer can have multiple addresses, and an address can belong to multiple customers (like if two roommates order something separately). Also, each address should have a start and end date to track when it was used, and an address type to know if it's a home, work, or other type of address.
+
+Customers should also have different contact channels, like phone numbers or emails. Each contact channel should have a start and end date to track when it was active, and a channel code to know if it's a phone, email, etc.
+
+Then, there are orders. Each order should have a unique order ID, be linked to a customer, have an order status, an order date, and some order details. A customer can place multiple orders, but each order belongs to only one customer.
+
+Orders can contain multiple items. Each item should be linked to a product, have an order ID to know which order it belongs to, and a quantity to know how many of that product were ordered. A single order can have multiple items, but each item belongs to only one order. Similarly, a product can be part of multiple orders, and an order item can only belong to one product.

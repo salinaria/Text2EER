@@ -1,0 +1,13 @@
+Hey folks, I'm working on designing a database for a digital media store and could use some eyes on the structure. Here's what I'm dealing with:
+
+We've got artists who put out albums — each album belongs to one artist, but an artist can have multiple albums. Tracks live on albums, so each track points to exactly one album, while an album can have many tracks. Every track also has a genre and a media type, both of which are lookup tables basically — one genre per track, one media type per track, but genres and media types get reused across tons of tracks.
+
+On the customer side, we've got customers who place invoices. Each invoice belongs to one customer, but a customer can have many invoices over time. Invoices break down into invoice lines — each line references one track, shows the unit price and quantity, and ties back to its parent invoice. So an invoice has many lines, each line belongs to one invoice and one track.
+
+Customers also get assigned a support rep, which is actually an employee. Each customer has one support rep, but an employee can rep multiple customers. Employees themselves form a hierarchy — each employee reports to at most one other employee (their manager), except the top dog who reports to nobody.
+
+Then there's playlists. A playlist is just a name and an ID, but it connects to tracks through a join table — playlist-track pairs. So a playlist can have many tracks, a track can appear in many playlists, and the join table handles that many-to-many.
+
+Attributes-wise: artists have ID and name. Albums have ID, title, and the artist ID. Tracks carry ID, name, album ID, media type ID, genre ID, composer, milliseconds, bytes, and unit price. Genres and media types are just ID and name. Customers have the full contact spread — ID, first/last name, company, address, city, state, country, postal code, phone, fax, email, and their support rep's employee ID. Employees have ID, names, title, who they report to, birth date, hire date, and all the same contact fields. Invoices have ID, customer ID, date, billing address fields, and total. Invoice lines have their own ID, plus invoice ID, track ID, unit price, and quantity. Playlists are just ID and name. Playlist-track is the composite key of playlist ID and track ID.
+
+Does this feel normalized enough? Any missing constraints or relationships I should worry about? Thanks in advance.

@@ -1,0 +1,15 @@
+Hey folks, I'm working on a database design for an HR system and could use some eyes on the structure. Here's what I'm dealing with:
+
+We've got employees as the core — each has an employee number, birth date, first and last name, gender, and hire date. The employee number is the primary key.
+
+Departments are straightforward: department number and name, with dept_no as the key.
+
+Now, employees can be associated with multiple departments over time, and departments can have multiple employees — classic many-to-many. I'm modeling that with an associative relationship between employees and departments.
+
+Titles are a bit trickier. Each title record ties to an employee (so many titles per employee, but each title row belongs to one employee), and the primary key is a composite of employee number, title, and from_date. There's also a to_date for when the title ended.
+
+Salaries work similarly — each salary entry links to one employee, with emp_no and from_date as the composite key, plus salary amount and to_date.
+
+So titles and salaries both reference employees in a many-to-one fashion from their side. I've got those as separate relationships pointing back to the employee entity.
+
+Does this structure hold up? Any gotchas I'm missing with the composite keys or the department associationsP.S. The department association shows up twice in my notes — pretty sure that's just a duplicate, but figured I'd mention it in case it implies something like historical tracking vs. current assignment.
