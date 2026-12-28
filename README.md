@@ -10,7 +10,7 @@ Official code and data for **Text2EER**, a diagnostic benchmark for text-to-Enha
 
 - Paper: [arXiv:2612.31621](https://arxiv.org/abs/2612.31621) · [PDF](https://arxiv.org/pdf/2612.31621)
 - Dataset: [huggingface.co/datasets/salinaria/Text2EER](https://huggingface.co/datasets/salinaria/Text2EER)
-- Authors: Ali Ansari, Eduard Dragut
+- Authors: Ali Ansari, Yasmin Mohammadi, Eduard Dragut
 - Related releases: [ERUnderstand](https://github.com/salinaria/ERUnderstand) · [SeeTheFlow](https://github.com/salinaria/SeeTheFlow)
 
 ![Example EER diagram used in Text2EER](assets/example-erd.png)
@@ -127,7 +127,7 @@ If you use Text2EER, please cite:
 ```bibtex
 @article{ansari2026text2eer,
   title   = {{Text2EER}: Evaluating Structural Recovery and {EER} Modeling Correctness},
-  author  = {Ansari, Ali and Dragut, Eduard},
+  author  = {Ansari, Ali and Mohammadi, Yasmin and Dragut, Eduard},
   journal = {arXiv preprint arXiv:2612.31621},
   year    = {2026},
   url     = {https://arxiv.org/abs/2612.31621},

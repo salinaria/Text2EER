@@ -5,6 +5,8 @@ type: software
 authors:
   - family-names: Ansari
     given-names: Ali
+  - family-names: Mohammadi
+    given-names: Yasmin
   - family-names: Dragut
     given-names: Eduard
 repository-code: https://github.com/salinaria/Text2EER
@@ -16,6 +18,8 @@ preferred-citation:
   authors:
     - family-names: Ansari
       given-names: Ali
+    - family-names: Mohammadi
+      given-names: Yasmin
     - family-names: Dragut
       given-names: Eduard
   year: 2026
