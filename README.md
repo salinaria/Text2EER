@@ -9,6 +9,7 @@
 Official code and data for **Text2EER**, a diagnostic benchmark for text-to-Enhanced Entity–Relationship (EER) modeling.
 
 - Paper: [arXiv:2612.31621](https://arxiv.org/abs/2612.31621) · [PDF](https://arxiv.org/pdf/2612.31621)
+- Dataset: [huggingface.co/datasets/salinaria/Text2EER](https://huggingface.co/datasets/salinaria/Text2EER)
 - Authors: Ali Ansari, Eduard Dragut
 - Related releases: [ERUnderstand](https://github.com/salinaria/ERUnderstand) · [SeeTheFlow](https://github.com/salinaria/SeeTheFlow)
 
