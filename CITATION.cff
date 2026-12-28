@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use Text2EER, please cite the paper below.
+title: "Text2EER: Evaluating Structural Recovery and EER Modeling Correctness"
+type: software
+authors:
+  - family-names: Ansari
+    given-names: Ali
+  - family-names: Dragut
+    given-names: Eduard
+repository-code: https://github.com/salinaria/Text2EER
+url: https://arxiv.org/abs/2612.31621
+license: MIT
+preferred-citation:
+  type: article
+  title: "Text2EER: Evaluating Structural Recovery and EER Modeling Correctness"
+  authors:
+    - family-names: Ansari
+      given-names: Ali
+    - family-names: Dragut
+      given-names: Eduard
+  year: 2026
+  journal: arXiv preprint arXiv:2612.31621
+  url: https://arxiv.org/abs/2612.31621
